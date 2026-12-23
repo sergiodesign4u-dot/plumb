@@ -65,3 +65,9 @@ The grey clickable prototype, and the last stop before the product has a visual 
 | Animation | Not started |
 | Rollout | Not started |
 | Handoff | Not started |
+
+## Licence
+
+© 2026 Serhii Shevchenko. All rights reserved. You are welcome to read this repository, run it on your
+computer and quote it with a link. Any other use needs my written permission: see [`LICENSE`](LICENSE).
+Parts that belong to other people are listed in [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt).

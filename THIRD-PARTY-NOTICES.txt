@@ -1,0 +1,12 @@
+What in this repository belongs to other people. The LICENSE file does not
+cover it.
+
+1. MERMAID. Some documentation pages load it from cdn.jsdelivr.net. No copy
+   stands in this repository. MIT License, https://github.com/mermaid-js/mermaid
+
+2. SCREENSHOTS AND QUOTES IN THE RESEARCH, research/
+   Pages of other products, reviews and forum posts are shown as sources, for
+   study and comment. The rights stay with their owners.
+
+3. NAMES AND LOGOS of other companies and products belong to their owners. Plumb has
+   no link with them.
