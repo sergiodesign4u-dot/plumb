@@ -234,15 +234,11 @@ window.WF_GLOBALS = {
       return;
     }
 
-    /* The minimal variant said "this number was queried from your source when you opened
-       the page" on sign in, on the 404, on the 500 and on the cookie notice, where there
-       is no number, and on the 500 it contradicted the screen's own words. The sentence
-       is chosen by what the page actually holds rather than by the variant name. */
-    var hasNumber = !!document.querySelector('.wf-card, .wf-value');
-    f.appendChild(line('Plumb stores definitions, owners and lineage. Never your data rows: ' +
-                       (variant !== 'minimal' || !hasNumber
-                        ? 'a number is queried from your source at the moment it is read.'
-                        : 'this number was queried from your source when you opened the page.')));
+    /* One sentence for every page, set at stage 05. The earlier version claimed "this
+       number was queried" on every card, and four card states show no number. This one
+       is true with a number, without one, and on a page that has no card at all. */
+    f.appendChild(line('Plumb keeps no copy of the data. ' +
+                       'Every number is queried from its source when the card is opened.'));
 
     if (variant === 'full') {
       var cols = document.createElement('div');

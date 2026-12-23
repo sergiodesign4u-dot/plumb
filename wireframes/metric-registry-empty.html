@@ -47,18 +47,18 @@
         <thead>
           <tr>
             <th scope="col">Name</th>
-            <th scope="col">At last run</th>
+            <th scope="col">Last known state</th>
             <th scope="col">Owner</th>
           </tr>
         </thead>
         <tbody>
           <tr class="wf-ghost" aria-hidden="true">
             <td class="wf-list__name">Metric name</td>
-            <td class="wf-list__state">State at last run</td>
+            <td class="wf-list__state">Last known state</td>
             <td class="wf-list__owner">Owner</td>
           </tr>
           <tr class="wf-list__empty">
-            <td colspan="3">Snowflake is connected and no metric is defined yet. The first one takes a name, a sentence saying what it means, and the query you already have.</td>
+            <td colspan="3">No metrics yet. Snowflake is connected. Define the first one: you need a name, a sentence saying what it means, and the query you already have.</td>
           </tr>
         </tbody>
       </table>
@@ -72,7 +72,7 @@
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 4.2, no metrics yet. <strong>This is not an edge case.</strong> The map routes 3.3, testing a connection, straight into it, so an empty registry is what every analyst sees immediately after connecting their first source, which makes it the one screen in cluster 4 that has to teach something. It does three things and no more: it keeps the structure of the list visible so the list shows what it would hold, it says in one sentence that nothing is defined yet, and it offers exactly one route, the same primary action the full page carries. <strong>It refuses a multi step onboarding checklist</strong>, because there is no second step to check off, cluster 5 is entirely later scope, and a checklist with one item is a progress bar over a single button. The best block in this type breaks at 360, where a three line row has nothing to align and the header row is gone, so the same mechanism is re-implemented as one ghost row with the field labels in place. Narrow the browser to see it swap. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 4.2, no metrics yet. <strong>This is not an edge case.</strong> The map routes 3.3, testing a connection, straight into it, so an empty registry is what every analyst sees immediately after connecting their first source, which makes it the one screen in cluster 4 that has to teach something. It does three things and no more: it keeps the structure of the list visible so the list shows what it would hold, it says in one sentence that nothing is defined yet, and it offers exactly one route, the same primary action the full page carries. <strong>It refuses a multi step onboarding checklist</strong>, because there is no second step to check off, cluster 5 is entirely later scope, and a checklist with one item is a progress bar over a single button. The best block in this type breaks at 360, where a three line row has nothing to align and the header row is gone, so the same mechanism is re-implemented as one ghost row with the field labels in place. Narrow the browser to see it swap.</p>
 
     <div class="wf-routes">
       <span class="wf-caps">Where this state goes</span>

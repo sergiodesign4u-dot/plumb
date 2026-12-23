@@ -46,7 +46,7 @@
             <h2 class="wf-caps">Invite someone</h2>
             <form class="wf-invite" action="#" method="post">
               <label>
-                <span class="wf-caps">Email address</span>
+                <span class="wf-caps">Work email</span>
                 <input class="wf-field" type="email" name="email" placeholder="name@company.com" autocomplete="off">
               </label>
               <label>
@@ -56,7 +56,7 @@
                   <option>Admin</option>
                 </select>
               </label>
-              <button class="wf-btn" type="submit">Invite</button>
+              <button class="wf-btn" type="submit">Send invitation</button>
             </form>
           </section>
 
@@ -95,7 +95,7 @@
               <tr>
                 <td class="wf-members__person">sam@northwind.com</td>
                 <td class="wf-members__role"><select class="wf-field" aria-label="Role"><option>Admin</option><option selected>Analyst</option></select></td>
-                <td class="wf-members__status">Invited 12 August</td>
+                <td class="wf-members__status">Invited August 12</td>
                 <td class="wf-members__act"><button class="wf-btn wf-btn--quiet" type="button">Cancel invitation</button></td>
               </tr>
               </tbody>
@@ -107,7 +107,7 @@
             <h2 class="wf-caps">Seats</h2>
             <div class="wf-seats">
               <p class="wf-seats__count">4 of 5 seats used</p>
-              <p class="wf-muted">Readers are not seats and are never counted here.</p>
+              <p class="wf-muted">Readers do not need an account or a seat.</p>
               <p class="wf-muted">An invitation holds a seat until it is accepted.</p>
               <p><a href="plan-and-seats.html">Plan and seats</a></p>
             </div>
@@ -119,7 +119,7 @@
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 5.1, invitation pending. <strong>The row exists with its status, in the same table, and it is not a second list.</strong> A pending invitation shown in its own box below the members is how a workspace ends up with two places to look for one person, and the node forbids it in one line. The person cell carries the email address because that is all we have until the invitation is accepted, and the seat count moves with it: an invitation holds a seat, which is why the count reads four while three people have signed in. <strong>That arithmetic is read off the IA mockup</strong>, which shows three of five against two active members and one invited, rather than decided here. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 5.1, invitation pending. <strong>The row exists with its status, in the same table, and it is not a second list.</strong> A pending invitation shown in its own box below the members is how a workspace ends up with two places to look for one person, and the node forbids it in one line. The person cell carries the email address because that is all we have until the invitation is accepted, and the seat count moves with it: an invitation holds a seat, which is why the count reads four while three people have signed in. <strong>That arithmetic is read off the IA mockup</strong>, which shows three of five against two active members and one invited, rather than decided here.</p>
 
     <div class="wf-routes"><span class="wf-caps">States of node 5.1</span><a href="workspace.html">Members listed</a><a href="workspace-last-admin.html">The last administrator</a><a href="workspace-invitation-pending.html">Invitation pending</a><a href="workspace-no-seats.html">No seats left</a><span class="wf-caps">Back into the product</span><a href="metric-registry.html">Metrics, node 4.1</a><a href="sources.html">Sources, node 3.1</a></div>
   </div>

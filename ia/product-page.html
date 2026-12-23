@@ -105,7 +105,7 @@
           <tr><td>5</td><td><strong>What the product is</strong>: definition, states, attribution, link</td><td>Four things, one sentence each, matching the four capabilities the first test needs</td></tr>
           <tr><td>6</td><td><strong>Trust</strong>: metadata only, no copy of customer rows</td><td>Load-bearing for the buyer, who has no product surface anywhere else</td></tr>
           <tr><td>7</td><td><strong>FAQ</strong></td><td>The one block on this page with a structural SEO payload</td></tr>
-          <tr><td>8</td><td>One call to action</td><td>Open a live example card, not "start free"</td></tr>
+          <tr><td>8</td><td>One call to action</td><td>Open an example card, not "start free"</td></tr>
           <tr><td>9</td><td>Footer, node 0.2</td><td>Already specified. The landing gets no footer of its own</td></tr>
         </tbody>
       </table>
@@ -122,8 +122,8 @@
           <div class="bar"><b>Plumb</b><span class="sp"></span><span>Product</span><span>Pricing</span><span>Docs</span><span>Sign in</span></div>
           <div class="hero">
             <div>
-              <div class="claim">Every number carries its source, its age and the person who defined it</div>
-              <div class="strip"><span>Guest</span><span class="btn">Open a live example card</span></div>
+              <div class="claim">Every number carries its source, its age and its owner</div>
+              <div class="strip"><span>Guest</span><span class="btn">Open an example card</span></div>
             </div>
             <div class="card">
               <div class="nm">Weekly active accounts</div>
@@ -142,7 +142,7 @@
               <div>One permanent link per metric</div>
             </div>
           </div>
-          <div class="sect"><h4>We store definitions, not your data</h4><p>Values are queried from your warehouse when somebody reads the card. Route to the trust page.</p></div>
+          <div class="sect"><h4>We keep no copy of your data rows</h4><p>A number is queried from your source when somebody opens the card. Route to the trust page.</p></div>
           <div class="sect"><h4>Questions</h4><p>Four, as an accordion. This block carries FAQPage.</p></div>
           <div class="foot">Footer, node 0.2</div>
         </div>
@@ -152,7 +152,7 @@
         <div class="frame-cap">Phone, 360, same order, one column</div>
         <div class="bw phone">
           <div class="bar"><b>Plumb</b><span class="sp"></span><span>Menu</span></div>
-          <div class="claim">Every number carries its source, its age and the person who defined it</div>
+          <div class="claim">Every number carries its source, its age and its owner</div>
           <div class="card" style="margin-top:12px">
             <div class="nm">Weekly active accounts</div>
             <div class="val">18,432</div>
@@ -160,7 +160,7 @@
             <div class="def">Distinct accounts with at least one session in the last 7 days</div>
             <div class="att">Declared by Dana Reyes, 3 August</div>
           </div>
-          <div class="strip"><span class="btn">Open a live example card</span></div>
+          <div class="strip"><span class="btn">Open an example card</span></div>
           <div class="sect"><h4>Two people, two numbers, half an hour</h4><p>The number came from somewhere.</p></div>
           <div class="sect"><h4>What Plumb puts next to a number</h4>
             <div class="grid4">
@@ -170,7 +170,7 @@
               <div>One permanent link</div>
             </div>
           </div>
-          <div class="sect"><h4>We store definitions, not your data</h4><p>Queried at read time.</p></div>
+          <div class="sect"><h4>We keep no copy of your data rows</h4><p>Queried at read time.</p></div>
           <div class="sect"><h4>Questions</h4><p>Accordion.</p></div>
           <div class="foot">Footer, node 0.2</div>
         </div>
@@ -188,7 +188,7 @@
       <table>
         <thead><tr><th>State</th><th>What is different</th></tr></thead>
         <tbody>
-          <tr><td><strong>Guest</strong>, the default</td><td>One step: open a live example card at its own URL. <strong>Not "sign up"</strong>, because the thing to understand comes before the thing to buy</td></tr>
+          <tr><td><strong>Guest</strong>, the default</td><td>One step: open an example card at its own URL. <strong>Not "sign up"</strong>, because the thing to understand comes before the thing to buy</td></tr>
           <tr><td>Signed in, analyst</td><td>The strip becomes "go to your metrics", pointing at node 4.1. Somebody who already has a workspace should not be sold to</td></tr>
           <tr><td>Signed in, no workspace yet</td><td>Points at node 3.2, connect a source, which is where the first run actually starts</td></tr>
           <tr><td><strong>The live card cannot load</strong></td><td><strong>It renders its own "source is down" state, in public.</strong> See below</td></tr>
@@ -211,7 +211,7 @@
 
     <h3>A. Meta tags, with finished copy</h3>
     <div class="seo">title (48): Plumb: every number with its source and owner<br>
-    description (147): Plumb keeps the definition of every metric in one place and shows, right beside the number, where it came from, how fresh it is and who declared it.<br>
+    description (123): Plumb keeps one definition of every metric and shows, beside the number, where it came from, how old it is and who owns it.<br>
     canonical: absolute form of / on the production domain<br>
     hreflang: none, deliberately. One language, English<br>
     robots: index, follow<br>
@@ -221,8 +221,8 @@
     <p><strong>The canonical is specified by rule, not by string</strong>, because the production domain is not decided: runtime hosting is explicitly still open. <strong>A hreflang cluster of one is noise</strong>, so there is none. And the og:image is a decision rather than a default: a logo card would repeat exactly the missed opportunity the hero avoids.</p>
 
     <h3>B. Heading structure</h3>
-    <p><strong>One H1:</strong> "Every number carries its source, its age and the person who defined it".</p>
-    <p><strong>H2 in block order:</strong> "Two people, two numbers, half an hour" &middot; "What Plumb puts next to a number" &middot; "We store definitions, not your data" &middot; "Questions". The card carries the metric name as an H3 inside the component, so the component's own heading level is fixed here rather than left to whichever page embeds it.</p>
+    <p><strong>One H1:</strong> "Every number carries its source, its age and its owner".</p>
+    <p><strong>H2 in block order:</strong> "Two people, two numbers, half an hour" &middot; "What Plumb puts next to a number" &middot; "We keep no copy of your data rows" &middot; "Questions". The card carries the metric name as an H3 inside the component, so the component's own heading level is fixed here rather than left to whichever page embeds it.</p>
 
     <h3>C. Finished SEO text</h3>
     <p>Written out in full in <code>ia/docs/pages/product-page.md</code>, section C. <strong>That block stays the property of this node to the end of the pipeline:</strong> stage 05 aligns it to voice and syncs the final version back here. Interface strings do not move in. After stage 05 those live in <code>voice/docs/microcopy.md</code>, and this node holds the requirement for what information belongs in each place.</p>

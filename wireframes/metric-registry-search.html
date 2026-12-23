@@ -91,14 +91,14 @@
           <thead>
             <tr>
               <th scope="col" aria-sort="ascending">Name <span aria-hidden="true">&darr;</span></th>
-              <th scope="col">At last run</th>
+              <th scope="col">Last known state</th>
               <th scope="col">Owner</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td class="wf-list__name"><a href="number-card.html">Seven day retention</a></td>
-              <td class="wf-list__state">As of 08:00, 4 hours ago</td>
+              <td class="wf-list__state">As of 8:00 AM, 4 hours ago</td>
               <td class="wf-list__owner">Priya Raman</td>
             </tr>
             <tr>
@@ -106,7 +106,7 @@
                 <a href="number-card.html">Weekly active accounts</a>
                 <span class="wf-list__frag">Distinct accounts with at least one session in the last <mark>7 days</mark>, counted on the account</span>
               </td>
-              <td class="wf-list__state">Definition changed 3 August</td>
+              <td class="wf-list__state">Definition changed August 3</td>
               <td class="wf-list__owner">Dana Reyes</td>
             </tr>
           </tbody>
@@ -122,7 +122,7 @@
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 4.3, search results. The query stays in the field, the matches are listed, and the count line reads against the whole registry rather than against itself. The query also lives in the URL, so a result set is an address rather than a transient state, which costs nothing and makes it reproducible when somebody reports it. <strong>The row variant this node adds:</strong> when the match was in the definition text and not in the name, the row shows the matching fragment under the name, and otherwise it does not. Search reaching into the definition is the mechanism that closes R2, and a match the analyst cannot see makes the result look wrong. <strong>The no-match case is where a dead end would be cheapest to leave</strong>, so it carries a line saying there is no match, a line of advice, one reset action, and the primary action with the query already in it: searching for a metric that does not exist is the strongest available signal that it should exist, and a no-match in the analyst's own registry becomes the activation moment instead of an apology. The count says zero out loud. Both renderings are one state and one file, so the dashed row below switches between them and nothing inside the screen does. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 4.3, search results. The query stays in the field, the matches are listed, and the count line reads against the whole registry rather than against itself. The query also lives in the URL, so a result set is an address rather than a transient state, which costs nothing and makes it reproducible when somebody reports it. <strong>The row variant this node adds:</strong> when the match was in the definition text and not in the name, the row shows the matching fragment under the name, and otherwise it does not. Search reaching into the definition is the mechanism that closes R2, and a match the analyst cannot see makes the result look wrong. <strong>The no-match case is where a dead end would be cheapest to leave</strong>, so it carries a line saying there is no match, a line of advice, one reset action, and the primary action with the query already in it: searching for a metric that does not exist is the strongest available signal that it should exist, and a no-match in the analyst's own registry becomes the activation moment instead of an apology. The count says zero out loud. Both renderings are one state and one file, so the dashed row below switches between them and nothing inside the screen does.</p>
 
     <div class="wf-routes">
       <span class="wf-caps">Prototype only, the two renderings of this state</span>

@@ -110,7 +110,7 @@ The reader's whole product. **Every node here is MVP except one**, because the c
 | 2.7 | Where this number came from | section | pages | Source, last run, what it ran against. One hop, in words | 2.1 | P1 | MVP |
 | 2.8 | Send this number | dialog | pages | The permanent link, one action, the moment of reading carried in it | 0.3 | Both. Delivery, not recruitment | MVP |
 | 2.9 | State: not readable without an account | state | pages | What is missing and why, no login wall theatre | 2.10 or a dead end | P1 | **ПОТІМ, changed at step 8** |
-| 2.10 | State: the owner is named, the number is not shown | state | pages | Name and date, no value | End, partial close | P1, R1 | MVP |
+| 2.10 | State: the owner is named, the number is not shown | state | pages | The reason, name and date, no value | End, partial close | P1, R1 | MVP |
 
 ### Cluster 3. Sources
 
@@ -192,7 +192,7 @@ The scope label was assigned here, because there was nothing to inherit it from.
 - **3.1 Sources, MVP.** It came out of the navigation: the base layer put a "Sources" item in the analyst's menu, and a menu item with no list behind it is a promise with no node.
 - **0.2 Footer, MVP.** The number card is a **public page with no account**, and it cannot ship with no anchor at all for whose product this is and under what terms.
 - **0.3 Toast and inline feedback, MVP.** Sending a link, saving a definition and failing at either need somewhere to say what happened.
-- **7.1 404, MVP, and it matters more here than in most products.** The reader's only entrance is a link, so **a broken or expired link is their first contact with us**, not a rare edge. It must not be a wall.
+- **7.1 404, MVP, and it matters more here than in most products.** The reader's only entrance is a link, so **a broken link is their first contact with us**, not a rare edge. It must not be a wall.
 - **7.2 500, MVP**, for the same reason.
 - **0.4 State vocabulary, MVP.** Found while looking for what else is global. Three states are consumed by the card, the registry rows, the search results and the definition editor, and a vocabulary that is not canonical drifts: the registry would say "stale", the card "out of date" and the editor "changed".
 

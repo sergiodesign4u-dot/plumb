@@ -37,13 +37,13 @@
         <!-- 1. What was expected at this address, in words. The only H1 on the page:
              the node refuses "Page Not Found" as an H2 with no H1 above it -->
         <h1>There is no number at this link</h1>
-        <p class="sys__lead">A number card was expected at this address.</p>
+        <p class="sys__lead">This link pointed to a number card.</p>
 
         <!-- 2. The two honest causes, named without choosing between them and without
              blaming the person who followed the link -->
         <div class="sys__said">
-          <p><strong>Two things could have happened.</strong></p>
-          <p>The link may have expired, or the metric may have been removed. We cannot tell which from here.</p>
+          <p><strong>Dana Reyes deleted this metric on August 3.</strong></p>
+          <p>Links to this metric no longer work.</p>
         </div>
 
         <!-- 3. The one thing that can actually be done, and the tombstone is what stops
@@ -51,8 +51,8 @@
         <div class="sys__tomb">
           <p class="wf-caps">The metric that was here</p>
           <p><strong>Weekly active accounts</strong></p>
-          <p>Removed by Dana Reyes on 3 August.</p>
-          <p class="wf-muted">She declared this metric, so she is the person to ask.</p>
+          <p>Owner: Dana Reyes, Analytics.</p>
+          <p class="wf-muted">If somebody sent you this link, you can ask them about it.</p>
         </div>
 
         <!-- The second rendering of the same node. Signed in, the analyst keeps their
@@ -60,7 +60,7 @@
              because the honest act is to ask whoever sent the link -->
       <!-- The signed-in rendering of node 7.1. Same message, and the route the analyst
            actually has: their navigation is where it was. -->
-      <p class="wf-actions"><a class="wf-btn wf-btn--quiet" href="metric-registry.html">Back to the registry</a></p>
+      <p class="wf-actions"><a class="wf-btn wf-btn--quiet" href="metric-registry.html">Back to metrics</a></p>
       </section>
 
       <!-- Footer, node 0.2, minimal variant, rendered by the global component. It is the
@@ -69,7 +69,7 @@
       <div id="wf-footer"></div>
     </main>
 
-    <p class="wf-note">Node 7.1, MVP, and it is not an edge case: the reader's only entrance is a link, so a broken or expired one is where they meet us. Four blocks in the node's order, one centred column at 360 and at width. <strong>There is deliberately no call to action in the signed-out rendering</strong>, because the honest act is to ask whoever sent the link, and a button that goes nowhere useful is the wall this node refuses. The tombstone carries three fields only, the name it had, its owner and the date it was removed: no definition, no value, no history. Refused by name at the node and absent here: "contact the owner of the site that linked you", which hands the problem to the one person who cannot solve it; "Go to Homepage", because the reader has no home; and a sitemap footer of twenty-five links, which is a shrug rather than a route. Two decisions are not visible on screen: noindex with follow, and a real HTTP 404, since a soft 404 returning 200 is the version of this page that gets indexed. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 7.1, MVP, and it is not an edge case: the reader's only entrance is a link, so a broken one is where they meet us. Four blocks in the node's order, one centred column at 360 and at width. <strong>There is deliberately no call to action in the signed-out rendering</strong>, because the honest act is to ask whoever sent the link, and a button that goes nowhere useful is the wall this node refuses. The tombstone carries three fields only, the name it had, its owner and the date it was removed: no definition, no value, no history. Refused by name at the node and absent here: "contact the owner of the site that linked you", which hands the problem to the one person who cannot solve it; "Go to Homepage", because the reader has no home; and a sitemap footer of twenty-five links, which is a shrug rather than a route. Two decisions are not visible on screen: noindex with follow, and a real HTTP 404, since a soft 404 returning 200 is the version of this page that gets indexed.</p>
 
     <div class="wf-routes">
       <span class="wf-caps">Signed out, the footer's route out</span>

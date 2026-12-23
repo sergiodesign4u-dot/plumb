@@ -57,18 +57,18 @@
              timeout stated in words and the route back being this same gate -->
         <div class="wf-progress" role="status">
           <b>Waiting for Okta at northwind.com.</b>
-          <p>This can take a few seconds. If nothing happens in thirty, come back here and try again.</p>
+          <p>This can take a few seconds. If nothing happens after 30 seconds, come back to this page and try again.</p>
         </div>
 
         <!-- 6. The legal line, with the prior agreement clause -->
-        <p class="wf-legal">By signing in you agree to the Terms of Service, unless a prior agreement is in effect.</p>
+        <p class="wf-legal">By signing in you agree to the Terms of service, unless a prior agreement is in effect.</p>
       </div>
 
       <!-- 7. Footer, node 0.2, minimal variant, rendered by the global component -->
       <div id="wf-footer"></div>
     </main>
 
-    <p class="wf-note">Node 1.2, the identity provider is answering, and flow 4 between D1 and the authentication branch. <strong>There is no cancel, and that is a decision rather than an omission.</strong> An OIDC round trip hands the browser to somebody else's system and brings it back, so a cancel would leave a person neither signed in nor signed out, holding a page a redirect may be about to replace. What stands in its place is on the screen: the progress <strong>names which provider is being waited for</strong>, the timeout is stated in words, and the gate itself is still here, so trying again is the route back. That is what a cancel was for, without the half-state it would have left behind. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 1.2, the identity provider is answering, and flow 4 between D1 and the authentication branch. <strong>There is no cancel, and that is a decision rather than an omission.</strong> An OIDC round trip hands the browser to somebody else's system and brings it back, so a cancel would leave a person neither signed in nor signed out, holding a page a redirect may be about to replace. What stands in its place is on the screen: the progress <strong>names which provider is being waited for</strong>, the timeout is stated in words, and the gate itself is still here, so trying again is the route back. That is what a cancel was for, without the half-state it would have left behind.</p>
 
     <div class="wf-routes"><span class="wf-caps">This state resolves into</span><a href="sign-in-error.html">1.3 authentication failed</a><a href="connect-source.html">signed in, first run of the workspace, 3.2</a><a href="metric-registry.html">signed in, returning, 4.1</a></div>
   </div>

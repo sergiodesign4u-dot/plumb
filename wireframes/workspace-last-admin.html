@@ -46,7 +46,7 @@
             <h2 class="wf-caps">Invite someone</h2>
             <form class="wf-invite" action="#" method="post">
               <label>
-                <span class="wf-caps">Email address</span>
+                <span class="wf-caps">Work email</span>
                 <input class="wf-field" type="email" name="email" placeholder="name@company.com" autocomplete="off">
               </label>
               <label>
@@ -56,7 +56,7 @@
                   <option>Admin</option>
                 </select>
               </label>
-              <button class="wf-btn" type="submit">Invite</button>
+              <button class="wf-btn" type="submit">Send invitation</button>
             </form>
           </section>
 
@@ -84,7 +84,7 @@
                 <td class="wf-members__reason" colspan="4">
                   <div class="wf-blocked" id="last-admin">
                     <p><b>Dana Reyes cannot be removed.</b></p>
-                    <p>A workspace needs one admin, and this is the only one. Change somebody else's role to Admin in the row above, then this becomes removable.</p>
+                    <p>A workspace needs at least one admin, and Dana Reyes is the only one. Make another person an admin first.</p>
                   </div>
                 </td>
               </tr>
@@ -109,7 +109,7 @@
             <h2 class="wf-caps">Seats</h2>
             <div class="wf-seats">
               <p class="wf-seats__count">3 of 5 seats used</p>
-              <p class="wf-muted">Readers are not seats and are never counted here.</p>
+              <p class="wf-muted">Readers do not need an account or a seat.</p>
               <p><a href="plan-and-seats.html">Plan and seats</a></p>
             </div>
           </section>
@@ -120,7 +120,7 @@
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 5.1, the last administrator. <strong>The rule was taken from a craft source and the toast was refused.</strong> A workspace with no administrator is unrecoverable, so the refusal is inline, blocking, and sits on the row it belongs to <strong>before</strong> the action, per node 0.3: what belongs to the thing on screen stays on screen. The control is not hidden either, because a control that disappears takes its reason with it; it goes dashed and stays readable, and it names the way out. <strong>One hole this screen found and did not patch:</strong> the reason says to make somebody else an admin first, and the node specifies no control that changes a role. The role cells are text here, the IA gets repaired upwards, and no role editor was invented in a wireframe. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 5.1, the last administrator. <strong>The rule was taken from a craft source and the toast was refused.</strong> A workspace with no administrator is unrecoverable, so the refusal is inline, blocking, and sits on the row it belongs to <strong>before</strong> the action, per node 0.3: what belongs to the thing on screen stays on screen. The control is not hidden either, because a control that disappears takes its reason with it; it goes dashed and stays readable, and it names the way out. <strong>One hole this screen found and did not patch:</strong> the reason says to make somebody else an admin first, and the node specifies no control that changes a role. The role cells are text here, the IA gets repaired upwards, and no role editor was invented in a wireframe.</p>
 
     <div class="wf-routes"><span class="wf-caps">States of node 5.1</span><a href="workspace.html">Members listed</a><a href="workspace-last-admin.html">The last administrator</a><a href="workspace-invitation-pending.html">Invitation pending</a><a href="workspace-no-seats.html">No seats left</a><span class="wf-caps">Back into the product</span><a href="metric-registry.html">Metrics, node 4.1</a><a href="sources.html">Sources, node 3.1</a></div>
   </div>

@@ -123,7 +123,7 @@ None.
 | Node | title | description |
 | --- | --- | --- |
 | **6.4** | `How Plumb definitions are written and read` (43) | `A definition in Plumb is a sentence, not a formula. This is how one is written, and what the states beside a number mean when you read it.` (144) |
-| **6.5** | `Privacy policy: what Plumb stores and what it never does` (56) | `Plumb keeps metric definitions, owners and connection settings. It keeps no copy of your data rows and nothing that identifies the people who read a number.` (155) |
+| **6.5** | `Privacy policy: what Plumb keeps and what it does not` (53) | `Plumb keeps definitions, owners and connection settings. It keeps no copy of your data rows and no record of who opens a card.` (126) |
 | **6.6** | `Terms of service for Plumb` (26) | `The terms that govern use of Plumb, including the clause that a prior agreement signed with us takes precedence over these.` (122) |
 | **6.7** | `Support and contact at Plumb` (28) | `How to reach a person at Plumb, what to expect, and where to report a security issue.` (85) |
 
@@ -141,7 +141,7 @@ One H1 per page, the document's name. **H2s as questions** wherever the content 
 
 **Only 6.4 gets prose written at this stage**, because the other three are legal text that counsel writes and this stage may not draft:
 
-> A definition in Plumb is a sentence, not a formula. It says what the metric counts, on what, and over what period, in words somebody outside the data team can check. The query underneath it is what makes it executable, and the reader never sees it. When the definition changes, everybody holding a link to that number is told what it used to say.
+> A definition in Plumb is a sentence, not a formula. It says what the metric counts, on what, and over what period, in words somebody outside the data team can check. The query behind the definition is what produces the number. Readers never see it. When the definition changes, a link made before the change shows what the definition said before.
 
 **6.5, 6.6 and the cookie document carry a marker instead of copy:** their text is a legal deliverable, and inventing it here would produce something that reads like a policy and binds nobody.
 

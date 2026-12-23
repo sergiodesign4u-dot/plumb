@@ -24,15 +24,15 @@
       <section class="sys">
         <!-- 1 and 2. What is happening, and until when. The time is in the heading
              because it is the thing a person came to this page to learn -->
-        <h1>Plumb is down for maintenance until 03:00 UTC</h1>
-        <p class="sys__lead">Definitions, owners and links are unreachable while this window is open.</p>
+        <h1>Plumb is down for maintenance until 3:00 AM UTC</h1>
+        <p class="sys__lead">Cards, links and definitions cannot be opened until maintenance ends.</p>
 
         <!-- 3. Whose data is unaffected, and this sentence is specific to this product
              rather than generic: it is the one moment the metadata-only architecture is
              visible to a reader whose mental model is that we hold the numbers -->
         <div class="sys__said">
           <p><strong>Your data is not affected.</strong></p>
-          <p>Plumb holds definitions and owners, not your numbers. Your warehouse is untouched and is still answering everybody else.</p>
+          <p>Plumb keeps no copy of your data rows. Maintenance on Plumb does not touch your source.</p>
         </div>
 
         <!-- 4. Retry. One control, and it reloads the address the person was on. It does
@@ -45,7 +45,7 @@
 
     </main>
 
-    <p class="wf-note">Node 7.3, ПОТІМ. Four blocks in the node's order: what is happening, until when, whose data is unaffected, retry. <strong>The footer is absent on purpose</strong> and not by oversight: the node's block list for 7.3 does not carry one, and while the window is open every address redirects here, so a footer link would return the same 503 it came from. The route out is the retry, which is why one control is enough. <strong>The retry reloads the address the person was on</strong> and never sends them home. If the window is still open the same page comes back with the time updated, which is a state rather than a failure to act on. Not visible on screen: noindex, and HTTP 503 with Retry-After when the duration is known. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 7.3, ПОТІМ. Four blocks in the node's order: what is happening, until when, whose data is unaffected, retry. <strong>The footer is absent on purpose</strong> and not by oversight: the node's block list for 7.3 does not carry one, and while the window is open every address redirects here, so a footer link would return the same 503 it came from. The route out is the retry, which is why one control is enough. <strong>The retry reloads the address the person was on</strong> and never sends them home. If the window is still open the same page comes back with the time updated, which is a state rather than a failure to act on. Not visible on screen: noindex, and HTTP 503 with Retry-After when the duration is known.</p>
 
     <div class="wf-routes">
       <span class="wf-caps">Try again resolves into</span>

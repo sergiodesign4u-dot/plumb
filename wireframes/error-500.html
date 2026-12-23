@@ -26,20 +26,20 @@
              as the customer's warehouse being down. That fact is node 2.4 and lives on
              the card -->
         <h1>Something broke on our side</h1>
-        <p class="sys__lead">This is Plumb failing, not your data.</p>
+        <p class="sys__lead">Plumb failed to load this page.</p>
 
         <!-- 2. What is safe to assume about the number they came for. In a trust product
              an error page has to answer this, and the honest answer is that nothing was
              shown at all -->
         <div class="sys__said">
-          <p><strong>Nothing was shown to you.</strong></p>
-          <p>We did not reach your source, so there is no number on this page to doubt. Plumb keeps no copy of your values, so there is no old figure behind this either.</p>
+          <p><strong>Your source was not reached.</strong></p>
+          <p>No number was shown. Plumb keeps no copy of your data rows, so this page has no older number to show.</p>
         </div>
 
         <!-- 3. Retry, and it reloads the same address rather than sending anybody home:
              the address the reader holds is the only one they have -->
         <p class="wf-actions">
-          <a class="wf-btn" href="number-card.html">Try this link again</a>
+          <a class="wf-btn" href="number-card.html">Try again</a>
         </p>
       </section>
 
@@ -47,7 +47,7 @@
       <div id="wf-footer"></div>
     </main>
 
-    <p class="wf-note">Node 7.2, MVP. Three blocks in the node's order: what broke, what is safe to assume, retry. <strong>The middle block appears in none of the competitor sources and follows from the product:</strong> an error page in a trust product has to say whether anything it showed can still be believed, and here nothing was shown, because we never got the number. There is no stale value behind the error for the reason the architecture gives, that we store no copy. <strong>The separation that matters is in the wording:</strong> a 500 is our failure, while "source is down" is a fact about the customer's warehouse and belongs on the card as node 2.4. The two must never share a phrase, or a reader learns to read our outage as their data being broken. The retry returns to the same address, which is why it is not labelled "home". Not visible on screen: noindex and a real HTTP 500. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 7.2, MVP. Three blocks in the node's order: what broke, what is safe to assume, retry. <strong>The middle block appears in none of the competitor sources and follows from the product:</strong> an error page in a trust product has to say whether anything it showed can still be believed, and here nothing was shown, because we never got the number. There is no stale value behind the error for the reason the architecture gives, that we store no copy. <strong>The separation that matters is in the wording:</strong> a 500 is our failure, while "source is down" is a fact about the customer's warehouse and belongs on the card as node 2.4. The two must never share a phrase, or a reader learns to read our outage as their data being broken. The retry returns to the same address, which is why it is not labelled "home". Not visible on screen: noindex and a real HTTP 500.</p>
 
     <div class="wf-routes">
       <span class="wf-caps">Retry resolves into</span>

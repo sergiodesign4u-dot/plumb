@@ -12,11 +12,11 @@
      hreflang: none, deliberately. One language, English, so a cluster of one is noise.
      og:url is the same canonical and is held back for the same reason; og:image is a
      rendering of the card component, not a logo, which is why the hero runs the card. -->
-<title>Cookie notice on Plumb: every number with its source and owner</title>
-<meta name="description" content="Node 7.4, the cookie notice, rendered where it lives: pinned to a page of the public surface.">
+<title>Plumb: every number with its source and owner</title>
+<meta name="description" content="Plumb keeps one definition of every metric and shows, beside the number, where it came from, how old it is and who owns it.">
 <meta name="robots" content="index, follow">
 <meta property="og:title" content="Plumb: every number with its source and owner">
-<meta property="og:description" content="Plumb keeps the definition of every metric in one place and shows, right beside the number, where it came from, how fresh it is and who declared it.">
+<meta property="og:description" content="Plumb keeps one definition of every metric and shows, beside the number, where it came from, how old it is and who owns it.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="_wf.css">
@@ -32,7 +32,7 @@
     {
       "@type": "SoftwareApplication",
       "name": "Plumb",
-      "description": "Plumb keeps the definition of every metric in one place and shows, right beside the number, where it came from, how fresh it is and who declared it.",
+      "description": "Plumb keeps one definition of every metric and shows, beside the number, where it came from, how old it is and who owns it.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web"
     },
@@ -43,14 +43,14 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Do readers need an account?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. A metric card opens at its permanent link with no account at all." } },
+        { "@type": "Question", "name": "Do people need an account to read a number?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Anyone with the link can open the card. They do not need an account." } },
         { "@type": "Question", "name": "Is this a BI tool?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Plumb does not build dashboards and does not visualise data. It makes a single number defensible." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Plumb does not build dashboards or visualize data. A card shows one number with its definition, source, age and owner." } },
         { "@type": "Question", "name": "Where does the number come from?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Your warehouse, queried when the card is opened. Snowflake, BigQuery and Postgres in the first release." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "From your own source, queried when somebody opens the card. Plumb works with Snowflake, BigQuery and Postgres." } },
         { "@type": "Question", "name": "What happens when the source is down?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The card says so, in words, and still shows the definition, the owner and the time of the last successful run. It does not show a stale number and it does not show a dash." } }
+          "acceptedAnswer": { "@type": "Answer", "text": "The card says that the source is down and shows no value. You still see the definition, the owner and the time of the last successful run." } }
       ]
     }
   ]
@@ -79,8 +79,8 @@
 
         <div class="pp-hero__claim">
           <!-- Block 1. The claim, one sentence, as the one H1 on the page -->
-          <h1>Every number carries its source, its age and the person who defined it</h1>
-          <p class="pp-lede">Two people arrive at a meeting with different numbers for the same thing, and the next half hour goes on working out whose number is right.</p>
+          <h1>Every number carries its source, its age and its owner</h1>
+          <p class="pp-lede">Two people bring different numbers for the same thing to a meeting, and the next half hour goes to working out which one is right.</p>
         </div>
 
         <div class="pp-hero__card">
@@ -98,7 +98,7 @@
           <p class="wf-value">18,432</p>
           <!-- 3. The state line, directly beside the value. Wording from node 0.4 -->
           <p class="wf-state">
-            <b>As of 14:05, 20 minutes ago</b>
+            <b>As of 2:05 PM, 20 minutes ago</b>
             <span>Expected hourly</span>
           </p>
           <!-- 4. The definition, in words. The main object, never collapsed -->
@@ -107,11 +107,11 @@
             <p>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</p>
           </div>
           <!-- 5. Attribution: who declared this and when -->
-          <p class="wf-att">Declared by Dana Reyes, Analytics, on 3 August</p>
+          <p class="wf-att">Owner: Dana Reyes, Analytics. Defined on August 3.</p>
           <!-- 6. Where this number came from: one line here, the grid opens on one action -->
           <p class="wf-src">
-            <span>From Snowflake, ANALYTICS.PROD, last run 14:05</span>
-            <a class="wf-btn wf-btn--quiet" href="source-layer.html">Where this came from</a>
+            <span>From Snowflake</span>
+            <a class="wf-btn wf-btn--quiet" href="source-layer.html">Where this number came from</a>
           </p>
         </article>
         </div>
@@ -120,8 +120,8 @@
              who is looking. This is the single primary action on the page, and there is one
              instance of it, which is what the node's component table fixes. -->
         <div class="pp-strip">
-          <p>Open a real card at its own permanent link. No account, and the value is queried from the source when the page is opened.</p>
-          <p class="wf-actions"><a class="wf-btn" href="number-card.html">Open a live example card</a></p>
+          <p>Open a real number card at its permanent link. You do not need an account. The number is queried from its source when the card is opened.</p>
+          <p class="wf-actions"><a class="wf-btn" href="number-card.html">Open an example card</a></p>
         </div>
 
       </section>
@@ -130,7 +130,7 @@
            situation is described rather than shown -->
       <section class="pp-sect">
         <h2>Two people, two numbers, half an hour</h2>
-        <p>The number in the deck came from somewhere. The person presenting it usually did not compute it, often cannot see the pipeline behind it, and has no way to check it in the moment they are asked. So the meeting stops being about the decision and becomes about the figure.</p>
+        <p>The person presenting a number usually did not compute it and often cannot see how it was built. When somebody asks about it in the meeting, they have no way to check. The meeting turns to the figure, and the decision waits.</p>
       </section>
 
       <!-- Block 5. What the product is: four things, one sentence each. Four because they
@@ -139,16 +139,16 @@
         <h2>What Plumb puts next to a number</h2>
         <div class="pp-four">
           <p>The definition in plain words, so the number means one thing.</p>
-          <p>Its state, said in words rather than in a colour: when it was computed, whether the source could be reached, whether the definition changed since this number was sent.</p>
-          <p>The name and the date on the claim, so there is a specific person to ask.</p>
-          <p>And one permanent link per metric, so the answer travels instead of being re-explained.</p>
+          <p>Its state, in words: the time the number belongs to, whether the source is down, and whether the definition changed after a link was made.</p>
+          <p>The owner and the date of the definition, so you know who to ask.</p>
+          <p>One permanent link per metric, which you can send instead of explaining the number again.</p>
         </div>
       </section>
 
       <!-- Block 6. Trust. Load bearing for the buyer, who has no product surface -->
       <section class="pp-sect">
-        <h2>We store definitions, not your data</h2>
-        <p>Plumb holds definitions, lineage and ownership. It does not hold copies of your rows. The value is queried from your own warehouse at the moment somebody reads it, which keeps your data on your infrastructure and keeps our compliance surface on ours.</p>
+        <h2>We keep no copy of your data rows</h2>
+        <p>Plumb keeps definitions, owners and connection settings. A number is queried from your source, such as Snowflake, BigQuery or Postgres, when somebody opens the card. Your data rows stay in your source.</p>
         <!-- The route out of this block. Block E of this node requires a crawlable anchor
              on every route out, naming the trust page explicitly, and node 6.2 is drawn in
              this same round, so it is a link and not text. Scope tension recorded in the
@@ -162,20 +162,20 @@
         <h2>Questions</h2>
         <div class="pp-faq">
           <details>
-            <summary>Do readers need an account?</summary>
-            <p>No. A metric card opens at its permanent link with no account at all.</p>
+            <summary>Do people need an account to read a number?</summary>
+            <p>No. Anyone with the link can open the card. They do not need an account.</p>
           </details>
           <details>
             <summary>Is this a BI tool?</summary>
-            <p>No. Plumb does not build dashboards and does not visualise data. It makes a single number defensible.</p>
+            <p>No. Plumb does not build dashboards or visualize data. A card shows one number with its definition, source, age and owner.</p>
           </details>
           <details>
             <summary>Where does the number come from?</summary>
-            <p>Your warehouse, queried when the card is opened. Snowflake, BigQuery and Postgres in the first release.</p>
+            <p>From your own source, queried when somebody opens the card. Plumb works with Snowflake, BigQuery and Postgres.</p>
           </details>
           <details>
             <summary>What happens when the source is down?</summary>
-            <p>The card says so, in words, and still shows the definition, the owner and the time of the last successful run. It does not show a stale number and it does not show a dash.</p>
+            <p>The card says that the source is down and shows no value. You still see the definition, the owner and the time of the last successful run.</p>
           </details>
         </div>
       </section>
@@ -184,7 +184,7 @@
            target, the same words. It is a plain link rather than a second primary button,
            because the node allows one instance of the primary and the strip holds it. -->
       <section class="pp-sect">
-        <p>The card above is the component, not a picture of it. <a href="number-card.html">Open a live example card</a>.</p>
+        <p>The card above is a working number card. <a href="number-card.html">Open an example card</a>.</p>
       </section>
 
       <!-- Block 9. Footer, node 0.2, rendered by the global component -->
@@ -192,8 +192,8 @@
         <section class="sys__banner" aria-label="Cookie notice">
           <p>Plumb uses cookies on this page to measure how the site is used.</p>
           <span class="wf-actions">
-            <button class="wf-btn" type="button">Accept</button>
-            <button class="wf-btn wf-btn--quiet" type="button">Decline</button>
+            <button class="wf-btn wf-btn--quiet" type="button">Accept cookies</button>
+            <button class="wf-btn wf-btn--quiet" type="button">Decline cookies</button>
           </span>
         </section>
       <div id="wf-footer" data-variant="full"></div>

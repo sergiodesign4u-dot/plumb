@@ -46,7 +46,7 @@
                6.4, by the URL table -->
           <header class="wf-doc__head">
             <h1>Documentation</h1>
-            <p class="wf-doc__date">Last updated 12 August 2026</p>
+            <p class="wf-doc__date">Last updated August 12, 2026</p>
           </header>
 
           <!-- One page, not a documentation site. It answers two questions and it grows
@@ -54,33 +54,33 @@
           <section class="wf-prose">
             <h2>How is a definition written?</h2>
             <p>A definition in Plumb is a sentence, not a formula. It says what the metric counts, on what, and over what period, in words somebody outside the data team can check.</p>
-            <p>The query underneath it is what makes it executable, and the reader never sees it. When the definition changes, everybody holding a link to that number is told what it used to say.</p>
-            <p class="wf-muted">Weekly active accounts, as it stands today: distinct accounts with at least one session in the last 7 days, counted on the account, not the user. Declared by Dana Reyes, Analytics, on 3 August.</p>
+            <p>The query behind the definition is what produces the number. Readers never see it. When the definition changes, a link made before the change shows what the definition said before.</p>
+            <p class="wf-muted">Weekly active accounts, as it stands today: distinct accounts with at least one session in the last 7 days, counted on the account, not the user. Owner: Dana Reyes, Analytics. Defined on August 3.</p>
 
             <h2>What do the states beside a number mean?</h2>
-            <p>Three states, and there is no fourth. A number with nothing wrong carries its age, not a badge saying it is fine.</p>
+            <p>A number with nothing wrong shows its age. When something is different, the card says what.</p>
             <!-- The only page in cluster 6 that renders the state vocabulary, and node 0.4
                  is its single source rather than prose written twice -->
             <dl class="wf-rows">
               <div class="wf-row">
                 <dt>As of</dt>
-                <dd>The query ran and returned a value. The card says how old it is and what cadence is expected: as of 14:05, 20 minutes ago, expected hourly.</dd>
+                <dd>The query ran and returned a value. The card says how old it is and when to expect the next one: As of 2:05 PM, 20 minutes ago. Expected hourly.</dd>
               </div>
               <div class="wf-row">
                 <dt>Source is down</dt>
-                <dd>The source could not be reached when you opened the card. You still get the definition, the owner and the last successful run. No value at all, because we keep no copy of it.</dd>
+                <dd>The source could not be reached when you opened the card. You still see the definition, the owner and the last successful run. No value can be shown, because we keep no copy of your data rows.</dd>
               </div>
               <div class="wf-row">
                 <dt>Definition changed</dt>
-                <dd>The current definition differs from the one your link carried. You get the current value, the current definition and what it used to say.</dd>
+                <dd>The definition changed after your link was made. You see the current value, the current definition and the one before it.</dd>
               </div>
               <div class="wf-row">
-                <dt>The query returned nothing</dt>
-                <dd>The query ran and no rows came back. You get the definition, the owner and the time it ran, and never a zero.</dd>
+                <dt>The query ran and returned nothing</dt>
+                <dd>No rows came back. You see the definition, the owner and when the source was queried. It is never shown as zero.</dd>
               </div>
             </dl>
-            <p>More than one can be true at once, and both are shown. A source that is down and a definition that changed appear together, the source first. An empty result and a changed definition appear together, the empty result first. A source that cannot be reached cannot return an empty result, so that pair never happens.</p>
-            <p>No state carries a severity, an owner to chase or anything to close, and no score is computed from them. A state ends when the fact underneath it ends.</p>
+            <p>Two states can be true at once, and the card shows both. When the source is down and the definition changed, the source comes first. When the query returned nothing and the definition changed, the empty result comes first.</p>
+            <p>A state ends when the fact behind it ends. Plumb does not turn states into a score.</p>
           </section>
         </div>
       </div>
@@ -89,7 +89,7 @@
       <div id="wf-footer" data-variant="full"></div>
     </main>
 
-    <p class="wf-note">Node 6.4, default, the only state. <strong>The document shell is defined here and the other three pages of the map reuse it byte for byte:</strong> title, last updated directly under it, the rail, one column of prose capped for reading. The date is not a convention, it is design principle 5 applied to a page that is nothing but claims. H2s are questions because that is how the reader asks and how a search asks. The two answers are not written twice: the definition prose is SEO block C, the states are node 0.4 rendered, and this is the only page in cluster 6 allowed to render them. The rail carries the cookie notice as text because node 7.4 does not exist yet, and it carries no target that would 404. <strong>Two things the IA gives this surface are not visible here:</strong> the full footer variant, since the shared component renders the minimal one, and the FAQPage markup, which block E's no-scripts rule keeps out of a wireframe. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 6.4, default, the only state. <strong>The document shell is defined here and the other three pages of the map reuse it byte for byte:</strong> title, last updated directly under it, the rail, one column of prose capped for reading. The date is not a convention, it is design principle 5 applied to a page that is nothing but claims. H2s are questions because that is how the reader asks and how a search asks. The two answers are not written twice: the definition prose is SEO block C, the states are node 0.4 rendered, and this is the only page in cluster 6 allowed to render them. The rail carries the cookie notice as text because node 7.4 does not exist yet, and it carries no target that would 404. <strong>Two things the IA gives this surface are not visible here:</strong> the full footer variant, since the shared component renders the minimal one, and the FAQPage markup, which block E's no-scripts rule keeps out of a wireframe.</p>
   </div>
 </div>
 

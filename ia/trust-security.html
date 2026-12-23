@@ -97,7 +97,7 @@
           <tr><td>Metric definitions, in words</td><td><strong>Any copy of a customer's data rows</strong></td></tr>
           <tr><td>Owners, and the date on each claim</td><td>Values as history. One last-run timestamp per metric, overwritten</td></tr>
           <tr><td>Connection settings, with secrets write-only</td><td>Any credential in readable form, including on our own screens</td></tr>
-          <tr><td>The link a card was sent as</td><td><strong>Anything that identifies who opened it.</strong> No cookie, no device identifier, no per-reader log. <strong>One anonymous counter on the metric, naming nobody</strong>, and it is never shown in the product</td></tr>
+          <tr><td>The name and work email of people who sign in, and how often a metric is opened, without who opened it</td><td><strong>Anything that identifies who opened it.</strong> No cookie, no device identifier, no per-reader log. <strong>One anonymous counter on the metric, naming nobody</strong>, and it is never shown in the product</td></tr>
         </tbody>
       </table>
     </div>
@@ -110,8 +110,8 @@
       <div class="frame">
         <div class="frame-cap">Desktop, 6.2, claim first, badges honest</div>
         <div class="bw wide">
-          <div class="h">What Plumb stores, and what it never touches</div>
-          <div class="sub">Your numbers are queried from your warehouse when somebody reads them. No copy is kept.</div>
+          <div class="h">What Plumb keeps, and what it does not</div>
+          <div class="sub">Plumb keeps no copy of your data rows. A number is queried from your source when somebody opens the card.</div>
           <div class="cols">
             <div><h5>We hold</h5><ul><li>Definitions, in words</li><li>Owners and dates</li><li>Connection settings</li></ul></div>
             <div><h5>We do not hold</h5><ul><li>Your data rows</li><li>Readable credentials</li><li>Any reader identity</li></ul></div>
@@ -125,7 +125,7 @@
       <div class="frame">
         <div class="frame-cap">Phone, 360, the same page with nothing withheld</div>
         <div class="bw">
-          <div class="h">What Plumb stores, and what it never touches</div>
+          <div class="h">What Plumb keeps, and what it does not</div>
           <div class="sub">Queried at read time. No copy kept.</div>
           <div class="cols" style="flex-direction:column; gap:9px">
             <div><h5>We hold</h5><ul><li>Definitions, in words</li><li>Owners and dates</li><li>Connection settings</li></ul></div>
@@ -149,11 +149,11 @@
       <table>
         <tbody>
           <tr><th>title (57)</th><td><code>Trust and security at Plumb: we never copy your data rows</code></td></tr>
-          <tr><th>description (152)</th><td><code>Plumb stores metric definitions, owners and connection settings. Numbers are queried from your warehouse at read time and no copy of your rows is kept.</code></td></tr>
+          <tr><th>description (151)</th><td><code>Plumb keeps definitions, owners and connection settings. A number is queried from your source when a card is opened. We keep no copy of your data rows.</code></td></tr>
           <tr><th>canonical</th><td>absolute form of <code>/trust</code></td></tr>
           <tr><th>robots</th><td><code>index, follow</code></td></tr>
-          <tr><th>H1</th><td>What Plumb stores, and what it never touches</td></tr>
-          <tr><th>H2</th><td>No copy of your data rows &middot; What we hold and what we do not &middot; How people sign in &middot; Certifications, including the one we do not have yet &middot; Subprocessors &middot; Policies &middot; Reporting a vulnerability &middot; Documents for your review</td></tr>
+          <tr><th>H1</th><td>What Plumb keeps, and what it does not</td></tr>
+          <tr><th>H2</th><td>No copy of your data rows &middot; What we keep and what we do not &middot; How people sign in &middot; Certifications, including the one we do not have yet &middot; Subprocessors &middot; Policies &middot; Reporting a vulnerability &middot; Documents for your review</td></tr>
         </tbody>
       </table>
     </div>

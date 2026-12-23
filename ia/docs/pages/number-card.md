@@ -75,7 +75,7 @@ Seven, and every one of them is a node in the map.
 | 2.5 | **Definition changed after this was saved** | Current value shown | The change, the previous definition, who changed it and when | 2.7 |
 | 2.6 | **Empty**, the query ran and returned nothing | **Never a zero** | The time it ran, and the reason in words | 2.7 |
 | 2.9 | **Not readable without an account** | None | What is missing and why. **No login wall theatre** | 2.10, or a dead end |
-| 2.10 | **The owner is named, the number is not shown** | None | Name and date only | End, a partial close |
+| 2.10 | **The owner is named, the number is not shown** | None | The reason, name and date. **In MVP the reason is always "Source is down"**, because 2.4 is the only state that leads here. Added at stage 05: a missing number with no reason leaves the reader guessing | End, a partial close |
 
 **2.2 is the one people get wrong, so it is spelled out.** A loading state that greys the whole card would hide the definition and the attribution, which are already known and cost nothing to render. **Only the value waits.** This is also what keeps the LCP of node 6.1 off the warehouse.
 

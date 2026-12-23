@@ -25,20 +25,20 @@
 
       <!-- Root of the form. The whole thing as a modal is refused: nine fields in a
            modal at 360 is a scroll inside a scroll, and the map says this is a page -->
-      <p class="wf-crumbs"><a href="sources.html">Sources</a> &gt; New connection</p>
+      <p class="wf-crumbs"><a href="sources.html">Sources</a> › Connect a source</p>
       <h1>Connect a source</h1>
 
 
         <!-- Progress in place, naming which half is being tried. Not a modal, and not
              a success window: the success of a connection is worth saying once, here -->
         <div class="wf-banner wf-banner--info" role="status" aria-live="polite">
-          <b>Testing this connection</b>
+          <b>Testing the connection</b>
           <ol class="wf-steps">
             <li class="is-now">Reaching xy12345.us-east-1</li>
             <li>Signing in as plumb_reader</li>
             <li>Looking for ANALYTICS</li>
           </ol>
-          <p class="wf-muted">Each step is named so that a failure points at the place its fix is.</p>
+          <p class="wf-muted">You can save the source after the test passes.</p>
         </div>
 
       <form class="wf-form" action="connect-source-testing.html" method="get">
@@ -47,7 +47,7 @@
           <!-- 1. Which warehouse. A block, not a page: with three types a tile screen
                exists only to be passed through. The choice decides which fields follow -->
           <fieldset class="wf-choice">
-            <legend class="wf-caps">Which warehouse</legend>
+            <legend class="wf-caps">Source</legend>
             <div class="wf-choice__list">
               <label class="wf-choice__item"><input type="radio" name="warehouse" value="snowflake" checked> Snowflake</label>
               <label class="wf-choice__item"><input type="radio" name="warehouse" value="bigquery"> BigQuery</label>
@@ -61,7 +61,7 @@
         <aside class="wf-aside">
           <h2>What you will need</h2>
           <p>An account identifier, a user with read access, and a key or password.</p>
-          <p>Your network may need to allow <code>52.9.0.0/24</code> before this can connect.</p>
+          <p>Your network may need to allow <code>52.9.0.0/24</code> before Plumb can connect.</p>
         </aside>
 
         <div class="wf-form-grid__body">
@@ -98,22 +98,22 @@
           </div>
 
           <div class="wf-field-row">
-            <label class="wf-label" for="name">Display name</label>
+            <label class="wf-label" for="name">Name</label>
             <input class="wf-field" id="name" name="name" type="text" value="">
-            <p class="wf-help">Ours rather than theirs. The only field here that is about us.</p>
+            <p class="wf-help">Choose a name your team will recognize.</p>
           </div>
 
           <!-- 4. Expected cadence. A claim, not a measurement, and the only value typed
                on this page that the reader ever sees -->
           <div class="wf-field-row">
-            <label class="wf-label" for="cadence">Expected cadence</label>
+            <label class="wf-label" for="cadence">Expected update</label>
             <select class="wf-field" id="cadence" name="cadence">
               <option selected>Hourly</option>
               <option>Every 15 minutes</option>
               <option>Daily</option>
               <option>Weekly</option>
             </select>
-            <p class="wf-help">This is what the reader sees beside the number. Set it to how often this source actually updates.</p>
+            <p class="wf-help">Readers see this beside the number. Choose how often this source actually updates.</p>
           </div>
         </div>
 
@@ -125,7 +125,7 @@
            6. Delete is absent: it appears only on a connection that exists -->
       <p class="wf-actions wf-form__actions">
         <button class="wf-btn wf-btn--quiet" type="button" disabled>Test the connection</button>
-        <button class="wf-btn" type="submit" disabled>Save</button>
+        <button class="wf-btn" type="submit" disabled>Save source</button>
       </p>
       </form>
 
@@ -134,7 +134,7 @@
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 3.3, testing the connection. <strong>Progress in place, naming which half is being tried</strong>, and it is three steps rather than two because a warehouse test fails in three distinct ways whose fixes are in three different places. It is not a modal and it is not a success window: a modal over a filled form hides the fields the result is about, and the success of a connection is worth saying once, in place. The form stays on screen and stays filled. The private key now reads as set rather than as characters, because it has been written to us and is never read back. Both buttons are inert while the test runs: Test because it is running, Save because it is enabled only by a test that passed. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 3.3, testing the connection. <strong>Progress in place, naming which half is being tried</strong>, and it is three steps rather than two because a warehouse test fails in three distinct ways whose fixes are in three different places. It is not a modal and it is not a success window: a modal over a filled form hides the fields the result is about, and the success of a connection is worth saying once, in place. The form stays on screen and stays filled. The private key now reads as set rather than as characters, because it has been written to us and is never read back. Both buttons are inert while the test runs: Test because it is running, Save because it is enabled only by a test that passed.</p>
 
     <div class="wf-routes"><span class="wf-caps">This state resolves into</span><a href="connect-source-error.html">3.4 the connection failed</a><a href="metric-registry-empty.html">4.2 saved, the first connection in this workspace</a><a href="sources.html">3.1 saved, a returning connection</a></div>
   </div>

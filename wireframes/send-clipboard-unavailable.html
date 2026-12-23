@@ -33,7 +33,7 @@
         <p class="wf-value">18,432</p>
         <!-- 3. The state line, directly beside the value. Wording from node 0.4 -->
         <p class="wf-state">
-          <b>As of 14:05, 20 minutes ago</b>
+          <b>As of 2:05 PM, 20 minutes ago</b>
           <span>Expected hourly</span>
         </p>
         <!-- 4. The definition, in words -->
@@ -42,9 +42,9 @@
           <p>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</p>
         </div>
         <!-- 5. Attribution -->
-        <p class="wf-att">Declared by Dana Reyes, Analytics, on 3 August</p>
+        <p class="wf-att">Owner: Dana Reyes, Analytics. Defined on August 3.</p>
         <!-- 6. Where this number came from, one line -->
-        <p class="wf-src"><span>From Snowflake, ANALYTICS.PROD, last run 14:05</span></p>
+        <p class="wf-src"><span>From Snowflake</span></p>
         </div>
         <!-- Node 2.8, and it defines the dialog for the whole product: focus trapped,
              Escape closes, focus returns to the trigger, targets 44 by 44.
@@ -58,13 +58,13 @@
                a truncated URL cannot be checked by eye -->
           <p class="wf-dialog__link">plumb.app/m/8f2c41?v=7&amp;t=2026-08-12T14:25</p>
           <!-- 3. What the recipient will see. The unfurl promise, made honest -->
-          <p class="wf-muted">They will see the metric name, the current definition and its state. The value is not in the preview.</p>
+          <p class="wf-muted">The link preview shows the metric name, the current definition and its state. It does not show the value.</p>
           <!-- No error message. The link is on screen and selectable, so the fallback is
                already in view. Settled at node 2.8 and recorded at node 0.3: the reader
                never needs a failure toast -->
-          <p class="wf-muted">Select the link above to copy it.</p>
+          <p class="wf-muted">The button cannot copy here. Select the link above and copy it.</p>
           <p class="wf-actions">
-            <button class="wf-btn wf-btn--full" type="button" disabled>Copy</button>
+            <button class="wf-btn wf-btn--full" type="button" disabled>Copy link</button>
             <!-- The native share sheet belongs to the operating system, not to our screen -->
             <a class="wf-btn wf-btn--quiet" href="send-copied.html">Share</a>
             <a class="wf-btn wf-btn--quiet" href="number-card.html">Close</a>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>New metric, running - Plumb</title>
+<title>Define a metric, running - Plumb</title>
 <!-- SEO layer 2, validation only. Node 4.4: noindex, no schema and no SEO text, because
      this page is private and transactional and nothing on it is ours to publish.
      nofollow because every link leaving it goes to another screen behind sign-in.
@@ -24,13 +24,13 @@
       <div id="wf-header"></div>
 
       <nav class="wf-crumb" aria-label="Breadcrumb">
-        <a href="metric-registry.html">Metrics</a> &gt; New metric
+        <a href="metric-registry.html">Metrics</a> › Define a metric
       </nav>
-      <h1>New metric</h1>
+      <h1>Define a metric</h1>
 
           <p class="wf-run" role="status" aria-live="polite">
-            <b>Asking Snowflake, ANALYTICS.PROD, now.</b>
-            <span>Checking that the query comes back with one value.</span>
+            <b>Querying Snowflake, ANALYTICS.PROD</b>
+            <span>Checking that the query returns one value.</span>
           </p>
 
       <!-- 4.5. The form stays filled and visible. Nothing is disabled that does not have
@@ -42,7 +42,7 @@
         </div>
 
         <div class="wf-fld">
-          <label for="f-def"><b>What this metric means</b></label>
+          <label for="f-def"><b>Definition</b></label>
           <textarea class="wf-field wf-field--big" id="f-def" name="definition" rows="4" required>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</textarea>
           <p class="wf-hint">This is what the reader sees. Write it for somebody who did not build it.</p>
         </div>
@@ -66,10 +66,10 @@
           <!-- Progress in place, on the field being tried, naming what is being tried -->
         </div>
 
-        <p class="wf-hint">Run the definition once before saving it.</p>
+        <p class="wf-hint">Run the query once to save this metric.</p>
         <div class="wf-formacts">
-          <button class="wf-btn" type="button" disabled>Running</button>
-          <button class="wf-btn" type="submit" disabled>Save</button>
+          <button class="wf-btn wf-btn--quiet" type="button" disabled>Running</button>
+          <button class="wf-btn" type="submit" disabled>Save metric</button>
           <span class="wf-formacts__gap"></span>
         </div>
       </form>
@@ -77,7 +77,7 @@
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 4.5, the definition runs against the source. <strong>Progress in place, and it names what is being tried</strong>: which source is being asked and what is being checked. Not a modal, and not a progress bar over a one step form, because a bar measures a thing with parts and this has one part. The form stays filled and visible: nothing is greyed out, nothing is covered, and an analyst who sees a typo while the query is running can still read the whole form. The message sits on the query field rather than at the top, so the place that reports progress is the same place that will report a failure at 4.6. Only the two buttons are held, because pressing Run twice against a warehouse is the one thing the screen has to prevent. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 4.5, the definition runs against the source. <strong>Progress in place, and it names what is being tried</strong>: which source is being asked and what is being checked. Not a modal, and not a progress bar over a one step form, because a bar measures a thing with parts and this has one part. The form stays filled and visible: nothing is greyed out, nothing is covered, and an analyst who sees a typo while the query is running can still read the whole form. The message sits on the query field rather than at the top, so the place that reports progress is the same place that will report a failure at 4.6. Only the two buttons are held, because pressing Run twice against a warehouse is the one thing the screen has to prevent.</p>
 
     <div class="wf-routes"><span class="wf-caps">Prototype only, this state resolves into</span><a href="define-metric-error.html">4.6 the definition does not run</a><a href="metric-registry.html">it ran, save returns to the registry with the analyst's toast</a></div>
     <div class="wf-routes"><span class="wf-caps">Back to</span><a href="define-metric.html">4.4 the form</a></div>

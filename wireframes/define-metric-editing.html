@@ -24,15 +24,15 @@
       <div id="wf-header"></div>
 
       <nav class="wf-crumb" aria-label="Breadcrumb">
-        <a href="metric-registry.html">Metrics</a> &gt;
-        <a href="number-card-analyst.html">Weekly active accounts</a> &gt; Edit
+        <a href="metric-registry.html">Metrics</a> ›
+        <a href="number-card-analyst.html">Weekly active accounts</a> › Edit metric
       </nav>
       <h1>Edit metric</h1>
 
       <!-- The consequence banner, visible BEFORE saving. It names the consequence and
            never a number: a count of links minted is not a count of people -->
       <p class="wf-banner wf-banner--info">
-        <b>Cards already sent will show that this definition changed.</b> Anyone who opens a link made before today will see what it used to say, next to what it says now.
+        <b>Cards already sent will show that this definition changed.</b> Anyone who opens a link made before this change will see both the new definition and the previous one.
       </p>
 
       <form class="wf-form">
@@ -44,11 +44,11 @@
         <!-- One previous version and only one, stacked at 360 and beside the current
              text from 700px. Deeper history is out of scope by the brief -->
         <div class="wf-fld">
-          <label for="f-def"><b>What this metric means</b></label>
+          <label for="f-def"><b>Definition</b></label>
           <div class="wf-versions">
             <textarea class="wf-field wf-field--big" id="f-def" name="definition" rows="4" required>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</textarea>
             <div class="wf-prev">
-              <p class="wf-caps">Previous, declared by Dana Reyes on 3 August</p>
+              <p class="wf-caps">Definition before August 3</p>
               <p>Distinct users with at least one session in the last 7 days.</p>
             </div>
           </div>
@@ -71,13 +71,13 @@
         <div class="wf-fld">
           <label for="f-query"><b>Query</b> <span>returns one value</span></label>
           <textarea class="wf-field wf-field--code" id="f-query" name="query" rows="3" spellcheck="false">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</textarea>
-          <p class="wf-hint"><span class="wf-pending">Where do I find this</span></p>
+          <p class="wf-hint"><span class="wf-pending">Where do I find this?</span></p>
         </div>
 
         <!-- Destructive and primary at opposite ends of the same row -->
         <div class="wf-formacts">
-          <a class="wf-btn" href="define-metric-running.html">Run it</a>
-          <button class="wf-btn" type="submit">Save</button>
+          <a class="wf-btn wf-btn--quiet" href="define-metric-running.html">Run</a>
+          <button class="wf-btn" type="submit">Save metric</button>
           <span class="wf-formacts__gap"></span>
           <button class="wf-btn wf-btn--quiet wf-btn--danger" type="button">Delete metric</button>
         </div>
@@ -86,7 +86,7 @@
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 4.7, editing with the previous version retained. The same form, plus two things the new metric form does not have. <strong>The previous definition is visible beside the current one</strong>, one version and only one, because history deeper than the previous definition is out of scope by the brief; it stacks at 360 and sits beside the text at width, which is the only two column arrangement this page allows and it puts the definition next to the definition, never next to the query. <strong>The consequence banner is above everything and it is visible before saving, not after</strong>: editing here is what puts state 2.5 on cards that were already sent. It names the consequence and <strong>never a number</strong>. We could count links minted, since an anonymous counter on the metric holds no identity, but a count of links is not a count of people who will see the change, and putting a figure in front of the analyst invites them to read it as people. Delete sits at the far end of the action row, away from Save. Its confirmation, which this screen does not draw, has to say what the reader gets, in node 7.1's own words: the link may have expired, or the metric may have been removed. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 4.7, editing with the previous version retained. The same form, plus two things the new metric form does not have. <strong>The previous definition is visible beside the current one</strong>, one version and only one, because history deeper than the previous definition is out of scope by the brief; it stacks at 360 and sits beside the text at width, which is the only two column arrangement this page allows and it puts the definition next to the definition, never next to the query. <strong>The consequence banner is above everything and it is visible before saving, not after</strong>: editing here is what puts state 2.5 on cards that were already sent. It names the consequence and <strong>never a number</strong>. We could count links minted, since an anonymous counter on the metric holds no identity, but a count of links is not a count of people who will see the change, and putting a figure in front of the analyst invites them to read it as people. Delete sits at the far end of the action row, away from Save. Its confirmation, which this screen does not draw, has to say what the reader gets, in node 7.1's own words: who deleted the metric and when.</p>
 
     <div class="wf-routes"><span class="wf-caps">Run it leads to</span><a href="define-metric-running.html">4.5 the definition runs against the source</a></div>
     <div class="wf-routes"><span class="wf-caps">Prototype only, saving leads to</span><a href="metric-registry.html">4.1 the registry, with the analyst's toast</a><a href="number-card-definition-changed.html">2.5 what a reader with an older link now sees</a></div>

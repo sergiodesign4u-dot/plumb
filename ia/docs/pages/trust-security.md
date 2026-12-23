@@ -64,7 +64,7 @@ Linear's security page leads with a claim and puts certifications underneath. Mu
 | Metric definitions, in words | **Any copy of a customer's data rows** |
 | Owners, and the date on each claim | Values as history. There is one last-run timestamp per metric, overwritten |
 | Connection settings, with secrets write-only | Any credential in readable form, including on our own screens |
-| The link a card was sent as | **Anything that identifies who opened it.** No cookie, no device identifier, no per-reader log. **One anonymous counter on the metric, naming nobody**, and it is never shown in the product |
+| The name and work email of people who sign in, and how often a metric is opened, without who opened it | **Anything that identifies who opened it.** No cookie, no device identifier, no per-reader log. **One anonymous counter on the metric, naming nobody**, and it is never shown in the product |
 
 **The last row is worth reading twice**, because it is also why node 4.7 names no number when a definition changes. The same architecture produces the compliance argument and the product limitation, and this page is where the customer meets both. **The counter exists so the product can observe its own activation, it names nobody, and it is never rendered.**
 
@@ -111,7 +111,7 @@ None.
 ### A. Meta tags, with finished copy
 
 - **title** (57): `Trust and security at Plumb: we never copy your data rows`
-- **description** (152): `Plumb stores metric definitions, owners and connection settings. Numbers are queried from your warehouse at read time and no copy of your rows is kept.`
+- **description** (151): `Plumb keeps definitions, owners and connection settings. A number is queried from your source when a card is opened. We keep no copy of your data rows.`
 - **canonical:** absolute form of `/trust` on the production domain
 - **hreflang:** none, deliberately
 - **robots:** `index, follow`
@@ -119,17 +119,17 @@ None.
 
 ### B. Heading structure
 
-One H1: **"What Plumb stores, and what it never touches"**
+One H1: **"What Plumb keeps, and what it does not"**
 
-H2, in block order: *No copy of your data rows* · *What we hold and what we do not* · *How people sign in* · *Certifications, including the one we do not have yet* · *Subprocessors* · *Policies* · *Reporting a vulnerability* · *Documents for your review*
+H2, in block order: *No copy of your data rows* · *What we keep and what we do not* · *How people sign in* · *Certifications, including the one we do not have yet* · *Subprocessors* · *Policies* · *Reporting a vulnerability* · *Documents for your review*
 
 ### C. Finished SEO text
 
-> Plumb keeps the definition of a metric, the name of the person who declared it, the date they did, and the settings needed to reach your warehouse. It does not keep your data. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was read. There is no cached copy to leak and no export to secure.
+> Plumb keeps the definition of a metric, the name of its owner, the date it was defined and the settings needed to reach your source. It does not keep your data rows. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was queried. There is no cached copy to leak and no export to secure.
 >
-> Sign-in is through your identity provider over OIDC or SAML. Plumb holds no passwords, so there is nothing here for a password to be stolen from. Warehouse credentials are written to us and never read back, including by us on our own screens.
+> You sign in through your identity provider over OIDC or SAML. Plumb keeps no passwords, so there is no password here to steal. Nobody can read back the credentials for your source, including us on our own screens.
 >
-> SOC 2 Type II is a goal and not yet a fact, and that is stated here rather than left to be discovered during a review. What is true today is the architecture above, and it is the reason the review is shorter than it would otherwise be.
+> We do not have SOC 2 Type II yet. It is a goal. What is true today is described above.
 
 ### D. Structured data
 

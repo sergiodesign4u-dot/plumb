@@ -7,13 +7,13 @@
      ia/docs/pages/legal-and-content.md. index, follow, and the page stays on our own
      domain: a legal surface on somebody else's domain is one whose wording, canonical
      and date you do not control. -->
-<title>Privacy policy: what Plumb stores and what it never does</title>
-<meta name="description" content="Plumb keeps metric definitions, owners and connection settings. It keeps no copy of your data rows and nothing that identifies the people who read a number.">
+<title>Privacy policy: what Plumb keeps and what it does not</title>
+<meta name="description" content="Plumb keeps definitions, owners and connection settings. It keeps no copy of your data rows and no record of who opens a card.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://plumb.app/legal/privacy">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Privacy policy: what Plumb stores and what it never does">
-<meta property="og:description" content="Plumb keeps metric definitions, owners and connection settings. It keeps no copy of your data rows and nothing that identifies the people who read a number.">
+<meta property="og:title" content="Privacy policy: what Plumb keeps and what it does not">
+<meta property="og:description" content="Plumb keeps definitions, owners and connection settings. It keeps no copy of your data rows and no record of who opens a card.">
 <!-- SEO block D: no structured data on 6.5. There is no schema type for a policy that
      adds anything a crawler needs. -->
 <link rel="stylesheet" href="_wf.css"></head>
@@ -47,34 +47,34 @@
                  documents and has no page of its own, so it is text -->
             <p class="wf-crumb"><span class="wf-pending">Legal</span> &rsaquo; Privacy policy</p>
             <h1>Privacy policy</h1>
-            <p class="wf-doc__date">Last updated 12 August 2026</p>
+            <p class="wf-doc__date">Last updated August 12, 2026</p>
           </header>
 
           <!-- The one legal page that is also an argument. Its content is the table from
                node 6.2, and the row that matters is the absence -->
           <section class="wf-prose">
-            <h2>What does Plumb store about your data?</h2>
-            <p>Definitions, owners and connection settings. No copy of your data rows. A number is queried from your source when somebody reads it and is not kept afterwards.</p>
+            <h2>What does Plumb keep about your data?</h2>
+            <p>Definitions, owners and connection settings. We keep no copy of your data rows. A number is queried from your source when somebody opens the card, and it is not kept afterwards.</p>
 
-            <h2>What does Plumb store about the people who read a number?</h2>
-            <p>Nothing that identifies you. A card is opened at a permanent link with no account. We count how often a metric is opened, and that count names nobody.</p>
+            <h2>What does Plumb keep about the people who read a number?</h2>
+            <p>Anyone with the link can open the card. They do not need an account, and nothing that identifies them is kept. We count how often a metric is opened, without who opened it. For people who sign in, we keep their name and work email.</p>
 
-            <h2>What does Plumb hold, and what does it never hold?</h2>
+            <h2>What does Plumb keep, and what does it never keep?</h2>
             <div class="wf-hold">
               <div>
-                <p class="wf-caps">We hold</p>
+                <p class="wf-caps">We keep</p>
                 <ul>
-                  <li>Metric definitions, in words</li>
-                  <li>Owners, and the date on each claim</li>
-                  <li>Connection settings, with secrets write-only</li>
-                  <li>The link a card was sent as</li>
+                  <li>Metric names and definitions, including the previous one, and the query behind each metric</li>
+                  <li>The owner and date of each definition. For a deleted metric: its name, owner and the date</li>
+                  <li>Connection settings, with secrets nobody can read back, and the time of the last successful run</li>
+                  <li>The name and work email of people who sign in, and how often a metric is opened, without who opened it</li>
                 </ul>
               </div>
               <div>
-                <p class="wf-caps">We do not hold</p>
+                <p class="wf-caps">We do not keep</p>
                 <ul>
                   <li>Any copy of your data rows</li>
-                  <li>Values as history. There is one last-run timestamp per metric, and it is overwritten</li>
+                  <li>Past values. We keep only the time of the last successful run for each metric, and the next one replaces it</li>
                   <li>Any credential in readable form, including on our own screens</li>
                   <li>Anything that identifies who opened a card. No cookie, no device identifier, no per-reader log</li>
                 </ul>
@@ -84,8 +84,8 @@
             <!-- SEO block C: 6.5 carries a marker instead of copy. The legal body is
                  counsel's deliverable and this stage may not draft it -->
             <div class="wf-mark">
-              <p class="wf-caps">Placeholder, not copy</p>
-              <p>The legal body of this policy is counsel's deliverable. It is not drafted at this stage, because text written here would read like a policy and bind nobody. The three answers above are the product's own claims about its architecture, and they are what the finished document has to carry.</p>
+              <p class="wf-caps">Not published yet</p>
+              <p>The full text of this privacy policy is not published yet. The answers above say what Plumb keeps and what it does not keep.</p>
             </div>
           </section>
         </div>
@@ -95,7 +95,7 @@
       <div id="wf-footer" data-variant="full"></div>
     </main>
 
-    <p class="wf-note">Node 6.5, default, the only state, MVP. <strong>The document shell of node 6.4, reused without a single structural difference:</strong> only the content changes. For this product the page is an argument rather than boilerplate, so the three question-shaped H2s are the architecture claim made in the document a reviewer trusts least to be making one, and the second column of the table is the point: the row that matters is the absence. Everything below them is a marked placeholder, because the legal body belongs to counsel. <strong>Refused, and it is the node's refusal:</strong> no call to action inside a legal document, on the one page where a person is looking for the absence of tricks. The footer renders privacy and terms as text rather than links until the registry in <code>_nav.js</code> carries their files, which the reconcile pass of this step does. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 6.5, default, the only state, MVP. <strong>The document shell of node 6.4, reused without a single structural difference:</strong> only the content changes. For this product the page is an argument rather than boilerplate, so the three question-shaped H2s are the architecture claim made in the document a reviewer trusts least to be making one, and the second column of the table is the point: the row that matters is the absence. Everything below them is a marked placeholder, because the legal body belongs to counsel. <strong>Refused, and it is the node's refusal:</strong> no call to action inside a legal document, on the one page where a person is looking for the absence of tricks. The footer renders privacy and terms as text rather than links until the registry in <code>_nav.js</code> carries their files, which the reconcile pass of this step does.</p>
   </div>
 </div>
 

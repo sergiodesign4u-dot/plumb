@@ -36,7 +36,7 @@
         <thead class="wf-list__head">
           <tr>
             <th scope="col" aria-sort="ascending">Name, sorted A to Z</th>
-            <th scope="col">State at last run</th>
+            <th scope="col">Last known state</th>
             <th scope="col">Metrics on it</th>
           </tr>
         </thead>
@@ -46,12 +46,12 @@
           <tr>
             <td class="wf-list__name"><a href="connect-source.html">BigQuery, finance-prod</a></td>
             <!-- The reader's exact words, from node 0.4. Never unhealthy, degraded or error -->
-            <td class="wf-list__state">Source is down. Last run 07:40</td>
+            <td class="wf-list__state">Source is down. Last successful run: 7:40 AM</td>
             <td class="wf-list__count">4<span class="wf-narrow-only"> metrics on it</span></td>
           </tr>
           <tr>
             <td class="wf-list__name"><a href="connect-source.html">Snowflake, ANALYTICS.PROD</a></td>
-            <td class="wf-list__state">As of 14:05, 20 minutes ago</td>
+            <td class="wf-list__state">As of 2:05 PM, 20 minutes ago</td>
             <td class="wf-list__count">8<span class="wf-narrow-only"> metrics on it</span></td>
           </tr>
         </tbody>
@@ -65,7 +65,7 @@
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 3.1, the list. The canonical listing of node 4.1 on its second and last MVP instance, and the two places the reuse stops are visible here: <strong>the search field is dropped</strong>, and the third column is not the bank's. Reachability and last successful run are one fact, not two, because node 0.4 refuses a badge and expresses a working connection as the time it last answered, so the free column carries how many metrics stop answering if this one does. It is a count and not a score. <strong>No credential appears on this page, not even masked.</strong> The row carries the warehouse type and the database, never a user, a key or a role, and the row itself opens the connection rather than an overflow menu. No loading state for the table: it renders from our own store. Rows are sorted by name and there is no second sort. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 3.1, the list. The canonical listing of node 4.1 on its second and last MVP instance, and the two places the reuse stops are visible here: <strong>the search field is dropped</strong>, and the third column is not the bank's. Reachability and last successful run are one fact, not two, because node 0.4 refuses a badge and expresses a working connection as the time it last answered, so the free column carries how many metrics stop answering if this one does. It is a count and not a score. <strong>No credential appears on this page, not even masked.</strong> The row carries the warehouse type and the database, never a user, a key or a role, and the row itself opens the connection rather than an overflow menu. No loading state for the table: it renders from our own store. Rows are sorted by name and there is no second sort.</p>
 
     <div class="wf-routes"><span class="wf-caps">If the last connection is removed</span><a href="sources-empty.html">3.5 nothing is connected</a></div>
   </div>

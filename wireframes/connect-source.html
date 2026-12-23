@@ -25,7 +25,7 @@
 
       <!-- Root of the form. The whole thing as a modal is refused: nine fields in a
            modal at 360 is a scroll inside a scroll, and the map says this is a page -->
-      <p class="wf-crumbs"><a href="sources.html">Sources</a> &gt; New connection</p>
+      <p class="wf-crumbs"><a href="sources.html">Sources</a> › Connect a source</p>
       <h1>Connect a source</h1>
 
       <form class="wf-form" action="connect-source-testing.html" method="get">
@@ -34,7 +34,7 @@
           <!-- 1. Which warehouse. A block, not a page: with three types a tile screen
                exists only to be passed through. The choice decides which fields follow -->
           <fieldset class="wf-choice">
-            <legend class="wf-caps">Which warehouse</legend>
+            <legend class="wf-caps">Source</legend>
             <div class="wf-choice__list">
               <label class="wf-choice__item"><input type="radio" name="warehouse" value="snowflake" checked> Snowflake</label>
               <label class="wf-choice__item"><input type="radio" name="warehouse" value="bigquery"> BigQuery</label>
@@ -48,7 +48,7 @@
         <aside class="wf-aside">
           <h2>What you will need</h2>
           <p>An account identifier, a user with read access, and a key or password.</p>
-          <p>Your network may need to allow <code>52.9.0.0/24</code> before this can connect.</p>
+          <p>Your network may need to allow <code>52.9.0.0/24</code> before Plumb can connect.</p>
         </aside>
 
         <div class="wf-form-grid__body">
@@ -63,7 +63,7 @@
           <div class="wf-field-row">
             <label class="wf-label" for="key">Private key</label>
             <input class="wf-field" id="key" name="key" type="password" value="0000000000000000" autocomplete="off">
-            <p class="wf-help">Written to us once. It is never shown back, here or anywhere else.</p>
+            <p class="wf-help">Nobody can read this key back. Plumb never shows it again.</p>
           </div>
 
           <div class="wf-field-row">
@@ -80,22 +80,22 @@
           </div>
 
           <div class="wf-field-row">
-            <label class="wf-label" for="name">Display name</label>
+            <label class="wf-label" for="name">Name</label>
             <input class="wf-field" id="name" name="name" type="text" value="">
-            <p class="wf-help">Ours rather than theirs. The only field here that is about us.</p>
+            <p class="wf-help">Choose a name your team will recognize.</p>
           </div>
 
           <!-- 4. Expected cadence. A claim, not a measurement, and the only value typed
                on this page that the reader ever sees -->
           <div class="wf-field-row">
-            <label class="wf-label" for="cadence">Expected cadence</label>
+            <label class="wf-label" for="cadence">Expected update</label>
             <select class="wf-field" id="cadence" name="cadence">
               <option selected>Hourly</option>
               <option>Every 15 minutes</option>
               <option>Daily</option>
               <option>Weekly</option>
             </select>
-            <p class="wf-help">This is what the reader sees beside the number. Set it to how often this source actually updates.</p>
+            <p class="wf-help">Readers see this beside the number. Choose how often this source actually updates.</p>
           </div>
         </div>
 
@@ -105,9 +105,10 @@
            save then discover is the version that leaves a broken source in a list.
            Save is enabled only after the connection has tested successfully once.
            6. Delete is absent: it appears only on a connection that exists -->
+      <p class="wf-hint">Test the connection once to save this source.</p>
       <p class="wf-actions wf-form__actions">
         <a class="wf-btn wf-btn--quiet" href="connect-source-testing.html">Test the connection</a>
-        <button class="wf-btn" type="submit" disabled>Save</button>
+        <button class="wf-btn" type="submit" disabled>Save source</button>
       </p>
       </form>
 
@@ -116,7 +117,7 @@
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 3.2, a new connection. <strong>The same form is also the settings of a connection that exists</strong>, reached by opening a row on the sources list, exactly as node 4.4 is both new and edit. Six blocks in the order the node fixes, and two of them are not obvious: the warehouse choice is a block and not a screen, and the credential fields are one set per warehouse type in the order that warehouse's own documentation uses, because that is the order the person is copying from. <strong>The expected cadence is the only value typed here that the reader ever sees</strong>, and it is a claim rather than a measurement: nothing checks it against what the source actually does, which the node carries as an open question rather than repairing by inventing storage. <strong>Test then save is the order</strong>, so Save is disabled until a test has passed once. At 360 the prerequisites sit above the fields they explain and the action row is sticky; at width the panel moves beside the fields. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 3.2, a new connection. <strong>The same form is also the settings of a connection that exists</strong>, reached by opening a row on the sources list, exactly as node 4.4 is both new and edit. Six blocks in the order the node fixes, and two of them are not obvious: the warehouse choice is a block and not a screen, and the credential fields are one set per warehouse type in the order that warehouse's own documentation uses, because that is the order the person is copying from. <strong>The expected cadence is the only value typed here that the reader ever sees</strong>, and it is a claim rather than a measurement: nothing checks it against what the source actually does, which the node carries as an open question rather than repairing by inventing storage. <strong>Test then save is the order</strong>, so Save is disabled until a test has passed once. At 360 the prerequisites sit above the fields they explain and the action row is sticky; at width the panel moves beside the fields.</p>
 
     <div class="wf-routes"><span class="wf-caps">This form is also</span><a href="sources.html">3.1 the settings of a connection that exists, opened from a row</a></div>
   </div>

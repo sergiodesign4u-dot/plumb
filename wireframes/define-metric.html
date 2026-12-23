@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>New metric - Plumb</title>
+<title>Define a metric - Plumb</title>
 <!-- SEO layer 2, validation only. Node 4.4: noindex, no schema and no SEO text, because
      this page is private and transactional and nothing on it is ours to publish.
      nofollow because every link leaving it goes to another screen behind sign-in.
@@ -25,9 +25,9 @@
 
       <!-- The analyst has a home and a hierarchy, unlike the reader -->
       <nav class="wf-crumb" aria-label="Breadcrumb">
-        <a href="metric-registry.html">Metrics</a> &gt; New metric
+        <a href="metric-registry.html">Metrics</a> › Define a metric
       </nav>
-      <h1>New metric</h1>
+      <h1>Define a metric</h1>
 
       <form class="wf-form">
         <!-- 1. Name: what the reader will see as the H1 of the card -->
@@ -39,7 +39,7 @@
         <!-- 2. The definition in words. First, largest and required: it is the object the
              reader is shown, and everything below it exists to attach a number to it -->
         <div class="wf-fld">
-          <label for="f-def"><b>What this metric means</b></label>
+          <label for="f-def"><b>Definition</b></label>
           <textarea class="wf-field wf-field--big" id="f-def" name="definition" rows="4" required>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</textarea>
           <p class="wf-hint">This is what the reader sees. Write it for somebody who did not build it.</p>
         </div>
@@ -66,14 +66,14 @@
           <textarea class="wf-field wf-field--code" id="f-query" name="query" rows="3" spellcheck="false">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</textarea>
           <!-- Inline help. Documentation is node 6.4 and is not in this scope, so it
                renders as text: a navigational element only links what exists -->
-          <p class="wf-hint"><span class="wf-pending">Where do I find this</span></p>
+          <p class="wf-hint"><span class="wf-pending">Where do I find this?</span></p>
         </div>
 
         <!-- 6. Run it, then Save. Save is enabled only after the definition has run once -->
-        <p class="wf-hint">Run the definition once before saving it.</p>
+        <p class="wf-hint">Run the query once to save this metric.</p>
         <div class="wf-formacts">
-          <a class="wf-btn" href="define-metric-running.html">Run it</a>
-          <button class="wf-btn" type="submit" disabled>Save</button>
+          <a class="wf-btn wf-btn--quiet" href="define-metric-running.html">Run</a>
+          <button class="wf-btn" type="submit" disabled>Save metric</button>
           <span class="wf-formacts__gap"></span>
         </div>
       </form>
@@ -81,7 +81,7 @@
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 4.4, the ordinary condition, flow 4. Seven blocks in the order the node fixes, and the order is the argument: <strong>the definition in words is the first and largest field, and it is required</strong>, where the competitor flow this was checked against never asks what the metric means at all. One column at 360 and one capped column at width, because a two column form would put the definition beside the query and make them look equivalent, which is the equivalence this page exists to deny. The query is one paste field by decision: a builder is the BI category we are defined against and a SQL editor is out of scope, and the reader never sees this field. Save is disabled until the definition has run at least once, which is the run then save order the node fixes. Cadence is not here, it lives on the connection at node 3.2. Delete is on the edit state only. Two things are named and not solved: an owner who has left the company, which is a workspace policy question and cluster 5 is ПОТІМ, and the risk that the owner field is where an analyst finds out their name sits on every number including the ones that break. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 4.4, the ordinary condition, flow 4. Seven blocks in the order the node fixes, and the order is the argument: <strong>the definition in words is the first and largest field, and it is required</strong>, where the competitor flow this was checked against never asks what the metric means at all. One column at 360 and one capped column at width, because a two column form would put the definition beside the query and make them look equivalent, which is the equivalence this page exists to deny. The query is one paste field by decision: a builder is the BI category we are defined against and a SQL editor is out of scope, and the reader never sees this field. Save is disabled until the definition has run at least once, which is the run then save order the node fixes. Cadence is not here, it lives on the connection at node 3.2. Delete is on the edit state only. Two things are named and not solved: an owner who has left the company, which is a workspace policy question and cluster 5 is ПОТІМ, and the risk that the owner field is where an analyst finds out their name sits on every number including the ones that break.</p>
 
     <div class="wf-routes"><span class="wf-caps">Run it leads to</span><a href="define-metric-running.html">4.5 the definition runs against the source</a></div>
     <div class="wf-routes"><span class="wf-caps">Prototype only, the run resolves into</span><a href="define-metric-error.html">4.6 it does not run</a><a href="metric-registry.html">saved, back to the registry with the analyst's toast</a></div>

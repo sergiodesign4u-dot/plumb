@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice - Plumb</title>
+<meta name="description" content="How Plumb speaks: four principles, tone by phase, one word per thing, what is never written, and the rules for every button and state.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fcfcfa'/%3E%3Cpath d='M9 7h6a5 5 0 0 1 0 10H9V7zm0 12h14' stroke='%231f5c4e' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../_nav.css">
+<link rel="stylesheet" href="../research/_page.css">
+<style>
+  /* page-local only: the principle card, the yes and no colours of a pair, and the string inventory */
+  .principle{ border:1px solid var(--rule); background:#fff; padding:20px; margin:0 0 18px; }
+  .principle h3{ font-size:1.35rem; margin:0 0 8px; }
+  .p-id, .pair span{ font-family:var(--sans); font-size:12px; color:var(--muted); margin:0 0 6px; display:block; }
+  .p-rule{ font-size:1.06rem; }
+  .pair{ display:grid; gap:12px; margin:0 0 16px; max-width:var(--measure); }
+  @media (min-width:700px){ .pair{ grid-template-columns:1fr 1fr; } }
+  .pair > div{ padding:14px 16px; border:1px solid var(--rule); }
+  .pair p{ margin:0; }
+  .pair .yes{ border-color:var(--accent); }
+  .pair .yes span{ color:var(--accent); }
+  .pair .no{ background:var(--panel); }
+  .pair .no span{ color:var(--down); }
+  .pair .no p{ text-decoration:line-through; text-decoration-color:var(--down); text-decoration-thickness:1px; }
+  .p-why, .principle > p:last-child{ font-size:.95rem; }
+  .principle > p:last-child{ margin-bottom:0; }
+  td.pos{ color:var(--accent); }
+  td.neg{ color:var(--down); }
+  table{ min-width:640px; }
+  table.phases{ min-width:860px; }
+  tr.strongest td{ background:#fbf9f4; }
+  tr.strongest td:first-child{ color:var(--stale); }
+  .shots{ display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:720px; margin:0 0 12px; align-items:start; }
+  .shots.wide{ grid-template-columns:1fr; max-width:none; padding-bottom:16px; }
+  .shots figure{ margin:0; }
+  .shots img{ display:block; width:100%; height:auto; border:1px solid var(--rule); }
+  .shots figcaption{ font-family:var(--sans); font-size:13px; color:var(--muted); margin-bottom:6px; }
+  .inv{ border-bottom:1px solid var(--rule); }
+  .inv > summary{ font-family:var(--sans); font-size:15px; min-height:44px; display:flex; align-items:center; gap:10px; cursor:pointer; }
+  .inv > summary::before{ content:'+'; width:1em; color:var(--muted); }
+  .inv[open] > summary::before{ content:'\2212'; }
+  .inv > summary span{ margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .strings td:nth-child(2){ min-width:240px; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <details class="nav-shell" id="navshell" open>
+    <summary>Contents</summary>
+    <aside id="sidebar"></aside>
+  </details>
+  <main class="main">
+
+  <header class="masthead">
+    <p class="kicker">Plumb &middot; Stage 05 &middot; Voice</p>
+    <h1>A colleague who hands over a number together with its papers</h1>
+    <p class="standfirst lede">They say what it counts, where it came from, when, and who stands behind it. Then they stop. They do not sell the number, do not vouch for it and do not apologise for it.</p>
+    <div class="dateline">
+      <span>Assembled 2026-12-24</span>
+      <span>All 53 pages are rewritten, the critique is next</span>
+      <span>Source: <code>voice/docs/voice.md</code> and <code>voice/docs/microcopy.md</code></span>
+    </div>
+  </header>
+
+  <div class="pull"><span class="label">What this voice does not rest on</span><p>No reader has ever been interviewed. The rules come from the reader's situation, from the market and from the product, not from how readers talk. There was no brand voice before this one, so there is nothing to reconcile it with.</p></div>
+
+  <section id="principles">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Principles</h2></div>
+<article class="principle">
+<p class="p-id">Principle 1</p>
+<h3>A witness, not a judge</h3>
+<p class="p-rule">We state what happened and when, and never say whether the number is good.</p>
+<div class="pair"><div class="yes"><span>We write</span><p>"As of 2:05 PM, 20 minutes ago. Expected hourly."</p></div><div class="no"><span>We do not write</span><p>"This metric is healthy and trusted."</p></div></div>
+<p class="p-why"><strong>Why.</strong> The reader is expected to be repelled by a trust score that cannot be interrogated (<code>personas.md</code>, P1, choice triggers, <code>[?]</code>), and a verdict in words is the same score without the digits. It is also where the market is uniform: six of ten competitor homepages promise trust in the headline or the line under it, and dbt grades data Healthy, Caution, Degraded or Unknown (<code>research.md</code>, section 11). <strong>They all say "trust this". We say what they would need to know to decide.</strong></p>
+
+</article>
+<article class="principle">
+<p class="p-id">Principle 2</p>
+<h3>A person did it, on a day</h3>
+<p class="p-rule">Every claim and every change names who and when, with the person as the one acting.</p>
+<div class="pair"><div class="yes"><span>We write</span><p>"Dana Reyes changed this definition on August 3."</p></div><div class="no"><span>We do not write</span><p>"This definition was recently updated by the data team."</p></div></div>
+<p class="p-why"><strong>Why.</strong> R1, "so that I can ask a specific person instead of putting doubt into a channel" (<code>personas.md</code>, P1, jobs). A name appears in this market only when something is taken away: PowerMetrics shows who <strong>removed</strong> a certification (<code>research.md</code>, finding 2). Principle 5 in <code>CLAUDE.md</code> forbids "updated recently".</p>
+<p><strong>Two limits.</strong> We never guess a person's gender from a name: repeat the name or write "they". And we name a person, we do not promise they will answer: whether we may show a way to reach them is still open question 7.</p>
+</article>
+<article class="principle">
+<p class="p-id">Principle 3</p>
+<h3>The first words carry the answer, and nobody needs the stack to read it</h3>
+<p class="p-rule">Say the answer first, in words that make sense to a person who has never seen the pipeline, and put the technical name after it, only where that person can act on it.</p>
+<div class="pair"><div class="yes"><span>We write</span><p>on the card, "Source is down. Last successful run: 2:05 PM yesterday." In the definition editor, "The query did not run. Table FACT_SESSION was not found in ANALYTICS.PROD."</p></div><div class="no"><span>We do not write</span><p>"Query execution failed: upstream dependency unreachable."</p></div></div>
+<p class="p-why"><strong>Why.</strong> The reader is non-technical, so depth "must be legible without knowledge of the stack" (<code>personas.md</code>, P1, demographic facts). A practitioner describes such readers as people who "have a lot on their plate already" (<code>discourse.getdbt.com/t/712</code>, 2019). The analyst's screen is the opposite case: there the exact table name is the fix, so hiding it would be the failure.</p>
+
+</article>
+<article class="principle">
+<p class="p-id">Principle 4</p>
+<h3>"No" is a promise or it is cut</h3>
+<p class="p-rule">We say what we do not do only when the reader would otherwise assume we do and it changes their decision; everywhere else we say what is there.</p>
+<div class="pair"><div class="yes"><span>We write</span><p>"We keep no copy of your rows. The number is queried when somebody opens the card."</p></div><div class="no"><span>We do not write</span><p>"There is no queue number and nothing to track."</p></div></div>
+<p class="p-why"><strong>Why.</strong> For the data lead, whether we demand access to rows decides whether we are considered at all (<code>personas.md</code>, P2, choice triggers), so that "no" is the argument itself. The other kind is reflex: 110 of the 467 unique strings on our pages are built on a negation (<code>microcopy.md</code>, numbers). A page that keeps denying things nobody asked about sounds like it has something to hide.</p>
+<p><strong>The same rule removes our own reasoning from the screen.</strong> The user reads what a thing is, never why we decided it that way. "One axis, and it is the only one that matters here" is us talking to ourselves.</p>
+</article>
+  </section>
+
+  <section id="tone">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Tone by phase</h2></div>
+<p><strong>There is no floor on this map, and none is named here.</strong> The stage normally marks the phase where it hurts most. Our As-Is map measured no emotion at any phase and withdrew the only point it had (<code>cjm-as-is.md</code>, "The emotional curve"). Naming a floor would be inventing one. <strong>What can be ranked is evidence:</strong> phase C carries the strongest barrier, so the text there has the most to do.</p>
+<p><strong>Every target emotion below is design intent, not a finding.</strong> It is carried over from <code>cjm-to-be.md</code> word for word. None of it may turn into copy that tells the reader how they feel.</p>
+<div class="tw"><table class="phases"><thead><tr><th>Phase</th><th>Target emotion, from <code>cjm-to-be.md</code></th><th>Barrier the text removes, from <code>cjm-as-is.md</code></th><th>How it sounds</th><th>Screens</th></tr></thead><tbody>
+<tr><td><strong>A. The audience approaches</strong></td><td>None. The phase happens outside the product</td><td><code>[?]</code></td><td class=pos>Nothing is said here</td><td>None</td></tr>
+<tr><td><strong>B. The number is taken</strong> (T1, T3)</td><td>"Nothing to feel. The provenance is simply present, at no cost in attention." and "The question has a bottom, and reaching it does not require knowing the stack."</td><td>The number arrives with no route back to its source, and the definition is often unknown even to those who built the surface</td><td class=pos>"From Snowflake." The rest opens on "Where this number came from"</td><td>2.1, 2.7, 2.8</td></tr>
+<tr class="strongest"><td><strong>C. The private moment of doubt</strong> (T2). <strong>The strongest evidence</strong></td><td>"The doubt resolves without the reader going anywhere."</td><td>Checking is a place that has to be chosen, and even a frictionless one was entered one to two times a year</td><td class=pos>"As of 2:05 PM, 20 minutes ago. Expected hourly."</td><td>2.1 and states 2.2 to 2.6</td></tr>
+<tr><td><strong>D. Trying to resolve the doubt</strong> (T4)</td><td>"The question has an addressee."</td><td>The answer is made by somebody else and arrives on their schedule</td><td class=pos>"Owner: Dana Reyes, Analytics. Defined on August 3."</td><td>2.1, 2.10, and 7.1 when the metric is gone</td></tr>
+<tr><td><strong>E, F. Presented, and challenged or not</strong> (T6)</td><td>"The reader is not the only evidence for their own number."</td><td><code>[?]</code>, searched for and not found</td><td class=pos>The definition itself, short enough to read aloud: "Distinct accounts with at least one session in the last 7 days."</td><td>2.1 on a phone</td></tr>
+<tr><td><strong>G. The number travels on</strong> (T5)</td><td>"A stale number stops being able to pass for a fresh one."</td><td>A figure that stopped being computed looks exactly as it did before</td><td class=pos>"The definition changed after this link was made. Dana Reyes changed it on August 3.", then "Definition before August 3" with the old text in full</td><td>2.5 and its combinations</td></tr>
+</tbody></table></div>
+<p><strong>The analyst's screens have no phase, and that is a gap rather than a choice.</strong> The data lead's journey was never mapped, so there is no target emotion to carry over. Their tone comes from their jobs instead:</p>
+<div class="tw"><table class="phases"><thead><tr><th>Job</th><th>Where</th><th>How it sounds</th></tr></thead><tbody>
+<tr><td><strong>R5.</strong> State once what it means and who owns it</td><td>3.2, 4.4 and the empty registry</td><td class=pos>"Write it for somebody who did not build it."</td></tr>
+<tr><td><strong>R2.</strong> Answer once and have the answer keep answering</td><td>2.8, 4.1</td><td class=pos>"Anyone with the link can read the definition. They do not need an account."</td></tr>
+<tr><td><strong>R3.</strong> People who used it find out it changed</td><td>4.7</td><td class=pos>"Cards already sent will show that this definition changed."</td></tr>
+</tbody></table></div>
+<h3>What microcopy was ordered to carry</h3>
+<p>From "Emotional and social jobs" in <code>ia/docs/sitemap.md</code>. These are orders for the text, not moods.</p>
+<div class="tw"><table class="phases"><thead><tr><th>Job</th><th>The order for the text</th></tr></thead><tbody>
+<tr><td><strong>P1, emotional.</strong> Stop feeling exposed</td><td>A name and a date beside the value. Trouble is worded as a property of the number: "Source is down", never "You cannot view this"</td></tr>
+<tr><td><strong>P2, emotional.</strong> Stop being the bottleneck</td><td>The definition has to answer without its author in the room, so the editor asks for a sentence a stranger can check</td></tr>
+<tr><td><strong>P2, social.</strong> Be the person whose numbers are trusted</td><td>The name stands on the claim every day, not only when something breaks</td></tr>
+<tr><td><strong>P1, social.</strong> Be seen as somebody who checks</td><td><strong>Thin and marked <code>[?]</code> in the map.</strong> No copy claims it. We do not praise the reader for checking</td></tr>
+</tbody></table></div>
+<h3>Conflicts, named and settled</h3>
+<ol>
+<li><strong>The reader wants a verdict and principle 1 refuses to give one.</strong> The main job asks "how far it can be trusted". We answer with facts and leave the conclusion to the reader. The proposal: keep the refusal, and pay for it by always saying <strong>what is different</strong>, not only that something is. "The definition changed" leaves the reader stuck; "It used to count users. Now it counts accounts" lets them decide. <strong>Accepted by the owner on 2026-12-24.</strong> <strong>Corrected at step 6:</strong> the product cannot write that sentence. A definition is free text, nothing compares two of them in words, and the edit form has no field for it. So the card shows both definitions, the current one and the one before, and the reader sees the difference in the owner's own words.</li>
+<li><strong>"The question has an addressee" against open question 7.</strong> The target of phase D wants a person to ask, and we may not yet show how to reach them. The proposal: name the person and the date, and do not write "Contact Dana" until question 7 is answered. <strong>Accepted by the owner on 2026-12-24.</strong></li>
+</ol>
+  </section>
+
+  <section id="vocabulary">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Vocabulary</h2></div>
+<p>One thing, one word. Each row settles a divergence marked in <code>microcopy.md</code> at step 1, and the code points at it. All 53 pages follow it since step 7.</p>
+<h3>What things are called</h3>
+<div class="tw"><table><thead><tr><th>Code</th><th>We write</th><th>We do not write</th><th>Why this one</th></tr></thead><tbody>
+<tr><td>D1</td><td class=pos><strong>source</strong></td><td class=neg>warehouse, connection (as the name of the thing)</td><td>It is the word the personas use, and "warehouse" is not in them once. It is also the accurate one: Postgres is not a warehouse. "Connection" stays for the act of reaching a source: "Test the connection". On a public page the first mention names examples: "your source, such as Snowflake, BigQuery or Postgres"</td></tr>
+<tr><td>D2</td><td class=pos><strong>owner</strong> for the person, <strong>defined</strong> for the act</td><td class=neg>declared, "puts their name on"</td><td>R5 says "what it means and who owns it", and R1 asks who is answerable. "Declared" also says something false: the owner can be somebody other than the person who wrote the definition. So the card reads "Owner: Dana Reyes, Analytics. Defined on August 3."</td></tr>
+<tr><td>D3</td><td class=pos><strong>Where this number came from</strong></td><td class=neg>Where this came from</td><td>The button and the section it opens carry one name</td></tr>
+<tr><td>D4</td><td class=pos><strong>card</strong>, and <strong>number card</strong> where it is mentioned for the first time</td><td class=neg>metric card, real card, live example card</td><td>"Number" is the reader's word, "metric" is the analyst's. The public button is "Open an example card"</td></tr>
+<tr><td>D5</td><td class=pos><strong>link</strong>, and <strong>permanent link</strong> where permanence is the promise</td><td class=neg>address</td><td>People send links. "Address" is kept for email</td></tr>
+<tr><td>D16</td><td class=pos><strong>definitions, owners and connection settings</strong></td><td class=neg>lineage, ownership, "holds", "stores"</td><td>One list in one order, and one verb: <strong>keeps</strong>. "Lineage" needs knowledge of the stack. The full list lives on the privacy and security pages only</td></tr>
+<tr><td>D17</td><td class=pos><strong>Metrics</strong></td><td class=neg>registry</td><td>"Registry" is our working word. The menu says "Metrics", so the way back does too: "Back to metrics"</td></tr>
+<tr><td>new</td><td class=pos><strong>Expected update</strong></td><td class=neg>expected cadence</td><td>Nobody outside a data team says "cadence". On the card it stays "Expected hourly"</td></tr>
+<tr><td>new</td><td class=pos><strong>reader</strong>, only when speaking to the analyst</td><td class=neg>viewer, user, consumer</td><td>To the reader we say "you" and never tell them which role they are</td></tr>
+</tbody></table></div>
+<h3>What states are called</h3>
+<div class="tw"><table><thead><tr><th>Code</th><th>We write</th><th>We do not write</th><th>Why this one</th></tr></thead><tbody>
+<tr><td>D6</td><td class=pos><strong>As of</strong>: the time the number belongs to. <strong>Last successful run</strong>: only when there is no number now. <strong>Queried</strong>: when we asked the source</td><td class=neg>last run, ran at, read at, computed</td><td>Three facts, so three words, each with one meaning. "Last run" is dropped because it does not say whether that run worked</td></tr>
+<tr><td>D10</td><td class=pos><strong>The query ran and returned nothing</strong></td><td class=neg>The query returned nothing; Not a zero</td><td>It says the attempt happened and what came of it. "Not a zero" argues with a mistake the reader has not made</td></tr>
+<tr><td>new</td><td class=pos><strong>Last known state</strong>, the column in both lists</td><td class=neg>State at last run</td><td>The lists do not query the source when they open, so the word has to say that the state is the last one we know</td></tr>
+<tr><td>new</td><td class=pos><strong>The query did not run</strong></td><td class=neg>The definition did not run</td><td>The definition is a sentence. What runs is the query</td></tr>
+<tr><td>D12</td><td class=pos><strong>No value can be shown</strong>, always followed by the reason</td><td class=neg>No value shown</td><td>The reason is what the reader takes away</td></tr>
+<tr><td>D14</td><td class=pos><strong>The definition changed after this link was made</strong>, then what was different. In a list: <strong>Definition changed August 3</strong></td><td class=neg>since this number was sent, since it was saved</td><td>The link is the only moment we actually know</td></tr>
+</tbody></table></div>
+<h3>What actions are called</h3>
+<div class="tw"><table><thead><tr><th>Code</th><th>We write</th><th>We do not write</th><th>Why this one</th></tr></thead><tbody>
+<tr><td>D7</td><td class=pos><strong>Define a metric</strong>, on the button and on the page</td><td class=neg>New metric</td><td>It names the work: saying what a number means</td></tr>
+<tr><td>D8</td><td class=pos><strong>Edit metric</strong>, on the button and on the page</td><td class=neg>Edit definition</td><td>The page changes the name, the owner and the source too</td></tr>
+<tr><td>D9</td><td class=pos><strong>Connect a source</strong>, on the button, the page and the breadcrumb</td><td class=neg>New connection</td><td>Follows D1</td></tr>
+<tr><td>D11</td><td class=pos><strong>Try again</strong> after a failure. <strong>Run</strong> and <strong>Run again</strong> only for a query</td><td class=neg>Try this link again, Run it</td><td>Two different acts: repeating what failed, and running what was written</td></tr>
+<tr><td>D13</td><td class=pos><strong>Delete</strong> a metric. <strong>Remove</strong> a person</td><td class=neg>Removed (about a metric)</td><td>A deleted metric is gone and its links stop working. A removed person still exists. So the 404 says "Deleted by"</td></tr>
+<tr><td>D15</td><td class=pos><strong>Send this number</strong> opens the window, <strong>Copy link</strong> copies it, <strong>Share</strong> opens the phone's own menu</td><td class=neg>pass on, Copy</td><td>Three steps rather than three names. "Copy" alone does not say whether the number or the link is copied</td></tr>
+</tbody></table></div>
+<h3>How we address people</h3>
+<ul>
+<li><strong>"You"</strong> is whoever is reading the screen. <strong>"We"</strong> is Plumb when it promises something: "We keep no copy of your rows." The name <strong>Plumb</strong> is used at the first mention on a page.</li>
+<li><strong>A person is named, or is "they".</strong> Never "he" or "she" from a name.</li>
+<li><strong>No contractions:</strong> "do not", "it is". The text has none today, and a promise reads harder to bend when it is spelled out. This one is a choice, no data stands behind it.</li>
+</ul>
+<h3>Technical words</h3>
+<div class="tw"><table><thead><tr><th>Where</th><th>Allowed</th><th>Not allowed</th></tr></thead><tbody>
+<tr><td>The reader's screens</td><td>source, query, table or view, and the names of products such as Snowflake</td><td class=neg>lineage, upstream, pipeline, schema, warehouse, cadence, sync</td></tr>
+<tr><td>The analyst's screens</td><td>all of the above plus exact names: tables, databases, roles, SSO, error text from the source</td><td class=neg>lineage, registry</td></tr>
+<tr><td>Security and privacy</td><td>OIDC, SAML, SOC 2 Type II, NDA, subprocessor</td><td class=neg>words that promise more than the fact: "bank-grade", "fully secure"</td></tr>
+</tbody></table></div>
+<h3>Spelling and format (D18)</h3>
+<p>The market is the United States, so the text is American.</p>
+<div class="tw"><table><thead><tr><th>What</th><th>We write</th><th>We do not write</th></tr></thead><tbody>
+<tr><td>Spelling</td><td class=pos>color, license, visualize</td><td class=neg>colour, licence, visualise</td></tr>
+<tr><td>Date</td><td class=pos>August 3, and August 3, 2025 when the year is not the current one</td><td class=neg>3 August</td></tr>
+<tr><td>Time</td><td class=pos>2:05 PM, in the reader's own time zone. The zone itself is written where the number came from</td><td class=neg>14:05</td></tr>
+<tr><td>Headings and buttons</td><td class=pos>Sentence case: "Terms of service", "Privacy policy"</td><td class=neg>Terms of Service</td></tr>
+<tr><td>Breadcrumb</td><td class=pos>Settings › People</td><td class=neg>Metrics &gt; New metric</td></tr>
+<tr><td>A question</td><td class=pos>Ends with a question mark: "Where do I find this?"</td><td class=neg>Where do I find this</td></tr>
+<tr><td>Full stop</td><td class=pos>In sentences. Not on buttons, labels and headings</td><td class=neg></td></tr>
+</tbody></table></div>
+<h3>What the vocabulary turned up</h3>
+<p>Three things no wording can fix. They are recorded here and repaired in their own place at step 7.</p>
+<ol>
+<li><strong>The full list of what we keep is incomplete.</strong> The privacy page lists definitions, owners, connection settings and sent links. It leaves out the query behind each metric and the email of everybody who signs in, and the product has both. A page that promises honesty cannot be short by two items.</li>
+<li><strong>"May have expired" came from the IA.</strong> Nodes 7.1 and 4.4 fix it as one of two causes, while the link is promised as permanent. The nodes are corrected first, then the screen.</li>
+<li><strong>The time has no zone.</strong> Neither the IA nor the wireframes say whose 14:05 it is. The age beside it, "20 minutes ago", is true in every zone, so the reader is not misled today, but the zone has to appear where the number came from.</li>
+</ol>
+  </section>
+
+  <section id="banned">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Banned</h2></div>
+<p>What we never write. The first table is what stands on our own screens today. The second is written ahead, because it is what a language model reaches for by default.</p>
+<h3>Found on our screens</h3>
+<div class="tw"><table><thead><tr><th>What</th><th>As it was</th><th>As it should be</th></tr></thead><tbody>
+<tr><td><strong>Our own process on the screen</strong> (X1)</td><td class=neg>"The seat model is an open question in the research, and nothing is shown here until it is answered."</td><td class=pos>"Seat pricing is not set yet."</td></tr>
+<tr><td><strong>Explaining why we did it this way</strong> (X1)</td><td class=neg>"Each step is named so that a failure points at the place its fix is."</td><td class=pos>Cut. The steps are visible</td></tr>
+<tr><td><strong>"No" that nobody asked about</strong> (principle 4)</td><td class=neg>"There is no queue number and nothing to track."</td><td class=pos>"A person replies on working days."</td></tr>
+<tr><td><strong>A slogan instead of a fact</strong></td><td class=neg>"Not a zero"</td><td class=pos>"The query ran at 2:05 PM and returned nothing."</td></tr>
+<tr><td><strong>A guess presented as help</strong> (X2)</td><td class=neg>"The link may have expired, or the metric may have been removed. We cannot tell which from here."</td><td class=pos>"Dana Reyes deleted this metric on August 3." When we do not know: "No metric was found at this link."</td></tr>
+<tr><td><strong>A gender guessed from a name</strong> (X3)</td><td class=neg>"She can tell you the number."</td><td class=pos>"Dana Reyes owns this metric." Repeat the name or write "they", and do not promise an answer</td></tr>
+<tr><td><strong>A direction on the screen</strong> (X2)</td><td class=neg>"Change somebody else's role in the row above"</td><td class=pos>"Make another person an admin first."</td></tr>
+</tbody></table></div>
+<h3>Written ahead</h3>
+<div class="tw"><table><thead><tr><th>What</th><th>Not this</th><th>This</th></tr></thead><tbody>
+<tr><td><strong>A verdict about the number</strong> (principle 1)</td><td class=neg>"Trusted", "verified", "healthy", "certified", "accurate"</td><td class=pos>"As of 2:05 PM, 20 minutes ago"</td></tr>
+<tr><td><strong>An alarm</strong></td><td class=neg>"Warning! This data may be unreliable"</td><td class=pos>"Source is down. Last successful run: 2:05 PM yesterday."</td></tr>
+<tr><td><strong>Clumsy apology</strong></td><td class=neg>"Oops, something went wrong"</td><td class=pos>"Plumb failed to load this page. Your source was not reached."</td></tr>
+<tr><td><strong>Welcome and praise</strong></td><td class=neg>"Welcome to Plumb!", "Great job!"</td><td class=pos>Start with what can be done here</td></tr>
+<tr><td><strong>"Successfully"</strong></td><td class=neg>"Link copied successfully"</td><td class=pos>"Link copied"</td></tr>
+<tr><td><strong>Motivation</strong></td><td class=neg>"Start your journey to trusted data"</td><td class=pos>"Connect a source"</td></tr>
+<tr><td><strong>A cute empty screen</strong></td><td class=neg>"Nothing here yet", "It is quiet in here"</td><td class=pos>"No metrics yet. Define the first one: you need a name, a sentence and a query."</td></tr>
+<tr><td><strong>A loader with charm</strong></td><td class=neg>"Working our magic", "Hang tight", "Thinking..."</td><td class=pos>"Querying Snowflake"</td></tr>
+<tr><td><strong>Advertising words</strong></td><td class=neg>"seamless", "powerful", "effortless", "single source of truth", "AI-powered"</td><td class=pos>Say what it does</td></tr>
+<tr><td><strong>A vague time or author</strong></td><td class=neg>"Updated recently", "by the data team"</td><td class=pos>"Dana Reyes changed this on August 3."</td></tr>
+<tr><td><strong>How the reader feels</strong></td><td class=neg>"Feel confident in your next meeting"</td><td class=pos>Cut. Nobody measured it</td></tr>
+<tr><td><strong>Exclamation marks and emoji</strong></td><td class=neg>"Saved!"</td><td class=pos>"Saved"</td></tr>
+</tbody></table></div>
+  </section>
+
+  <section id="microcopy">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Microcopy</h2></div>
+<p>Rules by type of element. They apply the principles, they do not add new ones. The strings themselves are in <code>microcopy.md</code>.</p>
+<h3>Elements</h3>
+<div class="tw"><table><thead><tr><th>Element</th><th>Rule</th><th>Example</th><th>Not this</th></tr></thead><tbody>
+<tr><td><strong>Button</strong></td><td>A verb and its object, so the result is visible before pressing. Up to four words, no full stop. "Save", "Close", "Cancel" and "Try again" stand alone because the screen already names the object</td><td class=pos>"Copy link", "Connect a source", "Send invitation"</td><td class=neg>"OK", "Next", "Submit", "Invite" with no word on what happens</td></tr>
+<tr><td><strong>Button to more detail</strong></td><td>Names what will open, not the act of opening</td><td class=pos>"Where this number came from"</td><td class=neg>"Learn more", "Details"</td></tr>
+<tr><td><strong>Screen heading</strong></td><td>What this place is, in vocabulary words, the same words as on the button that led here</td><td class=pos>"Define a metric"</td><td class=neg>"New metric"</td></tr>
+<tr><td><strong>Metric name as a heading</strong></td><td>Shown exactly as the owner typed it. We add nothing to it</td><td class=pos>"Weekly active accounts"</td><td class=neg>"Metric: Weekly active accounts"</td></tr>
+<tr><td><strong>Field label</strong></td><td>A noun: what goes in here</td><td class=pos>"Work email", "Expected update"</td><td class=neg>"Enter your email"</td></tr>
+<tr><td><strong>Hint under a field</strong></td><td>How to fill it in, or who will see it. One sentence. If the label is enough, there is no hint</td><td class=pos>"The reader sees this. Write it for somebody who did not build it."</td><td class=neg>"Ours rather than theirs. The only field here that is about us."</td></tr>
+<tr><td><strong>Field error</strong></td><td>Names what to fix, beside the field, using the exact name that failed</td><td class=pos>"Table FACT_SESSION was not found in ANALYTICS.PROD. Check the table name."</td><td class=neg>"Invalid query"</td></tr>
+<tr><td><strong>Disabled button</strong></td><td>The reason stands beside it, before anybody presses</td><td class=pos>"Run the query once to save this metric."</td><td class=neg>A grey button with no words</td></tr>
+<tr><td><strong>Toast</strong></td><td>A past fact in up to three words, or a full sentence when something failed. Only about what the person just did, never about a number (node 0.3)</td><td class=pos>"Link copied", "Metric saved"</td><td class=neg>"Source is down" in a toast</td></tr>
+<tr><td><strong>Link inside text</strong></td><td>The words say where it goes</td><td class=pos>"Read the privacy policy"</td><td class=neg>"Click here"</td></tr>
+<tr><td><strong>Screen reader label</strong></td><td>Says what a sighted person sees there</td><td class=pos>"Querying Snowflake, no value yet"</td><td class=neg>"Loading"</td></tr>
+</tbody></table></div>
+<h3>States</h3>
+<div class="tw"><table><thead><tr><th>State</th><th>Rule</th><th>Example</th><th>Not this</th></tr></thead><tbody>
+<tr><td><strong>Ordinary, a number is there</strong></td><td>Its age and when to expect the next one. No praise, no badge</td><td class=pos>"As of 2:05 PM, 20 minutes ago. Expected hourly."</td><td class=neg>"Up to date"</td></tr>
+<tr><td><strong>Source is down</strong></td><td>What happened, the last time it worked, and what is still true</td><td class=pos>"Source is down. Last successful run: 2:05 PM yesterday."</td><td class=neg>"Unable to load data"</td></tr>
+<tr><td><strong>Definition changed</strong></td><td>That it changed, who and when, and <strong>what was different</strong></td><td class=pos>"The definition changed after this link was made. Dana Reyes changed it on August 3.", then both definitions in full</td><td class=neg>"This metric was updated"</td></tr>
+<tr><td><strong>The query returned nothing</strong></td><td>That it ran, when, and that nothing came back. Never a zero, never a dash</td><td class=pos>"The query ran and returned nothing. Queried at 2:25 PM. Expected hourly."</td><td class=neg>"0", "No data"</td></tr>
+<tr><td><strong>Empty list</strong></td><td>What is missing, then the one next step</td><td class=pos>"No metrics yet. Define the first one: you need a name, a sentence and a query."</td><td class=neg>"Nothing here yet"</td></tr>
+<tr><td><strong>Nothing found</strong></td><td>What was searched, then two ways out</td><td class=pos>"No metric matches "pipeline coverage". Try a shorter phrase, or define it."</td><td class=neg>"No results"</td></tr>
+<tr><td><strong>Loading</strong></td><td>What is being asked, by name. Silent if it takes less than a second</td><td class=pos>"Querying Snowflake"</td><td class=neg>"Hang tight"</td></tr>
+<tr><td><strong>Error the person can fix</strong></td><td>What happened, then the fix</td><td class=pos>"Snowflake refused the sign-in. Check the user name and the key."</td><td class=neg>"Authentication error"</td></tr>
+<tr><td><strong>Error only we can fix</strong></td><td>That it is on our side, whether their source was touched, and "Try again"</td><td class=pos>"Plumb failed to load this page. Your source was not reached."</td><td class=neg>"Oops, something went wrong"</td></tr>
+<tr><td><strong>Success</strong></td><td>The fact. A next step only when there is one</td><td class=pos>"Metric saved"</td><td class=neg>"Successfully saved!"</td></tr>
+<tr><td><strong>Dangerous action</strong></td><td>Before pressing: what disappears, for whom, and that it cannot be undone. The button repeats the act</td><td class=pos>"Every link to this metric will stop working. Readers will see its name, its owner and the date you deleted it. This cannot be undone." Button: "Delete metric"</td><td class=neg>"Are you sure?" with "Yes" and "No"</td></tr>
+</tbody></table></div>
+<h3>Order inside one message</h3>
+<ol>
+<li>What happened, or what this is.</li>
+<li>What is still true, or what was different.</li>
+<li>What to do, <strong>only if this person can do it.</strong></li>
+</ol>
+<p>If the first line is enough, stop there.</p>
+<h3>Where a general rule gives way to the phase</h3>
+<p>The usual rules for errors and empty screens assume the person can act. <strong>The reader usually cannot:</strong> they do not own the source, the definition or the account. Four places where the phase wins:</p>
+<div class="tw"><table><thead><tr><th>State</th><th>The usual rule</th><th>What the phase needs</th><th>What we do</th></tr></thead><tbody>
+<tr><td>Source is down, for the reader (phases C and D)</td><td>Say what to do</td><td>"The doubt resolves without the reader going anywhere."</td><td>No instruction. In its place, what is still true: the definition, the owner, the last successful run</td></tr>
+<tr><td>The query returned nothing, on the card (phase C)</td><td>Lead to an action</td><td>The same</td><td>No action. The time it ran is the answer</td></tr>
+<tr><td>Definition changed (phase G)</td><td>Name the fact</td><td>"A stale number stops being able to pass for a fresh one."</td><td>The fact alone is not enough, so what was different always follows</td></tr>
+<tr><td>Link copied (phase B)</td><td>Name the next step</td><td>"Nothing to feel ... at no cost in attention."</td><td>The fact only, two words</td></tr>
+</tbody></table></div>
+<p><strong>The analyst gets the general rules in full.</strong> On their screens the fix is in their hands.</p>
+<h3>One main action per screen</h3>
+<p><code>wireframes/docs/conventions.md</code> allows at most one main action, and wording can quietly create a second. All 53 pages were read for buttons drawn as main. <strong>Text rule:</strong> the main action keeps the verb and its object, everything beside it is named neutrally.</p>
+<div class="tw"><table><thead><tr><th>Screen</th><th>Two buttons drawn as main</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Define a metric, all four pages</td><td>"Run it" and "Save"</td><td><strong>A drawing error, not a wording one.</strong> Node 4.4 says "Primary: save. Secondary: run", and Connect a source draws its test button correctly. Wording: "Run" stays short, "Save metric" carries the object. <strong>Repaired at step 5:</strong> "Run it" is drawn as secondary in the wireframes and in the node render</td></tr>
+<tr><td>Cookie notice</td><td>"Open a live example card" and "Accept"</td><td>The banner is a layer over the page, so the page keeps its own action. <strong>But "Accept" is drawn louder than "Decline",</strong> which pushes the person toward one answer. Wording: "Accept cookies" and "Decline cookies", equal in form. <strong>Repaired at step 5:</strong> node 7.4 now asks for equal weight and the wireframe draws it</td></tr>
+<tr><td>Search results</td><td>"Define "pipeline coverage"" and "Define a metric"</td><td>Not a pair. One page draws two states, found and not found, and each has one action</td></tr>
+</tbody></table></div>
+<p>The card has no main action at all, by the decision at node 2.1. "Where this number came from" and "Send this number" stay equal and quiet.</p>
+<h3>Strings that are needed and have no screen</h3>
+<p>The nodes ask for them and no wireframe shows them. They are written into <code>microcopy.md</code> at step 7, and none of them invents a screen.</p>
+<div class="tw"><table><thead><tr><th>String</th><th>Who asks for it</th></tr></thead><tbody>
+<tr><td>The confirmation before deleting a metric</td><td>Node 4.4, which says stage 05 writes it. <strong>Neither the dialog nor its place is drawn</strong></td></tr>
+<tr><td>Toast after a metric is saved</td><td>Nodes 0.3 and 4.4</td></tr>
+<tr><td>Toast after signing out</td><td>Node 0.3</td></tr>
+</tbody></table></div>
+  </section>
+
+  <section id="sample">
+    <div class="sec-head"><span class="sec-num">06</span><h2>The sample: number card</h2></div>
+<p>The reference screen and its eight states, before and after. Everywhere else only the text changed. One line was added on the screen that shows only the owner: the reason there is no number.</p>
+<h3>Ordinary</h3>
+<p class="src"><a href="../wireframes/number-card.html">Open the screen</a></p>
+<div class="shots"><figure><figcaption>Was</figcaption><a href="screens/card-ordinary-360-before.png"><img loading="lazy" src="screens/card-ordinary-360-before.png" alt="Ordinary, 360 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-ordinary-360-after.png"><img loading="lazy" src="screens/card-ordinary-360-after.png" alt="Ordinary, 360 pixels wide, after the rewrite"></a></figure></div>
+<details class="inv"><summary>On a wide screen</summary><div class="shots wide"><figure><figcaption>Was</figcaption><a href="screens/card-ordinary-1280-before.png"><img loading="lazy" src="screens/card-ordinary-1280-before.png" alt="Ordinary, 1280 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-ordinary-1280-after.png"><img loading="lazy" src="screens/card-ordinary-1280-after.png" alt="Ordinary, 1280 pixels wide, after the rewrite"></a></figure></div></details>
+<h3>Loading</h3>
+<p class="src"><a href="../wireframes/number-card-loading.html">Open the screen</a></p>
+<div class="shots"><figure><figcaption>Was</figcaption><a href="screens/card-loading-360-before.png"><img loading="lazy" src="screens/card-loading-360-before.png" alt="Loading, 360 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-loading-360-after.png"><img loading="lazy" src="screens/card-loading-360-after.png" alt="Loading, 360 pixels wide, after the rewrite"></a></figure></div>
+<details class="inv"><summary>On a wide screen</summary><div class="shots wide"><figure><figcaption>Was</figcaption><a href="screens/card-loading-1280-before.png"><img loading="lazy" src="screens/card-loading-1280-before.png" alt="Loading, 1280 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-loading-1280-after.png"><img loading="lazy" src="screens/card-loading-1280-after.png" alt="Loading, 1280 pixels wide, after the rewrite"></a></figure></div></details>
+<h3>Source is down</h3>
+<p class="src"><a href="../wireframes/number-card-source-down.html">Open the screen</a></p>
+<div class="shots"><figure><figcaption>Was</figcaption><a href="screens/card-source-down-360-before.png"><img loading="lazy" src="screens/card-source-down-360-before.png" alt="Source is down, 360 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-source-down-360-after.png"><img loading="lazy" src="screens/card-source-down-360-after.png" alt="Source is down, 360 pixels wide, after the rewrite"></a></figure></div>
+<details class="inv"><summary>On a wide screen</summary><div class="shots wide"><figure><figcaption>Was</figcaption><a href="screens/card-source-down-1280-before.png"><img loading="lazy" src="screens/card-source-down-1280-before.png" alt="Source is down, 1280 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-source-down-1280-after.png"><img loading="lazy" src="screens/card-source-down-1280-after.png" alt="Source is down, 1280 pixels wide, after the rewrite"></a></figure></div></details>
+<h3>The query returned nothing</h3>
+<p class="src"><a href="../wireframes/number-card-empty.html">Open the screen</a></p>
+<div class="shots"><figure><figcaption>Was</figcaption><a href="screens/card-empty-360-before.png"><img loading="lazy" src="screens/card-empty-360-before.png" alt="The query returned nothing, 360 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-empty-360-after.png"><img loading="lazy" src="screens/card-empty-360-after.png" alt="The query returned nothing, 360 pixels wide, after the rewrite"></a></figure></div>
+<details class="inv"><summary>On a wide screen</summary><div class="shots wide"><figure><figcaption>Was</figcaption><a href="screens/card-empty-1280-before.png"><img loading="lazy" src="screens/card-empty-1280-before.png" alt="The query returned nothing, 1280 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-empty-1280-after.png"><img loading="lazy" src="screens/card-empty-1280-after.png" alt="The query returned nothing, 1280 pixels wide, after the rewrite"></a></figure></div></details>
+<h3>Definition changed</h3>
+<p class="src"><a href="../wireframes/number-card-definition-changed.html">Open the screen</a></p>
+<div class="shots"><figure><figcaption>Was</figcaption><a href="screens/card-definition-changed-360-before.png"><img loading="lazy" src="screens/card-definition-changed-360-before.png" alt="Definition changed, 360 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-definition-changed-360-after.png"><img loading="lazy" src="screens/card-definition-changed-360-after.png" alt="Definition changed, 360 pixels wide, after the rewrite"></a></figure></div>
+<details class="inv"><summary>On a wide screen</summary><div class="shots wide"><figure><figcaption>Was</figcaption><a href="screens/card-definition-changed-1280-before.png"><img loading="lazy" src="screens/card-definition-changed-1280-before.png" alt="Definition changed, 1280 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-definition-changed-1280-after.png"><img loading="lazy" src="screens/card-definition-changed-1280-after.png" alt="Definition changed, 1280 pixels wide, after the rewrite"></a></figure></div></details>
+<h3>Source is down and definition changed</h3>
+<p class="src"><a href="../wireframes/number-card-down-and-changed.html">Open the screen</a></p>
+<div class="shots"><figure><figcaption>Was</figcaption><a href="screens/card-down-and-changed-360-before.png"><img loading="lazy" src="screens/card-down-and-changed-360-before.png" alt="Source is down and definition changed, 360 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-down-and-changed-360-after.png"><img loading="lazy" src="screens/card-down-and-changed-360-after.png" alt="Source is down and definition changed, 360 pixels wide, after the rewrite"></a></figure></div>
+<details class="inv"><summary>On a wide screen</summary><div class="shots wide"><figure><figcaption>Was</figcaption><a href="screens/card-down-and-changed-1280-before.png"><img loading="lazy" src="screens/card-down-and-changed-1280-before.png" alt="Source is down and definition changed, 1280 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-down-and-changed-1280-after.png"><img loading="lazy" src="screens/card-down-and-changed-1280-after.png" alt="Source is down and definition changed, 1280 pixels wide, after the rewrite"></a></figure></div></details>
+<h3>Returned nothing and definition changed</h3>
+<p class="src"><a href="../wireframes/number-card-empty-and-changed.html">Open the screen</a></p>
+<div class="shots"><figure><figcaption>Was</figcaption><a href="screens/card-empty-and-changed-360-before.png"><img loading="lazy" src="screens/card-empty-and-changed-360-before.png" alt="Returned nothing and definition changed, 360 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-empty-and-changed-360-after.png"><img loading="lazy" src="screens/card-empty-and-changed-360-after.png" alt="Returned nothing and definition changed, 360 pixels wide, after the rewrite"></a></figure></div>
+<details class="inv"><summary>On a wide screen</summary><div class="shots wide"><figure><figcaption>Was</figcaption><a href="screens/card-empty-and-changed-1280-before.png"><img loading="lazy" src="screens/card-empty-and-changed-1280-before.png" alt="Returned nothing and definition changed, 1280 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-empty-and-changed-1280-after.png"><img loading="lazy" src="screens/card-empty-and-changed-1280-after.png" alt="Returned nothing and definition changed, 1280 pixels wide, after the rewrite"></a></figure></div></details>
+<h3>Only the owner is shown</h3>
+<p class="src"><a href="../wireframes/number-card-owner-only.html">Open the screen</a></p>
+<div class="shots"><figure><figcaption>Was</figcaption><a href="screens/card-owner-only-360-before.png"><img loading="lazy" src="screens/card-owner-only-360-before.png" alt="Only the owner is shown, 360 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-owner-only-360-after.png"><img loading="lazy" src="screens/card-owner-only-360-after.png" alt="Only the owner is shown, 360 pixels wide, after the rewrite"></a></figure></div>
+<details class="inv"><summary>On a wide screen</summary><div class="shots wide"><figure><figcaption>Was</figcaption><a href="screens/card-owner-only-1280-before.png"><img loading="lazy" src="screens/card-owner-only-1280-before.png" alt="Only the owner is shown, 1280 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-owner-only-1280-after.png"><img loading="lazy" src="screens/card-owner-only-1280-after.png" alt="Only the owner is shown, 1280 pixels wide, after the rewrite"></a></figure></div></details>
+<h3>Signed in as the analyst</h3>
+<p class="src"><a href="../wireframes/number-card-analyst.html">Open the screen</a></p>
+<div class="shots"><figure><figcaption>Was</figcaption><a href="screens/card-analyst-360-before.png"><img loading="lazy" src="screens/card-analyst-360-before.png" alt="Signed in as the analyst, 360 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-analyst-360-after.png"><img loading="lazy" src="screens/card-analyst-360-after.png" alt="Signed in as the analyst, 360 pixels wide, after the rewrite"></a></figure></div>
+<details class="inv"><summary>On a wide screen</summary><div class="shots wide"><figure><figcaption>Was</figcaption><a href="screens/card-analyst-1280-before.png"><img loading="lazy" src="screens/card-analyst-1280-before.png" alt="Signed in as the analyst, 1280 pixels wide, before the rewrite"></a></figure><figure><figcaption>Became</figcaption><a href="screens/card-analyst-1280-after.png"><img loading="lazy" src="screens/card-analyst-1280-after.png" alt="Signed in as the analyst, 1280 pixels wide, after the rewrite"></a></figure></div></details>
+<h3>String by string</h3>
+<div class="tw"><table><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>On 3 August by Dana Reyes</td><td class=pos>Dana Reyes changed it on August 3</td><td>Principle 2: the person acts</td><td><code>number-card-definition-changed</code>, <code>number-card-down-and-changed</code>, <code>number-card-empty-and-changed</code></td></tr>
+<tr><td class=neg>Previously</td><td class=pos>Definition before August 3</td><td>D14: what was different is shown</td><td><code>number-card-definition-changed</code>, <code>number-card-down-and-changed</code>, <code>number-card-empty-and-changed</code></td></tr>
+<tr><td class=neg>Not a zero</td><td class=pos>Queried at 2:25 PM</td><td>D10, D6. The old time contradicted the source section, which says 14:25</td><td><code>number-card-empty-and-changed</code>, <code>number-card-empty</code></td></tr>
+<tr><td class=neg>Ran at 14:05. A zero would be a different fact</td><td class=pos>Expected hourly</td><td>D10: no argument with a mistake nobody made. When to look again is the useful fact</td><td><code>number-card-empty-and-changed</code>, <code>number-card-empty</code></td></tr>
+<tr><td class=neg>Asking the source now</td><td class=pos>Querying Snowflake</td><td>Loading names what is asked</td><td><code>number-card-loading</code></td></tr>
+<tr><td class=neg>the value is being queried</td><td class=pos>Querying Snowflake, no value yet</td><td>Screen reader label says what is seen</td><td><code>number-card-loading</code></td></tr>
+<tr><td class=neg>No value shown</td><td class=pos>No value can be shown</td><td>D12</td><td><code>number-card-owner-only</code></td></tr>
+<tr><td class=neg>Dana Reyes declared this metric on 3 August. She can tell you the number.</td><td class=pos>Owner: Dana Reyes. Defined on August 3.</td><td>D2, no guessed gender, no promise that a person will answer</td><td><code>number-card-owner-only</code></td></tr>
+<tr><td class=neg>Weekly active accounts. Dana Reyes declared this metric and can tell you the number.</td><td class=pos>Weekly active accounts. Owner: Dana Reyes.</td><td>D2, no promise that a person will answer</td><td><code>number-card-owner-only</code></td></tr>
+<tr><td class=neg>Edit definition</td><td class=pos>Edit metric</td><td>D8</td><td><code>number-card-analyst</code></td></tr>
+<tr><td class=neg>The definition changed after this link was made</td><td class=pos>unchanged</td><td>D14</td><td><code>number-card-definition-changed</code>, <code>number-card-down-and-changed</code>, <code>number-card-empty-and-changed</code></td></tr>
+<tr><td class=neg>The query ran and returned nothing</td><td class=pos>unchanged</td><td>D10</td><td><code>number-card-empty</code>, <code>number-card-empty-and-changed</code></td></tr>
+<tr><td class=neg>Distinct users with at least one session in the last 7 days.</td><td class=pos>not ours</td><td>customer content</td><td><code>number-card-definition-changed</code>, <code>number-card-down-and-changed</code>, <code>number-card-empty-and-changed</code>, <code>define-metric-editing</code></td></tr>
+</tbody></table></div>
+  </section>
+
+  <section id="strings">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Every string</h2></div>
+<p>Stage 05, step 1. <strong>For now this is an inventory: a census of the text the wireframes already carry, with nothing rewritten.</strong> By the end of the stage it becomes the source of truth for every interface string in the product.</p>
+<p><strong>How to read it.</strong> One row is one unique string, not one occurrence. A string described under Global is not repeated under By screen. The Marks column carries the codes of the divergence list below. Rows typed <code>SEO / owned by IA</code> belong to their node in <code>ia/docs/pages/</code>: voice aligns them and syncs them back, and they never get a second edition here. Rows typed <code>customer content, not ours</code> are written by the people who use the product and are never rewritten.</p>
+<p><strong>What is outside the count, on purpose:</strong> the notes under each screen, the dashed prototype routes, the side panel and the hub <code>overview.html</code>. That is furniture of the prototype and no user will ever read it.</p>
+<h3>Numbers</h3>
+<div class="tw"><table><thead><tr><th>What</th><th>Count</th></tr></thead><tbody>
+<tr><td>Pages read</td><td>53</td></tr>
+<tr><td>Screens they belong to</td><td>21</td></tr>
+<tr><td>Occurrences found in the pages</td><td>1324</td></tr>
+<tr><td><strong>Unique strings, total</strong></td><td><strong>479</strong></td></tr>
+<tr><td>of them global</td><td>47</td></tr>
+<tr><td>of the global ones, living in <code>wireframes/_nav.js</code></td><td>20</td></tr>
+<tr><td>of them on one or two screens</td><td>432</td></tr>
+<tr><td>SEO strings, owned by the IA</td><td>42</td></tr>
+<tr><td>customer content, not ours</td><td>34</td></tr>
+</tbody></table></div>
+<p>Every page in <code>wireframes/</code> was read, so nothing is left uncovered. Global means rendered by a shared component or present on three or more different screens.</p>
+<h3>Where the screens disagree with themselves</h3>
+<p>Marked, not repaired. The canonical word for each is chosen at step 3.</p>
+<div class="tw"><table><thead><tr><th>Code</th><th>What it is about</th><th>How it diverges</th><th>Forms found</th><th>Strings marked</th></tr></thead><tbody>
+<tr><td>D1</td><td>The place the value comes from</td><td>"source", "warehouse", "connection" for one object</td><td>"Which warehouse"; "Sources &gt; New connection"; "Connect a source"</td><td>49</td></tr>
+<tr><td>D2</td><td>The person behind a definition</td><td>a noun and three verbs: "owner", "declared", "defined", "puts their name on"</td><td>"Owner"; "Declared by Dana Reyes, Analytics, on 3 August"; "Every number carries its source, its age and the person who defined it"</td><td>34</td></tr>
+<tr><td>D3</td><td>The route to provenance</td><td>the button and the section it opens carry different names</td><td>"Where this came from"; "Where this number came from"</td><td>5</td></tr>
+<tr><td>D4</td><td>The card</td><td>"number card", "metric card", "real card", "live example card"</td><td>"A number card was expected at this address."; "No. A metric card opens at its permanent link with no account at all."</td><td>8</td></tr>
+<tr><td>D5</td><td>The address of a card</td><td>"link", "permanent link", "address"</td><td>"A number card was expected at this address."; "There is no number at this link"</td><td>12</td></tr>
+<tr><td>D6</td><td>The time of the last answer</td><td>"last run", "last successful run", "at last run", "ran at", "read", "queried at"</td><td>"At last run"; "Last successful run"; "Queried at"</td><td>13</td></tr>
+<tr><td>D7</td><td>Making a metric</td><td>the button says "Define", the page it opens says "New"</td><td>"Define a metric"; "New metric"</td><td>8</td></tr>
+<tr><td>D8</td><td>Changing a definition</td><td>"Edit definition" opens "Edit metric"</td><td>"Edit definition"; "Edit metric"</td><td>4</td></tr>
+<tr><td>D9</td><td>Adding a source</td><td>"Connect a source" in the title, "New connection" in the crumb</td><td>"Connect a source"; "Sources &gt; New connection"</td><td>7</td></tr>
+<tr><td>D10</td><td>The empty answer</td><td>a state named two ways, and a slogan under it</td><td>"The query ran and returned nothing"; "The query returned nothing"</td><td>5</td></tr>
+<tr><td>D11</td><td>Trying once more</td><td>three buttons for one act</td><td>"Try again"; "Try this link again"; "Run it again"</td><td>6</td></tr>
+<tr><td>D12</td><td>No value on the card</td><td>a reason hidden in one word</td><td>"No value can be shown"; "No value shown"</td><td>2</td></tr>
+<tr><td>D13</td><td>Taking something away</td><td>"Delete metric" on the button, "Removed by" on the page that results</td><td>"Delete metric"; "Removed by Dana Reyes on 3 August."</td><td>6</td></tr>
+<tr><td>D14</td><td>A definition that changed</td><td>measured from three moments: the link was made, the number was sent, a date</td><td>"The definition changed after this link was made"; "Definition changed"</td><td>7</td></tr>
+<tr><td>D15</td><td>Passing a number on</td><td>"Send", "Copy", "Share", "pass on" for one job</td><td>"Send this number"; "Share"; "Copy"</td><td>7</td></tr>
+<tr><td>D16</td><td>What Plumb keeps</td><td>at least four different lists of the same facts. "Lineage" is in some and absent from others, connection settings likewise</td><td>"Plumb holds definitions, lineage and ownership. It does not hold copies..."; "Definitions, owners and links are unreachable while this window is open."</td><td>16</td></tr>
+<tr><td>D17</td><td>The list of metrics</td><td>the menu says "Metrics", the button on the 404 says "registry"</td><td>"Back to the registry"; "Metrics"</td><td>14</td></tr>
+<tr><td>D18</td><td>Spelling, case and punctuation</td><td>British spelling for a US market, "Terms of Service" against "Terms of service", two breadcrumb separators, one question with and without its mark</td><td>"Where do I find this?"; "Where do I find this"; "Terms of service"</td><td>18</td></tr>
+</tbody></table></div>
+<h3>Strings that are wrong on their own</h3>
+<div class="tw"><table><thead><tr><th>Code</th><th>What is wrong</th><th>Where</th><th>Strings marked</th></tr></thead><tbody>
+<tr><td>X1</td><td>Our process speaks on the product screen</td><td>Stage names, "prototype", "the component" and the reasons behind our own decisions are printed as if a user needed them. Pages: terms, privacy, trust and security, plan and seats, product page, connect a source, pricing, cookie notice</td><td>11</td></tr>
+<tr><td>X2</td><td>The text contradicts the product or the screen</td><td>The 404 says a link "may have expired", while the product promises a permanent link, and it says "we cannot tell which" directly above a block naming who removed the metric and when. The last administrator is told to change a role "in the row above", and the row above is their own: the other people are below</td><td>3</td></tr>
+<tr><td>X3</td><td>A gender is guessed from a name</td><td>"She" is written for Dana Reyes on the owner-only card and on the 404. In the product the name is a stranger's and the pronoun is a guess</td><td>2</td></tr>
+<tr><td>X4</td><td>Placeholder, not copy</td><td>Not copy yet. The price waits for the business model, the legal bodies wait for counsel</td><td>4</td></tr>
+</tbody></table></div>
+<p><strong>Checked and not found:</strong> exclamation marks, emoji, "Oops", "Welcome", "easy", "simply", "seamless", contractions. The cheerful default is absent. <strong>The habit this text does have is negation: 110 of the 467 unique strings in the pages say what something is not, does not do or never will.</strong> For a trust product part of that is the promise itself, and part is defensive reflex. Step 2 has to decide where the line runs.</p>
+<h3>Coverage</h3>
+<p>Taken from the registry in <code>wireframes/_nav.js</code>, not from the folder, so a missing screen would show.</p>
+<div class="tw"><table><thead><tr><th>Screen</th><th>Node</th><th>Pages</th><th>Rewritten</th></tr></thead><tbody>
+<tr><td>Sign in through SSO</td><td>1.1</td><td>3</td><td>step 7</td></tr>
+<tr><td>The number card</td><td>2.1</td><td>9</td><td>step 6</td></tr>
+<tr><td>Where this number came from</td><td>2.7</td><td>3</td><td>step 7</td></tr>
+<tr><td>Send this number</td><td>2.8</td><td>4</td><td>step 7</td></tr>
+<tr><td>Sources</td><td>3.1</td><td>2</td><td>step 7</td></tr>
+<tr><td>Connect a source</td><td>3.2</td><td>3</td><td>step 7</td></tr>
+<tr><td>Metric registry</td><td>4.1</td><td>3</td><td>step 7</td></tr>
+<tr><td>Define a metric</td><td>4.4</td><td>4</td><td>step 7</td></tr>
+<tr><td>Workspace and people</td><td>5.1</td><td>4</td><td>step 7</td></tr>
+<tr><td>Plan and seats</td><td>5.2</td><td>1</td><td>step 7</td></tr>
+<tr><td>Product page</td><td>6.1</td><td>4</td><td>step 7</td></tr>
+<tr><td>Privacy policy</td><td>6.5</td><td>1</td><td>step 7</td></tr>
+<tr><td>Terms of service</td><td>6.6</td><td>1</td><td>step 7</td></tr>
+<tr><td>Trust and security</td><td>6.2</td><td>2</td><td>step 7</td></tr>
+<tr><td>Pricing</td><td>6.3</td><td>1</td><td>step 7</td></tr>
+<tr><td>Documentation</td><td>6.4</td><td>1</td><td>step 7</td></tr>
+<tr><td>Support and contact</td><td>6.7</td><td>2</td><td>step 7</td></tr>
+<tr><td>404</td><td>7.1</td><td>2</td><td>step 7</td></tr>
+<tr><td>500</td><td>7.2</td><td>1</td><td>step 7</td></tr>
+<tr><td>Maintenance</td><td>7.3</td><td>1</td><td>step 7</td></tr>
+<tr><td>Cookie notice</td><td>7.4</td><td>1</td><td>step 7</td></tr>
+</tbody></table></div>
+<p><strong>21 screens, 53 pages.</strong></p>
+<h3>Global</h3>
+<details class="inv"><summary>Shared by many screens<span>48</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Zone</th><th>Was</th><th>Became</th><th>Type</th><th>Lives in</th><th>Pages</th><th>Marks</th></tr></thead><tbody>
+<tr><td>Header</td><td class=neg>Plumb</td><td class=pos>unchanged</td><td>link, wordmark</td><td><code>_nav.js</code></td><td>18</td><td></td></tr>
+<tr><td>Header</td><td class=neg>Metrics</td><td class=pos>unchanged</td><td>navigation</td><td><code>_nav.js</code></td><td>18</td><td>D17</td></tr>
+<tr><td>Header</td><td class=neg>Sources</td><td class=pos>unchanged</td><td>navigation</td><td><code>_nav.js</code></td><td>18</td><td>D1</td></tr>
+<tr><td>Header</td><td class=neg>Search</td><td class=pos>unchanged</td><td>navigation</td><td><code>_nav.js</code></td><td>18</td><td></td></tr>
+<tr><td>Header</td><td class=neg>Dana R.</td><td class=pos>not ours</td><td>customer content, not ours</td><td><code>_nav.js</code></td><td>18</td><td></td></tr>
+<tr><td>Header</td><td class=neg>Sign out</td><td class=pos>unchanged</td><td>link</td><td><code>_nav.js</code></td><td>18</td><td></td></tr>
+<tr><td>Footer, app</td><td class=neg>Plumb</td><td class=pos>unchanged</td><td>text</td><td><code>_nav.js</code></td><td>17</td><td></td></tr>
+<tr><td>Footer, app</td><td class=neg>2026</td><td class=pos>unchanged</td><td>text</td><td><code>_nav.js</code></td><td>17</td><td></td></tr>
+<tr><td>Footer, trust line on a page with a number</td><td class=neg>Plumb stores definitions, owners and lineage. Never your data rows: this number was queried from your source when you opened the page.</td><td class=pos>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</td><td>text</td><td><code>_nav.js</code></td><td>16</td><td>D1, D2, D16</td></tr>
+<tr><td>Footer, trust line elsewhere</td><td class=neg>Plumb stores definitions, owners and lineage. Never your data rows: a number is queried from your source at the moment it is read.</td><td class=pos>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</td><td>text</td><td><code>_nav.js</code></td><td>19</td><td>D1, D2, D16</td></tr>
+<tr><td>Footer, minimal and full</td><td class=neg>What Plumb is</td><td class=pos>unchanged</td><td>link</td><td><code>_nav.js</code></td><td>35</td><td></td></tr>
+<tr><td>Footer, minimal and full</td><td class=neg>Privacy</td><td class=pos>unchanged</td><td>link</td><td><code>_nav.js</code></td><td>35</td><td></td></tr>
+<tr><td>Footer, minimal and full</td><td class=neg>Terms</td><td class=pos>unchanged</td><td>link</td><td><code>_nav.js</code></td><td>35</td><td></td></tr>
+<tr><td>Footer, full</td><td class=neg>Product</td><td class=pos>unchanged</td><td>column title</td><td><code>_nav.js</code></td><td>13</td><td></td></tr>
+<tr><td>Footer, full</td><td class=neg>Pricing</td><td class=pos>unchanged</td><td>link</td><td><code>_nav.js</code></td><td>13</td><td></td></tr>
+<tr><td>Footer, full</td><td class=neg>Documentation</td><td class=pos>unchanged</td><td>link</td><td><code>_nav.js</code></td><td>13</td><td></td></tr>
+<tr><td>Footer, full</td><td class=neg>Trust and legal</td><td class=pos>unchanged</td><td>column title</td><td><code>_nav.js</code></td><td>13</td><td></td></tr>
+<tr><td>Footer, full</td><td class=neg>Trust and security</td><td class=pos>unchanged</td><td>link</td><td><code>_nav.js</code></td><td>13</td><td></td></tr>
+<tr><td>Footer, full</td><td class=neg>Support</td><td class=pos>unchanged</td><td>column title</td><td><code>_nav.js</code></td><td>13</td><td></td></tr>
+<tr><td>Footer, full</td><td class=neg>Support and contact</td><td class=pos>unchanged</td><td>link</td><td><code>_nav.js</code></td><td>13</td><td></td></tr>
+<tr><td>Footer, full</td><td class=neg>Plumb, 2026</td><td class=pos>unchanged</td><td>text</td><td><code>_nav.js</code></td><td>13</td><td></td></tr>
+<tr><td>Sources, Connect a source, Product page</td><td class=neg>Connect a source</td><td class=pos>unchanged</td><td>heading (H1)</td><td>the pages</td><td>6</td><td>D1, D9</td></tr>
+<tr><td>The number card, Where this number came from, Send this number, Metric registry, Define a metric, Product page, 404, Cookie notice</td><td class=neg>Weekly active accounts</td><td class=pos>not ours</td><td>customer content, not ours</td><td>the pages</td><td>29</td><td></td></tr>
+<tr><td>The number card, Where this number came from, Send this number, Product page, Cookie notice</td><td class=neg>18,432</td><td class=pos>not ours</td><td>customer content, not ours</td><td>the pages</td><td>12</td><td></td></tr>
+<tr><td>The number card, Where this number came from, Send this number, Sources, Product page, Cookie notice</td><td class=neg>As of 14:05, 20 minutes ago</td><td class=pos>As of 2:05 PM, 20 minutes ago</td><td>state message</td><td>the pages</td><td>13</td><td></td></tr>
+<tr><td>The number card, Where this number came from, Send this number, Product page, Cookie notice</td><td class=neg>Expected hourly</td><td class=pos>unchanged</td><td>state message</td><td>the pages</td><td>13</td><td></td></tr>
+<tr><td>The number card, Where this number came from, Send this number, Product page, Cookie notice</td><td class=neg>Definition</td><td class=pos>unchanged</td><td>label</td><td>the pages</td><td>20</td><td></td></tr>
+<tr><td>The number card, Where this number came from, Send this number, Define a metric, Product page, Cookie notice</td><td class=neg>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</td><td class=pos>not ours</td><td>customer content, not ours</td><td>the pages</td><td>24</td><td></td></tr>
+<tr><td>The number card, Where this number came from, Send this number, Product page, Cookie notice</td><td class=neg>Declared by Dana Reyes, Analytics, on 3 August</td><td class=pos>Owner: Dana Reyes, Analytics. Defined on August 3.</td><td>body text</td><td>the pages</td><td>20</td><td>D2</td></tr>
+<tr><td>The number card, Where this number came from, Send this number, Product page, Cookie notice</td><td class=neg>From Snowflake, ANALYTICS.PROD, last run 14:05</td><td class=pos>From Snowflake</td><td>body text</td><td>the pages</td><td>15</td><td>D6</td></tr>
+<tr><td>The number card, Product page, Cookie notice</td><td class=neg>Where this came from</td><td class=pos>Where this number came from</td><td>button</td><td>the pages</td><td>13</td><td>D3</td></tr>
+<tr><td>Privacy policy, Terms of service, Documentation, Cookie notice</td><td class=neg>Cookie notice</td><td class=pos>unchanged</td><td>screen reader label</td><td>the pages</td><td>4</td><td></td></tr>
+<tr><td>Define a metric, Workspace and people, Plan and seats</td><td class=neg>Breadcrumb</td><td class=pos>unchanged</td><td>screen reader label</td><td>the pages</td><td>9</td><td></td></tr>
+<tr><td>Sources, Metric registry, Define a metric, Trust and security</td><td class=neg>Name</td><td class=pos>unchanged</td><td>field label</td><td>the pages</td><td>7</td><td></td></tr>
+<tr><td>Metric registry, Define a metric, Workspace and people</td><td class=neg>Dana Reyes</td><td class=pos>not ours</td><td>customer content, not ours</td><td>the pages</td><td>10</td><td></td></tr>
+<tr><td>Where this number came from, Sources, Define a metric</td><td class=neg>Snowflake, ANALYTICS.PROD</td><td class=pos>not ours</td><td>customer content, not ours</td><td>the pages</td><td>8</td><td></td></tr>
+<tr><td>Privacy policy, Terms of service, Documentation</td><td class=neg>Documents</td><td class=pos>unchanged</td><td>screen reader label</td><td>the pages</td><td>3</td><td></td></tr>
+<tr><td>Privacy policy, Terms of service, Documentation</td><td class=neg>Legal and content</td><td class=pos>unchanged</td><td>label</td><td>the pages</td><td>3</td><td></td></tr>
+<tr><td>Privacy policy, Terms of service, Trust and security, Pricing, Documentation</td><td class=neg>Privacy policy</td><td class=pos>unchanged</td><td>SEO / owned by IA (H1)</td><td>the pages</td><td>6</td><td></td></tr>
+<tr><td>Privacy policy, Terms of service, Trust and security, Pricing, Documentation</td><td class=neg>Terms of service</td><td class=pos>unchanged</td><td>SEO / owned by IA (H1)</td><td>the pages</td><td>6</td><td>D18</td></tr>
+<tr><td>Privacy policy, Terms of service, Documentation</td><td class=neg>Last updated 12 August 2026</td><td class=pos>Last updated August 12, 2026</td><td>body text</td><td>the pages</td><td>3</td><td></td></tr>
+<tr><td>The number card, Where this number came from, Send this number, Product page, Documentation</td><td class=neg>Source is down</td><td class=pos>unchanged</td><td>table label</td><td>the pages</td><td>6</td><td>D1</td></tr>
+<tr><td>The number card, Where this number came from, Send this number</td><td class=neg>Weekly active accounts - Plumb</td><td class=pos>unchanged</td><td>SEO / owned by IA (title)</td><td>the pages</td><td>16</td><td></td></tr>
+<tr><td>The number card, Where this number came from, Send this number</td><td class=neg>Distinct accounts with at least one session in the last 7 days. The current value and where it came from are one click away.</td><td class=pos>unchanged</td><td>SEO / owned by IA (og:description)</td><td>the pages</td><td>15</td><td></td></tr>
+<tr><td>The number card, Where this number came from, Send this number</td><td class=neg>Send this number</td><td class=pos>unchanged</td><td>button</td><td>the pages</td><td>15</td><td>D15</td></tr>
+<tr><td>The number card, Where this number came from, Send this number, Product page</td><td class=neg>No value can be shown</td><td class=pos>unchanged</td><td>state message</td><td>the pages</td><td>5</td><td>D12</td></tr>
+<tr><td>The number card, Where this number came from, Send this number, Product page</td><td class=neg>Last successful run 14:05 yesterday</td><td class=pos>Last successful run: 2:05 PM yesterday</td><td>state message</td><td>the pages</td><td>5</td><td>D6</td></tr>
+<tr><td>The number card, Where this number came from, Send this number, Product page</td><td class=neg>From Snowflake, ANALYTICS.PROD, last successful run 14:05 yesterday</td><td class=pos>From Snowflake</td><td>text</td><td>the pages</td><td>5</td><td>D6</td></tr>
+</tbody></table></div>
+</details>
+<h3>By screen</h3>
+<details class="inv"><summary>Sign in through SSO<span>14</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Sign in - Plumb</td><td class=pos>unchanged</td><td>title matches the button</td><td><code>sign-in</code></td></tr>
+<tr><td class=neg>Sign in, waiting for the provider - Plumb</td><td class=pos>unchanged</td><td>says what the page is</td><td><code>sign-in-loading</code></td></tr>
+<tr><td class=neg>Sign in, authentication failed - Plumb</td><td class=pos>Sign-in failed - Plumb</td><td>principle 3: answer first, no stack term</td><td><code>sign-in-error</code></td></tr>
+<tr><td class=neg>Plumb</td><td class=pos>unchanged</td><td>product name</td><td><code>sign-in</code>, <code>sign-in-loading</code>, <code>sign-in-error</code></td></tr>
+<tr><td class=neg>Sign in to your workspace</td><td class=pos>unchanged</td><td>heading uses button words</td><td><code>sign-in</code>, <code>sign-in-loading</code>, <code>sign-in-error</code></td></tr>
+<tr><td class=neg>Work email</td><td class=pos>unchanged</td><td>field label is a noun</td><td><code>sign-in</code>, <code>sign-in-loading</code>, <code>sign-in-error</code></td></tr>
+<tr><td class=neg>you@company.com</td><td class=pos>unchanged</td><td>placeholder shows the format</td><td><code>sign-in</code></td></tr>
+<tr><td class=neg>Continue with SSO</td><td class=pos>unchanged</td><td>fixed wording</td><td><code>sign-in</code>, <code>sign-in-loading</code>, <code>sign-in-error</code></td></tr>
+<tr><td class=neg>By signing in you agree to the Terms of Service, unless a prior agreement is in effect.</td><td class=pos>By signing in you agree to the Terms of service, unless a prior agreement is in effect.</td><td>D18 sentence case</td><td><code>sign-in</code>, <code>sign-in-loading</code>, <code>sign-in-error</code></td></tr>
+<tr><td class=neg>Waiting for Okta at northwind.com.</td><td class=pos>unchanged</td><td>loading names what is asked</td><td><code>sign-in-loading</code></td></tr>
+<tr><td class=neg>This can take a few seconds. If nothing happens in thirty, come back here and try again.</td><td class=pos>This can take a few seconds. If nothing happens after 30 seconds, come back to this page and try again.</td><td>plain English: number with its unit; D11</td><td><code>sign-in-loading</code></td></tr>
+<tr><td class=neg>Okta declined this sign-in.</td><td class=pos>unchanged</td><td>error: what happened</td><td><code>sign-in-error</code></td></tr>
+<tr><td class=neg>Nothing about the address was wrong. Try again, and if it keeps being declined, whoever set Plumb up at your company can check the connection to Okta.</td><td class=pos>Your email address was not the problem. Try again. If Okta keeps declining, ask the person who set up Plumb at your company to check the connection to Okta.</td><td>order in one message: what is still true, then what to do</td><td><code>sign-in-error</code></td></tr>
+<tr><td class=neg>dana@northwind.com</td><td class=pos>not ours</td><td>customer content</td><td><code>sign-in-error</code>, <code>sign-in-loading</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>The number card<span>13</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>On 3 August by Dana Reyes</td><td class=pos>Dana Reyes changed it on August 3</td><td>Principle 2: the person acts</td><td><code>number-card-definition-changed</code>, <code>number-card-down-and-changed</code>, <code>number-card-empty-and-changed</code></td></tr>
+<tr><td class=neg>Previously</td><td class=pos>Definition before August 3</td><td>D14: what was different is shown</td><td><code>number-card-definition-changed</code>, <code>number-card-down-and-changed</code>, <code>number-card-empty-and-changed</code></td></tr>
+<tr><td class=neg>Not a zero</td><td class=pos>Queried at 2:25 PM</td><td>D10, D6. The old time contradicted the source section, which says 14:25</td><td><code>number-card-empty-and-changed</code>, <code>number-card-empty</code></td></tr>
+<tr><td class=neg>Ran at 14:05. A zero would be a different fact</td><td class=pos>Expected hourly</td><td>D10: no argument with a mistake nobody made. When to look again is the useful fact</td><td><code>number-card-empty-and-changed</code>, <code>number-card-empty</code></td></tr>
+<tr><td class=neg>Asking the source now</td><td class=pos>Querying Snowflake</td><td>Loading names what is asked</td><td><code>number-card-loading</code></td></tr>
+<tr><td class=neg>the value is being queried</td><td class=pos>Querying Snowflake, no value yet</td><td>Screen reader label says what is seen</td><td><code>number-card-loading</code></td></tr>
+<tr><td class=neg>No value shown</td><td class=pos>No value can be shown</td><td>D12</td><td><code>number-card-owner-only</code></td></tr>
+<tr><td class=neg>Dana Reyes declared this metric on 3 August. She can tell you the number.</td><td class=pos>Owner: Dana Reyes. Defined on August 3.</td><td>D2, no guessed gender, no promise that a person will answer</td><td><code>number-card-owner-only</code></td></tr>
+<tr><td class=neg>Weekly active accounts. Dana Reyes declared this metric and can tell you the number.</td><td class=pos>Weekly active accounts. Owner: Dana Reyes.</td><td>D2, no promise that a person will answer</td><td><code>number-card-owner-only</code></td></tr>
+<tr><td class=neg>Edit definition</td><td class=pos>Edit metric</td><td>D8</td><td><code>number-card-analyst</code></td></tr>
+<tr><td class=neg>The definition changed after this link was made</td><td class=pos>unchanged</td><td>D14</td><td><code>number-card-definition-changed</code>, <code>number-card-down-and-changed</code>, <code>number-card-empty-and-changed</code></td></tr>
+<tr><td class=neg>The query ran and returned nothing</td><td class=pos>unchanged</td><td>D10</td><td><code>number-card-empty</code>, <code>number-card-empty-and-changed</code></td></tr>
+<tr><td class=neg>Distinct users with at least one session in the last 7 days.</td><td class=pos>not ours</td><td>customer content</td><td><code>number-card-definition-changed</code>, <code>number-card-down-and-changed</code>, <code>number-card-empty-and-changed</code>, <code>define-metric-editing</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Where this number came from<span>16</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Where this number came from</td><td class=pos>unchanged</td><td>D3, same words as the button that leads here</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
+<tr><td class=neg>Source</td><td class=pos>unchanged</td><td>D1</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
+<tr><td class=neg>Table or view</td><td class=pos>unchanged</td><td>fixed field name</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
+<tr><td class=neg>Last successful run</td><td class=pos>unchanged</td><td>fixed field name, D6</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
+<tr><td class=neg>14:05 today</td><td class=pos>2:05 PM today</td><td>D18 time format</td><td><code>source-layer</code>, <code>source-layer-bare-url</code></td></tr>
+<tr><td class=neg>14:05 yesterday</td><td class=pos>2:05 PM yesterday</td><td>D18 time format</td><td><code>source-layer-source-down</code></td></tr>
+<tr><td class=neg>Expected cadence</td><td class=pos>Expected update</td><td>vocabulary: nobody outside a data team says cadence</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
+<tr><td class=neg>Hourly</td><td class=pos>unchanged</td><td>plain word</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
+<tr><td class=neg>The definition it ran against</td><td class=pos>unchanged</td><td>says which definition produced the reading</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
+<tr><td class=neg>Distinct accounts with at least one session in the last 7 days. Declared by Dana Reyes, 3 August</td><td class=pos>Distinct accounts with at least one session in the last 7 days. Owner: Dana Reyes. Defined on August 3.</td><td>D2, D18</td><td><code>source-layer</code>, <code>source-layer-source-down</code></td></tr>
+<tr><td class=neg>The current definition. This address carries no earlier reading to compare with</td><td class=pos>The current definition. This link does not say when it was made, so there is nothing to compare it with</td><td>D5 link not address, D14, plain words</td><td><code>source-layer-bare-url</code></td></tr>
+<tr><td class=neg>Queried at</td><td class=pos>unchanged</td><td>D6</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
+<tr><td class=neg>14:25, when you opened this page</td><td class=pos>2:25 PM, when you opened this page</td><td>D18 time format</td><td><code>source-layer</code>, <code>source-layer-bare-url</code></td></tr>
+<tr><td class=neg>14:25, when you opened this page. The source did not answer</td><td class=pos>2:25 PM, when you opened this page. The source did not answer</td><td>D18 time format</td><td><code>source-layer-source-down</code></td></tr>
+<tr><td class=neg>Close</td><td class=pos>unchanged</td><td>fixed button</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
+<tr><td class=neg>FACT_SESSIONS</td><td class=pos>not ours</td><td>customer content</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Send this number<span>9</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Send this number</td><td class=pos>unchanged</td><td>D15</td><td><code>send</code>, <code>send-copied</code>, <code>send-clipboard-unavailable</code>, <code>send-source-down</code></td></tr>
+<tr><td class=neg>plumb.app/m/8f2c41?v=7&amp;t=2026-08-12T14:25</td><td class=pos>unchanged</td><td>URL, machine format</td><td><code>send</code>, <code>send-copied</code>, <code>send-clipboard-unavailable</code>, <code>send-source-down</code></td></tr>
+<tr><td class=neg>They will see the metric name, the current definition and its state. The value is not in the preview.</td><td class=pos>The link preview shows the metric name, the current definition and its state. It does not show the value.</td><td>"They" had no antecedent; principle 4, the value promise is kept</td><td><code>send</code>, <code>send-copied</code>, <code>send-clipboard-unavailable</code></td></tr>
+<tr><td class=neg>They will see the metric name, the current definition and its state. Right now that state is that the source is down, and it travels with the link.</td><td class=pos>The link preview shows the metric name, the current definition and its state. The source is down right now. The card shows its state at the moment it is opened.</td><td>plain words, D1, D5</td><td><code>send-source-down</code></td></tr>
+<tr><td class=neg>Select the link above to copy it.</td><td class=pos>The button cannot copy here. Select the link above and copy it.</td><td>Disabled button: the reason stands beside it</td><td><code>send-clipboard-unavailable</code></td></tr>
+<tr><td class=neg>Copy</td><td class=pos>Copy link</td><td>D15, verb plus object</td><td><code>send</code>, <code>send-copied</code>, <code>send-clipboard-unavailable</code>, <code>send-source-down</code></td></tr>
+<tr><td class=neg>Share</td><td class=pos>unchanged</td><td>D15</td><td><code>send</code>, <code>send-copied</code>, <code>send-clipboard-unavailable</code>, <code>send-source-down</code></td></tr>
+<tr><td class=neg>Close</td><td class=pos>unchanged</td><td>fixed button</td><td><code>send</code>, <code>send-copied</code>, <code>send-clipboard-unavailable</code>, <code>send-source-down</code></td></tr>
+<tr><td class=neg>Link copied</td><td class=pos>unchanged</td><td>toast, past fact</td><td><code>send-copied</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Sources<span>14</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Sources - Plumb</td><td class=pos>unchanged</td><td>vocabulary D1, noindex</td><td><code>sources</code>, <code>sources-empty</code></td></tr>
+<tr><td class=neg>Sources</td><td class=pos>unchanged</td><td>fixed heading (count is data)</td><td><code>sources</code>, <code>sources-empty</code></td></tr>
+<tr><td class=neg>Connect a source</td><td class=pos>unchanged</td><td>D9, fixed button</td><td><code>sources</code>, <code>sources-empty</code></td></tr>
+<tr><td class=neg>Name, sorted A to Z</td><td class=pos>unchanged</td><td>fits voice.md</td><td><code>sources</code></td></tr>
+<tr><td class=neg>Name</td><td class=pos>unchanged</td><td>fixed column name</td><td><code>sources-empty</code></td></tr>
+<tr><td class=neg>State at last run</td><td class=pos>Last known state</td><td>D6: "last run" is dropped</td><td><code>sources</code>, <code>sources-empty</code></td></tr>
+<tr><td class=neg>Metrics on it</td><td class=pos>unchanged</td><td>fits voice.md</td><td><code>sources</code>, <code>sources-empty</code></td></tr>
+<tr><td class=neg>metrics on it</td><td class=pos>unchanged</td><td>phone label for the count</td><td><code>sources</code></td></tr>
+<tr><td class=neg>Source is down. Last run 07:40</td><td class=pos>Source is down. Last successful run: 7:40 AM</td><td>D6, D18 time format</td><td><code>sources</code></td></tr>
+<tr><td class=neg>As of 2:05 PM, 20 minutes ago</td><td class=pos>unchanged</td><td>global string</td><td><code>sources</code></td></tr>
+<tr><td class=neg>2 of 2</td><td class=pos>unchanged</td><td>fits voice.md</td><td><code>sources</code></td></tr>
+<tr><td class=neg>0 of 0</td><td class=pos>unchanged</td><td>fits voice.md</td><td><code>sources-empty</code></td></tr>
+<tr><td class=neg>Nothing is connected, so no metric can answer. Connecting a warehouse is the one thing this page does.</td><td class=pos>No source is connected, so no metric can show a number. Connect a Snowflake, BigQuery or Postgres source.</td><td>D1, X1, empty list: what is missing, then the next step</td><td><code>sources-empty</code></td></tr>
+<tr><td class=neg>BigQuery, finance-prod</td><td class=pos>not ours</td><td>customer content</td><td><code>sources</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Connect a source<span>43</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Connect a source - Plumb</td><td class=pos>unchanged</td><td>D9, noindex</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Sources &gt; New connection</td><td class=pos>Sources › Connect a source</td><td>D9, fixed breadcrumb separator</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Sources</td><td class=pos>unchanged</td><td>fixed heading</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Connect a source</td><td class=pos>unchanged</td><td>D9</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Which warehouse</td><td class=pos>Source</td><td>D1, fixed field name</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Snowflake</td><td class=pos>unchanged</td><td>product name</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>BigQuery</td><td class=pos>unchanged</td><td>product name</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Postgres</td><td class=pos>unchanged</td><td>product name</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>What you will need</td><td class=pos>unchanged</td><td>fits voice.md</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>An account identifier, a user with read access, and a key or password.</td><td class=pos>unchanged</td><td>fits voice.md</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Your network may need to allow 52.9.0.0/24 before this can connect.</td><td class=pos>Your network may need to allow 52.9.0.0/24 before Plumb can connect.</td><td>principle 3: name who connects</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>User name</td><td class=pos>unchanged</td><td>fits voice.md</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Private key</td><td class=pos>unchanged</td><td>fits voice.md</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Written to us once. It is never shown back, here or anywhere else.</td><td class=pos>Nobody can read this key back. Plumb never shows it again.</td><td>hint says who will see it</td><td><code>connect-source</code></td></tr>
+<tr><td class=neg>Set, not shown</td><td class=pos>unchanged</td><td>fits voice.md</td><td><code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Replace</td><td class=pos>unchanged</td><td>neutral secondary button</td><td><code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Check this first. The key is never shown back, so replacing it is one action.</td><td class=pos>Check this first. Plumb never shows a saved key, so select Replace to enter it again.</td><td>error: what to fix beside the field</td><td><code>connect-source-error</code></td></tr>
+<tr><td class=neg>Account identifier</td><td class=pos>unchanged</td><td>exact name on analyst screen</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Where do I find this?</td><td class=pos>unchanged</td><td>D18, fixed</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Database</td><td class=pos>unchanged</td><td>fits voice.md</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Display name</td><td class=pos>Name</td><td>fixed field name</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Ours rather than theirs. The only field here that is about us.</td><td class=pos>Choose a name your team will recognize.</td><td>X1: hint says how to fill the field</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Expected cadence</td><td class=pos>Expected update</td><td>vocabulary: Expected update</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Hourly</td><td class=pos>unchanged</td><td>option</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Every 15 minutes</td><td class=pos>unchanged</td><td>option</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Daily</td><td class=pos>unchanged</td><td>option</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Weekly</td><td class=pos>unchanged</td><td>option</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>This is what the reader sees beside the number. Set it to how often this source actually updates.</td><td class=pos>Readers see this beside the number. Choose how often this source actually updates.</td><td>hint; disabled Save has its reason nearby</td><td><code>connect-source</code></td></tr>
+<tr><td class=neg>This is what the reader sees beside the number. Set it to how often this source actually updates.</td><td class=pos>Readers see this beside the number. Choose how often this source actually updates.</td><td>same hint on all three pages</td><td><code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Test the connection</td><td class=pos>unchanged</td><td>fixed button</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Save</td><td class=pos>Save source</td><td>fixed button, verb plus object</td><td><code>connect-source</code>, <code>connect-source-testing</code>, <code>connect-source-error</code></td></tr>
+<tr><td class=neg>Testing this connection</td><td class=pos>Testing the connection</td><td>same words as the button</td><td><code>connect-source-testing</code></td></tr>
+<tr><td class=neg>Reaching xy12345.us-east-1</td><td class=pos>unchanged</td><td>loading names what is asked</td><td><code>connect-source-testing</code></td></tr>
+<tr><td class=neg>Signing in as plumb_reader</td><td class=pos>unchanged</td><td>fits voice.md</td><td><code>connect-source-testing</code></td></tr>
+<tr><td class=neg>Looking for ANALYTICS</td><td class=pos>unchanged</td><td>exact name</td><td><code>connect-source-testing</code></td></tr>
+<tr><td class=neg>Each step is named so that a failure points at the place its fix is.</td><td class=pos>You can save the source after the test passes.</td><td>X1; disabled Save has its reason nearby</td><td><code>connect-source-testing</code></td></tr>
+<tr><td class=neg>Snowflake answered and refused the sign-in.</td><td class=pos>Snowflake refused the sign-in.</td><td>error: what happened</td><td><code>connect-source-error</code></td></tr>
+<tr><td class=neg>The host is reachable, so this is the identity rather than your network.</td><td class=pos>Plumb reached Snowflake, so your network is not the cause. Check the user name and the private key, then test the connection again. You can save the source after the test passes.</td><td>error: then the fix; disabled Save reason</td><td><code>connect-source-error</code></td></tr>
+<tr><td class=neg>(nothing)</td><td class=pos>Test the connection once to save this source.</td><td>A disabled button says why. One line added</td><td><code>connect-source</code></td></tr>
+<tr><td class=neg>plumb_reader</td><td class=pos>not ours</td><td>customer content</td><td><code>connect-source</code>, <code>connect-source-error</code>, <code>connect-source-testing</code></td></tr>
+<tr><td class=neg>xy12345.us-east-1</td><td class=pos>not ours</td><td>customer content</td><td><code>connect-source</code>, <code>connect-source-error</code>, <code>connect-source-testing</code></td></tr>
+<tr><td class=neg>ANALYTICS</td><td class=pos>not ours</td><td>customer content</td><td><code>connect-source</code>, <code>connect-source-error</code>, <code>connect-source-testing</code></td></tr>
+<tr><td class=neg>0000000000000000</td><td class=pos>not ours</td><td>customer content</td><td><code>connect-source</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Metric registry<span>42</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Metrics - Plumb</td><td class=pos>unchanged</td><td>vocabulary D17</td><td><code>metric-registry</code></td></tr>
+<tr><td class=neg>Metrics, none defined yet - Plumb</td><td class=pos>unchanged</td><td>vocabulary D17</td><td><code>metric-registry-empty</code></td></tr>
+<tr><td class=neg>Metrics, search results - Plumb</td><td class=pos>unchanged</td><td>vocabulary D17</td><td><code>metric-registry-search</code></td></tr>
+<tr><td class=neg>Metrics 12</td><td class=pos>unchanged</td><td>D17</td><td><code>metric-registry</code>, <code>metric-registry-search</code></td></tr>
+<tr><td class=neg>Metrics 0</td><td class=pos>unchanged</td><td>D17</td><td><code>metric-registry-empty</code></td></tr>
+<tr><td class=neg>Search names and definition text</td><td class=pos>unchanged</td><td>field label says what is searched</td><td><code>metric-registry</code>, <code>metric-registry-empty</code>, <code>metric-registry-search</code></td></tr>
+<tr><td class=neg>Define a metric</td><td class=pos>unchanged</td><td>D7</td><td><code>metric-registry</code>, <code>metric-registry-empty</code>, <code>metric-registry-search</code></td></tr>
+<tr><td class=neg>Name ↓</td><td class=pos>unchanged</td><td>fixed column name</td><td><code>metric-registry</code>, <code>metric-registry-search</code></td></tr>
+<tr><td class=neg>Name</td><td class=pos>unchanged</td><td>fixed column name</td><td><code>metric-registry-empty</code></td></tr>
+<tr><td class=neg>At last run</td><td class=pos>Last known state</td><td>D6: "last run" dropped; column still says the state is not live</td><td><code>metric-registry</code>, <code>metric-registry-empty</code>, <code>metric-registry-search</code></td></tr>
+<tr><td class=neg>State at last run</td><td class=pos>Last known state</td><td>D6; same words as the column</td><td><code>metric-registry-empty</code></td></tr>
+<tr><td class=neg>Owner</td><td class=pos>unchanged</td><td>fixed column name</td><td><code>metric-registry</code>, <code>metric-registry-empty</code>, <code>metric-registry-search</code></td></tr>
+<tr><td class=neg>Metric name</td><td class=pos>unchanged</td><td>ghost row label</td><td><code>metric-registry-empty</code></td></tr>
+<tr><td class=neg>As of 09:12, 3 hours ago</td><td class=pos>As of 9:12 AM, 3 hours ago</td><td>D18 time format</td><td><code>metric-registry</code></td></tr>
+<tr><td class=neg>As of 06:00, 6 hours ago</td><td class=pos>As of 6:00 AM, 6 hours ago</td><td>D18 time format</td><td><code>metric-registry</code></td></tr>
+<tr><td class=neg>As of 08:00, 4 hours ago</td><td class=pos>As of 8:00 AM, 4 hours ago</td><td>D18 time format</td><td><code>metric-registry</code>, <code>metric-registry-search</code></td></tr>
+<tr><td class=neg>Source is down. Last run 07:40</td><td class=pos>Source is down. Last successful run: 7:40 AM</td><td>D6, D18</td><td><code>metric-registry</code></td></tr>
+<tr><td class=neg>Definition changed 3 August</td><td class=pos>Definition changed August 3</td><td>D14, D18</td><td><code>metric-registry</code>, <code>metric-registry-search</code></td></tr>
+<tr><td class=neg>Snowflake is connected and no metric is defined yet. The first one takes a name, a sentence saying what it means, and the query you already have.</td><td class=pos>No metrics yet. Snowflake is connected. Define the first one: you need a name, a sentence saying what it means, and the query you already have.</td><td>Empty list: what is missing, then the next step</td><td><code>metric-registry-empty</code></td></tr>
+<tr><td class=neg>12 of 12</td><td class=pos>unchanged</td><td>count line</td><td><code>metric-registry</code></td></tr>
+<tr><td class=neg>0 of 0</td><td class=pos>unchanged</td><td>count line</td><td><code>metric-registry-empty</code></td></tr>
+<tr><td class=neg>Define “pipeline coverage”</td><td class=pos>unchanged</td><td>D7, verb plus object</td><td><code>metric-registry-search</code></td></tr>
+<tr><td class=neg>No metric matches “pipeline coverage”.</td><td class=pos>unchanged</td><td>Nothing found: what was searched</td><td><code>metric-registry-search</code></td></tr>
+<tr><td class=neg>Search looks at names and at what each definition says. Try a shorter phrase, or define it.</td><td class=pos>unchanged</td><td>Nothing found: two ways out</td><td><code>metric-registry-search</code></td></tr>
+<tr><td class=neg>Clear the search</td><td class=pos>unchanged</td><td>neutral secondary action</td><td><code>metric-registry-search</code></td></tr>
+<tr><td class=neg>0 of 12</td><td class=pos>unchanged</td><td>count line</td><td><code>metric-registry-search</code></td></tr>
+<tr><td class=neg>2 of 12</td><td class=pos>unchanged</td><td>count line</td><td><code>metric-registry-search</code></td></tr>
+<tr><td class=neg>pipeline coverage</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry-search</code></td></tr>
+<tr><td class=neg>seven day</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry-search</code></td></tr>
+<tr><td class=neg>Seven day retention</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry</code>, <code>metric-registry-search</code></td></tr>
+<tr><td class=neg>Priya Raman</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry</code>, <code>metric-registry-search</code>, <code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Distinct accounts with at least one session in the last 7 days, counted on the account</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry-search</code></td></tr>
+<tr><td class=neg>Activation rate</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry</code></td></tr>
+<tr><td class=neg>Average contract value</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry</code></td></tr>
+<tr><td class=neg>Churned accounts</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry</code></td></tr>
+<tr><td class=neg>Expansion revenue</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry</code></td></tr>
+<tr><td class=neg>Gross margin</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry</code></td></tr>
+<tr><td class=neg>Monthly active accounts</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry</code></td></tr>
+<tr><td class=neg>Net revenue retention</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry</code></td></tr>
+<tr><td class=neg>New accounts</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry</code></td></tr>
+<tr><td class=neg>Paid seats</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry</code></td></tr>
+<tr><td class=neg>Qualified leads</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Define a metric<span>33</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>New metric - Plumb</td><td class=pos>Define a metric - Plumb</td><td>D7</td><td><code>define-metric</code></td></tr>
+<tr><td class=neg>New metric, running - Plumb</td><td class=pos>Define a metric, running - Plumb</td><td>D7</td><td><code>define-metric-running</code></td></tr>
+<tr><td class=neg>New metric, the definition did not run - Plumb</td><td class=pos>Define a metric, the query did not run - Plumb</td><td>D7; the query runs, the definition is words</td><td><code>define-metric-error</code></td></tr>
+<tr><td class=neg>Edit metric - Plumb</td><td class=pos>unchanged</td><td>D8</td><td><code>define-metric-editing</code></td></tr>
+<tr><td class=neg>Metrics &gt; New metric</td><td class=pos>Metrics › Define a metric</td><td>D7, fixed breadcrumb</td><td><code>define-metric</code>, <code>define-metric-running</code>, <code>define-metric-error</code></td></tr>
+<tr><td class=neg>New metric</td><td class=pos>Define a metric</td><td>D7 heading matches the button</td><td><code>define-metric</code>, <code>define-metric-running</code>, <code>define-metric-error</code></td></tr>
+<tr><td class=neg>Metrics &gt; Weekly active accounts &gt; Edit</td><td class=pos>Metrics › Weekly active accounts › Edit metric</td><td>D8, fixed separator</td><td><code>define-metric-editing</code></td></tr>
+<tr><td class=neg>Edit metric</td><td class=pos>unchanged</td><td>D8</td><td><code>define-metric-editing</code></td></tr>
+<tr><td class=neg>Name</td><td class=pos>unchanged</td><td>fixed field name</td><td><code>define-metric</code>, <code>define-metric-running</code>, <code>define-metric-error</code>, <code>define-metric-editing</code></td></tr>
+<tr><td class=neg>What this metric means</td><td class=pos>Definition</td><td>fixed field name</td><td><code>define-metric</code>, <code>define-metric-running</code>, <code>define-metric-error</code>, <code>define-metric-editing</code></td></tr>
+<tr><td class=neg>This is what the reader sees. Write it for somebody who did not build it.</td><td class=pos>unchanged</td><td>voice.md hint example</td><td><code>define-metric</code>, <code>define-metric-running</code>, <code>define-metric-error</code>, <code>define-metric-editing</code></td></tr>
+<tr><td class=neg>Owner</td><td class=pos>unchanged</td><td>D2</td><td><code>define-metric</code>, <code>define-metric-running</code>, <code>define-metric-error</code>, <code>define-metric-editing</code></td></tr>
+<tr><td class=neg>Their name and the date appear on every card for this metric. It can be somebody other than you.</td><td class=pos>unchanged</td><td>hint: who will see it</td><td><code>define-metric</code>, <code>define-metric-running</code>, <code>define-metric-error</code>, <code>define-metric-editing</code></td></tr>
+<tr><td class=neg>Source</td><td class=pos>unchanged</td><td>D1</td><td><code>define-metric</code>, <code>define-metric-running</code>, <code>define-metric-error</code>, <code>define-metric-editing</code></td></tr>
+<tr><td class=neg>Query</td><td class=pos>unchanged</td><td>fixed field name</td><td><code>define-metric</code>, <code>define-metric-running</code>, <code>define-metric-error</code>, <code>define-metric-editing</code></td></tr>
+<tr><td class=neg>returns one value</td><td class=pos>unchanged</td><td>the constraint, before the error</td><td><code>define-metric</code>, <code>define-metric-running</code>, <code>define-metric-error</code>, <code>define-metric-editing</code></td></tr>
+<tr><td class=neg>Where do I find this</td><td class=pos>Where do I find this?</td><td>D18</td><td><code>define-metric</code>, <code>define-metric-editing</code></td></tr>
+<tr><td class=neg>Run the definition once before saving it.</td><td class=pos>Run the query once to save this metric.</td><td>Disabled button: reason beside it</td><td><code>define-metric</code>, <code>define-metric-running</code></td></tr>
+<tr><td class=neg>Run it</td><td class=pos>Run</td><td>fixed wording, secondary</td><td><code>define-metric</code>, <code>define-metric-editing</code></td></tr>
+<tr><td class=neg>Run it again</td><td class=pos>Run again</td><td>D11</td><td><code>define-metric-error</code></td></tr>
+<tr><td class=neg>Running</td><td class=pos>unchanged</td><td>loading button</td><td><code>define-metric-running</code></td></tr>
+<tr><td class=neg>Save</td><td class=pos>Save metric</td><td>main action keeps verb plus object</td><td><code>define-metric</code>, <code>define-metric-running</code>, <code>define-metric-error</code>, <code>define-metric-editing</code></td></tr>
+<tr><td class=neg>Delete metric</td><td class=pos>unchanged</td><td>D13</td><td><code>define-metric-editing</code></td></tr>
+<tr><td class=neg>Asking Snowflake, ANALYTICS.PROD, now.</td><td class=pos>Querying Snowflake, ANALYTICS.PROD</td><td>Loading names what is asked</td><td><code>define-metric-running</code></td></tr>
+<tr><td class=neg>Checking that the query comes back with one value.</td><td class=pos>Checking that the query returns one value.</td><td>plain verb</td><td><code>define-metric-running</code></td></tr>
+<tr><td class=neg>The definition did not run. The source answered with an error. Your definition is unchanged and nothing has been saved.</td><td class=pos>The query did not run. Snowflake answered with an error. Your definition is unchanged and nothing was saved.</td><td>Error the person can fix: what happened, what is still true</td><td><code>define-metric-error</code></td></tr>
+<tr><td class=neg>Table FACT_SESSION was not found in ANALYTICS.PROD.</td><td class=pos>Table FACT_SESSION was not found in ANALYTICS.PROD. Check the table name.</td><td>Field error names the fix</td><td><code>define-metric-error</code></td></tr>
+<tr><td class=neg>Save stays closed until the definition runs.</td><td class=pos>You can save this metric after the query runs.</td><td>Say what is there</td><td><code>define-metric-error</code></td></tr>
+<tr><td class=neg>Cards already sent will show that this definition changed.</td><td class=pos>unchanged</td><td>R3: names the consequence</td><td><code>define-metric-editing</code></td></tr>
+<tr><td class=neg>Anyone who opens a link made before today will see what it used to say, next to what it says now.</td><td class=pos>Anyone who opens a link made before this change will see both the new definition and the previous one.</td><td>D14; links made earlier today are affected too</td><td><code>define-metric-editing</code></td></tr>
+<tr><td class=neg>Previous, declared by Dana Reyes on 3 August</td><td class=pos>Definition before August 3</td><td>D2, D14; same label as the card</td><td><code>define-metric-editing</code></td></tr>
+<tr><td class=neg>select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</td><td class=pos>not ours</td><td>customer content</td><td><code>define-metric</code>, <code>define-metric-editing</code>, <code>define-metric-running</code></td></tr>
+<tr><td class=neg>select count(distinct account_id) from fact_session where ts &gt; dateadd(day, -7, current_date)</td><td class=pos>not ours</td><td>customer content</td><td><code>define-metric-error</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Workspace and people<span>34</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>People - Plumb</td><td class=pos>unchanged</td><td>title matches H1</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Settings</td><td class=pos>unchanged</td><td>breadcrumb</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code>, <code>plan-and-seats</code></td></tr>
+<tr><td class=neg>Settings sections</td><td class=pos>unchanged</td><td>screen reader label</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code>, <code>plan-and-seats</code></td></tr>
+<tr><td class=neg>People</td><td class=pos>unchanged</td><td>H1 and rail share one word</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code>, <code>plan-and-seats</code></td></tr>
+<tr><td class=neg>Plan and seats</td><td class=pos>unchanged</td><td>H1 and rail share one word</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code>, <code>plan-and-seats</code></td></tr>
+<tr><td class=neg>Invite someone</td><td class=pos>unchanged</td><td>plain heading</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Email address</td><td class=pos>Work email</td><td>one field, one name, as on sign in</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>name@company.com</td><td class=pos>unchanged</td><td>placeholder shows the format</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Role</td><td class=pos>unchanged</td><td>field label</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Analyst</td><td class=pos>unchanged</td><td>role name</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Admin</td><td class=pos>unchanged</td><td>role name</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Invite</td><td class=pos>Send invitation</td><td>fixed wording; button is verb plus object</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Members</td><td class=pos>unchanged</td><td>heading</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Person</td><td class=pos>unchanged</td><td>column name</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Status</td><td class=pos>unchanged</td><td>column name</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Action</td><td class=pos>unchanged</td><td>column name</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Active</td><td class=pos>unchanged</td><td>status</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Remove</td><td class=pos>unchanged</td><td>D13 a person is removed</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Invited 12 August</td><td class=pos>Invited August 12</td><td>date format, D18</td><td><code>workspace-invitation-pending</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Cancel invitation</td><td class=pos>unchanged</td><td>verb plus object</td><td><code>workspace-invitation-pending</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Seats</td><td class=pos>unchanged</td><td>heading</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code>, <code>plan-and-seats</code></td></tr>
+<tr><td class=neg>3 of 5 seats used</td><td class=pos>unchanged</td><td>fact</td><td><code>workspace</code>, <code>workspace-last-admin</code>, <code>plan-and-seats</code></td></tr>
+<tr><td class=neg>4 of 5 seats used</td><td class=pos>unchanged</td><td>fact</td><td><code>workspace-invitation-pending</code></td></tr>
+<tr><td class=neg>5 of 5 seats used</td><td class=pos>unchanged</td><td>fact</td><td><code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Readers are not seats and are never counted here.</td><td class=pos>Readers do not need an account or a seat.</td><td>principle 4: keep the promise, say it about people</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code>, <code>plan-and-seats</code></td></tr>
+<tr><td class=neg>An invitation holds a seat until it is accepted.</td><td class=pos>unchanged</td><td>fact the count depends on</td><td><code>workspace-invitation-pending</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Dana Reyes cannot be removed.</td><td class=pos>unchanged</td><td>D13</td><td><code>workspace-last-admin</code></td></tr>
+<tr><td class=neg>A workspace needs one admin, and this is the only one. Change somebody else's role to Admin in the row above, then this becomes removable.</td><td class=pos>A workspace needs at least one admin, and Dana Reyes is the only one. Make another person an admin first.</td><td>X2: no direction on the screen; the fix by name</td><td><code>workspace-last-admin</code></td></tr>
+<tr><td class=neg>No seats left.</td><td class=pos>unchanged</td><td>disabled button has its reason beside it</td><td><code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>All 5 seats are in use, and an invitation holds a seat until it is accepted.</td><td class=pos>unchanged</td><td>reason for the disabled button</td><td><code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Remove somebody from the list below, or change the number of seats on Plan and seats.</td><td class=pos>Remove a person from Members, or change the number of seats on Plan and seats.</td><td>X2: name the list, no direction; D13</td><td><code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Marcus Hale</td><td class=pos>not ours</td><td>customer content</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>sam@northwind.com</td><td class=pos>not ours</td><td>customer content</td><td><code>workspace-invitation-pending</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Ana Ferreira</td><td class=pos>not ours</td><td>customer content</td><td><code>workspace-no-seats</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Plan and seats<span>16</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Plan and seats - Plumb</td><td class=pos>unchanged</td><td>title matches H1</td><td><code>plan-and-seats</code></td></tr>
+<tr><td class=neg>Seats on this plan</td><td class=pos>unchanged</td><td>field label</td><td><code>plan-and-seats</code></td></tr>
+<tr><td class=neg>Update seats</td><td class=pos>unchanged</td><td>verb plus object, drawn quiet</td><td><code>plan-and-seats</code></td></tr>
+<tr><td class=neg>What a seat costs</td><td class=pos>unchanged</td><td>heading</td><td><code>plan-and-seats</code></td></tr>
+<tr><td class=neg>A seat</td><td class=pos>unchanged</td><td>row label</td><td><code>plan-and-seats</code></td></tr>
+<tr><td class=neg>Price not set</td><td class=pos>Price not set yet</td><td>X4: say what is missing</td><td><code>plan-and-seats</code></td></tr>
+<tr><td class=neg>Billing period</td><td class=pos>unchanged</td><td>row label</td><td><code>plan-and-seats</code></td></tr>
+<tr><td class=neg>Not set</td><td class=pos>Not set yet</td><td>X4: say what is missing</td><td><code>plan-and-seats</code></td></tr>
+<tr><td class=neg>Nothing is shown here until the price of a seat is decided.</td><td class=pos>The price of a seat appears here once it is set.</td><td>X1: say what is there, no inner decision</td><td><code>plan-and-seats</code></td></tr>
+<tr><td class=neg>What is not charged for</td><td class=pos>unchanged</td><td>principle 4: a promise about money</td><td><code>plan-and-seats</code></td></tr>
+<tr><td class=neg>Readers</td><td class=pos>unchanged</td><td>row label</td><td><code>plan-and-seats</code></td></tr>
+<tr><td class=neg>Never charged for, and never counted as seats. A reader opens a card at its link and has no account.</td><td class=pos>Never charged for, and never counted as seats. Anyone with the link can open the card. They do not need an account.</td><td>fixed wording for readers</td><td><code>plan-and-seats</code></td></tr>
+<tr><td class=neg>Metrics</td><td class=pos>unchanged</td><td>D17 row label</td><td><code>plan-and-seats</code></td></tr>
+<tr><td class=neg>Not capped. Filling the registry is not billed for.</td><td class=pos>No limit on the number of metrics, and no charge per metric.</td><td>D17: no "registry"; principle 3</td><td><code>plan-and-seats</code></td></tr>
+<tr><td class=neg>Price and invoicing</td><td class=pos>unchanged</td><td>heading</td><td><code>plan-and-seats</code></td></tr>
+<tr><td class=neg>Neither is decided yet. The seat model is an open question in the research, and nothing is shown here until it is answered.</td><td class=pos>Seat pricing and invoicing are not set yet.</td><td>X1: our process off the screen</td><td><code>plan-and-seats</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Product page<span>33</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Plumb: every number with its source and owner</td><td class=pos>unchanged</td><td>SEO title, 45 chars, vocabulary fits</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code></td></tr>
+<tr><td class=neg>Plumb keeps the definition of every metric in one place and shows, right beside the number, where it came from, how fresh it is and who declared it.</td><td class=pos>Plumb keeps one definition of every metric and shows, beside the number, where it came from, how old it is and who owns it.</td><td>D2: owner, not declared</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>Sign in</td><td class=pos>unchanged</td><td>fixed button wording</td><td><code>product-page</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>Every number carries its source, its age and the person who defined it</td><td class=pos>Every number carries its source, its age and its owner</td><td>D2: the owner may not be who wrote the definition</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>Two people arrive at a meeting with different numbers for the same thing, and the next half hour goes on working out whose number is right.</td><td class=pos>Two people bring different numbers for the same thing to a meeting, and the next half hour goes to working out which one is right.</td><td>American English, plain</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>Open a real card at its own permanent link. No account, and the value is queried from the source when the page is opened.</td><td class=pos>Open a real number card at its permanent link. You do not need an account. The number is queried from its source when the card is opened.</td><td>D4, D5; one word for the number</td><td><code>product-page</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>Open a live example card</td><td class=pos>Open an example card</td><td>D4, fixed button wording</td><td><code>product-page</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>Your workspace is already set up, so this page has nothing to sell you.</td><td class=pos>You are signed in, and your workspace is set up.</td><td>X1: our reasoning cut</td><td><code>product-page-analyst</code></td></tr>
+<tr><td class=neg>Go to your metrics</td><td class=pos>unchanged</td><td>D17, verb and object</td><td><code>product-page-analyst</code></td></tr>
+<tr><td class=neg>Your metrics are where you left them.</td><td class=pos>Your definitions are in Metrics.</td><td>say what is there</td><td><code>product-page-analyst</code></td></tr>
+<tr><td class=neg>There is nothing to read yet. A first run starts by connecting one source.</td><td class=pos>You have no metrics yet. Start by connecting a source.</td><td>empty state: what is missing, then the next step</td><td><code>product-page-no-workspace</code></td></tr>
+<tr><td class=neg>Connect a source</td><td class=pos>unchanged</td><td>D9, fixed wording</td><td><code>product-page-no-workspace</code></td></tr>
+<tr><td class=neg>A first run starts at one source.</td><td class=pos>Your first metric needs a source.</td><td>our term 'first run' removed</td><td><code>product-page-no-workspace</code></td></tr>
+<tr><td class=neg>Two people, two numbers, half an hour</td><td class=pos>unchanged</td><td>says the problem plainly</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>The number in the deck came from somewhere. The person presenting it usually did not compute it, often cannot see the pipeline behind it, and has no way to check it in the moment they are asked. So the meeting stops being about the decision and becomes about the figure.</td><td class=pos>The person presenting a number usually did not compute it and often cannot see how it was built. When somebody asks about it in the meeting, they have no way to check. The meeting turns to the figure, and the decision waits.</td><td>no 'pipeline' for readers; stop-slop: binary contrast removed</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>What Plumb puts next to a number</td><td class=pos>unchanged</td><td>plain</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>The definition in plain words, so the number means one thing.</td><td class=pos>unchanged</td><td>plain</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>Its state, said in words rather than in a colour: when it was computed, whether the source could be reached, whether the definition changed since this number was sent.</td><td class=pos>Its state, in words: the time the number belongs to, whether the source is down, and whether the definition changed after a link was made.</td><td>D6, D14, D18, principle 4</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>The name and the date on the claim, so there is a specific person to ask.</td><td class=pos>The owner and the date of the definition, so you know who to ask.</td><td>D2; 'claim' is our word</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>And one permanent link per metric, so the answer travels instead of being re-explained.</td><td class=pos>One permanent link per metric, which you can send instead of explaining the number again.</td><td>person as the actor</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>We store definitions, not your data</td><td class=pos>We keep no copy of your data rows</td><td>D16: keeps, data rows; a promise the reader would doubt</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>Plumb holds definitions, lineage and ownership. It does not hold copies of your rows. The value is queried from your own warehouse at the moment somebody reads it, which keeps your data on your infrastructure and keeps our compliance surface on ours.</td><td class=pos>Plumb keeps definitions, owners and connection settings. A number is queried from your source, such as Snowflake, BigQuery or Postgres, when somebody opens the card. Your data rows stay in your source.</td><td>D1, D16; our compliance reasoning cut</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>Trust and security</td><td class=pos>unchanged</td><td>says where it goes</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>Questions</td><td class=pos>unchanged</td><td>plain</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>Do readers need an account?</td><td class=pos>Do people need an account to read a number?</td><td>'reader' only when speaking to the analyst</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>No. A metric card opens at its permanent link with no account at all.</td><td class=pos>No. Anyone with the link can open the card. They do not need an account.</td><td>fixed wording for readers</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>Is this a BI tool?</td><td class=pos>unchanged</td><td>the question a buyer asks</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>No. Plumb does not build dashboards and does not visualise data. It makes a single number defensible.</td><td class=pos>No. Plumb does not build dashboards or visualize data. A card shows one number with its definition, source, age and owner.</td><td>do not promise, say what a card shows; D18</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>Where does the number come from?</td><td class=pos>unchanged</td><td>plain</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>Your warehouse, queried when the card is opened. Snowflake, BigQuery and Postgres in the first release.</td><td class=pos>From your own source, queried when somebody opens the card. Plumb works with Snowflake, BigQuery and Postgres.</td><td>D1; 'first release' is our process</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>What happens when the source is down?</td><td class=pos>unchanged</td><td>plain</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>The card says so, in words, and still shows the definition, the owner and the time of the last successful run. It does not show a stale number and it does not show a dash.</td><td class=pos>The card says that the source is down and shows no value. You still see the definition, the owner and the time of the last successful run.</td><td>principle 4: say what is there</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>The card above is the component, not a picture of it.</td><td class=pos>The card above is a working number card.</td><td>X1: 'component' is our word</td><td><code>product-page</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Privacy policy<span>20</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Privacy policy: what Plumb stores and what it never does</td><td class=pos>Privacy policy: what Plumb keeps and what it does not</td><td>D16: keeps</td><td><code>privacy</code></td></tr>
+<tr><td class=neg>Plumb keeps metric definitions, owners and connection settings. It keeps no copy of your data rows and nothing that identifies the people who read a number.</td><td class=pos>Plumb keeps definitions, owners and connection settings. It keeps no copy of your data rows and no record of who opens a card.</td><td>D16 short list; the old claim also covered signed-in readers, whose name and email are kept</td><td><code>privacy</code></td></tr>
+<tr><td class=neg>Privacy policy</td><td class=pos>unchanged</td><td>H1 matches the rail</td><td><code>privacy</code></td></tr>
+<tr><td class=neg>What does Plumb store about your data?</td><td class=pos>What does Plumb keep about your data?</td><td>D16: keeps</td><td><code>privacy</code></td></tr>
+<tr><td class=neg>Definitions, owners and connection settings. No copy of your data rows. A number is queried from your source when somebody reads it and is not kept afterwards.</td><td class=pos>Definitions, owners and connection settings. We keep no copy of your data rows. A number is queried from your source when somebody opens the card, and it is not kept afterwards.</td><td>fixed data promise; D16</td><td><code>privacy</code></td></tr>
+<tr><td class=neg>What does Plumb store about the people who read a number?</td><td class=pos>What does Plumb keep about the people who read a number?</td><td>D16: keeps</td><td><code>privacy</code></td></tr>
+<tr><td class=neg>Nothing that identifies you. A card is opened at a permanent link with no account. We count how often a metric is opened, and that count names nobody.</td><td class=pos>Anyone with the link can open the card. They do not need an account, and nothing that identifies them is kept. We count how often a metric is opened, without who opened it. For people who sign in, we keep their name and work email.</td><td>fixed reader wording; full list includes name and work email</td><td><code>privacy</code></td></tr>
+<tr><td class=neg>What does Plumb hold, and what does it never hold?</td><td class=pos>What does Plumb keep, and what does it never keep?</td><td>D16: one verb, keeps</td><td><code>privacy</code></td></tr>
+<tr><td class=neg>Metric definitions, in words</td><td class=pos>Metric names and definitions, including the previous one, and the query behind each metric</td><td>brief: full list of what we keep, four items</td><td><code>privacy</code>, <code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Owners, and the date on each claim</td><td class=pos>The owner and date of each definition. For a deleted metric: its name, owner and the date</td><td>brief: full list of what we keep, four items</td><td><code>privacy</code>, <code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Connection settings, with secrets write-only</td><td class=pos>Connection settings, with secrets nobody can read back, and the time of the last successful run</td><td>brief: full list of what we keep, four items</td><td><code>privacy</code>, <code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>The link a card was sent as</td><td class=pos>The name and work email of people who sign in, and how often a metric is opened, without who opened it</td><td>brief: full list of what we keep, four items; old item was false</td><td><code>privacy</code>, <code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>We hold</td><td class=pos>We keep</td><td>D16</td><td><code>privacy</code>, <code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>We do not hold</td><td class=pos>We do not keep</td><td>D16</td><td><code>privacy</code>, <code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Any copy of your data rows</td><td class=pos>unchanged</td><td>principle 4: a promise the reader would doubt</td><td><code>privacy</code></td></tr>
+<tr><td class=neg>Any credential in readable form, including on our own screens</td><td class=pos>unchanged</td><td>principle 4: a promise the reader would doubt</td><td><code>privacy</code></td></tr>
+<tr><td class=neg>Anything that identifies who opened a card. No cookie, no device identifier, no per-reader log</td><td class=pos>unchanged</td><td>principle 4: a promise the reader would doubt</td><td><code>privacy</code></td></tr>
+<tr><td class=neg>Values as history. There is one last-run timestamp per metric, and it is overwritten</td><td class=pos>Past values. We keep only the time of the last successful run for each metric, and the next one replaces it</td><td>D6: Last successful run</td><td><code>privacy</code></td></tr>
+<tr><td class=neg>Placeholder, not copy</td><td class=pos>Not published yet</td><td>X1, X4</td><td><code>privacy</code>, <code>terms</code></td></tr>
+<tr><td class=neg>The legal body of this policy is counsel's deliverable. It is not drafted at this stage, because text written here would read like a policy and bind nobody. The three answers above are the product's own claims about its architecture, and they are what the finished document has to carry.</td><td class=pos>The full text of this privacy policy is not published yet. The answers above say what Plumb keeps and what it does not keep.</td><td>X1: our process off the screen</td><td><code>privacy</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Terms of service<span>7</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Terms of service for Plumb</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>terms</code></td></tr>
+<tr><td class=neg>The terms that govern use of Plumb, including the clause that a prior agreement signed with us takes precedence over these.</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>terms</code></td></tr>
+<tr><td class=neg>Terms of service</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>terms</code></td></tr>
+<tr><td class=neg>Which agreement takes precedence?</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>terms</code></td></tr>
+<tr><td class=neg>If a prior agreement is in effect between your company and Plumb, that agreement takes precedence over these terms. In this market the contract is usually signed before anybody logs in, and the sign-in screen carries the same clause in the same words.</td><td class=pos>If a prior agreement is in effect between your company and Plumb, that agreement takes precedence over these terms. The sign-in screen says the same.</td><td>X1: reasoning cut</td><td><code>terms</code></td></tr>
+<tr><td class=neg>The body of these terms is counsel's deliverable and is not drafted at this stage. What is fixed here is the shell it arrives on: one H1 with the document's name, the last-updated date directly under it, the rail to the other documents, and one column of prose capped for reading.</td><td class=pos>The full text of these terms is not published yet.</td><td>X1</td><td><code>terms</code></td></tr>
+<tr><td class=neg>The section headings of the finished document are written as questions wherever the content allows it, which is the rule this map applies to all four pages.</td><td class=pos>The finished terms will appear on this page.</td><td>X1; element kept, filled with the existing support address</td><td><code>terms</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Trust and security<span>58</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Trust and security at Plumb: we never copy your data rows</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Plumb stores metric definitions, owners and connection settings. Numbers are queried from your warehouse at read time and no copy of your rows is kept.</td><td class=pos>Plumb keeps definitions, owners and connection settings. A number is queried from your source when a card is opened. We keep no copy of your data rows.</td><td>D1, D16</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>What Plumb stores, and what it never touches</td><td class=pos>What Plumb keeps, and what it does not</td><td>D16; Plumb does query the source, so "never touches" overstated</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Your numbers are queried from your warehouse when somebody reads them. No copy is kept.</td><td class=pos>Plumb keeps no copy of your data rows. A number is queried from your source, such as Snowflake, BigQuery or Postgres, when somebody opens the card.</td><td>D1; first public mention names examples</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>No copy of your data rows</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>What Plumb is, if you are reading this before you have seen the product.</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Plumb keeps the definition of a metric, the name of the person who declared it, the date they did, and the settings needed to reach your warehouse. It does not keep your data. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was read. There is no cached copy to leak and no export to secure.</td><td class=pos>Plumb keeps the definition of a metric, the name of its owner, the date it was defined and the settings needed to reach your source. It does not keep your data rows. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was queried. There is no cached copy to leak and no export to secure.</td><td>D1, D2, D6</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>What we hold and what we do not</td><td class=pos>What we keep and what we do not</td><td>D16</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Any copy of a customer's data rows</td><td class=pos>Any copy of your data rows</td><td>reader is "you"</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Values as history. There is one last-run timestamp per metric, overwritten</td><td class=pos>Past values. We keep only the time of the last successful run for each metric, and the next one replaces it</td><td>D6</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Any credential in readable form, including on our own screens</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Anything that identifies who opened it. No cookie, no device identifier, no per-reader log. One anonymous counter on the metric, naming nobody, and it is never shown in the product</td><td class=pos>Anything that identifies who opened a card. No cookie, no device identifier, no per-reader log. One anonymous counter per metric names nobody and is never shown in the product</td><td>"it" lost its referent with the new list</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>How people sign in</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Certifications, including the one we do not have yet</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>SSO over OIDC and SAML: in the product today</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>SOC 2 Type II: not held yet</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Sign-in is through your identity provider over OIDC or SAML. Plumb holds no passwords, so there is nothing here for a password to be stolen from. Warehouse credentials are written to us and never read back, including by us on our own screens.</td><td class=pos>You sign in through your identity provider over OIDC or SAML. Plumb keeps no passwords, so there is no password here to steal. Nobody can read back the credentials for your source, including us on our own screens.</td><td>D1, D16</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>SOC 2 Type II is a goal and not yet a fact, and that is stated here rather than left to be discovered during a review. What is true today is the architecture above, and it is the reason the review is shorter than it would otherwise be.</td><td class=pos>We do not have SOC 2 Type II yet. It is a goal. What is true today is described above.</td><td>X1; unproven "shorter review" claim cut</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>There is no third certification quietly left off this list. When one is held, it is named here with the date it was issued.</td><td class=pos>When we hold a certification, it is named here with the date it was issued.</td><td>principle 4</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Subprocessors</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>What it does</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Who, and what it can reach</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Who</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Identity, sign-in for analysts</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>An SSO provider, WorkOS or Auth0, not yet chosen. Sees an email address and a workspace, never a definition and never a number</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Application hosting</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Not yet chosen. Holds definitions, owners and connection settings, and no data rows, because there are none to hold</td><td class=pos>Not yet chosen. It will keep what is listed under "We keep" above, and no copy of your data rows</td><td>D16; old short list understated what hosting would keep</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Your warehouse</td><td class=pos>Your source</td><td>D1</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Yours, not ours. Snowflake, BigQuery or Postgres, reached at read time with the credentials you gave us</td><td class=pos>Yours, not ours. Snowflake, BigQuery or Postgres, queried when a card is opened, with the credentials you gave us</td><td>plain words, D6</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>This list is named in full and dated on the page. Where a supplier is not chosen yet, it says so rather than being left out.</td><td class=pos>Where a supplier is not chosen yet, this list says so.</td><td>the page shows no date for the list</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Policies</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Privacy policy</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Terms of service</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Subprocessors</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Reporting a vulnerability</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Documents for your review</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Write to security@plumb.app. One route, always open, and no form stands in front of it. Every report is answered by a person.</td><td class=pos>Write to security@plumb.app. The address is always open and there is no form to fill in. A person answers every report.</td><td>principle 2</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Everything needed to complete a security review is on this page. Documents are the one place we ask who you are, and only for the ones that legally need an NDA.</td><td class=pos>This page lists what we have for a security review. We ask who you are only for documents that need an NDA.</td><td>plain words</td><td><code>trust-security</code></td></tr>
+<tr><td class=neg>How Plumb reaches your warehouse.</td><td class=pos>How Plumb reaches your source.</td><td>D1</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Open, nothing asked. The document itself is not part of the prototype.</td><td class=pos>No details needed. Not published yet.</td><td>X1</td><td><code>trust-security</code></td></tr>
+<tr><td class=neg>Open, nothing asked.</td><td class=pos>No details needed. Not published yet.</td><td>the documents are not linked or published</td><td><code>trust-security-document</code></td></tr>
+<tr><td class=neg>The subprocessor list above, as a document.</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Our completed security questionnaire.</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code></td></tr>
+<tr><td class=neg>Needs an NDA, so it asks for your details.</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code></td></tr>
+<tr><td class=neg>Request a document</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code></td></tr>
+<tr><td class=neg>Two of these need an NDA and ask for your details. Everything else on this page does not.</td><td class=pos>The security questionnaire and the data processing agreement need an NDA, so we ask for your details.</td><td>only one NDA document is listed above, the form has two</td><td><code>trust-security</code></td></tr>
+<tr><td class=neg>Everything needed to complete a security review is on this page. The two open documents are linked below and ask nothing. The questionnaire needs an NDA, so this is where we ask who you are, and it is the only form on the page.</td><td class=pos>This page lists what we have for a security review. The two open documents are listed below and need no details from you. The questionnaire and the data processing agreement need an NDA, so the form asks who you are.</td><td>no links exist; two NDA documents</td><td><code>trust-security-document</code></td></tr>
+<tr><td class=neg>Request a document under NDA</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
+<tr><td class=neg>Document</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
+<tr><td class=neg>Our completed security questionnaire</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
+<tr><td class=neg>Our data processing agreement</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
+<tr><td class=neg>Name</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
+<tr><td class=neg>Work email</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
+<tr><td class=neg>Company</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
+<tr><td class=neg>Request the document</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
+<tr><td class=neg>Cancel</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
+<tr><td class=neg>Asked because the document is covered by an NDA, not to reach you later.</td><td class=pos>We ask because an NDA covers the document, not to contact you later.</td><td>"we" for a promise</td><td><code>trust-security-document</code></td></tr>
+<tr><td class=neg>There is no SOC 2 Type II report to request. The certification is not held yet, and that is said above rather than left for a review to discover.</td><td class=pos>There is no SOC 2 Type II report to request, because we do not have the certification yet.</td><td>X1</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Pricing<span>56</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Plumb pricing: analysts pay, readers never do</td><td class=pos>unchanged</td><td>SEO title, keeps the intent</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Seats for the people who write metric definitions. Reading a number with its source, its age and its owner is free, and the metric count is not capped.</td><td class=pos>unchanged</td><td>vocabulary fits, 149 chars</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>What Plumb costs, and what it never charges for</td><td class=pos>unchanged</td><td>SEO H1 from the node</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Seats for the people who write definitions. Everyone who reads a number is free.</td><td class=pos>You pay for each person who writes definitions. Reading a number is free.</td><td>person as the actor</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Plumb charges for the people who define metrics, and for nobody else. An analyst who connects a source, writes what a metric means and puts their name on it holds a seat. Everyone who opens a number card, reads its definition, checks where the figure came from and passes it on does so without an account and without a licence.</td><td class=pos>A seat is for somebody who connects a source, defines a metric or owns one. Anyone with the link can open the card, read the definition, see where the number came from and send it on. They do not need an account or a license.</td><td>D2, D3, D15, D18</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>What Plumb is</td><td class=pos>unchanged</td><td>D: link says where it goes</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>, if you have not seen the product yet.</td><td class=pos>unchanged</td><td>plain</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>The plans</td><td class=pos>unchanged</td><td>plain</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Team</td><td class=pos>unchanged</td><td>plan name</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>$ per analyst / month</td><td class=pos>Seat pricing is not set yet.</td><td>X4: say plainly what is missing</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Unlimited metrics</td><td class=pos>unchanged</td><td>states what the plan includes</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Unlimited readers</td><td class=pos>unchanged</td><td>states what the plan includes</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>SSO over OIDC and SAML</td><td class=pos>unchanged</td><td>states what the plan includes</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>One workspace</td><td class=pos>unchanged</td><td>states what the plan includes</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Enterprise</td><td class=pos>unchanged</td><td>plan name</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Custom</td><td class=pos>unchanged</td><td>states the fact</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Everything in Team</td><td class=pos>unchanged</td><td>states the fact</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>A SOC 2 report when the certification is held. It is</td><td class=pos>A SOC 2 Type II report after certification. We are</td><td>person as the actor</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>not held yet</td><td class=pos>not certified yet</td><td>person as the actor</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Payment by invoice</td><td class=pos>unchanged</td><td>states the fact</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>A named contact for support</td><td class=pos>unchanged</td><td>states the fact</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>What is never charged for</td><td class=pos>What we never charge for</td><td>active voice</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Never charged for</td><td class=pos>unchanged</td><td>label</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Readers.</td><td class=pos>unchanged</td><td>speaking to the buyer</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Any number of them, on any plan.</td><td class=pos>unchanged</td><td>plain</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>The number of metrics.</td><td class=pos>unchanged</td><td>plain</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>There is no cap and no tier that raises one.</td><td class=pos>There is no cap on any plan.</td><td>no word of 'tier' games, say the fact</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>The number of times a card is opened.</td><td class=pos>unchanged</td><td>plain</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Reading is not metered.</td><td class=pos>Opening a card never adds to your bill.</td><td>plain words for 'metered'</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>That is a decision about how this product grows rather than a promotion. A number is worth more the more people can see where it came from, so charging the people who look at it would be charging for the thing that makes it useful. The number of metrics in a workspace is not capped for the same reason: a registry that costs more as it fills up is a registry that stays empty.</td><td class=pos>More people reading a number does not change what you pay. Neither does defining more metrics.</td><td>X1: our reasoning cut; D17 'registry'</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>What a reader can do without an account</td><td class=pos>What you can do without an account</td><td>address the visitor as 'you'</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Without an account, free</td><td class=pos>unchanged</td><td>column label</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Needs a seat</td><td class=pos>unchanged</td><td>column label</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Open a number card at the link somebody sent</td><td class=pos>Open a number card from a link somebody sent</td><td>plain</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Connect a warehouse as a source</td><td class=pos>Connect a source</td><td>D1, D9</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Read the definition, the owner and the date on it</td><td class=pos>unchanged</td><td>D2</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Write a definition, or change one</td><td class=pos>Define a metric, or edit one</td><td>D7, D8</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Open where the number came from</td><td class=pos>See where the number came from</td><td>D3</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Put your name on a definition as its owner</td><td class=pos>Own a metric</td><td>D2</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Send the number on as a link</td><td class=pos>Send the number to somebody as a link</td><td>D15</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Invite another analyst into the workspace</td><td class=pos>Invite another analyst to the workspace</td><td>plain</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>One axis, and it is the only one that matters here: what a person can do without paying. That list is the whole free tier, and it is also the product's argument.</td><td class=pos>Everything in the first column is free.</td><td>X1: our reasoning cut</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Questions about billing and about what we store</td><td class=pos>Questions about billing and what we keep</td><td>D16: keeps</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Does Plumb store my data?</td><td class=pos>Does Plumb keep my data?</td><td>D16: keeps</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>No. Plumb keeps definitions, owners and connection settings. The value is queried from your source at the moment somebody reads it and no copy of your rows is kept.</td><td class=pos>No. Plumb keeps definitions, owners and connection settings. We keep no copy of your data rows. A number is queried from your source when somebody opens the card.</td><td>fixed data promise</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>The detail is on</td><td class=pos>More on</td><td>plain</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>trust and security</td><td class=pos>unchanged</td><td>says where it goes</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>What counts as a seat?</td><td class=pos>unchanged</td><td>plain</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>A person who connects a source, writes a definition or puts their name on one. Opening a card, reading its definition, checking where the figure came from and passing it on is not a seat and never becomes one.</td><td class=pos>A person who connects a source, defines a metric or owns one. Opening a card, reading its definition, seeing where the number came from and sending it on never takes a seat.</td><td>D2, D3, D15</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Can I pay by invoice?</td><td class=pos>unchanged</td><td>plain</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>On the Enterprise plan, yes. On Team, payment is by card.</td><td class=pos>Yes, on the Enterprise plan. The Team plan takes payment cards.</td><td>'card' means the number card elsewhere</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Sign in to start a workspace</td><td class=pos>unchanged</td><td>verb and object, 28 chars</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Sign-in is through your identity provider. By signing in you agree to the</td><td class=pos>You sign in through your identity provider. By signing in you agree to the</td><td>person as the actor</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Terms of service</td><td class=pos>unchanged</td><td>sentence case</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>, and what we store is set out in the</td><td class=pos>. What we keep is in the</td><td>D16</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Privacy policy</td><td class=pos>unchanged</td><td>sentence case</td><td><code>pricing</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Documentation<span>19</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>How Plumb definitions are written and read</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>A definition in Plumb is a sentence, not a formula. This is how one is written, and what the states beside a number mean when you read it.</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>Documentation</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>How is a definition written?</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>A definition in Plumb is a sentence, not a formula. It says what the metric counts, on what, and over what period, in words somebody outside the data team can check.</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>The query underneath it is what makes it executable, and the reader never sees it. When the definition changes, everybody holding a link to that number is told what it used to say.</td><td class=pos>The query behind the definition is what produces the number. Readers never see it. When the definition changes, a link made before the change shows what the definition said before.</td><td>principle 3; D14</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>Weekly active accounts, as it stands today:</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>What do the states beside a number mean?</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>Three states, and there is no fourth. A number with nothing wrong carries its age, not a badge saying it is fine.</td><td class=pos>A number with nothing wrong shows its age. When something is different, the card says what.</td><td>principle 4; the old count contradicted the four rows below</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>As of</td><td class=pos>unchanged</td><td>state names</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>Source is down</td><td class=pos>unchanged</td><td>state names</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>Definition changed</td><td class=pos>unchanged</td><td>state names</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>The query ran and returned a value. The card says how old it is and what cadence is expected: as of 14:05, 20 minutes ago, expected hourly.</td><td class=pos>The query ran and returned a value. The card says how old it is and when to expect the next one: As of 2:05 PM, 20 minutes ago. Expected hourly.</td><td>Vocabulary: no cadence; D18 time</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>The source could not be reached when you opened the card. You still get the definition, the owner and the last successful run. No value at all, because we keep no copy of it.</td><td class=pos>The source could not be reached when you opened the card. You still see the definition, the owner and the last successful run. No value can be shown, because we keep no copy of your data rows.</td><td>D12: reason follows</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>The current definition differs from the one your link carried. You get the current value, the current definition and what it used to say.</td><td class=pos>The definition changed after your link was made. You see the current value, the current definition and the one before it.</td><td>D14</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>The query returned nothing</td><td class=pos>The query ran and returned nothing</td><td>D10</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>The query ran and no rows came back. You get the definition, the owner and the time it ran, and never a zero.</td><td class=pos>No rows came back. You see the definition, the owner and when the source was queried. It is never shown as zero.</td><td>states: never a zero; D6 Queried</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>More than one can be true at once, and both are shown. A source that is down and a definition that changed appear together, the source first. An empty result and a changed definition appear together, the empty result first. A source that cannot be reached cannot return an empty result, so that pair never happens.</td><td class=pos>Two states can be true at once, and the card shows both. When the source is down and the definition changed, the source comes first. When the query returned nothing and the definition changed, the empty result comes first.</td><td>principle 3; our reasoning cut</td><td><code>documentation</code></td></tr>
+<tr><td class=neg>No state carries a severity, an owner to chase or anything to close, and no score is computed from them. A state ends when the fact underneath it ends.</td><td class=pos>A state ends when the fact behind it ends. Plumb does not turn states into a score.</td><td>principle 4</td><td><code>documentation</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Support and contact<span>18</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Support and contact at Plumb</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>support</code>, <code>support-sent</code></td></tr>
+<tr><td class=neg>How to reach a person at Plumb, what to expect, and where to report a security issue.</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>support</code>, <code>support-sent</code></td></tr>
+<tr><td class=neg>Support and contact</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>support</code>, <code>support-sent</code></td></tr>
+<tr><td class=neg>How do you reach a person?</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>support</code>, <code>support-sent</code></td></tr>
+<tr><td class=neg>What happens after you write?</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>support</code>, <code>support-sent</code></td></tr>
+<tr><td class=neg>Where do you report a security issue?</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>support</code>, <code>support-sent</code></td></tr>
+<tr><td class=neg>A person answers on working days, and the reply carries their name and the date it was written. There is no queue number and nothing to track.</td><td class=pos>A person replies on working days. The reply carries their name and the date it was written.</td><td>principle 4; voice.md Banned</td><td><code>support</code>, <code>support-sent</code></td></tr>
+<tr><td class=neg>Write to support@plumb.app, or use the form below. Both arrive in the same place.</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>support</code></td></tr>
+<tr><td class=neg>Send a message</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>support</code></td></tr>
+<tr><td class=neg>Your email</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>support</code></td></tr>
+<tr><td class=neg>What you need</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>support</code></td></tr>
+<tr><td class=neg>Send message</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>support</code></td></tr>
+<tr><td class=neg>Write to security@plumb.app. That route is always open and does not go through the form above.</td><td class=pos>Write to security@plumb.app. That address is always open and is separate from the form above.</td><td>plain words</td><td><code>support</code></td></tr>
+<tr><td class=neg>Write to support@plumb.app, or use the form on this page. Both arrive in the same place.</td><td class=pos>Write to support@plumb.app. Messages from the form on this page arrive in the same place.</td><td>the form is not on screen after sending</td><td><code>support-sent</code></td></tr>
+<tr><td class=neg>Message sent</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>support-sent</code></td></tr>
+<tr><td class=neg>Nothing else is needed from you. If it is urgent, writing again to support@plumb.app adds to the same thread.</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>support-sent</code></td></tr>
+<tr><td class=neg>Your message was sent. The reply goes to the address you gave, from a person, with their name on it.</td><td class=pos>Your message was sent. A person replies to the address you gave, and the reply carries their name.</td><td>principle 2: the person acts</td><td><code>support-sent</code></td></tr>
+<tr><td class=neg>Write to security@plumb.app. That route is always open and does not go through the form.</td><td class=pos>Write to security@plumb.app. That address is always open and is separate from the form.</td><td>plain words</td><td><code>support-sent</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>404<span>9</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>There is no number at this link - Plumb</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>error-404</code>, <code>error-404-signed-in</code></td></tr>
+<tr><td class=neg>There is no number at this link</td><td class=pos>unchanged</td><td>H1, D5 link</td><td><code>error-404</code>, <code>error-404-signed-in</code></td></tr>
+<tr><td class=neg>A number card was expected at this address.</td><td class=pos>This link pointed to a number card.</td><td>D5: link</td><td><code>error-404</code>, <code>error-404-signed-in</code></td></tr>
+<tr><td class=neg>Two things could have happened.</td><td class=pos>Dana Reyes deleted this metric on August 3.</td><td>D13, X2: say what happened</td><td><code>error-404</code>, <code>error-404-signed-in</code></td></tr>
+<tr><td class=neg>The link may have expired, or the metric may have been removed. We cannot tell which from here.</td><td class=pos>Links to this metric no longer work.</td><td>X2: links do not expire</td><td><code>error-404</code>, <code>error-404-signed-in</code></td></tr>
+<tr><td class=neg>The metric that was here</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>error-404</code>, <code>error-404-signed-in</code></td></tr>
+<tr><td class=neg>Removed by Dana Reyes on 3 August.</td><td class=pos>Owner: Dana Reyes, Analytics.</td><td>brief; date stated once, above</td><td><code>error-404</code>, <code>error-404-signed-in</code></td></tr>
+<tr><td class=neg>She declared this metric, so she is the person to ask.</td><td class=pos>If somebody sent you this link, you can ask them about it.</td><td>X3; no promise of an answer; node 7.1: ask the sender</td><td><code>error-404</code>, <code>error-404-signed-in</code></td></tr>
+<tr><td class=neg>Back to the registry</td><td class=pos>Back to metrics</td><td>D17</td><td><code>error-404-signed-in</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>500<span>6</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Something broke on our side - Plumb</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>error-500</code></td></tr>
+<tr><td class=neg>Something broke on our side</td><td class=pos>unchanged</td><td>H1: states it is on our side</td><td><code>error-500</code></td></tr>
+<tr><td class=neg>This is Plumb failing, not your data.</td><td class=pos>Plumb failed to load this page.</td><td>states: error only we can fix</td><td><code>error-500</code></td></tr>
+<tr><td class=neg>Nothing was shown to you.</td><td class=pos>Your source was not reached.</td><td>voice.md example</td><td><code>error-500</code></td></tr>
+<tr><td class=neg>We did not reach your source, so there is no number on this page to doubt. Plumb keeps no copy of your values, so there is no old figure behind this either.</td><td class=pos>No number was shown. Plumb keeps no copy of your data rows, so this page has no older number to show.</td><td>D16; no repeat of the line above</td><td><code>error-500</code></td></tr>
+<tr><td class=neg>Try this link again</td><td class=pos>Try again</td><td>D11</td><td><code>error-500</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Maintenance<span>6</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Plumb is down for maintenance - Plumb</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>maintenance</code></td></tr>
+<tr><td class=neg>Plumb is down for maintenance until 03:00 UTC</td><td class=pos>Plumb is down for maintenance until 3:00 AM UTC</td><td>D18 time format</td><td><code>maintenance</code></td></tr>
+<tr><td class=neg>Definitions, owners and links are unreachable while this window is open.</td><td class=pos>Cards, links and definitions cannot be opened until maintenance ends.</td><td>principle 3</td><td><code>maintenance</code></td></tr>
+<tr><td class=neg>Your data is not affected.</td><td class=pos>unchanged</td><td>principle 4: a promise the reader would doubt</td><td><code>maintenance</code></td></tr>
+<tr><td class=neg>Plumb holds definitions and owners, not your numbers. Your warehouse is untouched and is still answering everybody else.</td><td class=pos>Plumb keeps no copy of your data rows. Maintenance on Plumb does not touch your source.</td><td>D1, D16; unverifiable "answering everybody else" cut</td><td><code>maintenance</code></td></tr>
+<tr><td class=neg>Try again</td><td class=pos>unchanged</td><td>D11</td><td><code>maintenance</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="inv"><summary>Cookie notice<span>6</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Cookie notice on Plumb: every number with its source and owner</td><td class=pos>Plumb: every number with its source and owner</td><td>over 60 chars; the banner is a layer on the product page</td><td><code>cookie-notice</code></td></tr>
+<tr><td class=neg>Node 7.4, the cookie notice, rendered where it lives: pinned to a page of the public surface.</td><td class=pos>Plumb keeps one definition of every metric and shows, beside the number, where it came from, how old it is and who owns it.</td><td>X1: our process on screen; same as the host page</td><td><code>cookie-notice</code></td></tr>
+<tr><td class=neg>Plumb uses cookies on this page to measure how the site is used.</td><td class=pos>unchanged</td><td>states the fact</td><td><code>cookie-notice</code></td></tr>
+<tr><td class=neg>Accept</td><td class=pos>Accept cookies</td><td>fixed wording, equal weight</td><td><code>cookie-notice</code></td></tr>
+<tr><td class=neg>Decline</td><td class=pos>Decline cookies</td><td>fixed wording, equal weight</td><td><code>cookie-notice</code></td></tr>
+<tr><td class=neg>Cookie notice</td><td class=pos>unchanged</td><td>aria-label names the region</td><td><code>cookie-notice</code></td></tr>
+</tbody></table></div>
+</details>
+  </section>
+
+  <footer class="page">
+    <p>Plumb, stage 05 of 13. The market language behind these rules is on the <a href="../research/research.html#language">research page</a>, and the screens they apply to are in the <a href="../wireframes/overview.html">wireframes</a>.</p>
+  </footer>
+
+  </main>
+</div>
+
+<script>
+  (function(){
+    var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('navshell');
+    var sync = function(){ el.open = mq.matches; };
+    sync();
+    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  })();
+  window.NAV_BASE = '../';
+  window.NAV_SECTIONS = [
+    { id:'principles', label:'Principles' },
+    { id:'tone',       label:'Tone by phase' },
+    { id:'vocabulary', label:'Vocabulary' },
+    { id:'banned',     label:'Banned' },
+    { id:'microcopy',  label:'Microcopy' },
+    { id:'sample',     label:'The sample' },
+    { id:'strings',    label:'Every string' }
+  ];
+</script>
+<script src="../_nav.js"></script>
+</body>
+</html>

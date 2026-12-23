@@ -308,3 +308,37 @@ Added 2026-08-11 at stage 03a step 8. No new collection happened: this records w
 **Method note.** These are not findings. They are three questions that acquired a precise place in a route, which is what an IA is supposed to do to a research gap: not close it, but make it expensive to keep ignoring.
 
 ---
+
+## 11. Competitor language
+
+Added 2026-12-24 at stage 05 step 2, to find where the category sounds the same. Thirteen public pages opened in a live browser on that date: ten homepages and three documentation pages. No accounts. The rest of this file is untouched, and the 2026-08-11 quotes in `competitors.md` stay as they were.
+
+| Product | Headline and the line under it, as read |
+| --- | --- |
+| Atlan | "Your AI doesn't know your business. Let's fix that." |
+| Secoda | "The AI platform for data and analytics". "Secoda delivers trusted answers fast and at scale." |
+| PowerMetrics | "When your AI knows your business, so do you." "a shared foundation of trusted, governed metrics so every answer is consistent, verifiable, and confident" |
+| dbt Semantic Layer | "From exploration to AI, trusted analysis starts with dbt." "Move faster, trust your data" |
+| Looker | "Looker". "Move at AI speed without losing BI precision." |
+| Omni | "The AI analytics platform". "so anyone can get answers they trust" |
+| Cube | "The agentic analytics platform built on a semantic layer". "One semantic model keeps every answer governed and consistent." |
+| Monte Carlo | "Trust your agents in production" |
+| Sifflet | "The Control Plane for Data and AI". "So the data behind every decision is one you can trust." |
+| Hex | "The Analytics platform for humans and agents" |
+
+**How they speak about doubt.** dbt grades a resource Healthy, Caution, Degraded or Unknown, with a coloured mark on each (`docs.getdbt.com/docs/explore/data-health-signals`). Sifflet calls it an incident, "a specific, actionable issue or problem with your data" (`docs.siffletdata.com/docs/incidents`). Monte Carlo titles the page "Alerts" and speaks of "anomalous events happening in your data ecosystem" (`docs.getmontecarlo.com/docs/incidents`).
+
+**Where all of them sound alike.**
+
+1. **AI or agents in the headline or the line under it: ten of ten.**
+2. **Trust is promised in the same two lines by six of ten:** Secoda, PowerMetrics, dbt, Omni, Monte Carlo, Sifflet. Where a ground is given at all it is a system ("enterprise data governance", "a unified layer"), never a fact about one number.
+3. **Doubt is a grade, an incident or an alert.** Each one tells the reader how to feel about the data or gives an engineer a task. None is worded for a person about to repeat the number.
+4. **In the headlines and lead lines read here, nobody names a person or a date.**
+
+**Where we differ through voice:** we do not say "trusted". We say what was counted, when it was read and who declared it. This feeds principle 1 in `voice/docs/voice.md`.
+
+**Limits.** Homepages show how a product sells, not how its interface speaks, and the interfaces sit behind accounts. Only the headline, the lead line, the first section headings and the visible buttons were read. **Two routes failed:** `support.powermetrics.app` answered 403 to the browser, so its badge wording rests on the 2026-08-11 visit; `www.selectstar.com` now redirects to `snowflake.com`, which showed a bot check. Why it redirects was not verified.
+
+Evidence: `research/screens/voice-powermetrics-hero.png`, `voice-omni-hero.png`, `voice-dbt-health-states.png`, `voice-sifflet-incident.png`.
+
+---

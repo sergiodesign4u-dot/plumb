@@ -25,9 +25,9 @@ The two are not in conflict and the distinction has to be written down here, bec
 | **Full** | On the public surface (6.1 to 6.4), seen by a buyer or an analyst evaluating us | Trust strip, link columns, the SEO block, the bottom line |
 | **App** | Behind sign-in, seen by the analyst | The bottom line only. The analyst has navigation; they do not need a second one |
 
-**The trust line is worded by what the page holds, not by the variant it carries.** Added at stage 04, where the minimal variant asserted "this number was queried from your source when you opened the page" on sign in, on the 404, on the 500 and on the cookie notice, and on the 500 it contradicted the screen's own words. **On a page with a number the sentence is about that number; anywhere else it is the general claim**, that a number is queried from the source at the moment it is read. One variant, two wordings, chosen by the page rather than remembered by a person.
+**The trust line is one sentence and it is true on every page.** Stage 04 gave it two wordings, because the minimal variant said "this number was queried from your source when you opened the page" on pages with no number. Stage 05 found the same fault inside the card: four of its states show no number either, so the line was still false there. **The requirement is now:** say that no copy of the data is kept and when a number is queried, without claiming that this page shows one. It gives no list of what we do keep, because a short list on every page would be an incomplete one, and the full list belongs to 6.5 and 6.2. The wording itself lives in `voice/docs/microcopy.md`.
 
-**The gate takes the minimal variant**, and that is the answer to the question stage 04 raised: sign in is public, carries no number and is not the card, so it takes the minimal shape with the general wording. It does not earn a fourth variant.
+**The gate takes the minimal variant**, and that is the answer to the question stage 04 raised: sign in is public, carries no number and is not the card, so it takes the minimal shape. It does not earn a fourth variant.
 
 **Why the minimal variant is not simply the full one hidden.** The reader arrived to check a number, and a full footer under a single figure would be a marketing surface attached to somebody's work. What they get is what they may need: who stands behind this, what happens to their data, and a way to find out what this is.
 
@@ -37,7 +37,7 @@ The two are not in conflict and the distinction has to be written down here, bec
 
 Repeated above the footer on the public surface. Ours is not a guarantee or a returns policy: **it is the one sentence that is both our sales argument and a fact about the architecture.**
 
-> Plumb stores definitions, lineage and owners. It never stores your data rows: the number is queried from your source at the moment it is read.
+> Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.
 
 That claim is load-bearing in `CLAUDE.md` and it is the reason our compliance surface sits on our own infrastructure rather than on somebody else's rows. It appears in the minimal variant too, in a single line, because it is the only thing on a card that answers "what happens to what I am looking at".
 

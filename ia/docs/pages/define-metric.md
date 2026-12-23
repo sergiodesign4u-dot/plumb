@@ -122,7 +122,7 @@ A definition in words does not compute anything. Something has to make the metri
 
 ### Delete, and what it does to a link
 
-A deleted metric makes every link to it dead. **The reader who follows one gets node 7.1**, which already names two causes without choosing between them: the link may have expired, or the metric may have been removed. So the confirmation here says what the reader will get, in those words. **A destructive action whose consequence is described in the same vocabulary the consequence uses is the cheapest kind of honesty available.**
+A deleted metric makes every link to it dead. **The reader who follows one gets node 7.1**, which names who deleted the metric and when. So the confirmation here says what the reader will get, in those words. **A destructive action whose consequence is described in the same vocabulary the consequence uses is the cheapest kind of honesty available.**
 
 ## Filters and facets
 

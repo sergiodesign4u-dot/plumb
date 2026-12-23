@@ -103,13 +103,13 @@ None.
 
 One H1: **"What Plumb costs, and what it never charges for"**
 
-H2, in block order: *The plans* · *What is never charged for* · *What a reader can do without an account* · *Questions about billing and about what we store*
+H2, in block order: *The plans* · *What we never charge for* · *What you can do without an account* · *Questions about billing and what we keep*
 
 ### C. Finished SEO text
 
-> Plumb charges for the people who define metrics, and for nobody else. An analyst who connects a source, writes what a metric means and puts their name on it holds a seat. Everyone who opens a number card, reads its definition, checks where the figure came from and passes it on does so without an account and without a licence.
+> A seat is for somebody who connects a source, defines a metric or owns one. Anyone with the link can open the card, read the definition, see where the number came from and send it on. They do not need an account or a license.
 >
-> That is a decision about how this product grows rather than a promotion. A number is worth more the more people can see where it came from, so charging the people who look at it would be charging for the thing that makes it useful. The number of metrics in a workspace is not capped for the same reason: a registry that costs more as it fills up is a registry that stays empty.
+> More people reading a number does not change what you pay. Neither does defining more metrics.
 
 ### D. Structured data
 

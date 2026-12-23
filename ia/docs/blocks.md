@@ -357,7 +357,7 @@ Node 0.4 handed forward "what does expected hourly say when no cadence is known"
 
 **Nodes:** 7.1 the 404, 7.2 the 500, 7.3 maintenance, 7.4 the cookie notice. Four nodes, **two of them MVP**.
 
-**7.1 matters more here than in most products, and the reason is structural.** The reader's only entrance is a link. A broken or expired link is therefore **their first contact with us**, not a rare edge case, and a 404 that behaves like a wall means the product failed at the front door for the persona it is built around.
+**7.1 matters more here than in most products, and the reason is structural.** The reader's only entrance is a link. A broken link is therefore **their first contact with us**, not a rare edge case, and a 404 that behaves like a wall means the product failed at the front door for the persona it is built around.
 
 ### Sources
 
@@ -400,7 +400,7 @@ Node 0.4 handed forward "what does expected hourly say when no cadence is known"
 
 **7.1, the 404, and it renders two ways from one node.**
 
-*For the reader, signed out:* 1) what was expected at this address, in words. 2) **The two honest causes named**, that the link may have expired or the metric may have been removed, without claiming to know which. 3) The one thing they can actually do, which is ask the person who sent it, **with the difference from dbt being that we say who that is if we know**. 4) Footer.
+*For the reader, signed out:* 1) what was expected at this address, in words. 2) **What happened, as far as we know it:** who deleted the metric and when, or that no metric was found. 3) The one thing they can actually do, which is ask the person who sent it, **with the difference from dbt being that we say who that is if we know**. 4) Footer.
 
 *For the analyst, signed in:* the same message inside the shell, navigation intact, and a route to the registry.
 

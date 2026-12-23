@@ -2,7 +2,7 @@
 
 **Pages:** 404, 500, Maintenance, Cookie notice · **Type:** page and section · **Nodes:** 7.1, 7.2, 7.3, 7.4 · **Scope:** 7.1 and 7.2 MVP, 7.3 and 7.4 ПОТІМ · **Group:** pages, and 7.4 global
 
-**7.1 matters more here than in most products, and the reason is structural.** The reader's only entrance is a link. **A broken or expired link is therefore their first contact with us**, not a rare edge, and a 404 that behaves like a wall means the product failed at the front door for the persona it is built around.
+**7.1 matters more here than in most products, and the reason is structural.** The reader's only entrance is a link. **A broken link is therefore their first contact with us**, not a rare edge, and a 404 that behaves like a wall means the product failed at the front door for the persona it is built around.
 
 **This step also closes the one discrepancy the map has been carrying since stage 03a.** It is 7.4, and it is settled below.
 
@@ -25,7 +25,7 @@
 
 ## Content blocks, mobile-first priority
 
-**7.1:** what was expected here, the two causes, the one thing to do, footer. **7.2:** what broke, what is safe to assume, retry, footer. **7.3:** what is happening, until when if known, whose data is unaffected, retry. **7.4:** one line and two controls, on cluster 6 only.
+**7.1:** what was expected here, what happened, the one thing to do, footer. **7.2:** what broke, what is safe to assume, retry, footer. **7.3:** what is happening, until when if known, whose data is unaffected, retry. **7.4:** one line and two controls, on cluster 6 only.
 
 ## Filters and facets
 
@@ -48,7 +48,7 @@
 **For the reader, signed out.** One centred column, and four things.
 
 1. What was expected at this address, in words: a number card
-2. **The two honest causes, named without choosing between them.** The link may have expired, or the metric may have been removed
+2. **What happened, as far as we know it.** When a tombstone exists: who deleted the metric and when. When none exists: that no metric was found at this link, and nothing more. **Corrected at stage 05:** the block used to offer "the link may have expired", and links here are permanent by promise, so the page was naming a cause that cannot happen
 3. The one thing they can actually do
 4. Footer, node 0.2
 
@@ -62,7 +62,7 @@
 
 | Why it is worth an object | Why it is small |
 | --- | --- |
-| It is the difference between "this is gone" and "this was *Weekly active accounts*, Dana Reyes removed it on 3 August, and she is who to ask" | Three fields. It stores nothing about the reader and nothing about the data |
+| It is the difference between "this is gone" and "this was *Weekly active accounts*, Dana Reyes deleted it on August 3, and they are who to ask" | Three fields. It stores nothing about the reader and nothing about the data |
 | It closes the case node 4.4's delete confirmation already promises the reader will get | It is metadata about our own object, which is the only thing this product stores anyway |
 
 **Recorded as a new decision at step 7** and added to the entity inventory in `ia/docs/sitemap.md`, rather than smuggled in as a paragraph.
@@ -130,6 +130,8 @@ Duration if known, and one sentence that is specific to this product rather than
 **Why this is the only answer consistent with the product.** A consent modal on the card would be **a dialog about tracking sitting on top of a page whose whole claim is that we store nothing about the reader.** It would also be the reader's first contact with us, arriving before the number they came for.
 
 **Consequence: 7.4 never applies to the card.** It stays ПОТІМ and it applies only to the marketing pages of cluster 6, where a cookie may legitimately exist and where the visitor is not mid-task.
+
+**The two controls carry equal weight,** added at stage 05. Accept and Decline are drawn the same way and neither is the main action of the page, which keeps its own. A louder Accept pushes the visitor toward one answer, and that is the wrong thing to do on the page of a product that sells honesty.
 
 ### The correction this forces, and it is a correction rather than a refinement
 

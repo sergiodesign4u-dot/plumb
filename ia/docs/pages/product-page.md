@@ -56,7 +56,7 @@ Composition from `ia/docs/blocks.md`, type T6. Order reasoned from 360.
 
 | State | What is different |
 | --- | --- |
-| **Guest** (the default) | Strip offers one step: open a live example card at its own URL. **Not "sign up"**, because the thing to understand precedes the thing to buy |
+| **Guest** (the default) | Strip offers one step: open an example card at its own URL. **Not "sign up"**, because the thing to understand precedes the thing to buy |
 | **Signed in, analyst** | Strip becomes "go to your metrics", pointing at node 4.1. Somebody who already has a workspace should not be sold to |
 | **Signed in, no workspace yet** | Strip points at node 3.2, connect a source, which is where the first run actually starts |
 | **The live card cannot load** | **The card renders its own "source is down" state, node 2.4, in public.** This is deliberate and it is the strongest version of the argument: the marketing page demonstrating honesty about a broken number is the product working, not the page failing |
@@ -70,7 +70,7 @@ None. This is not a listing.
 
 ## Primary call to action
 
-**One:** open a live example card at its own permanent URL. Sign-in exists in the header as a secondary route and is not the primary action.
+**One:** open an example card at its own permanent URL. Sign-in exists in the header as a secondary route and is not the primary action.
 
 **Reason it is not "start free" or "book a demo":** the riskiest assumption in this whole project is that a business consumer will read a number in Plumb before using it. **The page's job is to let somebody experience that in one click**, and a signup form in front of that tests nothing.
 
@@ -91,7 +91,7 @@ None. This is not a listing.
 ### A. Meta tags
 
 - **Title (48 characters):** `Plumb: every number with its source and owner`
-- **Description (147 characters):** `Plumb keeps the definition of every metric in one place and shows, right beside the number, where it came from, how fresh it is and who declared it.`
+- **Description (123 characters):** `Plumb keeps one definition of every metric and shows, beside the number, where it came from, how old it is and who owns it.`
 - **Canonical:** absolute form of `/` on the production domain
 - **hreflang:** **none, deliberately.** One language, English, from the project boundary. A hreflang cluster of one is noise
 - **robots:** `index, follow`
@@ -102,43 +102,43 @@ None. This is not a listing.
 
 ### B. Heading structure
 
-**One H1:** `Every number carries its source, its age and the person who defined it`
+**One H1:** `Every number carries its source, its age and its owner`
 
 **H2, in block order:**
 1. `Two people, two numbers, half an hour` (block 4)
 2. `What Plumb puts next to a number` (block 5)
-3. `We store definitions, not your data` (block 6)
+3. `We keep no copy of your data rows` (block 6)
 4. `Questions` (block 7)
 
 The card in block 2 carries the metric name as an H3 inside the component, so the component's own heading level is fixed here rather than left to the page that embeds it.
 
 ### C. SEO text, finished
 
-> **Every number carries its source, its age and the person who defined it**
+> **Every number carries its source, its age and its owner**
 >
-> Two people arrive at a meeting with different numbers for the same thing, and the next half hour goes on working out whose number is right. Plumb removes that by keeping one definition of every metric and showing it beside the value, together with where the value came from, when it was last computed and who declared what it means.
+> Two people bring different numbers for the same thing to a meeting, and the next half hour goes to working out which one is right. Plumb keeps one definition of every metric and shows, beside the number, where it came from, how old it is and who owns it.
 >
 > **Two people, two numbers, half an hour**
 >
-> The number in the deck came from somewhere. The person presenting it usually did not compute it, often cannot see the pipeline behind it, and has no way to check it in the moment they are asked. So the meeting stops being about the decision and becomes about the figure.
+> The person presenting a number usually did not compute it and often cannot see how it was built. When somebody asks about it in the meeting, they have no way to check. The meeting turns to the figure, and the decision waits.
 >
 > **What Plumb puts next to a number**
 >
-> The definition in plain words, so the number means one thing. Its state, said in words rather than in a colour: when it was computed, whether the source could be reached, whether the definition changed since this number was sent. The name and the date on the claim, so there is a specific person to ask. And one permanent link per metric, so the answer travels instead of being re-explained.
+> The definition in plain words, so the number means one thing. Its state, in words: the time the number belongs to, whether the source is down, and whether the definition changed after a link was made. The owner and the date of the definition, so you know who to ask. One permanent link per metric, which you can send instead of explaining the number again.
 >
-> **We store definitions, not your data**
+> **We keep no copy of your data rows**
 >
-> Plumb holds definitions, lineage and ownership. It does not hold copies of your rows. The value is queried from your own warehouse at the moment somebody reads it, which keeps your data on your infrastructure and keeps our compliance surface on ours.
+> Plumb keeps definitions, owners and connection settings. A number is queried from your source, such as Snowflake, BigQuery or Postgres, when somebody opens the card. Your data rows stay in your source.
 >
 > **Questions**
 >
-> *Do readers need an account?* No. A metric card opens at its permanent link with no account at all.
+> *Do people need an account to read a number?* No. Anyone with the link can open the card. They do not need an account.
 >
-> *Is this a BI tool?* No. Plumb does not build dashboards and does not visualise data. It makes a single number defensible.
+> *Is this a BI tool?* No. Plumb does not build dashboards or visualize data. A card shows one number with its definition, source, age and owner.
 >
-> *Where does the number come from?* Your warehouse, queried when the card is opened. Snowflake, BigQuery and Postgres in the first release.
+> *Where does the number come from?* From your own source, queried when somebody opens the card. Plumb works with Snowflake, BigQuery and Postgres.
 >
-> *What happens when the source is down?* The card says so, in words, and still shows the definition, the owner and the time of the last successful run. It does not show a stale number and it does not show a dash.
+> *What happens when the source is down?* The card says that the source is down and shows no value. You still see the definition, the owner and the time of the last successful run.
 
 **Ownership of this block.** It belongs to this node until the end of the pipeline. Stage 05 aligns it to voice and syncs the final version back here. Interface strings do not move in: after stage 05 those live in `voice/docs/microcopy.md`, and this node holds the requirement for what information belongs in each place.
 

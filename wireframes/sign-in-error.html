@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign in, authentication failed - Plumb</title>
+<title>Sign-in failed - Plumb</title>
 <!-- SEO layer 2, validation only. Decided at node 1.1: noindex because an indexed
      sign-in page competes with node 6.1 for the brand query, follow because the
      footer's links are real and there is no reason to strand a crawler that lands
@@ -44,7 +44,7 @@
              address is cleared of blame in the same breath -->
         <div class="wf-banner" role="alert">
           <b>Okta declined this sign-in.</b>
-          <p>Nothing about the address was wrong. Try again, and if it keeps being declined, whoever set Plumb up at your company can check the connection to Okta.</p>
+          <p>Your email address was not the problem. Try again. If Okta keeps declining, ask the person who set up Plumb at your company to check the connection to Okta.</p>
         </div>
 
         <form class="wf-gate__form" action="sign-in-loading.html" method="get">
@@ -59,14 +59,14 @@
         </form>
 
         <!-- 6. The legal line, with the prior agreement clause -->
-        <p class="wf-legal">By signing in you agree to the Terms of Service, unless a prior agreement is in effect.</p>
+        <p class="wf-legal">By signing in you agree to the Terms of service, unless a prior agreement is in effect.</p>
       </div>
 
       <!-- 7. Footer, node 0.2, minimal variant, rendered by the global component -->
       <div id="wf-footer"></div>
     </main>
 
-    <p class="wf-note">Node 1.3, authentication failed, and flow 4 branch Er0, which returns to D1. <strong>The node names three failures whose fix is in a different place each time, and this page renders one of them live: the provider answered and refused.</strong> The other two are the same page with different words in the banner. <strong>The address belongs to no configured workspace:</strong> the banner says that this domain is not set up with Plumb yet, and the fix is their own admin, the person who set Plumb up at their company, who has to add the domain. That row is the real failure of an SSO gate, and naming it is what stops 1.3 being a generic "something went wrong": a wrong password is not available to fail on here, an address that belongs to nobody is. <strong>The provider did not answer:</strong> the banner says we could not reach the provider and that this is not about them, and the fix is with neither side, so waiting is the only honest advice. <strong>The route out is the gate itself, and the gap is named:</strong> support and contact is node 6.7 and it is not in MVP, so the message carries the instruction rather than a link, and it says who at their company can fix it rather than offering us as the fix. The field is not marked as the fault on this page, because on this failure the address was not. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 1.3, authentication failed, and flow 4 branch Er0, which returns to D1. <strong>The node names three failures whose fix is in a different place each time, and this page renders one of them live: the provider answered and refused.</strong> The other two are the same page with different words in the banner. <strong>The address belongs to no configured workspace:</strong> the banner says that this domain is not set up with Plumb yet, and the fix is their own admin, the person who set Plumb up at their company, who has to add the domain. That row is the real failure of an SSO gate, and naming it is what stops 1.3 being a generic "something went wrong": a wrong password is not available to fail on here, an address that belongs to nobody is. <strong>The provider did not answer:</strong> the banner says we could not reach the provider and that this is not about them, and the fix is with neither side, so waiting is the only honest advice. <strong>The route out is the gate itself, and the gap is named:</strong> support and contact is node 6.7 and it is not in MVP, so the message carries the instruction rather than a link, and it says who at their company can fix it rather than offering us as the fix. The field is not marked as the fault on this page, because on this failure the address was not.</p>
   </div>
 </div>
 

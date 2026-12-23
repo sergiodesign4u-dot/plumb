@@ -126,7 +126,7 @@
           <div class="fld"><label><b>Owner</b></label><div class="inp sel"><span>Dana Reyes</span><span>v</span></div><div class="hint">Their name and the date appear on every card for this metric.</div></div>
           <div class="fld"><label><b>Source</b></label><div class="inp sel"><span>Snowflake, ANALYTICS.PROD</span><span>v</span></div></div>
           <div class="fld"><label><b>Query</b> <span>returns one value</span></label><div class="inp code">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</div><div class="hint">Where can I find this?</div></div>
-          <div class="acts"><span class="btn">Run it</span><span class="btn">Save</span><span class="sp"></span></div>
+          <div class="acts"><span class="btn ghost">Run it</span><span class="btn">Save</span><span class="sp"></span></div>
         </div>
       </div>
 
@@ -139,7 +139,7 @@
           <div class="fld"><label><b>What this metric means</b></label><div class="inp big">Distinct accounts with at least one session in the last 7 days.</div></div>
           <div class="fld"><label><b>Owner</b></label><div class="inp sel"><span>Dana Reyes</span><span>v</span></div></div>
           <div class="fld"><label><b>Query</b></label><div class="inp code err">select count(distinct account_id) from fact_session</div><div class="hint bad">Table FACT_SESSION was not found in ANALYTICS.PROD.</div></div>
-          <div class="acts"><span class="btn">Run it</span><span class="btn">Save</span></div>
+          <div class="acts"><span class="btn ghost">Run it</span><span class="btn">Save</span></div>
         </div>
       </div>
     </div>
@@ -198,7 +198,7 @@
             <div class="prev"><em>Previous, declared by Dana Reyes on 3 August</em>Distinct users with at least one session in the last 7 days.</div>
           </div>
           <div class="fld"><label><b>Owner</b></label><div class="inp sel"><span>Dana Reyes</span><span>v</span></div></div>
-          <div class="acts"><span class="btn">Run it</span><span class="btn">Save</span><span class="sp"></span><span class="btn ghost">Delete metric</span></div>
+          <div class="acts"><span class="btn ghost">Run it</span><span class="btn">Save</span><span class="sp"></span><span class="btn ghost">Delete metric</span></div>
         </div>
       </div>
 
@@ -208,7 +208,7 @@
           <div class="crumb">Metrics &gt; New metric</div>
           <div class="fld"><label><b>Query</b></label><div class="inp code">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</div></div>
           <div class="run">Asking Snowflake, ANALYTICS.PROD, now.</div>
-          <div class="acts"><span class="btn">Run it</span><span class="btn">Save</span></div>
+          <div class="acts"><span class="btn ghost">Run it</span><span class="btn">Save</span></div>
         </div>
       </div>
     </div>
@@ -221,7 +221,7 @@
       <p style="margin-top:8px"><strong>What is decided:</strong> the owner may be somebody other than the person writing, because the person who knows the definition and the person who is answerable for it are not always the same.</p>
     </div>
 
-    <p><strong>Delete, and what it does to a link.</strong> A deleted metric makes every link to it dead, and the reader who follows one gets node 7.1, which already names two causes without choosing between them: the link may have expired, or the metric may have been removed. <strong>So the confirmation here says what the reader will get, in those words.</strong> A destructive action whose consequence is described in the same vocabulary the consequence uses is the cheapest honesty available.</p>
+    <p><strong>Delete, and what it does to a link.</strong> A deleted metric makes every link to it dead, and the reader who follows one gets node 7.1, which names who deleted the metric and when. <strong>So the confirmation here says what the reader will get, in those words.</strong> A destructive action whose consequence is described in the same vocabulary the consequence uses is the cheapest honesty available.</p>
   </section>
 
   <!-- Rest .............................................................. -->

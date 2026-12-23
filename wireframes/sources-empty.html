@@ -34,7 +34,7 @@
         <thead class="wf-list__head">
           <tr>
             <th scope="col">Name</th>
-            <th scope="col">State at last run</th>
+            <th scope="col">Last known state</th>
             <th scope="col">Metrics on it</th>
           </tr>
         </thead>
@@ -42,7 +42,7 @@
           <tr>
             <!-- A recovery state, not an onboarding one. A plain statement of what
                  stopped, not an invitation to get started -->
-            <td class="wf-empty" colspan="3">Nothing is connected, so no metric can answer. Connecting a warehouse is the one thing this page does.</td>
+            <td class="wf-empty" colspan="3">No source is connected, so no metric can show a number. Connect a Snowflake, BigQuery or Postgres source.</td>
           </tr>
         </tbody>
       </table>
@@ -54,7 +54,7 @@
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 3.5, no sources connected. <strong>It is a recovery state, not an onboarding one,</strong> and that is what its one sentence is about. A new workspace goes from testing its first connection straight to the empty registry, so nobody arrives here on a first run; the only way to see this screen is to remove the last connection, and a connection carrying metrics cannot be removed, so this is reachable only when the registry is empty too. That is why it does not say connect your first source to get started. <strong>The structure is retained</strong>, as at node 4.2: the header row at width, a ghost row of field labels at 360, the same count line reading zero, and the same single route out. Same canonical component, which is the whole point of having one. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 3.5, no sources connected. <strong>It is a recovery state, not an onboarding one,</strong> and that is what its one sentence is about. A new workspace goes from testing its first connection straight to the empty registry, so nobody arrives here on a first run; the only way to see this screen is to remove the last connection, and a connection carrying metrics cannot be removed, so this is reachable only when the registry is empty too. That is why it does not say connect your first source to get started. <strong>The structure is retained</strong>, as at node 4.2: the header row at width, a ghost row of field labels at 360, the same count line reading zero, and the same single route out. Same canonical component, which is the whole point of having one.</p>
 
     <div class="wf-routes"><span class="wf-caps">Once something is connected</span><a href="sources.html">3.1 the list</a></div>
   </div>

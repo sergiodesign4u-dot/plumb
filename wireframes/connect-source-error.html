@@ -25,14 +25,14 @@
 
       <!-- Root of the form. The whole thing as a modal is refused: nine fields in a
            modal at 360 is a scroll inside a scroll, and the map says this is a page -->
-      <p class="wf-crumbs"><a href="sources.html">Sources</a> &gt; New connection</p>
+      <p class="wf-crumbs"><a href="sources.html">Sources</a> › Connect a source</p>
       <h1>Connect a source</h1>
 
       <!-- Banner at the top of the form, node 0.3. Never a toast: a message that
            disappears is not a message about a thing somebody has to fix -->
       <div class="wf-banner" role="alert">
-        <b>Snowflake answered and refused the sign-in.</b>
-        <p>The host is reachable, so this is the identity rather than your network.</p>
+        <b>Snowflake refused the sign-in.</b>
+        <p>Plumb reached Snowflake, so your network is not the cause. Check the user name and the private key, then test the connection again. You can save the source after the test passes.</p>
       </div>
 
       <form class="wf-form" action="connect-source-testing.html" method="get">
@@ -41,7 +41,7 @@
           <!-- 1. Which warehouse. A block, not a page: with three types a tile screen
                exists only to be passed through. The choice decides which fields follow -->
           <fieldset class="wf-choice">
-            <legend class="wf-caps">Which warehouse</legend>
+            <legend class="wf-caps">Source</legend>
             <div class="wf-choice__list">
               <label class="wf-choice__item"><input type="radio" name="warehouse" value="snowflake" checked> Snowflake</label>
               <label class="wf-choice__item"><input type="radio" name="warehouse" value="bigquery"> BigQuery</label>
@@ -55,7 +55,7 @@
         <aside class="wf-aside">
           <h2>What you will need</h2>
           <p>An account identifier, a user with read access, and a key or password.</p>
-          <p>Your network may need to allow <code>52.9.0.0/24</code> before this can connect.</p>
+          <p>Your network may need to allow <code>52.9.0.0/24</code> before Plumb can connect.</p>
         </aside>
 
         <div class="wf-form-grid__body">
@@ -76,7 +76,7 @@
               <span>Set, not shown</span>
               <button class="wf-btn wf-btn--quiet" type="button">Replace</button>
             </div>
-            <p class="wf-inline" id="key-msg">Check this first. The key is never shown back, so replacing it is one action.</p>
+            <p class="wf-inline" id="key-msg">Check this first. Plumb never shows a saved key, so select Replace to enter it again.</p>
           </div>
 
           <div class="wf-field-row">
@@ -93,22 +93,22 @@
           </div>
 
           <div class="wf-field-row">
-            <label class="wf-label" for="name">Display name</label>
+            <label class="wf-label" for="name">Name</label>
             <input class="wf-field" id="name" name="name" type="text" value="">
-            <p class="wf-help">Ours rather than theirs. The only field here that is about us.</p>
+            <p class="wf-help">Choose a name your team will recognize.</p>
           </div>
 
           <!-- 4. Expected cadence. A claim, not a measurement, and the only value typed
                on this page that the reader ever sees -->
           <div class="wf-field-row">
-            <label class="wf-label" for="cadence">Expected cadence</label>
+            <label class="wf-label" for="cadence">Expected update</label>
             <select class="wf-field" id="cadence" name="cadence">
               <option selected>Hourly</option>
               <option>Every 15 minutes</option>
               <option>Daily</option>
               <option>Weekly</option>
             </select>
-            <p class="wf-help">This is what the reader sees beside the number. Set it to how often this source actually updates.</p>
+            <p class="wf-help">Readers see this beside the number. Choose how often this source actually updates.</p>
           </div>
         </div>
 
@@ -120,7 +120,7 @@
            6. Delete is absent: it appears only on a connection that exists -->
       <p class="wf-actions wf-form__actions">
         <a class="wf-btn wf-btn--quiet" href="connect-source-testing.html">Test the connection</a>
-        <button class="wf-btn" type="submit" disabled>Save</button>
+        <button class="wf-btn" type="submit" disabled>Save source</button>
       </p>
       </form>
 
@@ -129,7 +129,7 @@
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 3.4, the connection failed. <strong>Three things at once, and they are not alternatives:</strong> a banner at the top saying what happened, an inline message on the field that caused it, and the form still filled in. The one drawn live is the middle failure, the host answered and rejected the identity, because it is the only one whose fix is on this form and the only one that forces the rule the node had to resolve: the form stays filled, but a secret cannot be refilled, so it shows that a value is set and replacing it is one action. <strong>The other two failures are the same screen with different words.</strong> We could not reach the host at all, where the fix is their network and the message points at the prerequisites panel; and we were let in and the database is not visible, where nothing on this form is wrong and saying so stops somebody retyping a correct key nine times. A single connection failed would send a person to the wrong wall two times out of three. Save is still disabled: the order is test, then save. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 3.4, the connection failed. <strong>Three things at once, and they are not alternatives:</strong> a banner at the top saying what happened, an inline message on the field that caused it, and the form still filled in. The one drawn live is the middle failure, the host answered and rejected the identity, because it is the only one whose fix is on this form and the only one that forces the rule the node had to resolve: the form stays filled, but a secret cannot be refilled, so it shows that a value is set and replacing it is one action. <strong>The other two failures are the same screen with different words.</strong> We could not reach the host at all, where the fix is their network and the message points at the prerequisites panel; and we were let in and the database is not visible, where nothing on this form is wrong and saying so stops somebody retyping a correct key nine times. A single connection failed would send a person to the wrong wall two times out of three. Save is still disabled: the order is test, then save.</p>
 
   </div>
 </div>

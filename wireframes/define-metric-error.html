@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>New metric, the definition did not run - Plumb</title>
+<title>Define a metric, the query did not run - Plumb</title>
 <!-- SEO layer 2, validation only. Node 4.4: noindex, no schema and no SEO text, because
      this page is private and transactional and nothing on it is ours to publish.
      nofollow because every link leaving it goes to another screen behind sign-in.
@@ -24,13 +24,13 @@
       <div id="wf-header"></div>
 
       <nav class="wf-crumb" aria-label="Breadcrumb">
-        <a href="metric-registry.html">Metrics</a> &gt; New metric
+        <a href="metric-registry.html">Metrics</a> › Define a metric
       </nav>
-      <h1>New metric</h1>
+      <h1>Define a metric</h1>
 
       <!-- 4.6, first of the three parts: the banner at the top of the form -->
       <p class="wf-banner" role="alert">
-        <b>The definition did not run.</b> The source answered with an error. Your definition is unchanged and nothing has been saved.
+        <b>The query did not run.</b> Snowflake answered with an error. Your definition is unchanged and nothing was saved.
       </p>
 
       <!-- Second part: the form still filled in, every field exactly as it was left -->
@@ -41,7 +41,7 @@
         </div>
 
         <div class="wf-fld">
-          <label for="f-def"><b>What this metric means</b></label>
+          <label for="f-def"><b>Definition</b></label>
           <textarea class="wf-field wf-field--big" id="f-def" name="definition" rows="4" required>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</textarea>
           <p class="wf-hint">This is what the reader sees. Write it for somebody who did not build it.</p>
         </div>
@@ -64,13 +64,13 @@
         <div class="wf-fld">
           <label for="f-query"><b>Query</b> <span>returns one value</span></label>
           <textarea class="wf-field wf-field--code wf-field--bad" id="f-query" name="query" rows="3" spellcheck="false" aria-describedby="f-query-msg" aria-invalid="true">select count(distinct account_id) from fact_session where ts &gt; dateadd(day, -7, current_date)</textarea>
-          <p class="wf-hint wf-hint--bad" id="f-query-msg">Table FACT_SESSION was not found in ANALYTICS.PROD.</p>
+          <p class="wf-hint wf-hint--bad" id="f-query-msg">Table FACT_SESSION was not found in ANALYTICS.PROD. Check the table name.</p>
         </div>
 
-        <p class="wf-hint">Save stays closed until the definition runs.</p>
+        <p class="wf-hint">You can save this metric after the query runs.</p>
         <div class="wf-formacts">
-          <a class="wf-btn" href="define-metric-running.html">Run it again</a>
-          <button class="wf-btn" type="submit" disabled>Save</button>
+          <a class="wf-btn wf-btn--quiet" href="define-metric-running.html">Run again</a>
+          <button class="wf-btn" type="submit" disabled>Save metric</button>
           <span class="wf-formacts__gap"></span>
         </div>
       </form>
@@ -78,7 +78,7 @@
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 4.6, the definition does not run, in its <strong>blocking</strong> form. Three things at once, and they are not alternatives: a banner at the top saying the attempt failed, an inline message on the field that caused it in the warehouse's own words, and the form still filled in. The banner alone leaves the analyst hunting for the field, the inline message alone can be scrolled past, and a form that empties itself turns a typo into retyping a definition. <strong>The node names three failure modes and only two of them are drawn here.</strong> The second blocking one is a query that came back with more than one row or column, where the message says that a metric is one value and what came back instead. The third is not an error at all: <strong>a query that ran and returned nothing is a warning and does not block</strong>, because a metric can legitimately be empty right now and blocking would stop somebody defining a metric before the data exists. That is the same distinction node 0.4 draws for the reader, where empty is a state rather than an error and never a zero. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 4.6, the definition does not run, in its <strong>blocking</strong> form. Three things at once, and they are not alternatives: a banner at the top saying the attempt failed, an inline message on the field that caused it in the warehouse's own words, and the form still filled in. The banner alone leaves the analyst hunting for the field, the inline message alone can be scrolled past, and a form that empties itself turns a typo into retyping a definition. <strong>The node names three failure modes and only two of them are drawn here.</strong> The second blocking one is a query that came back with more than one row or column, where the message says that a metric is one value and what came back instead. The third is not an error at all: <strong>a query that ran and returned nothing is a warning and does not block</strong>, because a metric can legitimately be empty right now and blocking would stop somebody defining a metric before the data exists. That is the same distinction node 0.4 draws for the reader, where empty is a state rather than an error and never a zero.</p>
 
     <div class="wf-routes"><span class="wf-caps">Run it again leads to</span><a href="define-metric-running.html">4.5 the definition runs against the source</a></div>
     <div class="wf-routes"><span class="wf-caps">Back to</span><a href="define-metric.html">4.4 the form</a><a href="metric-registry.html">4.1 the registry, without saving</a></div>

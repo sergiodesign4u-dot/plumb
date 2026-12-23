@@ -6,12 +6,12 @@
 <!-- SEO block A of node 6.2, verbatim. This is one of the four indexed pages in the
      whole map, so unlike the card the structural layer is fully rendered here. -->
 <title>Trust and security at Plumb: we never copy your data rows</title>
-<meta name="description" content="Plumb stores metric definitions, owners and connection settings. Numbers are queried from your warehouse at read time and no copy of your rows is kept.">
+<meta name="description" content="Plumb keeps definitions, owners and connection settings. A number is queried from your source when a card is opened. We keep no copy of your data rows.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://plumb.app/trust">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Trust and security at Plumb: we never copy your data rows">
-<meta property="og:description" content="Plumb stores metric definitions, owners and connection settings. Numbers are queried from your warehouse at read time and no copy of your rows is kept.">
+<meta property="og:description" content="Plumb keeps definitions, owners and connection settings. A number is queried from your source when a card is opened. We keep no copy of your data rows.">
 <!-- Block D. Organization at the page root, carrying the legal name and the contact
      route for security reports. NO certification markup until a certification exists:
      marking up an intention is the machine readable version of the omission this page
@@ -47,37 +47,37 @@
 
       <!-- 1. The claim, not the badges. LCP, and it is text. -->
       <header>
-        <h1>What Plumb stores, and what it never touches</h1>
-        <p class="tp-lede">Your numbers are queried from your warehouse when somebody reads them. No copy is kept.</p>
+        <h1>What Plumb keeps, and what it does not</h1>
+        <p class="tp-lede">Plumb keeps no copy of your data rows. A number is queried from your source, such as Snowflake, BigQuery or Postgres, when somebody opens the card.</p>
       </header>
 
       <section class="tp-sec" id="claim">
         <h2>No copy of your data rows</h2>
-        <p>Plumb keeps the definition of a metric, the name of the person who declared it, the date they did, and the settings needed to reach your warehouse. It does not keep your data. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was read. There is no cached copy to leak and no export to secure.</p>
+        <p>Plumb keeps the definition of a metric, the name of its owner, the date it was defined and the settings needed to reach your source. It does not keep your data rows. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was queried. There is no cached copy to leak and no export to secure.</p>
         <p class="wf-muted"><a href="product-page.html">What Plumb is</a>, if you are reading this before you have seen the product.</p>
       </section>
 
       <!-- 2. What we store and what we do not. The architecture, in a table. -->
       <section class="tp-sec" id="hold">
-        <h2>What we hold and what we do not</h2>
+        <h2>What we keep and what we do not</h2>
         <table class="tp-table">
-          <thead><tr><th scope="col">We hold</th><th scope="col">We do not hold</th></tr></thead>
+          <thead><tr><th scope="col">We keep</th><th scope="col">We do not keep</th></tr></thead>
           <tbody>
             <tr>
-              <td><span class="tp-lab">We hold</span>Metric definitions, in words</td>
-              <td><span class="tp-lab">We do not hold</span><strong>Any copy of a customer's data rows</strong></td>
+              <td><span class="tp-lab">We keep</span>Metric names and definitions, including the previous one, and the query behind each metric</td>
+              <td><span class="tp-lab">We do not keep</span><strong>Any copy of your data rows</strong></td>
             </tr>
             <tr>
-              <td><span class="tp-lab">We hold</span>Owners, and the date on each claim</td>
-              <td><span class="tp-lab">We do not hold</span>Values as history. There is one last-run timestamp per metric, overwritten</td>
+              <td><span class="tp-lab">We keep</span>The owner and date of each definition. For a deleted metric: its name, owner and the date</td>
+              <td><span class="tp-lab">We do not keep</span>Past values. We keep only the time of the last successful run for each metric, and the next one replaces it</td>
             </tr>
             <tr>
-              <td><span class="tp-lab">We hold</span>Connection settings, with secrets write-only</td>
-              <td><span class="tp-lab">We do not hold</span>Any credential in readable form, including on our own screens</td>
+              <td><span class="tp-lab">We keep</span>Connection settings, with secrets nobody can read back, and the time of the last successful run</td>
+              <td><span class="tp-lab">We do not keep</span>Any credential in readable form, including on our own screens</td>
             </tr>
             <tr>
-              <td><span class="tp-lab">We hold</span>The link a card was sent as</td>
-              <td><span class="tp-lab">We do not hold</span><strong>Anything that identifies who opened it.</strong> No cookie, no device identifier, no per-reader log. One anonymous counter on the metric, naming nobody, and it is never shown in the product</td>
+              <td><span class="tp-lab">We keep</span>The name and work email of people who sign in, and how often a metric is opened, without who opened it</td>
+              <td><span class="tp-lab">We do not keep</span><strong>Anything that identifies who opened a card.</strong> No cookie, no device identifier, no per-reader log. One anonymous counter per metric names nobody and is never shown in the product</td>
             </tr>
           </tbody>
         </table>
@@ -86,7 +86,7 @@
       <!-- 3. Access and identity. -->
       <section class="tp-sec" id="identity">
         <h2>How people sign in</h2>
-        <p>Sign-in is through your identity provider over OIDC or SAML. Plumb holds no passwords, so there is nothing here for a password to be stolen from. Warehouse credentials are written to us and never read back, including by us on our own screens.</p>
+        <p>You sign in through your identity provider over OIDC or SAML. Plumb keeps no passwords, so there is no password here to steal. Nobody can read back the credentials for your source, including us on our own screens.</p>
       </section>
 
       <!-- 4. Certifications, stated honestly, including the one we do not have yet.
@@ -97,8 +97,8 @@
           <span class="tp-badge">SSO over OIDC and SAML: in the product today</span>
           <span class="tp-badge tp-badge--not">SOC 2 Type II: not held yet</span>
         </div>
-        <p>SOC 2 Type II is a goal and not yet a fact, and that is stated here rather than left to be discovered during a review. What is true today is the architecture above, and it is the reason the review is shorter than it would otherwise be.</p>
-        <p class="wf-muted">There is no third certification quietly left off this list. When one is held, it is named here with the date it was issued.</p>
+        <p>We do not have SOC 2 Type II yet. It is a goal. What is true today is described above.</p>
+        <p class="wf-muted">When we hold a certification, it is named here with the date it was issued.</p>
       </section>
 
       <!-- 5. Subprocessors, named. -->
@@ -113,15 +113,15 @@
             </tr>
             <tr>
               <td><span class="tp-lab">What it does</span>Application hosting</td>
-              <td><span class="tp-lab">Who</span>Not yet chosen. Holds definitions, owners and connection settings, and no data rows, because there are none to hold</td>
+              <td><span class="tp-lab">Who</span>Not yet chosen. It will keep what is listed under "We keep" above, and no copy of your data rows</td>
             </tr>
             <tr>
-              <td><span class="tp-lab">What it does</span>Your warehouse</td>
-              <td><span class="tp-lab">Who</span>Yours, not ours. Snowflake, BigQuery or Postgres, reached at read time with the credentials you gave us</td>
+              <td><span class="tp-lab">What it does</span>Your source</td>
+              <td><span class="tp-lab">Who</span>Yours, not ours. Snowflake, BigQuery or Postgres, queried when a card is opened, with the credentials you gave us</td>
             </tr>
           </tbody>
         </table>
-        <p class="wf-muted">This list is named in full and dated on the page. Where a supplier is not chosen yet, it says so rather than being left out.</p>
+        <p class="wf-muted">Where a supplier is not chosen yet, this list says so.</p>
       </section>
 
       <!-- 6. Policy links row, to 6.5 and 6.6. -->
@@ -137,7 +137,7 @@
       <!-- 7. Report a vulnerability. One route, always open. -->
       <section class="tp-sec" id="vulnerability">
         <h2>Reporting a vulnerability</h2>
-        <p>Write to <strong>security@plumb.app</strong>. One route, always open, and no form stands in front of it. Every report is answered by a person.</p>
+        <p>Write to <strong>security@plumb.app</strong>. The address is always open and there is no form to fill in. A person answers every report.</p>
       </section>
 
       <!-- 8. Documents, and the only gate on the page. Everything above is public
@@ -145,17 +145,17 @@
            anything has turned a trust surface into a lead capture. -->
       <section class="tp-sec" id="documents">
         <h2>Documents for your review</h2>
-        <p>Everything needed to complete a security review is on this page. Documents are the one place we ask who you are, and only for the ones that legally need an NDA.</p>
+        <p>This page lists what we have for a security review. We ask who you are only for documents that need an NDA.</p>
         <ul class="tp-ul">
-          <li><strong>How Plumb reaches your warehouse.</strong> Open, nothing asked. The document itself is not part of the prototype.</li>
-          <li><strong>The subprocessor list above, as a document.</strong> Open, nothing asked. The document itself is not part of the prototype.</li>
+          <li><strong>How Plumb reaches your source.</strong> No details needed. Not published yet.</li>
+          <li><strong>The subprocessor list above, as a document.</strong> No details needed. Not published yet.</li>
           <li><strong>Our completed security questionnaire.</strong> Needs an NDA, so it asks for your details.</li>
         </ul>
         <div class="tp-box tp-box--gate">
-          <p>Two of these need an NDA and ask for your details. Everything else on this page does not.</p>
+          <p>The security questionnaire and the data processing agreement need an NDA, so we ask for your details.</p>
           <p class="wf-actions"><a class="wf-btn" href="trust-security-document.html">Request a document</a></p>
         </div>
-        <p class="wf-muted">There is no SOC 2 Type II report to request. The certification is not held yet, and that is said above rather than left for a review to discover.</p>
+        <p class="wf-muted">There is no SOC 2 Type II report to request, because we do not have the certification yet.</p>
       </section>
 
       <!-- 9. Footer, node 0.2. The IA gives the public surface the FULL variant; the
@@ -164,7 +164,7 @@
       <div id="wf-footer" data-variant="full"></div>
     </main>
 
-    <p class="wf-note">Node 6.2, the default state, and it is the buyer's entire experience of the product. Blocks in the node's order, which is why the <strong>claim leads and the badges follow it</strong>: SOC 2 Type II is a later goal and not a current fact, so there is no badge to lead with, and a claim we can defend beats one we do not hold. A badge here is text in a bordered box naming the certification and whether it is held, never an image. <strong>Nothing on this page is gated except the documents that legally need an NDA</strong>, which is the single place dbt gates too; Secoda gates the whole page behind a name and an email, and doing that would contradict the product on the product's own subject. No third party trust centre widget, which is also why this page sits on our own domain rather than a vendor subdomain. Two things the node left open were decided here and are flagged in the report: the subprocessors are named by role with "not yet chosen" where the stack hypothesis is genuinely open, and the security address is draft interface content. No primary action, matching node 2.1. Interface wording is draft, stage 05 owns it.</p>
+    <p class="wf-note">Node 6.2, the default state, and it is the buyer's entire experience of the product. Blocks in the node's order, which is why the <strong>claim leads and the badges follow it</strong>: SOC 2 Type II is a later goal and not a current fact, so there is no badge to lead with, and a claim we can defend beats one we do not hold. A badge here is text in a bordered box naming the certification and whether it is held, never an image. <strong>Nothing on this page is gated except the documents that legally need an NDA</strong>, which is the single place dbt gates too; Secoda gates the whole page behind a name and an email, and doing that would contradict the product on the product's own subject. No third party trust centre widget, which is also why this page sits on our own domain rather than a vendor subdomain. Two things the node left open were decided here and are flagged in the report: the subprocessors are named by role with "not yet chosen" where the stack hypothesis is genuinely open, and the security address is draft interface content. No primary action, matching node 2.1.</p>
 
     <div class="wf-routes">
       <span class="wf-caps">The other public pages of this round</span>
