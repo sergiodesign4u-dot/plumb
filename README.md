@@ -78,7 +78,7 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 
 **Where we are, 2026-12-24.** Six stages of thirteen are closed, 01 to 06. A full audit of the first five was read on 2026-12-24 ([report, in Russian](docs/audit-2026-12-24.html)) and its repairs are done. Concept closed the same day with the tape as the language. Next is 07 UI + Visual: the kit and a sample of five to seven screens in colour.
 
-- **Waiting for the owner:** what a free reader sees when the source's own permissions restrict the number (question 7 in `research/docs/research.md`).
+- **Waiting for the owner:** the screens of stage 07. Proposed: product page, connect a source, define a metric, sign-in, empty registry, privacy policy. Also what a free reader sees when the source's own permissions restrict the number (question 7 in `research/docs/research.md`).
 - **Open in the look:** whether readers see age in the tape and whether the orange reads as an error; not checked on a real iPhone.
 - **Open in the product:** nobody has read the words or tested the riskiest assumption (question 4); seven states have words and no screen; the privacy page says nothing about cookies; times in the source section name no time zone.
 - **Hypotheses to set again:** targets for Retention and Referral in `research/docs/aarrr.md`, which now count opens because readers are not identified; the threshold for "Later than expected", twice the expected interval.
