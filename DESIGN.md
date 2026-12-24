@@ -112,7 +112,7 @@ Saturated ground, black and white content, one colour kept for one meaning.
 
 Measured contrast: ink on tape 11.5, on paper 17.8, on concrete 14.0, on string 5.1. Soft on paper 7.2, on concrete 5.7, on tape 4.6. On-ink on ink 10.5.
 
-**The Ground Rule.** Only under the card does the ground say whether there is a value. On every other page yellow is the brand band of the header.
+**The Ground Rule.** Only under the card does the ground say whether there is a value. While the query runs there is none yet, so the ground is concrete. On every other page yellow is the brand band of the header.
 
 **The String Rule.** Orange is a ground under ink text. As text on paper it reaches only 3.5:1.
 
@@ -181,7 +181,7 @@ An ink block inside the card. Labels are yellow, values white, one hairline per 
 
 ### Owner's mark
 
-Initials in yellow on an ink circle, 48px on the card and 36px in a row, the same for every person, always beside the name in words.
+The line is set at 17px (`--size-body`), and the contact address is a 44px target. Initials in yellow on an ink circle, 48px on the card and 36px in a row, the same for every person, always beside the name in words.
 
 ### Send dialog
 

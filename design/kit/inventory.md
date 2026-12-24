@@ -2,7 +2,7 @@
 
 Stage 07, step 2. Read on 2026-12-24 from all 69 wireframe pages (21 screens) and `ia/docs/sitemap.md`. It covers the whole product, not only the coloured screens. **43 components: 15 atoms, 17 molecules, 11 organisms.**
 
-**Entry rule:** two or more screens, where a state is not a separate screen. Form controls enter with one. **Level** = 1 + the highest level inside; three is the ceiling. The level sets the order in which stage 08 loads the files.
+**Entry rule:** two or more screens, where a state is not a separate screen. Form controls enter with one. **Level** = 1 + the highest level inside; three is the ceiling. Two readings of the rule: a block that composes several texts is a molecule even with no atom inside (Banner, Toast), and a frame of the screen is an organism whatever it holds (Analyst header, Public bar, Footer). The level sets the order in which stage 08 loads the files.
 
 **Two atoms are not in the wireframes:** the tape and the owner's mark were added at stage 06. They are listed because the screens in colour already carry them.
 
@@ -97,7 +97,7 @@ Rank is read from the markup and position. Emphasis (filled, outline, on ink) is
 | Destructive, confirms | 1 | dialog |
 
 - **Content:** a label, always. No icon in front, no arrow behind, no icon alone.
-- **Size:** set by the container. Small in a members row, beside a secret and in the source section; medium in a card, a form and a bar; large in a dialog, on sign-in and in a list head. All are 44px high in grey, so size is a proposal for the kit, not a measurement.
+- **Size:** set by the container. Small (44px) in a row, in the public bar, beside a secret and in the source section; medium (52px) in a card, a form and a dialog; large (56px) in a list head, a hero, on a system page, on sign-in and beside a field in a one-line form. Taken from the coloured screens on 2026-12-24; sign-in and the one-line form are not coloured yet.
 - **Folded together:** links and `button` elements that look alike, and full width against own width, which is layout.
 
 ### One job, several forms
@@ -109,7 +109,7 @@ Rank is read from the markup and position. Emphasis (filled, outline, on ink) is
 | Help under a field | `wf-help`, `wf-hint` | one component |
 | Breadcrumb | `wf-crumb`, `wf-crumbs` | one component |
 | List head | `wf-listhead`, `wf-listing__bar` | one component, two variants |
-| Header of a table | sources say "Name, sorted A to Z", metrics say "Name" with an arrow | one form |
+| Header of a table | sources say "Name, sorted A to Z", metrics say "Name" with an arrow | one form: "Name" with the arrow, and the order in words for assistive technology |
 | Previous definition | concrete panel on the card, `wf-prev` in the editor | one component |
 | Lede under a heading | `pp-lede`, `tp-lede`, `sys__lead` | one component |
 | Test the connection, Run, Run again | main before the check passes, secondary after it | keep: the rank follows the next step |
@@ -125,13 +125,19 @@ Rank is read from the markup and position. Emphasis (filled, outline, on ink) is
 | Account menu | analyst header | Part of the header, the only menu in the product |
 | Seats number with "Update seats" | 5.2 | One-off layout; the field itself is a variant of the one-line field |
 
+### Variants of place, named on 2026-12-24
+
+The critique found rules that changed a component because of where it stood. Each is a modifier now, with the same look: `value--figure`, `source-line--last`, `definition--before` on the card, `toast--strip`, `disclosure--column`, `connection--plain`, `banner--large`, `banner--sheet`, `panel--large`, `transfer--sheet`. `btn--compact-phone` is the button in the sticky row of a form. The shadow of the card follows the state of the page and stays a state.
+
 ## One-off
 
-Not in the kit. Built with the kit's classes on their own screen.
+Not components: they have no level and are not counted in the 43. Where one is already coloured, its classes stand in `kit.css`, because a coloured page has no styles of its own.
 
 Members table (5.1), sign-in gate (1.1), cookie notice with two equal actions (7.4), certification badges (6.2), kept and not kept lists (6.5), the permanent link box in the send dialog (2.8), seat price rows (5.2), plan price line (6.3), the steps of a connection test (3.3, inside Banner).
 
-**Built at stage 07 for the product page (6.1) and used only there:** Hero (the claim beside a live card), Slips (one thing counted twice), Tiles (the four sentences, each with a drawing), Transfer (rows stay, words move). **For connecting a source (3.2):** Connection, the line from the source to Plumb: not tested, being tested, connected, broken. **For defining a metric (4.4):** the same line ends in a slot for the number; the definition field in the size the reader sees; the two definitions side by side. **For the privacy policy (6.5):** Kept and not kept, two lists as a full sheet and an empty outline; the document shell got its colour. **For the 404 (7.1):** Lost link, the line that leads to an empty outline, and the panel of what is gone. **For the registry:** the empty list with its labels on a phone, and the message as a strip under the header. They stand in the kit because a coloured screen carries no style of its own.
+**Two drawings are not one-off:** Connection stands on three screens (3.2, 4.4, 7.1) and Transfer on two (6.1, 6.5). The wireframes hold no drawings, so they are counted apart from the 43, and stage 08 gives each a file of its own.
+
+**Built at stage 07 for the product page (6.1) and used only there, except Transfer:** Hero (the claim beside a live card), Slips (one thing counted twice), Tiles (the four sentences, each with a drawing), Transfer (rows stay, words move). **For connecting a source (3.2):** Connection, the line from the source to Plumb: not tested, being tested, connected, broken. **For defining a metric (4.4):** the same line ends in a slot for the number; the definition field in the size the reader sees; the two definitions side by side. **For the privacy policy (6.5):** Kept and not kept, two lists as a full sheet and an empty outline; the document shell got its colour. **For the 404 (7.1):** Lost link, the line that leads to an empty outline, and the panel of what is gone. **For the registry:** the empty list with its labels on a phone, and the message as a strip under the header. They stand in the kit because a coloured screen carries no style of its own.
 
 ## Folded together, and by what
 

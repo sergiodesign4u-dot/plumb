@@ -33,7 +33,7 @@ One radius, 6px. One depth: the card casts a shadow on the ground, the inside st
 - **Later than expected:** 7 hours across, the black part runs into the black explanation.
 - **Source is down:** hatching, no scale, the last successful run on a plate.
 - **Empty:** an unprinted white tape with the time of the query.
-- **Loading:** the black part moves; it stands still under reduced motion.
+- **Loading:** the ground is concrete until the number arrives; the black part moves; it stands still under reduced motion.
 - **Registry:** 8 hours across, now at the right edge.
 
 It repeats the times that stand in words beside it and is hidden from screen readers.

@@ -25,17 +25,19 @@ document.querySelectorAll('[name=warehouse]').forEach(function (r) {
 /* Close returns to the state you came from. Same rule as wireframes/_nav.js. */
 document.addEventListener('click', function (e) {
   var a = e.target.closest ? e.target.closest('a[data-wf-back]') : null;
-  if (a && history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); history.back(); }
+  if (a && history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); sessionStorage.setItem('plumb.back', location.pathname); history.back(); }
 });
 
 /* The send dialog, node 2.8: focus stays inside, Escape closes, focus returns to the button that opened it. */
 (function () {
   var d = document.querySelector('.dialog');
   if (!d) {
-    if (/\/send[^/]*$/.test(document.referrer)) {
-      var b = document.querySelector('.card > .actions a');
-      if (b) b.focus({ preventScroll: true });
-    }
+    var from = sessionStorage.getItem('plumb.back') || document.referrer, b;   /* after history.back() the referrer is an older page */
+    sessionStorage.removeItem('plumb.back');
+    if (/\/send[^/]*$/.test(from)) b = document.querySelector('.card > .actions a');
+    if (/\/source-layer[^/]*$/.test(from)) b = document.querySelector('.card .source-line a');
+    if (/\/define-metric-delete[^/]*$/.test(from)) b = document.querySelector('.btn--danger');
+    if (b) b.focus({ preventScroll: true });
     return;
   }
   var links = [].slice.call(d.querySelectorAll('a[href]'));
@@ -50,6 +52,32 @@ document.addEventListener('click', function (e) {
     if (document.activeElement === edge || links.indexOf(document.activeElement) < 0) { e.preventDefault(); (e.shiftKey ? close : links[0]).focus(); }
   });
 })();
+
+/* The source section opens under the card: the page moves until the section is on the screen, and its heading takes the focus. */
+(function () {
+  var s = document.getElementById('source'), h = s && s.querySelector('h2');
+  if (!h || !/\/number-card[^/]*$/.test(document.referrer)) return;
+  var show = function () {
+    var q = s.getBoundingClientRect();
+    window.scrollTo(0, scrollY + Math.max(0, Math.min(q.bottom - innerHeight + 12, q.top - 120)));
+  };
+  h.tabIndex = -1; h.focus({ preventScroll: true }); show();
+  if (document.fonts) document.fonts.ready.then(show);
+})();
+
+/* A form that came back with an error starts on the control to repair. The banner is read out as an alert. */
+(function () {
+  var bad = document.querySelector('main [aria-invalid=true], main .secret.field--error .btn');
+  if (bad && !document.querySelector('.dialog')) { bad.focus({ preventScroll: true }); (bad.closest('.field-row') || bad).scrollIntoView({ block: 'center' }); }
+})();
+
+/* Search in the header leads to the field of the registry and puts the cursor in it. */
+document.querySelectorAll('.header__search-route').forEach(function (a) {
+  var f = document.querySelector('[type=search]');
+  if (!f) { a.hash = 'search'; return; }
+  a.addEventListener('click', function (e) { e.preventDefault(); f.focus(); });
+  if (location.hash === '#search') f.focus();
+});
 
 /* Footer columns are closed on a phone and stay in the document, node 0.2. */
 if (!window.matchMedia('(min-width:700px)').matches) document.querySelectorAll('.footer .disclosure').forEach(function (d) { d.open = false; });

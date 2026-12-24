@@ -276,3 +276,13 @@ The owner asked for a full audit before stage 06. It ran in several instruments 
 **The 404 stands on concrete, because there is no value**, and draws the link that leads to an empty outline. Dashed means absent here as in the privacy policy. The reader gets no header and no button, as node 7.1 asks; the signed-in rendering has both. **Two states of the registry were coloured, not one:** the empty list, which was in the sample, and the list after a save, so that saving a metric no longer drops a person into a grey screen. No new variable.
 
 **The 404 and both states of the registry are accepted**, so the sample of stage 07 is complete: 9 of 21 screens, 48 pages with states.
+
+**The critique of the sample, and what the owner took from it on 2026-12-24.** Four instruments: Codex, a reader with a clean context, a design review and measurements. The table with grounds is `design/concept/critique.html`. All thirteen repairs of list A were taken, and three decisions of list B:
+
+- After a save the message names the metric and leads to its card, where Send is. The words differ from the frozen wireframe, and the structure check knows about this one difference.
+- The owner and the date on the card are set at 17px instead of 14.
+- The ground is concrete while the query runs, and yellow comes with the number.
+
+**The riskiest assumption has no screen, and that is written down instead of hidden.** No element catches the deciding sign of the first test, a reader who did not use a number because of the card. The nearest is "Send this number". The sign is collected by hand, signal 4 in block 8 of `research/docs/lean-ux-canvas.md`.
+
+**Waiting for stage 12:** the forms of BigQuery and Postgres, which show the fields of Snowflake today; the card of a changed definition as the analyst sees it, because a row of the registry promises it; a way to stop a running test or query. **Left as they are:** the previous definition below the owner on a phone, the scale of the tape, no help link in the footer of the analyst until 6.7 exists.

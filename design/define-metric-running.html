@@ -64,10 +64,10 @@
           <textarea class="field field--text field--code" id="f-query" name="query" rows="3" spellcheck="false">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</textarea>
         </div>
 
-        <p class="hint">Run the query once to save this metric.</p>
+        <p class="hint" id="save-note">Run the query once to save this metric.</p>
         <div class="actions">
           <button class="btn btn--compact-phone" type="button" disabled>Running</button>
-          <button class="btn btn--main btn--compact-phone" type="submit" disabled>Save metric</button>
+          <button class="btn btn--main btn--compact-phone" type="submit" aria-describedby="save-note" disabled>Save metric</button>
           <span class="actions__gap"></span>
         </div>
       </form>

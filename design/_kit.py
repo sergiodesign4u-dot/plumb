@@ -17,12 +17,12 @@ HEADER = '''<header class="header"><a href="#shell" class="header__mark">Plumb</
 <a href="#shell" class="header__search-route">Search</a>
 <details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="#shell">Sign out</a></div></details></header>'''
 BAR = f'<header class="bar"><a class="wordmark" href="#shell">Plumb</a>{btn("Sign in", "btn--small", "a")}</header>'
-col = lambda t, ls, o='': f'<details class="disclosure"{o}><summary>{t}</summary>' + ''.join(f'<a href="#shell">{l}</a>' for l in ls) + '</details>'
+col = lambda t, ls, o='': f'<details class="disclosure disclosure--column"{o}><summary>{t}</summary>' + ''.join(f'<a href="#shell">{l}</a>' for l in ls) + '</details>'
 LINE = 'Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.'
 FULL = f'''<footer class="footer footer--full"><span>{LINE}</span><div class="footer__columns">
 {col("Product", ["What Plumb is", "Pricing", "Documentation"], " open")}{col("Trust and legal", ["Trust and security", "Privacy", "Terms"], " open")}{col("Support", ["Support and contact"], " open")}</div><span>Plumb, 2026</span></footer>'''
 APP = '<footer class="footer footer--app"><span>Plumb</span><span>2026</span></footer>'
-MIN = f'<footer class="footer"><span>{LINE}</span><span class="footer__links"><a href="#shell">What Plumb is</a><a href="#shell">Privacy</a><a href="#shell">Terms</a></span></footer>'
+MIN = f'<footer class="footer footer--minimal"><span>{LINE}</span><span class="footer__links"><a href="#shell">What Plumb is</a><a href="#shell">Privacy</a><a href="#shell">Terms</a></span></footer>'
 
 seq = 0
 def field(l, c, hint='', err=False, note=''):
@@ -72,8 +72,8 @@ st = lambda k, s: f'<div data-state="{k}">{s}</div>'
 C = [
 ('Atoms', [
  ('Button', 'One main action per zone. Red only deletes, and nothing else in the product is red.',
-  g(lab('Main', btn('Define a metric', 'btn--main')) + lab('Secondary', btn('Send this number')) + lab('Opens a deletion', btn('Delete metric', 'btn--danger')) + lab('Confirms a deletion', btn('Delete metric', 'btn--danger-main')) + lab('Disabled', btn('Save metric', 'btn--main', x=' disabled')) + lab('Deletion disabled', btn('Delete source', 'btn--danger', x=' disabled')), 'k-row')
-  + g(lab('Small: a row, a card block', btn('Remove', 'btn--small')) + lab('Medium: a card, a form', btn('Test the connection')) + lab('Large: a list head, sign-in', btn('Continue with SSO', 'btn--main btn--large')), 'k-row') + g(lab('On ink', btn('Close', 'btn--inverse btn--small')), 'ink k-row') + g(lab('On yellow', btn('Define a metric', 'btn--main btn--large')) + lab('On yellow, secondary', btn('Sign in', 'btn--small')), 'tape k-row')),
+  g(lab('Main', btn('Define a metric', 'btn--main')) + lab('Secondary', btn('Send this number')) + lab('Opens a deletion', btn('Delete metric', 'btn--danger')) + lab('Confirms a deletion', btn('Delete metric', 'btn--danger-main')) + lab('Disabled', btn('Save metric', 'btn--main', x=' disabled')) + lab('Running: the label changes', btn('Running', x=' disabled')) + lab('Deletion disabled', btn('Delete source', 'btn--danger', x=' disabled')), 'k-row')
+  + g(lab('Small: a row, a bar, a secret, the source section', btn('Remove', 'btn--small')) + lab('Medium: a card, a form, a dialog', btn('Test the connection')) + lab('Large: a list head, a hero, a system page, sign-in', btn('Continue with SSO', 'btn--main btn--large')), 'k-row') + g(lab('On ink', btn('Close', 'btn--inverse btn--small')), 'ink k-row') + g(lab('On yellow', btn('Define a metric', 'btn--main btn--large')) + lab('On yellow, secondary', btn('Sign in', 'btn--small')), 'tape k-row')),
  ('Red beside orange', 'The check asked for on 2026-12-24. There is no orange button: orange is the ground of a changed definition.',
   g(CH, 'flush') + g(btn('Run', '') + btn('Save metric', 'btn--main') + btn('Delete metric', 'btn--danger') + btn('Delete metric', 'btn--danger-main'), 'k-row')),
  ('Caption', '', g('<p class="caption">Definition before August 3</p>')),
@@ -98,12 +98,12 @@ C = [
  ('Empty list message', 'An unprinted tape: nothing has been measured yet.', g('<div class="empty"><p>No metrics yet. Snowflake is connected. Define the first one: you need a name, a sentence saying what it means, and the query you already have.</p></div>', 'flush') + g('<div class="empty"><b>No metric matches “pipeline coverage”.</b><p>Search looks at names and at what each definition says.</p><a class="link" href="#empty-list-message">Clear the search</a></div>', 'flush')),
  ('Field row', 'Ordinary, a secret already set, an error.', g(field('Account identifier', inp('xy12345.us-east-1')) + secret + field('Query', f'<textarea id="ID" class="field field--text field--error" rows="3" aria-invalid="true">{SQL}</textarea>', 'Table FACT_SESSION was not found in ANALYTICS.PROD. Check the table name.', True, 'returns one value'))),
  ('Key and value rows', '', g(rows) + g(f'<section class="source-section"><h2>Where this number came from</h2>{rows}<p class="actions">{btn("Close", "btn--inverse btn--small")}</p></section>', 'flush')),
- ('List head', '', g(f'<div class="list-head"><h1 class="k-h">Metrics 12</h1><div>{SEARCH}</div><p>{btn("Define a metric", "btn--main btn--large btn--wide")}</p></div>', 'flush') + g(f'<div class="list-head"><h1 class="k-h">Sources 2</h1><span></span><p>{btn("Connect a source", "btn--main btn--large btn--wide")}</p></div>', 'flush')),
+ ('List head', '', g(f'<div class="list-head"><h1 class="k-h">Metrics <span>12</span></h1><form onsubmit="return false">{SEARCH}</form><p>{btn("Define a metric", "btn--main btn--large btn--wide")}</p></div>', 'flush') + g(f'<div class="list-head"><h1 class="k-h">Sources 2</h1><span></span><p>{btn("Connect a source", "btn--main btn--large btn--wide")}</p></div>', 'flush')),
  ('List row', '', g(table(ROWS), 'flush')),
  ('Page heading', '', g(heading('What Plumb costs', '<p class="lede">You pay for each person who writes definitions. Reading a number is free.</p>'), 'tape') + g(heading('Privacy policy', '<p class="caption">Last updated August 12, 2026</p>'), 'concrete')),
  ('Panel', '', g('<aside class="panel"><h3>What you will need</h3><p>An account identifier, a user with read access, and a key or password.</p></aside>') + g('<div class="panel panel--paper"><p class="caption">The metric that was here</p><p><b>Weekly active accounts</b></p><p>Owner: Dana Reyes, Analytics.</p></div>', 'concrete')),
  ('Side list', '', g(side())),
- ('Toast', '', g('<p class="toast" role="status">Metric saved</p>') + g('<div class="page--wide"><p class="toast" role="status">Metric saved</p></div>', 'flush')),
+ ('Toast', '', g('<p class="toast" role="status">Link copied</p>') + g('<p class="toast toast--strip" role="status">Weekly active accounts is saved. <a href="#toast">Open the card</a></p>', 'flush')),
 ]),
 ('Organisms', [
  ('Number card', '', g(st('asof', card()), 'tape')),

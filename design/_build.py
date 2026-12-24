@@ -33,7 +33,7 @@ KIT = {'sys__lead': 'lede', 'sys__said': 'banner', 'sys__tomb': 'panel panel--go
        'wf-screen': 'page', 'wf-crumb': 'crumb', 'wf-footer': 'footer', 'wf-card': 'card', 'wf-value': 'value', 'wf-skeleton': 'skeleton', 'wf-state': 'state',
        'wf-def': 'definition', 'wf-caps': 'caption', 'wf-att--ask': 'attribution--contact', 'wf-att': 'attribution', 'wf-actions': 'actions', 'wf-src': 'source-line',
        'wf-layer': 'source-section', 'wf-dialog': 'dialog', 'wf-rows': 'rows', 'wf-row': 'row', 'wf-behind': 'behind', 'wf-toast': 'toast', 'wf-muted': 'muted',
-       'wf-header': 'header', 'wf-listhead': 'list-head', 'wf-list': 'list', 'wf-field': 'field', 'wf-tail': 'list-count',
+       'wf-header': 'header', 'wf-listhead__count': '', 'wf-listhead__search': '', 'wf-listhead__action': '', 'wf-listhead': 'list-head', 'wf-list': 'list', 'wf-field': 'field', 'wf-tail': 'list-count',
        'pp-page': 'page--bands', 'pp-bar__mark': 'wordmark', 'pp-bar': 'bar', 'pp-hero': 'hero', 'pp-lede': 'lede', 'pp-strip': 'hero__strip',
        'pp-sect': 'section', 'pp-four': 'tiles', 'pp-faq': 'faq'}
 
@@ -81,25 +81,36 @@ for look in ('none', 'try', 'on', 'off'):   # the line from the source to Plumb:
     for source in ('Snowflake', 'BigQuery'): DECOR[f'line {look} {source}'] = art('connection', f'<b>{source}</b><i></i><b>Plumb</b>', 'div').replace(' aria', f' data-line="{look}" aria')
 
     DECOR[f'query {look}'] = art('connection', '<b>Snowflake</b><i></i><b class="connection__value">' + ('18,432<span>2:25 PM</span>' if look == 'on' else '<span class="skeleton"></span>') + '</b>', 'div').replace(' aria', f' data-line="{look}" aria', 1)
-DECOR['lost'] = art('connection connection--lost', '<b>plumb.app/m/8f2c41</b><i></i><b></b>', 'div').replace(' aria', ' data-line="off" aria')
+# after the critique of 2026-12-24: the message names the metric and leads to its card, where Send is
+SAVED = ('<p class="toast" role="status">Metric saved</p>', '<p class="toast toast--strip" role="status">Weekly active accounts is saved. <a href="number-card-analyst.html">Open the card</a></p>')
+DECOR['lost'] = art('connection connection--plain connection--lost', '<b>plumb.app/m/8f2c41</b><i></i><b></b>', 'div').replace(' aria', ' data-line="off" aria')
+
+def sheet(m): return re.sub(r'(<main[^>]*>.*?<(?:div|p) class="banner)(?= |")', r'\1 banner--sheet', m, count=1, flags=re.S) if re.search(r'\n      <(?:div|p) class="banner', m) else m
 
 def define(name, m):   # the slot at the end of the line waits for the number the query returns; a saved metric runs nothing yet
     look = {'define-metric': 'none', 'define-metric-running': 'try', 'define-metric-ran': 'on', 'define-metric-error': 'off'}.get(name[:-5])
     if look: m = one(m, '</h1>', '</h1>' + DECOR[f'query {look}'])
     else: m = one(m, '<p>Distinct users with', '<p>Distinct <mark>users</mark> with')
-    return one(m, '<main class="page">', '<main class="page page--wide page--form">').replace('<label for=', '<label class="label" for=')
+    m = m.replace('<p class="hint">Run the query once', '<p class="hint" id="save-note">Run the query once').replace('type="submit" disabled>Save', 'type="submit" aria-describedby="save-note" disabled>Save') if 'Run the query once' in m else m
+    return sheet(one(m, '<main class="page">', '<main class="page page--wide page--form">').replace('<label for=', '<label class="label" for='))
 
 def connect(name, m):
     look = {'connect-source': 'none', 'connect-source-testing': 'try', 'connect-source-connected': 'on', 'connect-source-existing': 'on'}.get(name[:-5], 'off')
     m = one(m, '</h1>', '</h1>' + DECOR[f"line {look} {'BigQuery' if 'finance-prod' in m else 'Snowflake'}"])
     m = one(m, '<main class="page page--wide">', '<main class="page page--wide page--form">')
-    return m.replace('<legend class="caption">', '<legend class="label">').replace('<li class="is-now">', '<li aria-current="step">')
+    if 'Test the connection once' in m: m = m.replace('<p class="hint">Test the connection once', '<p class="hint" id="save-note">Test the connection once').replace('type="submit" disabled>Save', 'type="submit" aria-describedby="save-note" disabled>Save')
+    if 'id="key-msg"' in m:   # the error belongs to the control, not to its frame
+        m = one(m, '<div class="secret field--error" aria-describedby="key-msg">', '<div class="secret field--error">')
+        m = one(m, 'type="button">Replace', 'type="button" aria-describedby="key-msg">Replace')
+    return sheet(m).replace('<legend class="caption">', '<legend class="label">').replace('<li class="is-now">', '<li aria-current="step">')
 
 def document(m):
     m = one(m, '<main class="page">', '<main class="page page--bands">').replace(' class="is-current"', '')
-    return one(m, 'and it is not kept afterwards.</p>', 'and it is not kept afterwards.</p>' + DECOR['transfer'])
+    return one(m, 'and it is not kept afterwards.</p>', 'and it is not kept afterwards.</p>' + DECOR['transfer'].replace('class="transfer"', 'class="transfer transfer--sheet"'))
 
 def product(m):
+    m = re.sub(r'<h3 class="card__name">(.*?)</h3>', r'<h2 class="card__name">\1</h2>', m)   # no level is skipped after the h1
+    m = m.replace('class="value"', 'class="value value--figure"').replace('class="source-line"', 'class="source-line source-line--last"')
     m = one(m, '<div class="hero__card">', '<div class="hero__card">' + DECOR['bob'])
     looks = iter(['band--split band--concrete', '', 'band--split band--ink', 'band--split', 'band--tape'])
     m = re.sub(r'<section class="section">', lambda x: f'<section class="{("section band " + next(looks)).strip()}">', m)
@@ -175,6 +186,10 @@ def build(name):
         m = one(m, 'pointed to a number card.</p>', 'pointed to a number card.</p>' + DECOR['lost'])
     if name.startswith('connect-source'): m = connect(name, m)
     if name.startswith('define-metric'): m = define(name, m)
+    if name.startswith('error-404'): m = re.sub(r'class="(banner|panel)(?= |")', r'class="\1 \1--large', m)
+    if name == 'metric-registry-saved.html': m = one(m, SAVED[0], SAVED[1])
+    m = re.sub(r'(class="attribution attribution--contact">(?:(?!</p>).)*</p>\s*<div class="definition)"', r'\1 definition--before"', m, flags=re.S)
+    if state == 'loading': m = one(m, '<p class="state" data-kind="time"', '<p class="state" role="status" data-kind="time"')
     title = re.search(r'<title>.*?</title>', src)[0]
     ctx = re.search(r'<body[^>]*data-wf-ctx="(\w+)"', src)
     body = f'<body data-state="{state}"' + (f' data-wf-ctx="{ctx[1]}"' if ctx else '') + '>'
@@ -204,11 +219,14 @@ def skeleton(t, strip):
     t = re.search(r'<main.*?</main>', t, re.S)[0]
     t = re.sub(r'<!--.*?-->', '', t, flags=re.S)
     t = re.sub(NOWHERE, '', t)
+    t = t.replace(SAVED[1], SAVED[0]).replace('transfer transfer--sheet', 'transfer')
+    t = re.sub(r'<h3 class="wf-card__name">(.*?)</h3>', r'<h2>\1</h2>', t)
     for d in DECOR.values(): t = t.replace(d, '')
     t = re.sub(r'<div id="wf-(footer|header|publicbar)"[^>]*></div>|<footer.*?</footer>|<header class="(bar|header|pp-bar)".*?</header>', '', t, flags=re.S)
     if strip: t = re.sub(r'</?mark>', '', t)
     t = re.sub(r' role="(table|rowgroup|row|columnheader|cell)"', '', t)
     t = re.sub(r' data-(kind|run|now|initials|age)="[^"]*"| aria-current="step"', '', t).replace(f'../{W}/', '')
+    t = re.sub(r' role="status"| aria-describedby="[^"]*"| id="save-note"', '', t)   # announcements, tied here after the critique
     return re.sub(r'\s+', '', html.unescape(re.sub(r' class="[^"]*"', '', t)))
 
 for f in files: build(f)

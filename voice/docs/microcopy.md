@@ -736,7 +736,7 @@ Strings added when the owner opened the wireframes for one round after the audit
 | (nothing) | Delete Weekly active accounts? | dangerous action: the question names the object | `define-metric-delete` |
 | (nothing) | Every link to this metric will stop working. Readers will see its name, its owner and the date you deleted it. This cannot be undone. | the consequence, in the words of the 404. Written at step 8, drawn 2026-12-24 | `define-metric-delete` |
 | (nothing) | Delete a metric - Plumb | title | `define-metric-delete` |
-| (nothing) | Metric saved | toast, a past fact. Written at step 8, drawn 2026-12-24 | `metric-registry-saved` |
+| Metric saved | Weekly active accounts is saved. Open the card | toast: the fact with the name of the metric, then the next step, because the product starts when somebody else opens the card. Owner, 2026-12-24, after the critique of stage 07. The frozen wireframe keeps the first words | `metric-registry-saved` in `design/` |
 | (nothing) | Metrics, metric saved - Plumb | title | `metric-registry-saved` |
 | (nothing) | As of 9:05 AM, 5 hours ago. Later than expected | compact form: the age first, always | `metric-registry` |
 | (nothing) | As of 2:05 PM, 20 minutes ago. Definition changed August 3 | compact form: the age first, always | `metric-registry`, `metric-registry-search` |

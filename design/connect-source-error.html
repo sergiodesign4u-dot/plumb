@@ -18,7 +18,7 @@
       <p class="crumb" data-wf-when="new"><a href="../wireframes/sources.html">Sources</a> › Connect a source</p>
       <p class="crumb" data-wf-when="edit" hidden><a href="../wireframes/sources.html">Sources</a> › Snowflake, ANALYTICS.PROD</p>
       <h1><span data-wf-when="new">Connect a source</span><span data-wf-when="edit" hidden>Edit source</span></h1><div class="connection" data-line="off" aria-hidden="true"><b>Snowflake</b><i></i><b>Plumb</b></div>
-      <div class="banner" role="alert">
+      <div class="banner banner--sheet" role="alert">
         <b>Snowflake refused the sign-in.</b>
         <p>Plumb reached Snowflake, so your network is not the cause. Check the user name and the private key, then test the connection again. You can save the source after the test passes.</p>
       </div>
@@ -49,9 +49,9 @@
 
           <div class="field-row">
             <span class="label">Private key</span>
-            <div class="secret field--error" aria-describedby="key-msg">
+            <div class="secret field--error">
               <span>Set, not shown</span>
-              <button class="btn btn--small" type="button">Replace</button>
+              <button class="btn btn--small" type="button" aria-describedby="key-msg">Replace</button>
             </div>
             <p class="hint hint--error" id="key-msg">Check this first. Plumb never shows a saved key, so select Replace to enter it again.</p>
           </div>

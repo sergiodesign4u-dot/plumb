@@ -242,7 +242,7 @@
 <tr><td><strong>Hint under a field</strong></td><td>How to fill it in, or who will see it. One sentence. If the label is enough, there is no hint</td><td class=pos>"The reader sees this. Write it for somebody who did not build it."</td><td class=neg>"Ours rather than theirs. The only field here that is about us."</td></tr>
 <tr><td><strong>Field error</strong></td><td>Names what to fix, beside the field, using the exact name that failed</td><td class=pos>"Table FACT_SESSION was not found in ANALYTICS.PROD. Check the table name."</td><td class=neg>"Invalid query"</td></tr>
 <tr><td><strong>Disabled button</strong></td><td>The reason stands beside it, before anybody presses</td><td class=pos>"Run the query once to save this metric."</td><td class=neg>A grey button with no words</td></tr>
-<tr><td><strong>Toast</strong></td><td>A past fact in up to three words, or a full sentence when something failed. Only about what the person just did, never about a number (node 0.3)</td><td class=pos>"Link copied", "Metric saved"</td><td class=neg>"Source is down" in a toast</td></tr>
+<tr><td><strong>Toast</strong></td><td>A past fact in up to three words, or a full sentence when something failed. One exception: a saved metric is named and links to its card. Only about what the person just did, never about a number (node 0.3)</td><td class=pos>"Link copied", "Metric saved"</td><td class=neg>"Source is down" in a toast</td></tr>
 <tr><td><strong>Link inside text</strong></td><td>The words say where it goes</td><td class=pos>"Read the privacy policy"</td><td class=neg>"Click here"</td></tr>
 <tr><td><strong>Screen reader label</strong></td><td>Says what a sighted person sees there</td><td class=pos>"Querying Snowflake, no value yet"</td><td class=neg>"Loading"</td></tr>
 </tbody></table></div>
@@ -258,7 +258,7 @@
 <tr><td><strong>Loading</strong></td><td>What is being asked, by name. Silent if it takes less than a second</td><td class=pos>"Querying Snowflake"</td><td class=neg>"Hang tight"</td></tr>
 <tr><td><strong>Error the person can fix</strong></td><td>What happened, then the fix</td><td class=pos>"Snowflake refused the sign-in. Check the user name and the key."</td><td class=neg>"Authentication error"</td></tr>
 <tr><td><strong>Error only we can fix</strong></td><td>That it is on our side, whether their source was touched, and "Try again"</td><td class=pos>"Plumb failed to load this page. Your source is not the cause."</td><td class=neg>"Oops, something went wrong"</td></tr>
-<tr><td><strong>Success</strong></td><td>The fact. A next step only when there is one</td><td class=pos>"Metric saved"</td><td class=neg>"Successfully saved!"</td></tr>
+<tr><td><strong>Success</strong></td><td>The fact. A next step only when there is one</td><td class=pos>"Weekly active accounts is saved. Open the card"</td><td class=neg>"Successfully saved!"</td></tr>
 <tr><td><strong>Dangerous action</strong></td><td>Before pressing: what disappears, for whom, and that it cannot be undone. The button repeats the act</td><td class=pos>"Every link to this metric will stop working. Readers will see its name, its owner and the date you deleted it. This cannot be undone." Button: "Delete metric"</td><td class=neg>"Are you sure?" with "Yes" and "No"</td></tr>
 </tbody></table></div>
 <h3>Order inside one message</h3>
@@ -1041,7 +1041,7 @@
 <tr><td class=neg>(nothing)</td><td class=pos>Delete Weekly active accounts?</td><td>dangerous action: the question names the object</td><td><code>define-metric-delete</code></td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>Every link to this metric will stop working. Readers will see its name, its owner and the date you deleted it. This cannot be undone.</td><td>the consequence, in the words of the 404. Written at step 8, drawn 2026-12-24</td><td><code>define-metric-delete</code></td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>Delete a metric - Plumb</td><td>title</td><td><code>define-metric-delete</code></td></tr>
-<tr><td class=neg>(nothing)</td><td class=pos>Metric saved</td><td>toast, a past fact. Written at step 8, drawn 2026-12-24</td><td><code>metric-registry-saved</code></td></tr>
+<tr><td class=neg>Metric saved</td><td class=pos>Weekly active accounts is saved. Open the card</td><td>toast: the fact with the name of the metric, then the next step, because the product starts when somebody else opens the card. Owner, 2026-12-24, after the critique of stage 07. The frozen wireframe keeps the first words</td><td><code>metric-registry-saved</code> in <code>design/</code></td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>Metrics, metric saved - Plumb</td><td>title</td><td><code>metric-registry-saved</code></td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>As of 9:05 AM, 5 hours ago. Later than expected</td><td>compact form: the age first, always</td><td><code>metric-registry</code></td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>As of 2:05 PM, 20 minutes ago. Definition changed August 3</td><td>compact form: the age first, always</td><td><code>metric-registry</code>, <code>metric-registry-search</code></td></tr>

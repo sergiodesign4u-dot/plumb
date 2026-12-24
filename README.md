@@ -69,7 +69,7 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Wireframes | Done. A grey clickable prototype of the whole product: 21 screens on 69 pages after the repair round of 2026-12-24, every state its own page, the card as the reference screen and flow 1 assembled end to end. Styles consolidated into one stylesheet with six collisions caught, critique in five instruments with 30 findings repaired, and every page measured at 360 |
 | Voice | Done. An own voice from scratch: four principles, tone by phase, one word per thing, microcopy rules. Text of all 21 screens on 53 pages rewritten, every string with its was and became, SEO strings synced back to the IA, critique in two instruments with a second pass, page published. Not tested on a real reader |
 | Concept | Done. The visual language is a measuring tape that shows the age of a number, proved on the card family and the registry: 27 pages in colour with no structural difference from the wireframes, critique in two instruments, page published. Not tested on a real reader |
-| UI + Visual | In progress. Kit of 43 components, the card family, the registry, the product page, connecting a source, defining a metric, the privacy policy and the 404 in colour. The sample is assembled, the critique is next |
+| UI + Visual | In progress. Kit of 43 components, the card family, the registry, the product page, connecting a source, defining a metric, the privacy policy and the 404 in colour. The sample is assembled and repaired after the critique, the technical audit is next |
 | Tokens + Components | Not started |
 | Design System | Not started |
 | Responsive | Not started |
@@ -79,7 +79,7 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 
 **Where we are, 2026-12-24.** Six stages of thirteen are closed, 01 to 06. A full audit of the first five was read on 2026-12-24 ([report, in Russian](docs/audit-2026-12-24.html)) and its repairs are done. Concept closed the same day with the tape as the language. Next is 07 UI + Visual: the kit and a sample of five to seven screens in colour.
 
-- **Waiting for the owner:** the findings of the critique of stage 07, once they are collected. Also what a free reader sees when the source's own permissions restrict the number (question 7 in `research/docs/research.md`).
+- **Waiting for the owner:** the repairs after the critique of stage 07 (`design/concept/critique.html`). Also what a free reader sees when the source's own permissions restrict the number (question 7 in `research/docs/research.md`).
 - **Open in the look:** whether readers see age in the tape and whether the orange reads as an error; not checked on a real iPhone.
 - **Open in the product:** nobody has read the words or tested the riskiest assumption (question 4); seven states have words and no screen; the privacy page says nothing about cookies; times in the source section name no time zone.
 - **Hypotheses to set again:** targets for Retention and Referral in `research/docs/aarrr.md`, which now count opens because readers are not identified; the threshold for "Later than expected", twice the expected interval.

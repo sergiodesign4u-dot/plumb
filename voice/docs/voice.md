@@ -226,7 +226,7 @@ Rules by type of element. They apply the principles, they do not add new ones. T
 | **Hint under a field** | How to fill it in, or who will see it. One sentence. If the label is enough, there is no hint | "The reader sees this. Write it for somebody who did not build it." | "Ours rather than theirs. The only field here that is about us." |
 | **Field error** | Names what to fix, beside the field, using the exact name that failed | "Table FACT_SESSION was not found in ANALYTICS.PROD. Check the table name." | "Invalid query" |
 | **Disabled button** | The reason stands beside it, before anybody presses | "Run the query once to save this metric." | A grey button with no words |
-| **Toast** | A past fact in up to three words, or a full sentence when something failed. Only about what the person just did, never about a number (node 0.3) | "Link copied", "Metric saved" | "Source is down" in a toast |
+| **Toast** | A past fact in up to three words, or a full sentence when something failed. One exception: a saved metric is named and links to its card. Only about what the person just did, never about a number (node 0.3) | "Link copied", "Metric saved" | "Source is down" in a toast |
 | **Link inside text** | The words say where it goes | "Read the privacy policy" | "Click here" |
 | **Screen reader label** | Says what a sighted person sees there | "Querying Snowflake, no value yet" | "Loading" |
 
@@ -244,7 +244,7 @@ Rules by type of element. They apply the principles, they do not add new ones. T
 | **Loading** | What is being asked, by name. Silent if it takes less than a second | "Querying Snowflake" | "Hang tight" |
 | **Error the person can fix** | What happened, then the fix | "Snowflake refused the sign-in. Check the user name and the key." | "Authentication error" |
 | **Error only we can fix** | That it is on our side, whether their source was touched, and "Try again" | "Plumb failed to load this page. Your source is not the cause." | "Oops, something went wrong" |
-| **Success** | The fact. A next step only when there is one | "Metric saved" | "Successfully saved!" |
+| **Success** | The fact. A next step only when there is one | "Weekly active accounts is saved. Open the card" | "Successfully saved!" |
 | **Dangerous action** | Before pressing: what disappears, for whom, and that it cannot be undone. The button repeats the act | "Every link to this metric will stop working. Readers will see its name, its owner and the date you deleted it. This cannot be undone." Button: "Delete metric" | "Are you sure?" with "Yes" and "No" |
 
 ### Order inside one message
