@@ -1,0 +1,18 @@
+/* Hero. Organism. Page: design/kit/hero.html.
+   Reads: fill-drawing, fill-drawing-on-inverse. The bob reads two primitives, color-string and color-soft, their only place. */
+.hero{display:grid;gap:var(--space-24);padding:var(--space-24) var(--space-gutter) var(--space-band)}
+.hero__claim>.lede{margin-top:var(--space-24)}
+.hero__card{position:relative;min-width:0}
+.hero__strip p{max-width:46ch}.hero__strip>.actions{margin-top:var(--space-16)}
+.bob{display:none}
+@container(min-width:900px){
+  .hero{grid-template-columns:1.08fr .92fr;grid-template-rows:min-content 1fr;column-gap:clamp(56px,11cqi,140px)}
+  .hero__claim,.hero__strip{grid-column:1}.hero__card{grid-column:2;grid-row:1/span 2}
+}
+
+/* the plumb bob hangs only where there is room between the claim and the card */
+@container(min-width:1200px){
+  .bob{position:absolute;top:0;left:-115px;display:block;width:90px;height:470px;overflow:visible;pointer-events:none}
+  .bob__string{fill:none;stroke:var(--color-string);stroke-width:4}.bob__body{fill:var(--fill-drawing)}.bob__light{fill:var(--color-soft)}
+  .bob__ring{fill:none;stroke:var(--fill-drawing-on-inverse);stroke-width:3}
+}

@@ -50,6 +50,21 @@ window.KIT_NAV = [
     { file: 'toast.html', label: 'Toast', blurb: 'It is done' },
     { file: 'transfer.html', label: 'Transfer', blurb: 'Rows stay, words move' }
   ] },
+  { group: 'Organisms', pages: [
+    { file: 'source-section.html', label: 'Source section', blurb: 'Where the number came from' },
+    { file: 'footer.html', label: 'Footer', blurb: 'Minimal, in the product, full' },
+    { file: 'header.html', label: 'Analyst header', blurb: 'Two places, search, account' },
+    { file: 'bar.html', label: 'Public bar', blurb: 'The name and one way in' },
+    { file: 'dialog.html', label: 'Dialog', blurb: 'Send, confirm a deletion' },
+    { file: 'listing.html', label: 'Listing', blurb: 'Metrics, sources, empty' },
+    { file: 'form.html', label: 'Form', blurb: 'On its own page, in one line' },
+    { file: 'section.html', label: 'Page section', blurb: 'Paper, grey, black, yellow' },
+    { file: 'system.html', label: 'System page', blurb: 'No number at this link' },
+    { file: 'card.html', label: 'Number card', blurb: 'The number and all about it' },
+    { file: 'document.html', label: 'Document shell', blurb: 'A long text and its neighbours' },
+    { file: 'settings.html', label: 'Settings shell', blurb: 'People, plan and seats' },
+    { file: 'hero.html', label: 'Hero', blurb: 'The promise and a real card' }
+  ] },
   { group: 'Checks', pages: [
     { file: 'pixel-proof.html', label: 'The facts before', blurb: 'Step 1: what the kit held before it was split' },
     { file: 'consolidation.html', label: 'The family, folded', blurb: 'Step 2: 50 components and what was merged' },
@@ -99,4 +114,25 @@ document.querySelectorAll('iframe[data-css],iframe[data-dark],iframe[data-to]').
   }
   f.addEventListener('load', put);
   if (f.contentDocument && f.contentDocument.readyState === 'complete') put();
+});
+/* A window with a part of the system in it: as high as its content, and drawn smaller where the page is narrower, down to half its size. */
+document.querySelectorAll('.kit-frame iframe').forEach(function (f) {
+  var w = +f.getAttribute('width'), fixed = 'fixed' in f.dataset;
+  function fit() {
+    var d = f.contentDocument, box = f.parentNode, k = Math.min(1, Math.max(.5, box.clientWidth / w));
+    if (!d || !d.body) return;
+    var h = fixed ? +f.getAttribute('height') : Math.ceil(d.body.getBoundingClientRect().height);
+    f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.transform = k < 1 ? 'scale(' + k + ')' : ''; f.style.marginRight = -w * (1 - k) + 'px'; f.style.marginBottom = -h * (1 - k) + 'px';
+  }
+  function put() {
+    fit();
+    var d = f.contentDocument;
+    if (d.fonts) d.fonts.ready.then(fit);
+    d.addEventListener('toggle', fit, true);
+    d.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a) e.preventDefault(); });
+    d.addEventListener('submit', function (e) { e.preventDefault(); });
+  }
+  f.addEventListener('load', put); addEventListener('resize', fit);
+  new ResizeObserver(fit).observe(f.parentNode);
+  if (f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentDocument.body.children.length) put();
 });

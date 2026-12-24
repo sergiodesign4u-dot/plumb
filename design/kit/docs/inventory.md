@@ -276,6 +276,14 @@ Step 6 carries it out in the generator, stage 12 reads the last column. Pages ar
 | `.holds .caption`, `.panel--gone strong` | `.caption--display` | 3: privacy policy, 404 | 6.5, 7.1 |
 | `.source-section`, `.toast--strip`, `.footer--full`, `.band--ink` over `:focus-visible` | one role for the ring, set by the ink ground | all of these | the same |
 | `.section .tile*` | `.tile*` | 4: product page | 6.1 |
+| `.header__search-route` | `.header__route` | 16: registry, both forms, 404 | analyst header |
+| `.dialog .muted`, `.dialog>p` | `.dialog__note`, `.dialog__text` | dialogs | 2.8, 4.4 |
+| `.section.band` | `.band`; the class `section` goes | product page | 6.1 |
+| `.section.prose` | `.prose` | privacy policy | 6.4 to 6.7 |
+| `.document>*`, `.document__body` | `.document` > `.document__grid` > the parts | privacy policy | 6.4 to 6.7 |
+| `.system~.footer` | `.footer--wide` | 404 | 7.1 to 7.3 |
+| `.hero__claim` | `.page-heading.hero__claim` | product page | 6.1 |
+| `.list__empty`, `tr.list__ghost` | `tr.list__blank` with `.list__ghost` and `.empty` inside | empty registry | 3.1, 4.1 |
 
 ### Classes nobody wears
 
@@ -332,3 +340,16 @@ Step 6 carries it out in the generator, stage 12 reads the last column. Pages ar
 | Tiles | molecules | `design/system/components/tiles.css` | `design/kit/tiles.html` | none, not interactive |
 | Toast | molecules | `design/system/components/toast.css` | `design/kit/toast.html` | none, the link inside is a Link |
 | Transfer | molecules | `design/system/components/transfer.css` | `design/kit/transfer.html` | none, a drawing |
+| Analyst header | organisms | `design/system/components/header.css` | `design/kit/header.html` | pointed at, keyboard focus, current place, account open |
+| Dialog | organisms | `design/system/components/dialog.css` | `design/kit/dialog.html` | none, the buttons keep theirs |
+| Document shell | organisms | `design/system/components/document.css` | `design/kit/document.html` | none, the side list keeps its own |
+| Footer | organisms | `design/system/components/footer.css` | `design/kit/footer.html` | none, links and columns keep theirs |
+| Form | organisms | `design/system/components/form.css` | `design/kit/form.html` | none, fields and buttons keep theirs |
+| Hero | organisms | `design/system/components/hero.css` | `design/kit/hero.html` | none |
+| Listing | organisms | `design/system/components/listing.css` | `design/kit/listing.html` | none of a control; an empty list |
+| Number card | organisms | `design/system/components/card.css` | `design/kit/card.html` | none of a control; six states of the data |
+| Page section | organisms | `design/system/components/section.css` | `design/kit/section.html` | none |
+| Public bar | organisms | `design/system/components/bar.css` | `design/kit/bar.html` | none, the button keeps its own |
+| Settings shell | organisms | `design/system/components/settings.css` | `design/kit/settings.html` | none, the side list keeps its own |
+| Source section | organisms | `design/system/components/source-section.css` | `design/kit/source-section.html` | none, the button keeps its own |
+| System page | organisms | `design/system/components/system.css` | `design/kit/system.html` | none |

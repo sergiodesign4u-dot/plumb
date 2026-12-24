@@ -1,0 +1,4 @@
+/* Public bar. Organism. Page: design/kit/bar.html.
+   Reads: bg-band. */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-20);padding:var(--space-8) var(--space-gutter);background:var(--bg-band);font-weight:600}
+.bar__who{padding-block:var(--space-8)}   /* no button: as high as with one */

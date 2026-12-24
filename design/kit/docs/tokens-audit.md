@@ -185,9 +185,10 @@ All 43 rows of the inventory have a level. One row, one pair of files. Step 2 ma
 | molecules | Source line | `components/source-line.css` | `source-line.html` | `source-line`, `source-line--last` |
 | molecules | State line | `components/state.css` | `state.html` | `state` |
 | molecules | Toast | `components/toast.css` | `toast.html` | `toast`, `toast--strip`, `toast--target` |
-| organisms | Dialog | `components/dialog.css` | `dialog.html` | `dialog`, `dialog__link`, `behind` |
+| organisms | Dialog | `components/dialog.css` | `dialog.html` | `dialog`, `dialog__link` |
 | organisms | Listing | `components/listing.css` | `listing.html` | `list` |
-| organisms | Number card | `components/card.css` | `card.html` | `card`, `card__name`, `source-section` |
+| organisms | Number card | `components/card.css` | `card.html` | `card`, `card__name`, `behind` |
+| organisms | Source section | `components/source-section.css` | `source-section.html` | `source-section` |
 | organisms | Analyst header | `components/header.css` | `header.html` | `header`, `header__account`, `header__menu`, `header__nav`, `header__search-route` |
 | organisms | Footer | `components/footer.css` | `footer.html` | `footer`, `footer--app`, `footer--full`, `footer--minimal`, `footer__columns`, `footer__links` |
 | organisms | Form | `components/form.css` | `form.html` | `form`, `form--line`, `form__body`, `form__grid`, `form__top`, `versions`, `page--form` |
@@ -348,6 +349,21 @@ Compared with `kit.css` at 360 and 1280px, 65 pairs of elements by computed styl
 | Lines of the side list | `--color-soft` read directly | `--line-hair-on-page` | A component reads roles only. New role, the same colour in light |
 
 New looks that the product did not have: the name of a list row is underlined when any part of the row is pointed at; a line of the side list is underlined; Seats used, which stood only in grey. New role: `--line-hair-on-page`. No new raw values.
+
+### Organisms (step 5)
+
+Compared with `kit.css` at 360 and 1280px: 16 organisms and variants, by place, size, type and colour, on the coloured screens and on the new ones. Colours and sizes of type are equal everywhere. Differences are heights and places, up to 12px. Settings shell, the one-line form, and two system pages have no coloured screen, so they had nothing to be compared with.
+
+| Class | Was | Became | Why |
+| --- | --- | --- | --- |
+| Insets of 14, 18, 22, 26, 28 and 34px | per rule | the nearest step of the scale, 1 to 4px away | The fold of spaces, accepted at step 4 |
+| `.dialog`, inset from 700px | 34px | 32px | The fold |
+| `.hero h1`, letter spacing | -.01em | none | It is the page heading now, one look for every heading |
+| `.band--split`, gap of the slips | 72px | 64px | The fold |
+| `.header__nav` on a phone | shared a line when it could | always the second line | At 360px it fitted beside the account by 3px, and the order broke |
+| Black areas, keyboard ring | a rule for each area | `--line-focus` and `--line-focus-gap` set by the area | The map of renames: one role for the ring |
+
+New looks that the product did not have: the links of the header, its account and its menu are underlined when pointed at; Settings shell, which stood only in grey. No new roles, no new raw values. Primitives of colour read by a component, each in one place: `--color-veil` (dialog), `--color-string` and `--color-soft` (plumb bob), as listed above.
 
 ### Moved to classes of the system (step 6)
 

@@ -1,0 +1,6 @@
+/* System page. Organism. Page: design/kit/system.html.
+   Reads: nothing itself, it stands on the ground of the page. */
+.system{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-16);padding:var(--space-40) var(--space-gutter)}
+.system h1{max-width:12ch;font:900 var(--size-head)/.9 var(--font-display);text-wrap:balance}
+.system>.connection{margin-block:var(--space-16)}
+@container(min-width:700px){.system{grid-template-columns:1fr 1fr}.system>*{grid-column:1/-1}.system>.banner{grid-column:1}.system>.panel{grid-column:2}}

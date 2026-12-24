@@ -1,0 +1,19 @@
+/* Footer. Organism. Page: design/kit/footer.html.
+   Reads: text of its ground; full bg-inverse, text-on-inverse, line-focus-on-inverse. */
+.footer{display:flex;flex-direction:column;gap:var(--space-8);font-size:var(--size-small)}
+
+/* under a card or a page of the system: a sentence and three links */
+.footer--minimal{padding:var(--space-24) var(--space-8) 0}
+.footer__links{display:flex;flex-wrap:wrap;gap:0 var(--space-24)}.footer__links a{padding:var(--space-12) 0}
+
+/* on a wide page it stands in line with the content */
+.footer--wide{padding:var(--space-24) var(--space-gutter) var(--space-32)}
+
+/* in the product of the analyst: one line */
+.footer--app{flex-direction:row;padding:0 var(--space-gutter) var(--space-32)}
+
+/* on public pages: black, with columns */
+.footer--full{gap:var(--space-24);padding:var(--space-40) var(--space-gutter);background:var(--bg-inverse);color:var(--text-on-inverse);--line-focus:var(--line-focus-on-inverse);--line-focus-gap:var(--bg-inverse)}
+.footer__columns{display:grid;gap:0 var(--space-40)}
+.footer__columns a{display:flex;align-items:center;min-height:var(--control-small)}
+@media(min-width:700px){.footer__columns{grid-template-columns:repeat(3,1fr)}}

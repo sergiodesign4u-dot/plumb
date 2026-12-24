@@ -1,0 +1,32 @@
+<!-- lead -->The way around for an analyst: metrics, sources, search and the account.
+<!-- section anatomy | Anatomy -->
+<div class="kit-box">{{frame 1200 | 0 | light | plain | Header | <header class="header"><a class="wordmark" href="#">Plumb</a><nav class="header__nav" aria-label="Main"><a href="#" aria-current="page">Metrics</a><a href="#">Sources</a></nav><a class="header__route" href="#">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="#">Sign out</a></div></details></header>}}</div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Name of the product</td><td><a href="wordmark.html">Wordmark</a></td></tr><tr><td>Places, with a line under the current one</td><td><code>.header__nav</code>, <code>--line-current</code></td></tr><tr><td>Search, a link to the field</td><td><code>.header__route</code></td></tr><tr><td>Account</td><td><code>.header__account</code>, <code>.header__menu</code></td></tr><tr><td>Ground</td><td><code>--bg-band</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+{{cases
+One form | <code>header</code> | On a phone the places move to a second line. Registry, both forms, 404 for an analyst | {{frame 1200 | 0 | light | plain | Header, on a computer | <header class="header"><a class="wordmark" href="#">Plumb</a><nav class="header__nav" aria-label="Main"><a href="#" aria-current="page">Metrics</a><a href="#">Sources</a></nav><a class="header__route" href="#">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="#">Sign out</a></div></details></header>}}{{frame 360 | 0 | light | plain | Header, on a phone | <header class="header"><a class="wordmark" href="#">Plumb</a><nav class="header__nav" aria-label="Main"><a href="#" aria-current="page">Metrics</a><a href="#">Sources</a></nav><a class="header__route" href="#">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="#">Sign out</a></div></details></header>}}
+}}
+<!-- section use | When to use it -->
+<p>Only a person who signed in has places to go. The two places are named, and everything else is reached from them.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-box">{{frame 1200 | 0 | light | plain | Right example | <header class="header"><a class="wordmark" href="#">Plumb</a><nav class="header__nav" aria-label="Main"><a href="#" aria-current="page">Metrics</a><a href="#">Sources</a></nav><a class="header__route" href="#">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="#">Sign out</a></div></details></header>}}</div><p>Two places that exist.</p></div><div><h3>Do not</h3><div class="kit-box">{{frame 1200 | 0 | light | plain | Wrong example | <header class="header"><a class="wordmark" href="#">Plumb</a><nav class="header__nav" aria-label="Main"><a href="#" aria-current="page">Metrics</a><a href="#">Sources</a><a href="#">Dashboards</a><a href="#">Reports</a><a href="#">Alerts</a></nav><a class="header__route" href="#">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="#">Sign out</a></div></details></header>}}</div><p>Places the product does not have.</p></div></div>
+<p>A reader of a card gets no header at all. A visitor of a public page gets a <b>Public bar</b>.</p>
+<!-- section states | States -->
+<p>The first header is live: point at a link, open "Dana R.". The next are drawn by the same rules.</p>
+{{themes
+Live | <div class="kit-menu"><header class="header"><a class="wordmark" href="#">Plumb</a><nav class="header__nav" aria-label="Main"><a href="#" aria-current="page">Metrics</a><a href="#">Sources</a></nav><a class="header__route" href="#">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="#">Sign out</a></div></details></header></div>
+Pointed at: Sources and Search | <div class="kit-menu"><header class="header"><a class="wordmark" href="#">Plumb</a><nav class="header__nav" aria-label="Main"><a href="#" aria-current="page">Metrics</a><a href="#" data-show="hover" tabindex="-1">Sources</a></nav><a class="header__route" href="#" data-show="hover" tabindex="-1">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="#">Sign out</a></div></details></header></div>
+Keyboard focus: Metrics | <div class="kit-menu"><header class="header"><a class="wordmark" href="#">Plumb</a><nav class="header__nav" aria-label="Main"><a href="#" aria-current="page" data-show="focus" tabindex="-1">Metrics</a><a href="#">Sources</a></nav><a class="header__route" href="#">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="#">Sign out</a></div></details></header></div>
+Account open | <div class="kit-menu is-open"><header class="header"><a class="wordmark" href="#">Plumb</a><nav class="header__nav" aria-label="Main"><a href="#" aria-current="page">Metrics</a><a href="#">Sources</a></nav><a class="header__route" href="#">Search</a><details class="header__account" open><summary>Dana R.</summary><div class="header__menu"><a href="#">Sign out</a></div></details></header></div>
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;header class="header"&gt;
+  &lt;a class="wordmark" href="..."&gt;Plumb&lt;/a&gt;
+  &lt;nav class="header__nav" aria-label="Main"&gt;
+    &lt;a href="..." aria-current="page"&gt;Metrics&lt;/a&gt;
+    &lt;a href="..."&gt;Sources&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;a class="header__route" href="..."&gt;Search&lt;/a&gt;
+  &lt;details class="header__account"&gt;&lt;summary&gt;Dana R.&lt;/summary&gt;&lt;div class="header__menu"&gt;&lt;a href="..."&gt;Sign out&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
+&lt;/header&gt;</code></pre>
+{{tech}}

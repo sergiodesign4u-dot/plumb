@@ -1,0 +1,26 @@
+<!-- lead -->The top of a public page: the name of the product and one way in.
+<!-- section anatomy | Anatomy -->
+<div class="kit-box">{{frame 1200 | 0 | light | plain | Public bar | <header class="bar"><a class="wordmark" href="#">Plumb</a><a class="btn btn--small" href="#">Sign in</a></header>}}</div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Name of the product</td><td><a href="wordmark.html">Wordmark</a></td></tr><tr><td>Way in</td><td><a href="button.html">Button</a>, small</td></tr><tr><td>Name of a person who is signed in</td><td><code>.bar__who</code></td></tr><tr><td>Ground</td><td><code>--bg-band</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+{{cases
+Guest | <code>bar</code> | Product page, privacy policy | {{frame 1200 | 0 | light | plain | Guest, on a computer | <header class="bar"><a class="wordmark" href="#">Plumb</a><a class="btn btn--small" href="#">Sign in</a></header>}}{{frame 360 | 0 | light | plain | Guest, on a phone | <header class="bar"><a class="wordmark" href="#">Plumb</a><a class="btn btn--small" href="#">Sign in</a></header>}}
+Signed in | <code>bar__who</code> | The name stands where the button was; the height is the same. Product page of a signed-in person | {{frame 1200 | 0 | light | plain | Signed in, on a computer | <header class="bar"><a class="wordmark" href="#">Plumb</a><span class="bar__who">Dana R.</span></header>}}{{frame 360 | 0 | light | plain | Signed in, on a phone | <header class="bar"><a class="wordmark" href="#">Plumb</a><span class="bar__who">Dana R.</span></header>}}
+}}
+<!-- section use | When to use it -->
+<p>A visitor reads the page and may want to sign in. Nothing else competes with the page.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-box">{{frame 1200 | 0 | light | plain | Right example | <header class="bar"><a class="wordmark" href="#">Plumb</a><a class="btn btn--small" href="#">Sign in</a></header>}}</div><p>One way in.</p></div><div><h3>Do not</h3><div class="kit-box">{{frame 1200 | 0 | light | plain | Wrong example | <header class="bar"><a class="wordmark" href="#">Plumb</a><span class="actions"><a class="btn btn--small" href="#">Sign in</a><a class="btn btn--small btn--main" href="#">Get started</a></span></header>}}</div><p>Two buttons that lead to the same door.</p></div></div>
+<p>Inside the product take the <b>Analyst header</b>.</p>
+<!-- section states | States -->
+<p>It has no states of its own. What stands inside brings its own, on its own page.</p>
+{{themes
+Guest | {{frame 1200 | 0 | #k | plain | Guest, #k theme | <header class="bar"><a class="wordmark" href="#">Plumb</a><a class="btn btn--small" href="#">Sign in</a></header>}}
+Signed in | {{frame 1200 | 0 | #k | plain | Signed in, #k theme | <header class="bar"><a class="wordmark" href="#">Plumb</a><span class="bar__who">Dana R.</span></header>}}
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;header class="bar"&gt;
+  &lt;a class="wordmark" href="..."&gt;Plumb&lt;/a&gt;
+  &lt;a class="btn btn--small" href="..."&gt;Sign in&lt;/a&gt;
+&lt;/header&gt;</code></pre>
+{{tech}}

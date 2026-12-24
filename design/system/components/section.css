@@ -1,0 +1,20 @@
+/* Page section. Organism. Page: design/kit/section.html.
+   Reads: bg-surface, bg-page, bg-accent, bg-inverse, text-on-inverse, text-label-on-inverse, line-focus-on-inverse. */
+.page--bands{container-type:inline-size;max-width:none;padding:0;overflow-x:clip}   /* answers to its own width, not to the window */
+.band{padding:var(--space-band) var(--space-gutter);background:var(--bg-surface)}
+.band h2{margin-bottom:var(--space-16);font:900 var(--size-absent)/1 var(--font-display);text-wrap:balance}
+.band>p{max-width:62ch}.band>p+p{margin-top:var(--space-16)}
+.band>:is(.slips,.tiles,.transfer,.compare){margin-top:var(--space-40)}
+
+/* emphasis: the ground */
+.band--concrete{background:var(--bg-page)}
+.band--ink{background:var(--bg-inverse);color:var(--text-on-inverse);--line-focus:var(--line-focus-on-inverse);--line-focus-gap:var(--bg-inverse)}.band--ink>p>a{color:var(--text-label-on-inverse)}
+.band--tape{padding-block:var(--space-40);background:var(--bg-accent);font-size:var(--size-lede);font-weight:500}   /* one sentence with a way on */
+
+/* two columns where there is room: heading and text, text and drawing, heading and questions */
+@container(min-width:900px){
+  .band--split{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--space-80);align-content:start}
+  .band--split>.slips,.band--split>.slips~*{grid-column:1/-1}.band--split>.slips{margin-top:var(--space-64)}
+  .band--split:has(>.transfer)>:not(.transfer){grid-column:1}.band--split>.transfer{grid-column:2;grid-row:1/span 4;align-self:center;margin:0}
+  .band--split:has(>.faq){grid-template-columns:4fr 8fr}
+}

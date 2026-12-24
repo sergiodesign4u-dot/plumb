@@ -1,0 +1,18 @@
+/* Document shell. Organism. Page: design/kit/document.html.
+   Reads: bg-page, bg-surface. */
+.document{container-type:inline-size;background:var(--bg-page)}
+.document__grid{display:grid;grid-template-columns:minmax(0,1fr)}
+.document__grid>.page-heading{padding-bottom:var(--space-40)}
+.prose{margin:var(--space-24) var(--space-16);padding:var(--space-card);border-radius:var(--radius-card);background:var(--bg-surface);box-shadow:var(--shadow-plain)}
+.prose h2{margin-bottom:var(--space-16);font:900 var(--size-title)/1 var(--font-display);text-wrap:balance}
+.prose>h2:not(:first-child){margin-top:clamp(48px,7cqi,80px)}
+.prose p{max-width:62ch}.prose>p+p{margin-top:var(--space-16)}
+.prose>:is(.transfer,.holds){margin-top:var(--space-24)}.prose>.panel{margin-top:var(--space-40)}
+
+/* where there is room the list of documents stands beside the text */
+@container(min-width:900px){
+  .document__grid{grid-template-columns:var(--space-gutter) minmax(0,1fr) 220px var(--space-gutter)}
+  .document__grid>.page-heading{grid-area:1/1/2/-1;padding-top:var(--space-24)}
+  .document__grid>.side-list{grid-area:2/3;margin:var(--space-40) 0 0 var(--space-40)}
+  .document__grid>.prose{grid-area:2/2;margin:var(--space-40) 0}
+}

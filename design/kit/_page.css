@@ -90,3 +90,10 @@ body{min-height:100vh}
 @media(max-width:699px){.kit-list,.kit-list tbody{display:block}}
 .kit-rule:has(.list-head,.kit-list,.compare,.connection,.transfer){grid-template-columns:minmax(0,1fr)}
 @media(max-width:699px){.kit-sheet{padding:var(--space-16) var(--space-12)}.kit-theme-box{padding:var(--space-16) var(--space-8)}.kit-rule .kit-box,#anatomy .kit-box{padding:var(--space-16) var(--space-8)}.kit-inkbox{padding:var(--space-12)}.kit-theme-box{margin-inline:calc(var(--space-12)*-1)}.kit-sides{padding:0 var(--space-card) var(--space-card)}}
+/* a window inside the page: a wide one is drawn smaller, a phone in its own size. _nav.js measures it */
+.kit-frame{overflow:auto hidden;margin-bottom:var(--space-16);border:var(--border-hair) solid var(--line-strong)}
+.kit .kit-frame iframe{width:auto;height:auto;max-width:none;border:0;transform-origin:0 0}
+.kit-frame:has([width="360"]){width:362px;max-width:100%}
+.kit-frames{display:flex;flex-wrap:wrap;gap:var(--space-16);align-items:flex-start}
+.kit-card{display:block;overflow:hidden;padding:var(--space-12) var(--space-12) var(--space-32)}.kit-card>.card{max-width:var(--width-card);margin:0 auto}.kit-menu.is-open{padding-bottom:var(--space-64)}
+.kit-rule:has(.kit-frame){grid-template-columns:minmax(0,1fr)}

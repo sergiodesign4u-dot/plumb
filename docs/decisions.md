@@ -340,3 +340,9 @@ The owner asked for one more audit of the whole project in several rounds and an
 **A row of a list answers as a whole, and only its name shows it.** Accepted by the owner with the 23 molecules, 2026-12-24. The name is underlined wherever the pointer stands in the row. The ground stays, because the small tape stands on it.
 
 **Seats used has no bar.** Accepted by the owner, 2026-12-24. A yellow bar would look like the tape, and the tape measures the age of a number and nothing else.
+
+**The header answers a pointer like every other link: an underline.** Accepted by the owner with the 13 organisms, 2026-12-25. It covers the places, the search, the account and its menu.
+
+**The look of the settings is accepted as a base.** 2026-12-25. Yellow band, white sheets on grey, two sections at the left. The members stand as plain rows for now; the choice of a role and "Remove" arrive when the screen is coloured at stage 12.
+
+**The heading of the product page loses its tighter letter spacing.** Accepted by the owner, 2026-12-25. One look for every page heading; its lines break where they did.

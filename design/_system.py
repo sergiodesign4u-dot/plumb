@@ -183,7 +183,7 @@ def radios():
     return boxes([(n, '', [r('live', l, ch)] + [r(f'{s}{n[:3]}', l, ch, f' data-show="{"hover active" if s == "active" else s}"' if s != 'focus' else '', SHOW(s) if s == 'focus' else ' tabindex="-1"') for s in ('hover', 'active', 'focus')]) for n, l, ch in (('Chosen', 'Snowflake', ' checked'), ('Not chosen', 'BigQuery', ''))], ('', 'Live', 'Pointed at', 'Pressed', 'Keyboard focus'))
 # what shows on the coloured screens before step 6 renames the classes
 OLD = {'button': 'btn', 'label': 'label', 'select': r'<select', 'mark': r'<mark', 'owner-mark': r'data-initials', 'radio': 'choice__item', 'tape': r'data-kind="time"|class="(?:list__state|tile__state)"', 'wordmark': r'class="(?:wordmark|header__mark)"', 'link': r'<p[^>]*>[^<]*<a ',
-       'breadcrumb': 'crumb', 'empty': 'list__empty', 'list-row': 'list__state', 'page-heading': r'class="page-heading"|page--form', 'state': 'state'}
+       'breadcrumb': 'crumb', 'empty': 'list__empty', 'list-row': 'list__state', 'source-section': 'source-section', 'listing': 'list', 'section': 'band', 'page-heading': r'class="page-heading"|page--form', 'state': 'state'}
 REG = re.findall(r"group: '(\w+)', pages: \[(.*?)\n  \]", open('design/kit/_nav.js').read(), re.S)
 MADE = {f[:-5]: l.replace('&rsquo;', "'") for g, b in REG if g in ('Atoms', 'Molecules', 'Organisms') for f, l in re.findall(r"file: '(.*?)', label: '(.*?)'", b)}
 def cases(m):
@@ -192,12 +192,18 @@ def cases(m):
 def themes(m):
     it = [x.split(' | ', 1) for x in m[1].split('\n')]
     return ''.join(f'<div class="kit-theme-box" data-theme="{k}"><h3>{h}</h3>' + ''.join(f'<p class="kit-name"><small>{a}</small></p><div class="kit-box">{x.replace("#k", k)}</div>' for a, x in it) + '</div>' for k, h in (('light', 'Light'), ('dark', 'Dark')))
+def frame(m):
+    """A real window for what answers to the window: a page, a header, a dialog. width | height, 0 is as high as its content | theme | ground | title | markup."""
+    w, hgt, th, st, title, body = [y.strip() for y in m[1].split(' | ', 5)]
+    doc = f'<!doctype html><html lang="en" data-theme="{th}"><head><meta charset="utf-8"><title>{title}</title><base target="_self"><link rel="stylesheet" href="../system/index.css"><style>body{{min-height:0}}</style></head><body data-state="{st}">{body}</body></html>'
+    return f'<div class="kit-frame" tabindex="0"><iframe title="{title}" width="{w}" height="{hgt if hgt != "0" else 400}"{" data-fixed" if hgt != "0" else ""} srcdoc="{html.escape(doc)}"></iframe></div>'
 for f, label in MADE.items():
     css = open(f'design/system/components/{f}.css').read()
     s = open(f'design/kit/src/{f}.html').read()
     if f == 'button': s = s.replace('{{states}}', button_states())
     s = re.sub(r'\{\{live\n(.*?)\n\}\}', live, s, flags=re.S); s = re.sub(r'\{\{looks\n(.*?)\n\}\}', looks, s, flags=re.S)
     s = re.sub(r'\{\{cases\n(.*?)\n\}\}', cases, s, flags=re.S); s = re.sub(r'\{\{themes\n(.*?)\n\}\}', themes, s, flags=re.S)
+    s = re.sub(r'\{\{frame (.*?)\}\}', frame, s)
     if '{{radio}}' in s: s = s.replace('{{radio}}', radios())
     s = s.replace('{{tech}}', tech(f, css, OLD.get(f, f))); assert '{{' not in s, f
     lead, *secs = re.split(r'<!-- section ', s.replace('<!-- lead -->', ''))

@@ -1,0 +1,28 @@
+/* Form. Organism. Page: design/kit/form.html.
+   Reads: bg-surface. */
+.form{container-type:inline-size;padding:var(--space-card);border-radius:var(--radius-card);background:var(--bg-surface);box-shadow:var(--shadow-plain)}
+.form>.hint{margin-bottom:var(--space-16)}
+.form>.field-row:not(:has(.field--definition)){max-width:680px}   /* the definition is the widest field, because it is the main one */
+
+/* fields, and beside them what they ask for */
+.form__grid{display:grid;gap:var(--space-24)}
+.form__top>.field-row{margin:0}
+
+/* the new definition beside the previous one */
+.versions{display:grid;gap:var(--space-16)}
+
+@container(min-width:760px){
+  .form__grid{grid-template-columns:minmax(0,1fr) minmax(260px,340px);column-gap:clamp(32px,6cqi,72px);align-items:start}
+  .form__top,.form__body{grid-column:1}.form__grid>.panel{grid-column:2;grid-row:1/span 2}
+  .versions{grid-template-columns:3fr 2fr}
+}
+
+/* one line: one or two fields and a button. No sheet of its own */
+.form--line{display:grid;gap:var(--space-16);align-items:end;padding:0;background:none;box-shadow:none}
+.form--line>.field-row{margin:0}
+@media(min-width:700px){.form--line{display:flex}.form--line>.field-row{flex:1}}
+
+/* the page of a form: the heading and the connection on the yellow band, sheets on concrete */
+.page--form>:is(.banner,.form,.actions),.page--form>.behind>.form{width:min(1200px,calc(100% - 32px));margin:var(--space-24) auto 0}
+.page--form>.banner+.actions{margin-top:var(--space-16)}
+.page--form>.footer{margin-top:var(--space-24)}

@@ -46,3 +46,16 @@
 @import url("components/transfer.css");
 
 /* organisms: contain molecules or frame a page; one that contains another organism goes last */
+@import url("components/source-section.css");
+@import url("components/footer.css");
+@import url("components/header.css");
+@import url("components/bar.css");
+@import url("components/dialog.css");
+@import url("components/listing.css");
+@import url("components/form.css");
+@import url("components/section.css");
+@import url("components/system.css");
+@import url("components/card.css");
+@import url("components/document.css");
+@import url("components/settings.css");
+@import url("components/hero.css");

@@ -1,0 +1,11 @@
+/* Settings shell. Organism. Page: design/kit/settings.html.
+   Reads: bg-page. */
+.settings{container-type:inline-size;background:var(--bg-page)}
+.settings__grid{display:grid;grid-template-columns:minmax(0,1fr)}
+.settings__body{display:grid;gap:var(--space-16);margin:var(--space-24) var(--space-16)}
+@container(min-width:900px){
+  .settings__grid{grid-template-columns:var(--space-gutter) 220px minmax(0,1fr) var(--space-gutter)}
+  .settings__grid>.page-heading{grid-area:1/1/2/-1;padding-top:var(--space-24)}
+  .settings__grid>.side-list{grid-area:2/2;margin:var(--space-40) var(--space-40) 0 0}
+  .settings__body{grid-area:2/3;margin:var(--space-40) 0}
+}
