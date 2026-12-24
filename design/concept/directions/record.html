@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Weekly active accounts - Plumb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
+<link rel="stylesheet" href="record.css"></head>
+<body><main class="wf-screen">
+<article class="wf-card">
+        <h1 class="wf-card__name">Weekly active accounts</h1>
+        <p class="wf-value">18,432</p>
+        <p class="wf-state">
+          <b>Data as of 2:05 PM, 20 minutes ago</b>
+          <span>Expected hourly. Queried at 2:25 PM</span>
+        </p>
+        <p class="wf-state">
+          <b>The definition changed after this link was made</b>
+          <span>Dana Reyes changed it on August 3</span>
+        </p>
+        <div class="wf-def">
+          <p class="wf-caps">Definition</p>
+          <p>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</p>
+          <p class="wf-actions" data-wf-when="analyst" hidden><a class="wf-btn wf-btn--quiet" href="../../../wireframes/define-metric-editing.html">Edit metric</a></p>
+        </div>
+        <p class="wf-att">Owner: Dana Reyes, Analytics. Defined on August 3.</p>
+        <p class="wf-att wf-att--ask">Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p>
+        <div class="wf-def">
+          <p class="wf-caps">Definition before August 3</p>
+          <p>Distinct users with at least one session in the last 7 days.</p>
+        </div>
+        <p class="wf-src">
+          <span>From Snowflake</span>
+        </p>
+        <section class="wf-layer" id="source">
+          <h2>Where this number came from</h2>
+        <dl class="wf-rows">
+          <div class="wf-row"><dt>Source</dt><dd>Snowflake, ANALYTICS.PROD</dd></div>
+          <div class="wf-row"><dt>Table or view</dt><dd>FACT_SESSIONS</dd></div>
+          <div class="wf-row"><dt>Last successful run</dt><dd>2:05 PM today</dd></div>
+          <div class="wf-row"><dt>Expected update</dt><dd>Hourly</dd></div>
+          <div class="wf-row"><dt>The definition it ran against</dt><dd>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user. Owner: Dana Reyes. Defined on August 3.</dd></div>
+          <div class="wf-row"><dt>Queried at</dt><dd>2:25 PM, when you opened this page</dd></div>
+        </dl>
+          <p class="wf-actions"><a class="wf-btn wf-btn--quiet" href="../../../wireframes/number-card-definition-changed.html" data-wf-back>Close</a></p>
+        </section>
+        <p class="wf-actions">
+          <a class="wf-btn wf-btn--quiet" href="../../../wireframes/send-definition-changed.html">Send this number</a>
+        </p>
+
+      </article>
+<footer class="wf-footer">
+  <p>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</p>
+  <p class="wf-footer__links"><a href="../../../wireframes/product-page.html">What Plumb is</a> <a href="../../../wireframes/privacy.html">Privacy</a> <a href="../../../wireframes/terms.html">Terms</a></p>
+</footer>
+</main></body></html>

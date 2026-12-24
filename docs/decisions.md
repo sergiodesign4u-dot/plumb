@@ -216,3 +216,17 @@ The owner asked for a full audit before stage 06. It ran in several instruments 
 **What the audit corrected in our own evidence.** S1 had been called a measured trial and the strongest measurement in the research. It is one Hacker News comment. The rule built on it stands as a bet. Two metrics, Retention and Referral, could not be computed without identifying readers, which we promise not to do, so both now count opens.
 
 **What it teaches.** Every state had been checked as a page and none as a journey: each card was right, and one click later the wrong card was behind the dialog. A state has to be walked through its actions, not only opened.
+
+---
+
+## Stage 06 Concept: the tape, 2026-12-24
+
+**The process changed, by the owner.** No generated brand plates. The stage starts from a saturated live page built on references from Refero and Mobbin, and values are read from its code.
+
+**Three first directions were refused as boring.** All three dressed the card in type alone. The card holds too few elements to look for a language on, so the search moved to the product page.
+
+**The tape was approved as an idea.** Measuring tools, from the product name: tape yellow, ink, concrete, one string colour. The tape draws the age of a number and never grades it. Yellow ground means a value is on the page, concrete means there is none.
+
+**Taken by the assistant, and the owner may reverse any of them.** The string colour marks only a changed definition. The words that differ between two definitions are marked with `<mark>`, the one element the copies add to the wireframes. The copies are built by `design/_build.py`, which also compares their structure with the wireframes.
+
+**Left open.** The product page sketch shows an invented second figure, 21,960. The product name world has not been tested with a reader. The string orange is close to red, and nobody has checked whether it reads as an error.

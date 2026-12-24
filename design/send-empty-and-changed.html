@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly active accounts - Plumb</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="_theme.css">
+</head>
+<body data-state="empty">
+<main class="wf-screen">
+
+      <article class="wf-card">
+        <div class="wf-behind">
+        <h1 class="wf-card__name">Weekly active accounts</h1>
+        <p class="wf-value wf-value--absent">The query ran and returned nothing</p>
+        <p class="wf-state" data-kind="time" data-run="" data-now="2:25">
+          <b>Queried at 2:25 PM</b>
+          <span>Expected hourly</span>
+        </p>
+        <p class="wf-state" data-kind="changed">
+          <b>The definition changed after this link was made</b>
+          <span>Dana Reyes changed it on August 3</span>
+        </p>
+        <div class="wf-def">
+          <p class="wf-caps">Definition</p>
+          <p>Distinct <mark>accounts</mark> with at least one session in the last 7 days<mark>, counted on the account, not the user</mark>.</p>
+        </div>
+        <p class="wf-att" data-initials="DR">Owner: Dana Reyes, Analytics. Defined on August 3.</p>
+        <p class="wf-att wf-att--ask">Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p>
+        <div class="wf-def">
+          <p class="wf-caps">Definition before August 3</p>
+          <p>Distinct <mark>users</mark> with at least one session in the last 7 days.</p>
+        </div>
+        <p class="wf-src"><span>From Snowflake</span></p>
+        </div>
+        <section class="wf-dialog" role="dialog" aria-modal="true" aria-labelledby="send-title">
+          <h2 id="send-title">Send this number</h2>
+          <p class="wf-dialog__link">plumb.app/m/8f2c41?v=7&amp;t=2026-08-12T14:25</p>
+          <p class="wf-muted">The link preview shows the metric name and its definition. The query returned nothing right now. The card shows its state at the moment it is opened.</p>
+          <p class="wf-toast wf-toast--target" id="copied" role="status">Link copied</p>
+          <p class="wf-actions">
+            <a class="wf-btn wf-btn--full" href="#copied">Copy link</a>
+            <a class="wf-btn wf-btn--quiet" href="#copied">Share</a>
+            <a class="wf-btn wf-btn--quiet" href="number-card-empty-and-changed.html">Close</a>
+          </p>
+        </section>
+
+      </article>
+      <footer class="wf-footer wf-footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span><span class="wf-footer__links"><a href="../wireframes/product-page.html">What Plumb is</a><a href="../wireframes/privacy.html">Privacy</a><a href="../wireframes/terms.html">Terms</a></span></footer>
+    </main>
+<script src="_ctx.js"></script>
+</body>
+</html>

@@ -139,6 +139,16 @@ Rules in `voice/docs/voice.md`, every string in `voice/docs/microcopy.md`. Say w
 
 **`wireframes/` is frozen since stage 05 closed.** The owner opened it once, on 2026-12-24, for the repair round after the audit, and it is frozen again; opening it is their decision only. Later stages work on copies in `design/` and take the words from `microcopy.md`, including the states that have words and no screen yet.
 
+## Concept
+
+**The language is the tape: measuring tools, from the product name.** Attributes and the owner's taste are in `design/concept/docs/concept.md`, roles and origins in `DESIGN-artifacts.md`, values only in `design/_theme.css`. A new visual decision comes from an attribute or the owner's taste, never from a reference alone. *Forbids:* a value outside `:root`, an inline style on a product copy, a page held by type alone.
+
+**The tape measures age and never grades.** Yellow ground means a value is on the page, concrete means there is none, and the string orange marks a changed definition only. The words always say the same. *Forbids:* using orange for errors or buttons, and a tape without its times in words.
+
+**Colour copies are generated.** `python3 design/_build.py` rebuilds them from `wireframes/` and must report no structural differences. *Forbids:* editing `design/*.html` by hand.
+
+**"Залишаємо" (we keep it), said about a visual edit, means:** update the variable and its origin comment in `design/_theme.css`, sync `DESIGN-artifacts.md`, run `python3 design/_stand.py`, sign the attribute in `concept.md` or change it and say so, then check in the browser that both screens followed.
+
 ## Tech stack hypothesis
 
 **Front:** React and TypeScript, Next.js App Router. Reason: Plumb has a public part that needs SEO and server rendering (product page, docs, pricing) and an app behind login. One repo covers both.

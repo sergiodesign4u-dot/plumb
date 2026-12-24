@@ -1,0 +1,49 @@
+/* Direction 3, the plumb line. One brass line drops from the value to its source; every fact hangs on it. */
+:root{
+  --color-lead:#2b3236; --color-page:#edf0f0; --color-ink:#1b2124; --color-soft:#535e63;
+  --color-on-lead:#fff; --color-on-lead-soft:#c3cccf; --color-brass:#d9a13a; --color-rule:#c9d0d2;
+  --font-text:"Archivo",sans-serif;
+  --size-value:4.25rem; --size-def:1.1875rem; --size-body:1rem; --size-small:.875rem;
+  --space-x:20px; --space-hang:26px;
+}
+*,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}
+::selection{background:var(--color-brass);color:var(--color-ink)}
+body{margin:0;background:var(--color-page);color:var(--color-ink);font:400 var(--size-body)/1.45 var(--font-text)}
+p,h1,h2,dl,dd{margin:0}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--color-brass);outline-offset:3px}
+.wf-card{position:relative;padding-bottom:28px}
+.wf-card>*{padding-left:calc(var(--space-x) + var(--space-hang));padding-right:var(--space-x);position:relative}
+.wf-card__name,.wf-value,.wf-state{background:var(--color-lead);color:var(--color-on-lead);box-shadow:0 1px 0 var(--color-lead)}
+.wf-card__name{padding-top:20px;font-size:1.125rem;font-weight:600;line-height:1.25}
+.wf-value{font-size:var(--size-value);font-weight:600;font-stretch:112%;line-height:1.05;letter-spacing:-.035em;padding-bottom:12px}
+.wf-state{padding-bottom:12px}.wf-state b{display:block;font-weight:600}
+.wf-state span{font-size:var(--size-small);color:var(--color-on-lead-soft)}
+/* the line: a 2px strip on every block that hangs, so it needs no extra element */
+.wf-value::before,.wf-state::before,.wf-def::before,.wf-att::before,.wf-src::before{content:"";position:absolute;left:calc(var(--space-x) + 4px);top:0;bottom:0;width:2px;background:var(--color-brass)}
+.wf-value::before{top:.62em}
+.wf-state::after,.wf-def::after{content:"";position:absolute;left:var(--space-x);width:10px;height:10px;border-radius:50%;background:var(--color-brass);top:6px}
+.wf-def::after{top:26px;background:var(--color-page);border:2px solid #96690f}
+.wf-def{padding-top:20px}.wf-caps{font-size:var(--size-small);color:var(--color-soft);margin-bottom:2px;line-height:1.5}
+.wf-def>p:nth-child(2){font-size:var(--size-def);line-height:1.4;font-weight:500}
+.wf-att{font-size:var(--size-small);color:var(--color-soft);padding-top:4px}
+.wf-att{text-wrap:pretty}
+.wf-att--ask+.wf-def>p:nth-child(2){font-size:1rem;font-weight:400}
+.wf-src{padding-top:20px;padding-bottom:20px;font-weight:600}
+.wf-src::before{bottom:14px}
+/* the bob */
+.wf-src::after{content:"";position:absolute;left:calc(var(--space-x) - 2px);bottom:0;width:14px;height:22px;background:var(--color-brass);clip-path:polygon(0 0,100% 0,100% 45%,50% 100%,0 45%)}
+.wf-card>.wf-layer{margin:12px var(--space-x) 0;padding:18px;background:#fff}
+.wf-layer h2{font-size:1.125rem;font-weight:600;margin-bottom:10px}
+.wf-row{display:grid;grid-template-columns:7.5rem 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--color-rule)}
+.wf-row dt{color:var(--color-soft);font-size:var(--size-small);line-height:1.6}.wf-row dd{overflow-wrap:anywhere}
+.wf-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;background:var(--color-lead);color:#fff;text-decoration:none;font-weight:600}
+.wf-btn:hover{background:var(--color-ink)}
+.wf-layer .wf-btn{background:none;color:inherit;padding:0;text-decoration:underline;font-weight:500}
+.wf-card>.wf-actions{padding:20px var(--space-x) 0}
+.wf-footer{padding:16px var(--space-x) 32px;font-size:var(--size-small);color:var(--color-soft)}
+.wf-footer__links{display:flex;gap:18px}.wf-footer a{padding:12px 0}
+@media(min-width:800px){
+  :root{--space-x:max(40px,calc(50vw - 360px));--space-hang:40px;--size-value:7.5rem;--size-def:1.5rem}
+  .wf-card__name{padding-top:56px;font-size:1.375rem}.wf-state:nth-of-type(3){padding-bottom:28px}
+  .wf-card>.wf-layer{padding:28px 32px}.wf-row{grid-template-columns:12rem 1fr}
+}

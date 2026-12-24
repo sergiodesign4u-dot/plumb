@@ -13,6 +13,7 @@
 - IA Structure (node hub, block bank, audit): https://sergiodesign4u-dot.github.io/plumb/ia/structure.html
 - Wireframes (all screens, coverage, state matrix): https://sergiodesign4u-dot.github.io/plumb/wireframes/overview.html
 - Voice (principles, vocabulary, every string): https://sergiodesign4u-dot.github.io/plumb/voice/voice.html
+- Concept (the visual language, live states, palette): https://sergiodesign4u-dot.github.io/plumb/design/concept/concept.html
 
 Metric trust tool for B2B teams. One place holds the canonical definition of every metric, and the provenance, freshness and breakage of a number are shown right where the number is read.
 
@@ -66,7 +67,7 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Information Architecture (Base + Detail) | Done. Base: entity inventory, thirteen screens in five clusters by intent, navigation with the main job at zero taps, four flows, traceability matrix, two critiques. Detail: 42 nodes with 32 MVP, a block bank built by page type from live competitor pages plus craft references, eighteen specified node pages with SEO decided ahead of drawing, audit in two instruments over both axes plus a second pass, four scope labels changed by it, and a third pass on 2026-08-18 that ran the stage contract as a checklist and rebuilt the three renders the closing step had left on pre-audit counts, four pages published |
 | Wireframes | Done. A grey clickable prototype of the whole product: 21 screens on 69 pages after the repair round of 2026-12-24, every state its own page, the card as the reference screen and flow 1 assembled end to end. Styles consolidated into one stylesheet with six collisions caught, critique in five instruments with 30 findings repaired, and every page measured at 360 |
 | Voice | Done. An own voice from scratch: four principles, tone by phase, one word per thing, microcopy rules. Text of all 21 screens on 53 pages rewritten, every string with its was and became, SEO strings synced back to the IA, critique in two instruments with a second pass, page published. Not tested on a real reader |
-| Concept | Not started |
+| Concept | Done. The visual language is a measuring tape that shows the age of a number, proved on the card family and the registry: 27 pages in colour with no structural difference from the wireframes, critique in two instruments, page published. Not tested on a real reader |
 | UI + Visual | Not started |
 | Tokens + Components | Not started |
 | Design System | Not started |
@@ -75,12 +76,21 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Rollout | Not started |
 | Handoff | Not started |
 
-**Where we are, 2026-12-24.** Five stages of thirteen are closed, 01 to 05. A full audit of all five was read on 2026-12-24 ([report, in Russian](docs/audit-2026-12-24.html)) and its repairs are done. Next is 06 Concept: the visual language on two screens, the number card and the metric registry, on copies in `design/`.
+**Where we are, 2026-12-24.** Six stages of thirteen are closed, 01 to 06. A full audit of the first five was read on 2026-12-24 ([report, in Russian](docs/audit-2026-12-24.html)) and its repairs are done. Concept closed the same day with the tape as the language. Next is 07 UI + Visual: the kit and a sample of five to seven screens in colour.
 
-- **Waiting for the owner:** visual references and anything the look must avoid, before Concept starts; what a free reader sees when the source's own permissions restrict the number (question 7 in `research/docs/research.md`).
+- **Waiting for the owner:** what a free reader sees when the source's own permissions restrict the number (question 7 in `research/docs/research.md`).
+- **Open in the look:** whether readers see age in the tape and whether the orange reads as an error; not checked on a real iPhone.
 - **Open in the product:** nobody has read the words or tested the riskiest assumption (question 4); seven states have words and no screen; the privacy page says nothing about cookies; times in the source section name no time zone.
 - **Hypotheses to set again:** targets for Retention and Referral in `research/docs/aarrr.md`, which now count opens because readers are not identified; the threshold for "Later than expected", twice the expected interval.
 - **Recommended:** test the riskiest assumption with static cards before the look is expensive to change.
+
+## Concept
+
+The visual language. **Open [Concept](https://sergiodesign4u-dot.github.io/plumb/design/concept/concept.html).**
+
+- `design/_theme.css` is the only place where visual values live. `DESIGN-artifacts.md` records their roles and origins.
+- `design/*.html` are colour copies of the card, its source section, the send dialog and the registry. `python3 design/_build.py` builds them from `wireframes/`; do not edit them by hand.
+- `design/concept/docs/` holds the attributes, the references and the critique. `python3 design/_stand.py` builds the Concept page.
 
 ## Licence
 

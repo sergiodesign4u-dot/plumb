@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly active accounts - Plumb</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="_theme.css">
+</head>
+<body data-state="down">
+<main class="wf-screen">
+      <nav class="wf-crumb" aria-label="Breadcrumb" data-wf-when="analyst" hidden>
+        <a href="metric-registry.html">Metrics</a> › Weekly active accounts
+      </nav>
+
+      <article class="wf-card">
+        <h1 class="wf-card__name">Weekly active accounts</h1>
+        <p class="wf-value wf-value--absent">No value can be shown</p>
+        <p class="wf-state" data-kind="time" data-run="2:05 PM yesterday" data-now="">
+          <b>Source is down</b>
+          <span>Last successful run: 2:05 PM yesterday</span>
+        </p>
+        <p class="wf-state" data-kind="changed">
+          <b>The definition changed after this link was made</b>
+          <span>Dana Reyes changed it on August 3</span>
+        </p>
+        <div class="wf-def">
+          <p class="wf-caps">Definition</p>
+          <p>Distinct <mark>accounts</mark> with at least one session in the last 7 days<mark>, counted on the account, not the user</mark>.</p>
+          <p class="wf-actions" data-wf-when="analyst" hidden><a class="wf-btn wf-btn--quiet" href="../wireframes/define-metric-editing.html">Edit metric</a></p>
+        </div>
+        <p class="wf-att" data-initials="DR">Owner: Dana Reyes, Analytics. Defined on August 3.</p>
+        <p class="wf-att wf-att--ask">Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p>
+        <div class="wf-def">
+          <p class="wf-caps">Definition before August 3</p>
+          <p>Distinct <mark>users</mark> with at least one session in the last 7 days.</p>
+        </div>
+        <p class="wf-src">
+          <span>From Snowflake</span>
+        </p>
+        <section class="wf-layer" id="source">
+          <h2>Where this number came from</h2>
+        <dl class="wf-rows">
+          <div class="wf-row"><dt>Source</dt><dd>Snowflake, ANALYTICS.PROD</dd></div>
+          <div class="wf-row"><dt>Table or view</dt><dd>FACT_SESSIONS</dd></div>
+          <div class="wf-row"><dt>Last successful run</dt><dd>2:05 PM yesterday</dd></div>
+          <div class="wf-row"><dt>Expected update</dt><dd>Hourly</dd></div>
+          <div class="wf-row"><dt>The definition it ran against</dt><dd>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user. Owner: Dana Reyes. Defined on August 3.</dd></div>
+          <div class="wf-row"><dt>Queried at</dt><dd>2:25 PM, when you opened this page. The source did not answer</dd></div>
+        </dl>
+          <p class="wf-actions"><a class="wf-btn wf-btn--quiet" href="number-card-down-and-changed.html" data-wf-back>Close</a></p>
+        </section>
+        <p class="wf-actions">
+          <a class="wf-btn wf-btn--quiet" href="send-down-and-changed.html">Send this number</a>
+        </p>
+
+      </article>
+      <footer class="wf-footer wf-footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span><span class="wf-footer__links"><a href="../wireframes/product-page.html">What Plumb is</a><a href="../wireframes/privacy.html">Privacy</a><a href="../wireframes/terms.html">Terms</a></span></footer>
+    </main>
+<script src="_ctx.js"></script>
+</body>
+</html>
