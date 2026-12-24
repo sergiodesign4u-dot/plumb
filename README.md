@@ -46,7 +46,7 @@ The grey clickable prototype, and the last stop before the product has a visual 
 - `wireframes/<screen>.html` is the ordinary condition of a screen, `wireframes/<screen>-<state>.html` is one state. **Every state is its own page**, so the prototype navigates between them.
 - `wireframes/docs/screens.md` is the state matrix and the top line records the reference screen and the first flow. `conventions.md` is the contract, `critique.md` is the log of the critique.
 - `wireframes/_wf.css` is the single source of appearance and it stays grey. `wireframes/_nav.js` is the registry of screens and the global components.
-- **Stages 05 to 08 read this folder.** Voice rewrites the text here, Concept and UI colour COPIES of these screens in `design/`, and stage 12 rolls out the rest of the product from the same structure.
+- **Frozen since stage 05 closed.** Voice was the last stage to edit it. Concept and UI colour COPIES of these screens in `design/`, and stage 12 rolls out the rest of the product from the same structure.
 
 ## Voice
 
@@ -73,6 +73,12 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Animation | Not started |
 | Rollout | Not started |
 | Handoff | Not started |
+
+**Where we are, 2026-12-24.** Five stages of thirteen are closed, 01 to 05. Next is 06 Concept: the visual language on two screens, on copies in `design/`.
+
+- **Waiting for the owner:** visual references and anything the look must avoid, before Concept starts; what a free reader sees when the source's own permissions restrict the number (question 7 in `research/docs/research.md`).
+- **Open in the product:** nobody has read the words or tested the riskiest assumption (question 4); nine states have words and no screen; the privacy page says nothing about cookies; the last administrator can change their own role; times in the source section name no time zone.
+- **Recommended:** test the riskiest assumption with static cards before the look is expensive to change.
 
 ## Licence
 
