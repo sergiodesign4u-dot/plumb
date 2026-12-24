@@ -1,0 +1,98 @@
+"""Old names of the kit to the classes of the system. The map with its reasons: design/kit/docs/inventory.md, "Map of renames".
+Used by _build.py. Off until step 8 of stage 08, because a new name has no look on the old stylesheet:
+python3 design/_build.py --system FOLDER writes the 48 pages on the system into FOLDER and leaves design/ alone."""
+import re
+
+STATE = {'overdue': 'late', 'down': 'down', 'empty': 'empty', 'loading': 'loading'}
+OLD = ('header__mark', 'header__search-route', 'choice__item', 'connection--plain', 'source-line--last', 'attribution--contact', 'document__body', 'list__empty', 'section')
+
+def tape(c='tape', **data):
+    return f'<span class="{c}"' + ''.join(f' data-{k}="{v}"' for k, v in data.items() if v is not None) + ' aria-hidden="true"></span>'
+
+def mark(who, size=''): return f'<span class="owner-mark{size}" aria-hidden="true">{who}</span>'
+
+def cls(t, old, new):   # one class for another, inside class="..."
+    def f(x):
+        c = x[1].split()
+        if old not in c: return x[0]
+        i = c.index(old); c[i:i + 1] = new.split()
+        return f' class="{" ".join(c)}"' if c else ''
+    return re.sub(r' class="([^"]*)"', f, t)
+
+def inside(t, start, tag, fn):   # apply fn to every element that opens with start, nesting counted
+    out, at = '', 0
+    for m in re.finditer(start, t):
+        if m.start() < at: continue
+        depth, end = 0, None
+        for x in re.finditer(rf'<(/?){tag}\b', t[m.start():]):
+            depth += -1 if x[1] else 1
+            if not depth: end = t.index('>', m.start() + x.start()) + 1; break
+        out += t[at:m.start()] + fn(t[m.start():end]); at = end
+    return out + t[at:]
+
+def to_system(t):
+    state = re.search(r'<body data-state="(\w+)"', t)[1]
+    t = t.replace('header__mark', 'wordmark').replace('header__search-route', 'header__route')
+
+    # the drawings that were pseudo-elements are elements now
+    def clock(x):
+        run, now = (re.search(rf'data-{k}="([^"]*)"', x[1])[1] for k in ('run', 'now'))
+        return re.sub(r' data-(kind|run|now)="[^"]*"', '', x[1]) + x[2] + tape(state=STATE.get(state), run=run, now=now)
+    t = re.sub(r'(<p class="state"[^>]*data-kind="time"[^>]*>)(.*?</p>)', clock, t, flags=re.S)
+    t = re.sub(r'<p class="attribution" data-initials="(\w+)">(.*?)</p>(\s*)(?:<p class="attribution attribution--contact">(.*?)</p>)?',
+               lambda x: f'<div class="attribution">{mark(x[1])}<div><p>{x[2]}</p>' + (f'<p>{x[4]}</p>' if x[4] else '') + '</div></div>' + ('' if x[4] else x[3]), t, flags=re.S)
+    t = re.sub(r'<span class="tile__state"(?: data-kind="(\w+)")?>', lambda x: '<span class="tile__state">' + tape('tape tape--small', state=x[1]), t)
+    t = re.sub(r'<span class="tile__owner" data-initials="(\w+)">', lambda x: '<span class="tile__owner">' + mark(x[1], ' owner-mark--large'), t)
+
+    # list
+    t = re.sub(r'(<td role="cell" class="list__state") data-age="(\w+)">(.*?)</td>', lambda x: f'{x[1]}>{x[3]}' + tape('tape tape--small', state=STATE.get(x[2])) + '</td>', t, flags=re.S)
+    t = re.sub(r'(<td role="cell" class="list__owner") data-initials="(\w+)">', lambda x: x[1] + '>' + mark(x[2], ' owner-mark--small'), t)
+    t = re.sub(r'<tr role="row">(?=\s*<td)', '<tr role="row" class="list-row">', t)
+    ghost = re.search(r'<tr role="row" class="list__ghost" aria-hidden="true">(.*?)</tr>\s*', t, re.S)
+    if ghost:
+        names = ''.join(f'<span>{n}</span>' for n in re.findall(r'<td[^>]*>(.*?)</td>', ghost[1]))
+        t = t.replace(ghost[0], '')
+        t = re.sub(r'<tr role="row" class="list__empty">(\s*<td role="cell" colspan="3">)(.*?)</td>',
+                   lambda x: f'<tr role="row" class="list__blank">{x[1]}<p class="list__ghost" aria-hidden="true">{names}</p><div class="empty">{tape("tape tape--blank")}<p>{x[2]}</p></div></td>', t, flags=re.S)
+
+    # words
+    t = inside(t, r'<p class="tile[ "]', 'p', lambda b: b.replace('<mark>', '<mark class="mark mark--plain">'))
+    t = t.replace('<mark>Later', '<mark class="mark mark--late">Later').replace('<mark>', '<mark class="mark">')
+    t = re.sub(r'class="definition--before"', 'class="definition definition--before"', t)
+    t = inside(t, r'<div class="definition[ "]', 'div', lambda b: re.sub(r'<p>', '<p class="definition__text">', b))
+
+    # controls
+    t = cls(cls(t, 'choice__item', 'radio'), 'connection--plain', '')
+    t = cls(t, 'source-line--last', '')
+    t = re.sub(r'(<select class="field)', r'\1 select', t).replace('class="secret field--error"', 'class="secret secret--error"')
+
+    # source section, dialog
+    t = inside(t, r'<section class="source-section"', 'section', lambda b: b.replace('class="rows"', 'class="rows rows--ink"'))
+    t = inside(t, r'<section class="dialog"', 'section', lambda b: b.replace('class="actions"', 'class="actions actions--dialog"').replace('class="muted"', 'class="dialog__note"').replace('<p>', '<p class="dialog__text">'))
+
+    # forms
+    if 'page--form' in t:
+        t = inside(t, r'<form class="form"', 'form', lambda b: re.sub(r'class="actions"', 'class="actions actions--sticky"', b))
+        t = re.sub(r'((?:<(p|nav) class="crumb".*?</\2>\s*)+)(<h1>.*?</h1>)', lambda x: '<header class="page-heading page-heading--band">' + x[1].replace('class="crumb"', 'class="crumb crumb--flush"') + x[3] + '</header>', t, count=1, flags=re.S)
+        t = t.replace('class="connection"', 'class="connection connection--band"')
+
+    # documents
+    def document(b):
+        rail = re.search(r'<nav class="side-list".*?</nav>', b, re.S)[0]
+        b = b.replace(rail, '').replace('<div class="document__body">', '<div class="document__grid">' + rail.replace('class="side-list"', 'class="side-list side-list--line"'))
+        head = re.search(r'<header class="page-heading">.*?</header>', b, re.S)[0]
+        return b.replace(head, head.replace('page-heading"', 'page-heading page-heading--band"').replace('class="crumb"', 'class="crumb crumb--flush"').replace('class="caption"', 'class="page-heading__date"'))
+    t = inside(t, r'<div class="document"', 'div', document)
+    t = inside(t, r'<div class="holds"', 'div', lambda b: b.replace('class="caption"', 'class="caption caption--display"'))
+    t = inside(t, r'<div class="panel[^"]*panel--gone', 'div', lambda b: re.sub(r'<p><strong>(.*?)</strong></p>', r'<p class="caption caption--display">\1</p>', b))
+
+    # public pages
+    t = t.replace('class="section prose"', 'class="prose"').replace('class="section band', 'class="band').replace('class="section"', 'class="band"')
+    t = t.replace('class="hero__claim"', 'class="page-heading hero__claim"')
+    if '<section class="system"' in t: t = re.sub(r'class="footer footer--(\w+)"', r'class="footer footer--\1 footer--wide"', t)
+
+    # the head: one stylesheet, fonts from the project
+    t = re.sub(r'<link rel="preconnect".*?(?=<link rel="stylesheet" href="_nav)', '<link rel="stylesheet" href="system/index.css">\n', t, flags=re.S)
+    left = {c for m in re.findall(r'class="([^"]*)"', t) for c in m.split()} & set(OLD)
+    assert not left, left
+    return t

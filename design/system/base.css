@@ -22,6 +22,8 @@ body[data-state=down],body[data-state=empty],body[data-state=loading],body[data-
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
 .muted{color:var(--text-secondary)}
 .lede{max-width:46ch;font-size:var(--size-lede);line-height:1.4;text-wrap:pretty}
+.bullets{max-width:62ch;margin:var(--space-12) 0;padding-left:var(--space-20)}   /* a list inside a text */
+.bullets li+li{margin-top:var(--space-8)}
 ::selection{background:var(--color-ink);color:var(--color-tape)}  /* one place, the same in both themes: primitive on purpose */
 
 /* focus: only for the keyboard. A black area turns the ring yellow in the file of its component */

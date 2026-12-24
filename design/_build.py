@@ -2,7 +2,7 @@
 connecting a source (3.2), defining a metric (4.4), the metric registry (4.1), the product page (6.1), the privacy policy (6.5) and the 404 (7.1) from the frozen wireframes. Run from the repository root: python3 design/_build.py
 The copy owns the visual layer only. It takes its classes from the kit (design/kit/kit.css), adds data attributes
 for the tape, one element, <mark>, and the drawings of DECOR, which are hidden from assistive technology."""
-import glob, html, os, re
+import glob, html, os, re, sys
 
 W, D = 'wireframes', 'design'
 files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send', 'product-page', 'connect-source', 'define-metric') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html', 'metric-registry-empty.html', 'metric-registry-saved.html', 'privacy.html', 'error-404.html', 'error-404-signed-in.html']
@@ -296,5 +296,10 @@ open(f'{D}/index.html', 'w').write('''<!doctype html>
 <body><p><a href="product-page.html">What Plumb is</a></p></body>
 </html>
 ''')
+if '--system' in sys.argv:   # a trial until step 8: the same pages with the names of the system
+    from _names import to_system
+    out = sys.argv[sys.argv.index('--system') + 1]
+    for f in files: open(os.path.join(out, f), 'w').write(to_system(open(f'{D}/{f}').read()))
+    print(len(files), 'pages on the system in', out)
 bad = [f for f in files if skeleton(open(f'{W}/{f}').read(), 0, f) != skeleton(open(f'{D}/{f}').read(), 1)]
 print(len(files), 'copies, structural differences from the wireframes:', bad or 'none')

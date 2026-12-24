@@ -346,3 +346,7 @@ The owner asked for one more audit of the whole project in several rounds and an
 **The look of the settings is accepted as a base.** 2026-12-25. Yellow band, white sheets on grey, two sections at the left. The members stand as plain rows for now; the choice of a role and "Remove" arrive when the screen is coloured at stage 12.
 
 **The heading of the product page loses its tighter letter spacing.** Accepted by the owner, 2026-12-25. One look for every page heading; its lines break where they did.
+
+**The system covers the coloured product, and five things of the grey one wait.** Accepted by the owner, 2026-12-25, after a trial of the system on all 48 coloured pages. A list inside a text is added now; the row of a member, the cookie bar, the sign-in page, the plans and the statements about security wait in `design/kit/docs/backlog.md`.
+
+**New names arrive on the screens together with the new stylesheet, at step 8.** Accepted by the owner, 2026-12-25. The stage plan renames at step 6, but a new name has no look on the old stylesheet. The translation is written and checked.

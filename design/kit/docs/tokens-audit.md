@@ -367,4 +367,10 @@ New looks that the product did not have: the links of the header, its account an
 
 ### Moved to classes of the system (step 6)
 
-None yet.
+The new names are written in `design/_names.py` and put on by `_build.py --system FOLDER`. The pages of `design/` take them at step 8, together with the stylesheet. Checked against a translation made in the browser: 48 of 48 pages have the same structure and height.
+
+| Class | Was | Became | Why |
+| --- | --- | --- | --- |
+| Rows of the map of renames | old names | names of the system | `inventory.md`, no change of look beyond the tables above |
+| `.state[data-kind=late] span` | `--color-on-ink`, light grey | `--text-on-inverse`, white | Step 5 missed it, found by the trial. Accepted 2026-12-25: the orange strip works the same way, and grey would be a role with one place |
+| `.bullets` | nothing, only grey lists | a style of text in `base.css` | Three grey pages need it. Accepted 2026-12-25 |

@@ -72,12 +72,12 @@ document.addEventListener('click', function (e) {
 
 /* A form that came back with an error starts on the control to repair. The banner is read out as an alert. */
 (function () {
-  var bad = document.querySelector('main [aria-invalid=true], main .secret.field--error .btn');
+  var bad = document.querySelector('main [aria-invalid=true], main .secret.field--error .btn, main .secret--error .btn');
   if (bad && !document.querySelector('.dialog')) { bad.focus({ preventScroll: true }); (bad.closest('.field-row') || bad).scrollIntoView({ block: 'center' }); }
 })();
 
 /* Search in the header leads to the field of the registry and puts the cursor in it. */
-document.querySelectorAll('.header__search-route').forEach(function (a) {
+document.querySelectorAll('.header__search-route, .header__route').forEach(function (a) {
   var f = document.querySelector('[type=search]');
   if (!f) { a.hash = 'search'; return; }
   a.addEventListener('click', function (e) { e.preventDefault(); f.focus(); });

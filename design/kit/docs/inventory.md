@@ -285,6 +285,8 @@ Step 6 carries it out in the generator, stage 12 reads the last column. Pages ar
 | `.hero__claim` | `.page-heading.hero__claim` | product page | 6.1 |
 | `.list__empty`, `tr.list__ghost` | `tr.list__blank` with `.list__ghost` and `.empty` inside | empty registry | 3.1, 4.1 |
 
+Added at step 6, 2026-12-25: `.definition p` to `.definition__text`; `.tile mark` to `.mark--plain`; rows of a list to `.list-row`; `.secret.field--error` to `.secret--error`; the date of a document to `.page-heading__date`; `.crumb` inside a page heading to `.crumb--flush`; `.attribution--contact` joins `.attribution`; `.source-line--last` and `.connection--plain` go; the grey `tp-ul` becomes `.bullets`. All of them are carried out by `design/_names.py`.
+
 ### Classes nobody wears
 
 | Class | Coloured pages | Grey product | Decision |

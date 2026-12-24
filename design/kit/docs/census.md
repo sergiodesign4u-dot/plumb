@@ -86,4 +86,67 @@ Inventory of the whole product minus what is drawn in colour. **Fourteen rows.**
 
 ## Measured AFTER the system (step 6)
 
-Not taken yet.
+**How, 2026-12-25.** The 48 coloured pages were translated to the classes of the system in the browser, with `design/system/index.css` in place of `kit.css`, at 360 and 1280px. The files in `design/` did not change, so this is a trial of the product on the system; step 8 repeats it on the real pages. The same definition of a control, one counter for both sides (text size, side padding, minimal height, ground, text, border, line height), so "before" here differs from the 19 forms counted at step 1.
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Controls on the 48 pages, at each width | 654 | 654 |
+| Families of controls | 16 | 16 |
+| Forms of a button at 360px | 16 | 14 |
+| Forms of a button at 1280px | 14 | 12 |
+| Forms of a breadcrumb | 2 | 1 |
+| Drift of line height between a link and a `button` | yes | none |
+| Pages wider than the window | 0 | 0 |
+
+Heights of pages move by 2 to 60px. Checked by element on four form pages: every shift comes from the fold of spaces (6 to 8px above a hint and under a label, 26 to 28 or 24px insets). Step 8 explains the rest page by page.
+
+**Unexplained difference: one.** Small text of the strip "Later than expected" is white, it was `--color-on-ink`. Step 5 missed it. The owner keeps white, 2026-12-25.
+
+### 1. Missing in the system
+
+| What the product needs | Where | Proposal |
+| --- | --- | --- |
+| Bulleted list inside a text | Pricing, trust and security: 3 grey pages | Add now as a style of text. It repeats, and every page of documents will need it |
+| Row of a member: role to choose, "Remove" | Workspace: 4 grey pages | Stage 12, as already decided with the settings |
+| Bar of the cookie notice | Cookie notice: 1 grey page, after the MVP | Stage 12. Its two buttons exist, the bar does not |
+| Narrow page with one field | Sign-in: 3 grey pages | Stage 12. Field, button and banner exist; the page is put together from them |
+| Two plans side by side | Pricing: 1 grey page | Stage 12, from the paper panel |
+| Two short statements, "SOC 2 Type II: not held yet" | Trust and security: 2 grey pages | Stage 12. Used in one place only |
+
+### 2. Drawn past the system
+
+No inline style, no style on a page. Old names only:
+
+| Old in the product | New in the system | Coloured pages |
+| --- | --- | --- |
+| 27 rows of the map of renames, accepted at steps 2 and 5 | see `docs/inventory.md` | all 48 together |
+| `.definition p` | `.definition__text` | 32 |
+| Two paragraphs of the owner, `.attribution` and `.attribution--contact` | one `.attribution` with the mark and both lines | 30 |
+| `.page--form>.crumb` | `.crumb--flush` inside the page heading | 12 |
+| `.tile mark` | `.mark--plain` | 4 |
+| `.source-line--last` | not needed, the card does it | 4 |
+| `.list tbody tr` | `.list-row` | 2 |
+| `.connection--plain` | not needed, it is the default | 2 |
+| `.secret.field--error` | `.secret--error` | 1 |
+| `.document .page-heading .caption` | `.page-heading__date` | 1 |
+| Script `_ctx.js`: looks for `.header__search-route` and `.secret.field--error` | the new names, or "Search" and the jump to an error stop working | 16 |
+
+### 3. Worn by nobody
+
+| Class | Coloured pages | Grey pages | Where |
+| --- | --- | --- | --- |
+| `compare` | 0 | 3 | pricing, trust and security |
+| `settings` and its 2 parts | 0 | 5 | workspace, plan and seats |
+| `seats`, `seats__count` | 0 | 5 | workspace, plan and seats |
+| `form--line` | 0 | 5 | workspace, plan and seats |
+| `field--number` | 0 | 1 | plan and seats |
+| `panel--paper` | 0 | 3 | support, pricing |
+| `list__count` | 0 | 1 | sources |
+| `list__frag`, `mark--found` | 0 | 1 | search in the registry |
+| `link` | 0 | in text | pricing, workspace |
+
+No dead class. `actions__apart` was not carried over.
+
+### Rows "control without a form" of step 1
+
+Fourteen rows, 12 closed. **Open: 2.** Small button in a row of a table (members, 5.1). Two equal buttons of the cookie notice (7.4): the buttons are closed, the bar that holds them is not.
