@@ -301,7 +301,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | At last run | Last known state | D6: "last run" dropped; column still says the state is not live | `metric-registry`, `metric-registry-empty`, `metric-registry-search` |
 | State at last run | Last known state | D6; same words as the column | `metric-registry-empty` |
 | Owner | unchanged | fixed column name | `metric-registry`, `metric-registry-empty`, `metric-registry-search` |
-| Metric name | unchanged | ghost row label | `metric-registry-empty` |
+| Metric name | Name | one name for the column; step 8 | `metric-registry-empty` |
 | As of 09:12, 3 hours ago | As of 9:12 AM, 3 hours ago | D18 time format | `metric-registry` |
 | As of 06:00, 6 hours ago | As of 6:00 AM, 6 hours ago | D18 time format | `metric-registry` |
 | As of 08:00, 4 hours ago | As of 8:00 AM, 4 hours ago | D18 time format | `metric-registry`, `metric-registry-search` |
@@ -393,7 +393,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Active | unchanged | status | `workspace`, `workspace-invitation-pending`, `workspace-last-admin`, `workspace-no-seats` |
 | Remove | unchanged | D13 a person is removed | `workspace`, `workspace-invitation-pending`, `workspace-last-admin`, `workspace-no-seats` |
 | Invited 12 August | Invited August 12 | date format, D18 | `workspace-invitation-pending`, `workspace-no-seats` |
-| Cancel invitation | unchanged | verb plus object | `workspace-invitation-pending`, `workspace-no-seats` |
+| Cancel invitation | Cancel | breaks the layout: two words wrap in the column on a wide screen. One verb, like "Remove" in the same column; the status beside it says "Invited"; step 8 | `workspace-invitation-pending`, `workspace-no-seats` |
 | Seats | unchanged | heading | `workspace`, `workspace-invitation-pending`, `workspace-last-admin`, `workspace-no-seats`, `plan-and-seats` |
 | 3 of 5 seats used | unchanged | fact | `workspace`, `workspace-last-admin`, `plan-and-seats` |
 | 4 of 5 seats used | unchanged | fact | `workspace-invitation-pending` |
@@ -439,7 +439,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Sign in | unchanged | fixed button wording | `product-page`, `product-page-card-down`, `cookie-notice` |
 | Every number carries its source, its age and the person who defined it | Every number carries its source, its age and its owner | D2: the owner may not be who wrote the definition | `product-page`, `product-page-analyst`, `product-page-no-workspace`, `product-page-card-down`, `cookie-notice` |
 | Two people arrive at a meeting with different numbers for the same thing, and the next half hour goes on working out whose number is right. | Two people bring different numbers for the same thing to a meeting, and the next half hour goes to working out which one is right. | American English, plain | `product-page`, `product-page-analyst`, `product-page-no-workspace`, `product-page-card-down`, `cookie-notice` |
-| Open a real card at its own permanent link. No account, and the value is queried from the source when the page is opened. | Open a real number card at its permanent link. You do not need an account. The number is queried from its source when the card is opened. | D4, D5; one word for the number | `product-page`, `product-page-card-down`, `cookie-notice` |
+| Open a real card at its own permanent link. No account, and the value is queried from the source when the page is opened. | Open an example card at its permanent link. You do not need an account. The number is queried from its source when the card is opened. | D4, D5; one word for the number; step 8 | `product-page`, `product-page-card-down`, `cookie-notice` |
 | Open a live example card | Open an example card | D4, fixed button wording | `product-page`, `product-page-card-down`, `cookie-notice` |
 | Your workspace is already set up, so this page has nothing to sell you. | You are signed in, and your workspace is set up. | X1: our reasoning cut | `product-page-analyst` |
 | Go to your metrics | unchanged | D17, verb and object | `product-page-analyst` |
@@ -503,7 +503,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Which agreement takes precedence? | unchanged | already follows voice.md | `terms` |
 | If a prior agreement is in effect between your company and Plumb, that agreement takes precedence over these terms. In this market the contract is usually signed before anybody logs in, and the sign-in screen carries the same clause in the same words. | If a prior agreement is in effect between your company and Plumb, that agreement takes precedence over these terms. The sign-in screen says the same. | X1: reasoning cut | `terms` |
 | The body of these terms is counsel's deliverable and is not drafted at this stage. What is fixed here is the shell it arrives on: one H1 with the document's name, the last-updated date directly under it, the rail to the other documents, and one column of prose capped for reading. | The full text of these terms is not published yet. | X1 | `terms` |
-| The section headings of the finished document are written as questions wherever the content allows it, which is the rule this map applies to all four pages. | The finished terms will appear on this page. | X1; element kept, filled with the existing support address | `terms` |
+| The section headings of the finished document are written as questions wherever the content allows it, which is the rule this map applies to all four pages. | To ask about them, write to support@plumb.app. | X1; element kept, filled with the existing support address; step 8 | `terms` |
 
 ### Trust and security
 
@@ -515,17 +515,17 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Your numbers are queried from your warehouse when somebody reads them. No copy is kept. | Plumb keeps no copy of your data rows. A number is queried from your source, such as Snowflake, BigQuery or Postgres, when somebody opens the card. | D1; first public mention names examples | `trust-security`, `trust-security-document` |
 | No copy of your data rows | unchanged | already follows voice.md | `trust-security`, `trust-security-document` |
 | What Plumb is, if you are reading this before you have seen the product. | unchanged | already follows voice.md | `trust-security`, `trust-security-document` |
-| Plumb keeps the definition of a metric, the name of the person who declared it, the date they did, and the settings needed to reach your warehouse. It does not keep your data. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was read. There is no cached copy to leak and no export to secure. | Plumb keeps the definition of a metric, the name of its owner, the date it was defined and the settings needed to reach your source. It does not keep your data rows. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was queried. There is no cached copy to leak and no export to secure. | D1, D2, D6 | `trust-security`, `trust-security-document` |
+| Plumb keeps the definition of a metric, the name of the person who declared it, the date they did, and the settings needed to reach your warehouse. It does not keep your data. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was read. There is no cached copy to leak and no export to secure. | Plumb keeps the definition of a metric, the name of its owner, the date it was defined and the settings needed to reach your source. It does not keep your data rows. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was queried. | D1, D2, D6; step 8 | `trust-security`, `trust-security-document` |
 | What we hold and what we do not | What we keep and what we do not | D16 | `trust-security`, `trust-security-document` |
 | Any copy of a customer's data rows | Any copy of your data rows | reader is "you" | `trust-security`, `trust-security-document` |
 | Values as history. There is one last-run timestamp per metric, overwritten | Past values. We keep only the time of the last successful run for each metric, and the next one replaces it | D6 | `trust-security`, `trust-security-document` |
 | Any credential in readable form, including on our own screens | unchanged | already follows voice.md | `trust-security`, `trust-security-document` |
 | Anything that identifies who opened it. No cookie, no device identifier, no per-reader log. One anonymous counter on the metric, naming nobody, and it is never shown in the product | Anything that identifies who opened a card. No cookie, no device identifier, no per-reader log. One anonymous counter per metric names nobody and is never shown in the product | "it" lost its referent with the new list | `trust-security`, `trust-security-document` |
 | How people sign in | unchanged | already follows voice.md | `trust-security`, `trust-security-document` |
-| Certifications, including the one we do not have yet | unchanged | already follows voice.md | `trust-security`, `trust-security-document` |
-| SSO over OIDC and SAML: in the product today | unchanged | already follows voice.md | `trust-security`, `trust-security-document` |
+| Certifications, including the one we do not have yet | Certifications | principle 4, or a claim with no source; step 8 | `trust-security`, `trust-security-document` |
+| SSO over OIDC and SAML: in the product today | Sign-in: SSO over OIDC and SAML | principle 4, or a claim with no source; step 8 | `trust-security`, `trust-security-document` |
 | SOC 2 Type II: not held yet | unchanged | already follows voice.md | `trust-security`, `trust-security-document` |
-| Sign-in is through your identity provider over OIDC or SAML. Plumb holds no passwords, so there is nothing here for a password to be stolen from. Warehouse credentials are written to us and never read back, including by us on our own screens. | You sign in through your identity provider over OIDC or SAML. Plumb keeps no passwords, so there is no password here to steal. Nobody can read back the credentials for your source, including us on our own screens. | D1, D16 | `trust-security`, `trust-security-document` |
+| Sign-in is through your identity provider over OIDC or SAML. Plumb holds no passwords, so there is nothing here for a password to be stolen from. Warehouse credentials are written to us and never read back, including by us on our own screens. | You sign in through your identity provider over OIDC or SAML. Plumb keeps no passwords. Nobody can read back the credentials for your source, including us on our own screens. | D1, D16; step 8 | `trust-security`, `trust-security-document` |
 | SOC 2 Type II is a goal and not yet a fact, and that is stated here rather than left to be discovered during a review. What is true today is the architecture above, and it is the reason the review is shorter than it would otherwise be. | We do not have SOC 2 Type II yet. It is a goal. What is true today is described above. | X1; unproven "shorter review" claim cut | `trust-security`, `trust-security-document` |
 | There is no third certification quietly left off this list. When one is held, it is named here with the date it was issued. | When we hold a certification, it is named here with the date it was issued. | principle 4 | `trust-security`, `trust-security-document` |
 | Subprocessors | unchanged | already follows voice.md | `trust-security`, `trust-security-document` |
@@ -545,20 +545,20 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Subprocessors | unchanged | already follows voice.md | `trust-security`, `trust-security-document` |
 | Reporting a vulnerability | unchanged | already follows voice.md | `trust-security`, `trust-security-document` |
 | Documents for your review | unchanged | already follows voice.md | `trust-security`, `trust-security-document` |
-| Write to security@plumb.app. One route, always open, and no form stands in front of it. Every report is answered by a person. | Write to security@plumb.app. The address is always open and there is no form to fill in. A person answers every report. | principle 2 | `trust-security`, `trust-security-document` |
+| Write to security@plumb.app. One route, always open, and no form stands in front of it. Every report is answered by a person. | Write to security@plumb.app. A person answers every report. | principle 2; step 8 | `trust-security`, `trust-security-document` |
 | Everything needed to complete a security review is on this page. Documents are the one place we ask who you are, and only for the ones that legally need an NDA. | This page lists what we have for a security review. We ask who you are only for documents that need an NDA. | plain words | `trust-security` |
 | How Plumb reaches your warehouse. | How Plumb reaches your source. | D1 | `trust-security`, `trust-security-document` |
-| Open, nothing asked. The document itself is not part of the prototype. | No details needed. Not published yet. | X1 | `trust-security` |
-| Open, nothing asked. | No details needed. Not published yet. | the documents are not linked or published | `trust-security-document` |
+| Open, nothing asked. The document itself is not part of the prototype. | Not published yet. To ask about it, write to support@plumb.app. | X1; step 8 | `trust-security` |
+| Open, nothing asked. | Not published yet. To ask about it, write to support@plumb.app. | the documents are not linked or published; step 8 | `trust-security-document` |
 | The subprocessor list above, as a document. | unchanged | already follows voice.md | `trust-security`, `trust-security-document` |
-| Our completed security questionnaire. | unchanged | already follows voice.md | `trust-security` |
+| Our completed security questionnaire. | Security questionnaire. | principle 4, or a claim with no source; step 8 | `trust-security` |
 | Needs an NDA, so it asks for your details. | unchanged | already follows voice.md | `trust-security` |
 | Request a document | unchanged | already follows voice.md | `trust-security` |
 | Two of these need an NDA and ask for your details. Everything else on this page does not. | The security questionnaire and the data processing agreement need an NDA, so we ask for your details. | only one NDA document is listed above, the form has two | `trust-security` |
-| Everything needed to complete a security review is on this page. The two open documents are linked below and ask nothing. The questionnaire needs an NDA, so this is where we ask who you are, and it is the only form on the page. | This page lists what we have for a security review. The two open documents are listed below and need no details from you. The questionnaire and the data processing agreement need an NDA, so the form asks who you are. | no links exist; two NDA documents | `trust-security-document` |
+| Everything needed to complete a security review is on this page. The two open documents are linked below and ask nothing. The questionnaire needs an NDA, so this is where we ask who you are, and it is the only form on the page. | This page lists what we have for a security review. The questionnaire and the data processing agreement need an NDA, so the form asks who you are. | no links exist; two NDA documents | `trust-security-document` |
 | Request a document under NDA | unchanged | already follows voice.md | `trust-security-document` |
 | Document | unchanged | already follows voice.md | `trust-security-document` |
-| Our completed security questionnaire | unchanged | already follows voice.md | `trust-security-document` |
+| Our completed security questionnaire | Security questionnaire | principle 4, or a claim with no source; step 8 | `trust-security-document` |
 | Our data processing agreement | unchanged | already follows voice.md | `trust-security-document` |
 | Name | unchanged | already follows voice.md | `trust-security-document` |
 | Work email | unchanged | already follows voice.md | `trust-security-document` |
@@ -566,7 +566,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Request the document | unchanged | already follows voice.md | `trust-security-document` |
 | Cancel | unchanged | already follows voice.md | `trust-security-document` |
 | Asked because the document is covered by an NDA, not to reach you later. | We ask because an NDA covers the document, not to contact you later. | "we" for a promise | `trust-security-document` |
-| There is no SOC 2 Type II report to request. The certification is not held yet, and that is said above rather than left for a review to discover. | There is no SOC 2 Type II report to request, because we do not have the certification yet. | X1 | `trust-security`, `trust-security-document` |
+| There is no SOC 2 Type II report to request. The certification is not held yet, and that is said above rather than left for a review to discover. | removed | X1; step 8 | `trust-security`, `trust-security-document` |
 
 ### Pricing
 
@@ -672,7 +672,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Write to security@plumb.app. That route is always open and does not go through the form above. | Write to security@plumb.app. That address is always open and is separate from the form above. | plain words | `support` |
 | Write to support@plumb.app, or use the form on this page. Both arrive in the same place. | Write to support@plumb.app. Messages from the form on this page arrive in the same place. | the form is not on screen after sending | `support-sent` |
 | Message sent | unchanged | already follows voice.md | `support-sent` |
-| Nothing else is needed from you. If it is urgent, writing again to support@plumb.app adds to the same thread. | unchanged | already follows voice.md | `support-sent` |
+| Nothing else is needed from you. If it is urgent, writing again to support@plumb.app adds to the same thread. | If it is urgent, writing again to support@plumb.app adds to the same thread. | principle 4, or a claim with no source; step 8 | `support-sent` |
 | Your message was sent. The reply goes to the address you gave, from a person, with their name on it. | Your message was sent. A person replies to the address you gave, and the reply carries their name. | principle 2: the person acts | `support-sent` |
 | Write to security@plumb.app. That route is always open and does not go through the form. | Write to security@plumb.app. That address is always open and is separate from the form. | plain words | `support-sent` |
 
@@ -698,7 +698,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Something broke on our side | unchanged | H1: states it is on our side | `error-500` |
 | This is Plumb failing, not your data. | Plumb failed to load this page. | states: error only we can fix | `error-500` |
 | Nothing was shown to you. | Your source was not reached. | voice.md example | `error-500` |
-| We did not reach your source, so there is no number on this page to doubt. Plumb keeps no copy of your values, so there is no old figure behind this either. | No number was shown. Plumb keeps no copy of your data rows, so this page has no older number to show. | D16; no repeat of the line above | `error-500` |
+| We did not reach your source, so there is no number on this page to doubt. Plumb keeps no copy of your values, so there is no old figure behind this either. | No number was shown. Plumb keeps no copy of your data rows. | D16; no repeat of the line above; step 8 | `error-500` |
 | Try this link again | Try again | D11 | `error-500` |
 
 ### Maintenance
@@ -722,3 +722,19 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Accept | Accept cookies | fixed wording, equal weight | `cookie-notice` |
 | Decline | Decline cookies | fixed wording, equal weight | `cookie-notice` |
 | Cookie notice | unchanged | aria-label names the region | `cookie-notice` |
+
+### States with no screen yet
+
+Written at step 8 for states the IA names and stage 04 did not draw. No page carries them, so whoever draws the state takes the words from here. Names and addresses are examples.
+
+| Was | Became | Rule | Pages |
+| --- | --- | --- | --- |
+| Confirmation before a metric is deleted, node 4.4 | Delete Weekly active accounts? Every link to this metric will stop working. Readers will see its name, its owner and the date you deleted it. This cannot be undone. | dangerous action; the button is "Delete metric" | not drawn |
+| Toast after saving, node 0.3 | Metric saved | success is the fact | not drawn |
+| Toast after sign-out, node 0.3 | You are signed out | success is the fact | not drawn |
+| The host could not be reached, node 3.4 | Plumb could not reach Snowflake. Ask your network admin to allow 52.9.0.0/24, then test again. | what happened, then the fix | not drawn |
+| Signed in, but the database is not visible, node 3.4 | Plumb signed in to Snowflake but cannot see ANALYTICS. Give plumb_reader read access to it, then test again. | what happened, then the fix | not drawn |
+| The address belongs to no workspace, node 1.3 | northwind.com is not set up with Plumb yet. Ask the person who set up Plumb at your company to add it. | what happened, then the fix | not drawn |
+| The identity provider did not answer, node 1.3 | Okta did not answer. Your email address is not the cause. Try again in a few minutes. | what happened, then the fix | not drawn |
+| The query returned more than one value, node 4.6 | The query returned more than one value. Change it to return one. | what happened, then the fix | not drawn |
+| The query returned nothing in the form, node 4.6 | The query ran and returned nothing. Check it before you save. | a warning, saving stays possible | not drawn |

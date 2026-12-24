@@ -56,11 +56,11 @@ Narrowed at stage 02 from the rough scope of stage 01 to the two core jobs above
 
 ## Business model hypothesis
 
-Seat-based, paid analysts, free or near free readers, no cap on metric count.
+Seat-based, paid analysts, no cap on metric count. **Readers never pay, decided by the owner on 2026-12-24**, and the pricing and plan pages say so. *Forbids:* a reader fee, a view limit or a reader seat at any later stage.
 
 Reason: the value of Plumb grows the more people see a number with its provenance. Charging per reader kills the product's own growth mechanism, and charging per connected metric penalises filling the registry, which is exactly what activation is.
 
-Still a hypothesis, and the research says why it has to stay one: this market has no reader-pricing norm to inherit. Secoda gives unlimited viewers on every tier, Cube charges $20 per viewer per month, Looker makes Viewer a separate license type, PowerMetrics caps metrics at 50 and 200. So this is our decision to defend, and it stays open until questions 1 and 2 in `research/docs/research.md` are answered.
+What analysts pay is still a hypothesis, and the research says why it has to stay one: this market has no reader-pricing norm to inherit. Secoda gives unlimited viewers on every tier, Cube charges $20 per viewer per month, Looker makes Viewer a separate license type, PowerMetrics caps metrics at 50 and 200. So free readers are our decision to defend, and charging by seat rather than by metric stays open until question 2 in `research/docs/research.md` is answered.
 
 ## Geo and compliance
 
@@ -84,7 +84,7 @@ Principles 1 and 4 work as a pair and are what makes mobile-first survivable: th
 
 ## What the research fixed
 
-Four decisions from stage 01 that later stages read rather than re-derive. Single source of truth for the research is `research/docs/research.md`, with the level files beside it.
+Six decisions from the research stages that later stages read rather than re-derive. Single source of truth for the research is `research/docs/research.md`, with the level files beside it.
 
 1. **Strategic dimension: trust without leaving the place of reading.** Can a person tell how far a number can be trusted, right where they read it, without going anywhere to find out. Grounds and scoring in `research/docs/benchmark.md`. Read by 04 step 4, 06 step 1, 07 step 6.
 2. **Riskiest assumption: a business consumer will read the number in Plumb, before using it, instead of the figure they already have.** Value risk, not feasibility. Everything downstream pays off only if the reader arrives at the moment of acting. Test and kill condition in `research/docs/lean-ux-canvas.md`, block 8. Read by 02, CJM step 9, 07 step 6.
@@ -130,6 +130,12 @@ Rules from stage 03a, not a retelling of the map. The map itself is `ia/docs/sit
 **`wireframes/` is grey and stays grey.** Structure and copy live there; colour arrives at stage 06 on COPIES of those screens in `design/`, never on the originals. *Forbids:* painting a wireframe, and editing a screen's structure in a colour copy instead of at its source.
 
 **The reference screen and the first flow are recorded at the top of `wireframes/docs/screens.md`**, and that path is what later stages read. *Forbids:* a second edition of either name anywhere else, including here.
+
+## Voice
+
+Rules in `voice/docs/voice.md`, every string in `voice/docs/microcopy.md`. Say what is known about a number and never give a verdict on it; put a name and a date on every claim; answer first, in words that need no knowledge of the stack; keep a "no" only where it is a promise. *Forbids:* "trusted", "verified" and their kind, and any new interface string written outside `microcopy.md`.
+
+**`wireframes/` is frozen since stage 05 closed.** Later stages work on copies in `design/` and take the words from `microcopy.md`, including the states that have words and no screen yet.
 
 ## Tech stack hypothesis
 

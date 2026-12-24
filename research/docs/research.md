@@ -239,7 +239,7 @@ Format: if / then / because [data].
 
 | # | Question | Addressee | What changes in the product | Status |
 | --- | --- | --- | --- | --- |
-| 1 | Do readers pay? | Me as product owner, no stakeholder exists yet | The business model line in `CLAUDE.md`, whether a shared read-only link is in MVP at all, whether the reading surface must work with no account | Open |
+| 1 | Do readers pay? | Me as product owner, no stakeholder exists yet | The business model line in `CLAUDE.md`, whether a shared read-only link is in MVP at all, whether the reading surface must work with no account | **Closed 2026-12-24: no, never.** Owner decision |
 | 2 | Does charging by metric count actually punish filling the registry? | Analysts at three target companies, none interviewed | The pricing lever and the activation metric in AARRR. If a cap does not hurt adoption, the seats-not-metrics argument loses its ground | Open |
 | 3 | Is an AI agent a second reader of our number, and does it read the same surface? | A data lead in a target company, plus me for the scope call | Whether provenance needs a machine-readable surface in MVP. If yes, the MVP grows an API and the IA grows a branch | Open |
 | 4 | Does the reader check before acting, or only after being contradicted? | Business consumers at three target companies | Everything. This is H1, and the first test in `lean-ux-canvas.md` block 8 exists to answer it | Open |

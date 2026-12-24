@@ -12,6 +12,7 @@
 - IA Sitemap (node tree): https://sergiodesign4u-dot.github.io/plumb/ia/sitemap.html
 - IA Structure (node hub, block bank, audit): https://sergiodesign4u-dot.github.io/plumb/ia/structure.html
 - Wireframes (all screens, coverage, state matrix): https://sergiodesign4u-dot.github.io/plumb/wireframes/overview.html
+- Voice (principles, vocabulary, every string): https://sergiodesign4u-dot.github.io/plumb/voice/voice.html
 
 Metric trust tool for B2B teams. One place holds the canonical definition of every metric, and the provenance, freshness and breakage of a number are shown right where the number is read.
 
@@ -47,6 +48,13 @@ The grey clickable prototype, and the last stop before the product has a visual 
 - `wireframes/_wf.css` is the single source of appearance and it stays grey. `wireframes/_nav.js` is the registry of screens and the global components.
 - **Stages 05 to 08 read this folder.** Voice rewrites the text here, Concept and UI colour COPIES of these screens in `design/`, and stage 12 rolls out the rest of the product from the same structure.
 
+## Voice
+
+How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voice/voice.html)**: principles, vocabulary, what is never written, and every string before and after.
+
+- `voice/docs/voice.md` holds the rules, `voice/docs/microcopy.md` owns every interface string, `voice/docs/critique.md` is the log of the critique. SEO strings stay in `ia/docs/pages/`.
+- `voice/screens/` holds the before and after shots.
+
 ## Status
 
 | Stage | Status |
@@ -56,7 +64,7 @@ The grey clickable prototype, and the last stop before the product has a visual 
 | CJM (As-Is + To-Be) | Done. Seven As-Is phases with four evidenced barriers and no measured emotion, nine mined sources, four growth zones, six traced To-Be steps, eleven backlog items with one orphan cut, two critiques in two instruments, both pages published |
 | Information Architecture (Base + Detail) | Done. Base: entity inventory, thirteen screens in five clusters by intent, navigation with the main job at zero taps, four flows, traceability matrix, two critiques. Detail: 42 nodes with 33 MVP, a block bank built by page type from live competitor pages plus craft references, eighteen specified node pages with SEO decided ahead of drawing, audit in two instruments over both axes plus a second pass, four scope labels changed by it, and a third pass on 2026-08-18 that ran the stage contract as a checklist and rebuilt the three renders the closing step had left on pre-audit counts, four pages published |
 | Wireframes | Done. A grey clickable prototype of the whole product: 21 screens on 53 pages, every state its own page, the card as the reference screen and flow 1 assembled end to end. Styles consolidated into one stylesheet with six collisions caught, critique in five instruments with 30 findings repaired, and every page measured at 360 |
-| Voice | Not started |
+| Voice | Done. An own voice from scratch: four principles, tone by phase, one word per thing, microcopy rules. Text of all 21 screens on 53 pages rewritten, every string with its was and became, SEO strings synced back to the IA, critique in two instruments with a second pass, page published. Not tested on a real reader |
 | Concept | Not started |
 | UI + Visual | Not started |
 | Tokens + Components | Not started |

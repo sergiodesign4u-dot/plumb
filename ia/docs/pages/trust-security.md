@@ -121,13 +121,13 @@ None.
 
 One H1: **"What Plumb keeps, and what it does not"**
 
-H2, in block order: *No copy of your data rows* · *What we keep and what we do not* · *How people sign in* · *Certifications, including the one we do not have yet* · *Subprocessors* · *Policies* · *Reporting a vulnerability* · *Documents for your review*
+H2, in block order: *No copy of your data rows* · *What we keep and what we do not* · *How people sign in* · *Certifications* · *Subprocessors* · *Policies* · *Reporting a vulnerability* · *Documents for your review*
 
 ### C. Finished SEO text
 
-> Plumb keeps the definition of a metric, the name of its owner, the date it was defined and the settings needed to reach your source. It does not keep your data rows. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was queried. There is no cached copy to leak and no export to secure.
+> Plumb keeps the definition of a metric, the name of its owner, the date it was defined and the settings needed to reach your source. It does not keep your data rows. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was queried.
 >
-> You sign in through your identity provider over OIDC or SAML. Plumb keeps no passwords, so there is no password here to steal. Nobody can read back the credentials for your source, including us on our own screens.
+> You sign in through your identity provider over OIDC or SAML. Plumb keeps no passwords. Nobody can read back the credentials for your source, including us on our own screens.
 >
 > We do not have SOC 2 Type II yet. It is a goal. What is true today is described above.
 

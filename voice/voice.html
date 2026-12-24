@@ -58,7 +58,7 @@
     <p class="standfirst lede">They say what it counts, where it came from, when, and who stands behind it. Then they stop. They do not sell the number, do not vouch for it and do not apologise for it.</p>
     <div class="dateline">
       <span>Assembled 2026-12-24</span>
-      <span>All 53 pages are rewritten, the critique is next</span>
+      <span>All 53 pages are rewritten and checked twice</span>
       <span>Source: <code>voice/docs/voice.md</code> and <code>voice/docs/microcopy.md</code></span>
     </div>
   </header>
@@ -625,7 +625,7 @@
 <tr><td class=neg>At last run</td><td class=pos>Last known state</td><td>D6: "last run" dropped; column still says the state is not live</td><td><code>metric-registry</code>, <code>metric-registry-empty</code>, <code>metric-registry-search</code></td></tr>
 <tr><td class=neg>State at last run</td><td class=pos>Last known state</td><td>D6; same words as the column</td><td><code>metric-registry-empty</code></td></tr>
 <tr><td class=neg>Owner</td><td class=pos>unchanged</td><td>fixed column name</td><td><code>metric-registry</code>, <code>metric-registry-empty</code>, <code>metric-registry-search</code></td></tr>
-<tr><td class=neg>Metric name</td><td class=pos>unchanged</td><td>ghost row label</td><td><code>metric-registry-empty</code></td></tr>
+<tr><td class=neg>Metric name</td><td class=pos>Name</td><td>one name for the column; step 8</td><td><code>metric-registry-empty</code></td></tr>
 <tr><td class=neg>As of 09:12, 3 hours ago</td><td class=pos>As of 9:12 AM, 3 hours ago</td><td>D18 time format</td><td><code>metric-registry</code></td></tr>
 <tr><td class=neg>As of 06:00, 6 hours ago</td><td class=pos>As of 6:00 AM, 6 hours ago</td><td>D18 time format</td><td><code>metric-registry</code></td></tr>
 <tr><td class=neg>As of 08:00, 4 hours ago</td><td class=pos>As of 8:00 AM, 4 hours ago</td><td>D18 time format</td><td><code>metric-registry</code>, <code>metric-registry-search</code></td></tr>
@@ -715,7 +715,7 @@
 <tr><td class=neg>Active</td><td class=pos>unchanged</td><td>status</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
 <tr><td class=neg>Remove</td><td class=pos>unchanged</td><td>D13 a person is removed</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>
 <tr><td class=neg>Invited 12 August</td><td class=pos>Invited August 12</td><td>date format, D18</td><td><code>workspace-invitation-pending</code>, <code>workspace-no-seats</code></td></tr>
-<tr><td class=neg>Cancel invitation</td><td class=pos>unchanged</td><td>verb plus object</td><td><code>workspace-invitation-pending</code>, <code>workspace-no-seats</code></td></tr>
+<tr><td class=neg>Cancel invitation</td><td class=pos>Cancel</td><td>breaks the layout: two words wrap in the column on a wide screen. One verb, like "Remove" in the same column; the status beside it says "Invited"; step 8</td><td><code>workspace-invitation-pending</code>, <code>workspace-no-seats</code></td></tr>
 <tr><td class=neg>Seats</td><td class=pos>unchanged</td><td>heading</td><td><code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code>, <code>plan-and-seats</code></td></tr>
 <tr><td class=neg>3 of 5 seats used</td><td class=pos>unchanged</td><td>fact</td><td><code>workspace</code>, <code>workspace-last-admin</code>, <code>plan-and-seats</code></td></tr>
 <tr><td class=neg>4 of 5 seats used</td><td class=pos>unchanged</td><td>fact</td><td><code>workspace-invitation-pending</code></td></tr>
@@ -759,7 +759,7 @@
 <tr><td class=neg>Sign in</td><td class=pos>unchanged</td><td>fixed button wording</td><td><code>product-page</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
 <tr><td class=neg>Every number carries its source, its age and the person who defined it</td><td class=pos>Every number carries its source, its age and its owner</td><td>D2: the owner may not be who wrote the definition</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
 <tr><td class=neg>Two people arrive at a meeting with different numbers for the same thing, and the next half hour goes on working out whose number is right.</td><td class=pos>Two people bring different numbers for the same thing to a meeting, and the next half hour goes to working out which one is right.</td><td>American English, plain</td><td><code>product-page</code>, <code>product-page-analyst</code>, <code>product-page-no-workspace</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
-<tr><td class=neg>Open a real card at its own permanent link. No account, and the value is queried from the source when the page is opened.</td><td class=pos>Open a real number card at its permanent link. You do not need an account. The number is queried from its source when the card is opened.</td><td>D4, D5; one word for the number</td><td><code>product-page</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
+<tr><td class=neg>Open a real card at its own permanent link. No account, and the value is queried from the source when the page is opened.</td><td class=pos>Open an example card at its permanent link. You do not need an account. The number is queried from its source when the card is opened.</td><td>D4, D5; one word for the number; step 8</td><td><code>product-page</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
 <tr><td class=neg>Open a live example card</td><td class=pos>Open an example card</td><td>D4, fixed button wording</td><td><code>product-page</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td></tr>
 <tr><td class=neg>Your workspace is already set up, so this page has nothing to sell you.</td><td class=pos>You are signed in, and your workspace is set up.</td><td>X1: our reasoning cut</td><td><code>product-page-analyst</code></td></tr>
 <tr><td class=neg>Go to your metrics</td><td class=pos>unchanged</td><td>D17, verb and object</td><td><code>product-page-analyst</code></td></tr>
@@ -821,7 +821,7 @@
 <tr><td class=neg>Which agreement takes precedence?</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>terms</code></td></tr>
 <tr><td class=neg>If a prior agreement is in effect between your company and Plumb, that agreement takes precedence over these terms. In this market the contract is usually signed before anybody logs in, and the sign-in screen carries the same clause in the same words.</td><td class=pos>If a prior agreement is in effect between your company and Plumb, that agreement takes precedence over these terms. The sign-in screen says the same.</td><td>X1: reasoning cut</td><td><code>terms</code></td></tr>
 <tr><td class=neg>The body of these terms is counsel's deliverable and is not drafted at this stage. What is fixed here is the shell it arrives on: one H1 with the document's name, the last-updated date directly under it, the rail to the other documents, and one column of prose capped for reading.</td><td class=pos>The full text of these terms is not published yet.</td><td>X1</td><td><code>terms</code></td></tr>
-<tr><td class=neg>The section headings of the finished document are written as questions wherever the content allows it, which is the rule this map applies to all four pages.</td><td class=pos>The finished terms will appear on this page.</td><td>X1; element kept, filled with the existing support address</td><td><code>terms</code></td></tr>
+<tr><td class=neg>The section headings of the finished document are written as questions wherever the content allows it, which is the rule this map applies to all four pages.</td><td class=pos>To ask about them, write to support@plumb.app.</td><td>X1; element kept, filled with the existing support address; step 8</td><td><code>terms</code></td></tr>
 </tbody></table></div>
 </details>
 <details class="inv"><summary>Trust and security<span>58</span></summary>
@@ -832,17 +832,17 @@
 <tr><td class=neg>Your numbers are queried from your warehouse when somebody reads them. No copy is kept.</td><td class=pos>Plumb keeps no copy of your data rows. A number is queried from your source, such as Snowflake, BigQuery or Postgres, when somebody opens the card.</td><td>D1; first public mention names examples</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
 <tr><td class=neg>No copy of your data rows</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
 <tr><td class=neg>What Plumb is, if you are reading this before you have seen the product.</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
-<tr><td class=neg>Plumb keeps the definition of a metric, the name of the person who declared it, the date they did, and the settings needed to reach your warehouse. It does not keep your data. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was read. There is no cached copy to leak and no export to secure.</td><td class=pos>Plumb keeps the definition of a metric, the name of its owner, the date it was defined and the settings needed to reach your source. It does not keep your data rows. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was queried. There is no cached copy to leak and no export to secure.</td><td>D1, D2, D6</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Plumb keeps the definition of a metric, the name of the person who declared it, the date they did, and the settings needed to reach your warehouse. It does not keep your data. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was read. There is no cached copy to leak and no export to secure.</td><td class=pos>Plumb keeps the definition of a metric, the name of its owner, the date it was defined and the settings needed to reach your source. It does not keep your data rows. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was queried.</td><td>D1, D2, D6; step 8</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
 <tr><td class=neg>What we hold and what we do not</td><td class=pos>What we keep and what we do not</td><td>D16</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
 <tr><td class=neg>Any copy of a customer's data rows</td><td class=pos>Any copy of your data rows</td><td>reader is "you"</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
 <tr><td class=neg>Values as history. There is one last-run timestamp per metric, overwritten</td><td class=pos>Past values. We keep only the time of the last successful run for each metric, and the next one replaces it</td><td>D6</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
 <tr><td class=neg>Any credential in readable form, including on our own screens</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
 <tr><td class=neg>Anything that identifies who opened it. No cookie, no device identifier, no per-reader log. One anonymous counter on the metric, naming nobody, and it is never shown in the product</td><td class=pos>Anything that identifies who opened a card. No cookie, no device identifier, no per-reader log. One anonymous counter per metric names nobody and is never shown in the product</td><td>"it" lost its referent with the new list</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
 <tr><td class=neg>How people sign in</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
-<tr><td class=neg>Certifications, including the one we do not have yet</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
-<tr><td class=neg>SSO over OIDC and SAML: in the product today</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Certifications, including the one we do not have yet</td><td class=pos>Certifications</td><td>principle 4, or a claim with no source; step 8</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>SSO over OIDC and SAML: in the product today</td><td class=pos>Sign-in: SSO over OIDC and SAML</td><td>principle 4, or a claim with no source; step 8</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
 <tr><td class=neg>SOC 2 Type II: not held yet</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
-<tr><td class=neg>Sign-in is through your identity provider over OIDC or SAML. Plumb holds no passwords, so there is nothing here for a password to be stolen from. Warehouse credentials are written to us and never read back, including by us on our own screens.</td><td class=pos>You sign in through your identity provider over OIDC or SAML. Plumb keeps no passwords, so there is no password here to steal. Nobody can read back the credentials for your source, including us on our own screens.</td><td>D1, D16</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Sign-in is through your identity provider over OIDC or SAML. Plumb holds no passwords, so there is nothing here for a password to be stolen from. Warehouse credentials are written to us and never read back, including by us on our own screens.</td><td class=pos>You sign in through your identity provider over OIDC or SAML. Plumb keeps no passwords. Nobody can read back the credentials for your source, including us on our own screens.</td><td>D1, D16; step 8</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
 <tr><td class=neg>SOC 2 Type II is a goal and not yet a fact, and that is stated here rather than left to be discovered during a review. What is true today is the architecture above, and it is the reason the review is shorter than it would otherwise be.</td><td class=pos>We do not have SOC 2 Type II yet. It is a goal. What is true today is described above.</td><td>X1; unproven "shorter review" claim cut</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
 <tr><td class=neg>There is no third certification quietly left off this list. When one is held, it is named here with the date it was issued.</td><td class=pos>When we hold a certification, it is named here with the date it was issued.</td><td>principle 4</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
 <tr><td class=neg>Subprocessors</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
@@ -862,20 +862,20 @@
 <tr><td class=neg>Subprocessors</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
 <tr><td class=neg>Reporting a vulnerability</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
 <tr><td class=neg>Documents for your review</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
-<tr><td class=neg>Write to security@plumb.app. One route, always open, and no form stands in front of it. Every report is answered by a person.</td><td class=pos>Write to security@plumb.app. The address is always open and there is no form to fill in. A person answers every report.</td><td>principle 2</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>Write to security@plumb.app. One route, always open, and no form stands in front of it. Every report is answered by a person.</td><td class=pos>Write to security@plumb.app. A person answers every report.</td><td>principle 2; step 8</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
 <tr><td class=neg>Everything needed to complete a security review is on this page. Documents are the one place we ask who you are, and only for the ones that legally need an NDA.</td><td class=pos>This page lists what we have for a security review. We ask who you are only for documents that need an NDA.</td><td>plain words</td><td><code>trust-security</code></td></tr>
 <tr><td class=neg>How Plumb reaches your warehouse.</td><td class=pos>How Plumb reaches your source.</td><td>D1</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
-<tr><td class=neg>Open, nothing asked. The document itself is not part of the prototype.</td><td class=pos>No details needed. Not published yet.</td><td>X1</td><td><code>trust-security</code></td></tr>
-<tr><td class=neg>Open, nothing asked.</td><td class=pos>No details needed. Not published yet.</td><td>the documents are not linked or published</td><td><code>trust-security-document</code></td></tr>
+<tr><td class=neg>Open, nothing asked. The document itself is not part of the prototype.</td><td class=pos>Not published yet. To ask about it, write to support@plumb.app.</td><td>X1; step 8</td><td><code>trust-security</code></td></tr>
+<tr><td class=neg>Open, nothing asked.</td><td class=pos>Not published yet. To ask about it, write to support@plumb.app.</td><td>the documents are not linked or published; step 8</td><td><code>trust-security-document</code></td></tr>
 <tr><td class=neg>The subprocessor list above, as a document.</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
-<tr><td class=neg>Our completed security questionnaire.</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code></td></tr>
+<tr><td class=neg>Our completed security questionnaire.</td><td class=pos>Security questionnaire.</td><td>principle 4, or a claim with no source; step 8</td><td><code>trust-security</code></td></tr>
 <tr><td class=neg>Needs an NDA, so it asks for your details.</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code></td></tr>
 <tr><td class=neg>Request a document</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security</code></td></tr>
 <tr><td class=neg>Two of these need an NDA and ask for your details. Everything else on this page does not.</td><td class=pos>The security questionnaire and the data processing agreement need an NDA, so we ask for your details.</td><td>only one NDA document is listed above, the form has two</td><td><code>trust-security</code></td></tr>
-<tr><td class=neg>Everything needed to complete a security review is on this page. The two open documents are linked below and ask nothing. The questionnaire needs an NDA, so this is where we ask who you are, and it is the only form on the page.</td><td class=pos>This page lists what we have for a security review. The two open documents are listed below and need no details from you. The questionnaire and the data processing agreement need an NDA, so the form asks who you are.</td><td>no links exist; two NDA documents</td><td><code>trust-security-document</code></td></tr>
+<tr><td class=neg>Everything needed to complete a security review is on this page. The two open documents are linked below and ask nothing. The questionnaire needs an NDA, so this is where we ask who you are, and it is the only form on the page.</td><td class=pos>This page lists what we have for a security review. The questionnaire and the data processing agreement need an NDA, so the form asks who you are.</td><td>no links exist; two NDA documents</td><td><code>trust-security-document</code></td></tr>
 <tr><td class=neg>Request a document under NDA</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
 <tr><td class=neg>Document</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
-<tr><td class=neg>Our completed security questionnaire</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
+<tr><td class=neg>Our completed security questionnaire</td><td class=pos>Security questionnaire</td><td>principle 4, or a claim with no source; step 8</td><td><code>trust-security-document</code></td></tr>
 <tr><td class=neg>Our data processing agreement</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
 <tr><td class=neg>Name</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
 <tr><td class=neg>Work email</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
@@ -883,7 +883,7 @@
 <tr><td class=neg>Request the document</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
 <tr><td class=neg>Cancel</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>trust-security-document</code></td></tr>
 <tr><td class=neg>Asked because the document is covered by an NDA, not to reach you later.</td><td class=pos>We ask because an NDA covers the document, not to contact you later.</td><td>"we" for a promise</td><td><code>trust-security-document</code></td></tr>
-<tr><td class=neg>There is no SOC 2 Type II report to request. The certification is not held yet, and that is said above rather than left for a review to discover.</td><td class=pos>There is no SOC 2 Type II report to request, because we do not have the certification yet.</td><td>X1</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
+<tr><td class=neg>There is no SOC 2 Type II report to request. The certification is not held yet, and that is said above rather than left for a review to discover.</td><td class=pos>removed</td><td>X1; step 8</td><td><code>trust-security</code>, <code>trust-security-document</code></td></tr>
 </tbody></table></div>
 </details>
 <details class="inv"><summary>Pricing<span>56</span></summary>
@@ -986,7 +986,7 @@
 <tr><td class=neg>Write to security@plumb.app. That route is always open and does not go through the form above.</td><td class=pos>Write to security@plumb.app. That address is always open and is separate from the form above.</td><td>plain words</td><td><code>support</code></td></tr>
 <tr><td class=neg>Write to support@plumb.app, or use the form on this page. Both arrive in the same place.</td><td class=pos>Write to support@plumb.app. Messages from the form on this page arrive in the same place.</td><td>the form is not on screen after sending</td><td><code>support-sent</code></td></tr>
 <tr><td class=neg>Message sent</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>support-sent</code></td></tr>
-<tr><td class=neg>Nothing else is needed from you. If it is urgent, writing again to support@plumb.app adds to the same thread.</td><td class=pos>unchanged</td><td>already follows voice.md</td><td><code>support-sent</code></td></tr>
+<tr><td class=neg>Nothing else is needed from you. If it is urgent, writing again to support@plumb.app adds to the same thread.</td><td class=pos>If it is urgent, writing again to support@plumb.app adds to the same thread.</td><td>principle 4, or a claim with no source; step 8</td><td><code>support-sent</code></td></tr>
 <tr><td class=neg>Your message was sent. The reply goes to the address you gave, from a person, with their name on it.</td><td class=pos>Your message was sent. A person replies to the address you gave, and the reply carries their name.</td><td>principle 2: the person acts</td><td><code>support-sent</code></td></tr>
 <tr><td class=neg>Write to security@plumb.app. That route is always open and does not go through the form.</td><td class=pos>Write to security@plumb.app. That address is always open and is separate from the form.</td><td>plain words</td><td><code>support-sent</code></td></tr>
 </tbody></table></div>
@@ -1010,7 +1010,7 @@
 <tr><td class=neg>Something broke on our side</td><td class=pos>unchanged</td><td>H1: states it is on our side</td><td><code>error-500</code></td></tr>
 <tr><td class=neg>This is Plumb failing, not your data.</td><td class=pos>Plumb failed to load this page.</td><td>states: error only we can fix</td><td><code>error-500</code></td></tr>
 <tr><td class=neg>Nothing was shown to you.</td><td class=pos>Your source was not reached.</td><td>voice.md example</td><td><code>error-500</code></td></tr>
-<tr><td class=neg>We did not reach your source, so there is no number on this page to doubt. Plumb keeps no copy of your values, so there is no old figure behind this either.</td><td class=pos>No number was shown. Plumb keeps no copy of your data rows, so this page has no older number to show.</td><td>D16; no repeat of the line above</td><td><code>error-500</code></td></tr>
+<tr><td class=neg>We did not reach your source, so there is no number on this page to doubt. Plumb keeps no copy of your values, so there is no old figure behind this either.</td><td class=pos>No number was shown. Plumb keeps no copy of your data rows.</td><td>D16; no repeat of the line above; step 8</td><td><code>error-500</code></td></tr>
 <tr><td class=neg>Try this link again</td><td class=pos>Try again</td><td>D11</td><td><code>error-500</code></td></tr>
 </tbody></table></div>
 </details>
@@ -1034,6 +1034,82 @@
 <tr><td class=neg>Cookie notice</td><td class=pos>unchanged</td><td>aria-label names the region</td><td><code>cookie-notice</code></td></tr>
 </tbody></table></div>
 </details>
+<details class="inv"><summary>States with no screen yet<span>9</span></summary>
+<div class="tw"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>Confirmation before a metric is deleted, node 4.4</td><td class=pos>Delete Weekly active accounts? Every link to this metric will stop working. Readers will see its name, its owner and the date you deleted it. This cannot be undone.</td><td>dangerous action; the button is "Delete metric"</td><td>not drawn</td></tr>
+<tr><td class=neg>Toast after saving, node 0.3</td><td class=pos>Metric saved</td><td>success is the fact</td><td>not drawn</td></tr>
+<tr><td class=neg>Toast after sign-out, node 0.3</td><td class=pos>You are signed out</td><td>success is the fact</td><td>not drawn</td></tr>
+<tr><td class=neg>The host could not be reached, node 3.4</td><td class=pos>Plumb could not reach Snowflake. Ask your network admin to allow 52.9.0.0/24, then test again.</td><td>what happened, then the fix</td><td>not drawn</td></tr>
+<tr><td class=neg>Signed in, but the database is not visible, node 3.4</td><td class=pos>Plumb signed in to Snowflake but cannot see ANALYTICS. Give plumb_reader read access to it, then test again.</td><td>what happened, then the fix</td><td>not drawn</td></tr>
+<tr><td class=neg>The address belongs to no workspace, node 1.3</td><td class=pos>northwind.com is not set up with Plumb yet. Ask the person who set up Plumb at your company to add it.</td><td>what happened, then the fix</td><td>not drawn</td></tr>
+<tr><td class=neg>The identity provider did not answer, node 1.3</td><td class=pos>Okta did not answer. Your email address is not the cause. Try again in a few minutes.</td><td>what happened, then the fix</td><td>not drawn</td></tr>
+<tr><td class=neg>The query returned more than one value, node 4.6</td><td class=pos>The query returned more than one value. Change it to return one.</td><td>what happened, then the fix</td><td>not drawn</td></tr>
+<tr><td class=neg>The query returned nothing in the form, node 4.6</td><td class=pos>The query ran and returned nothing. Check it before you save.</td><td>a warning, saving stays possible</td><td>not drawn</td></tr>
+</tbody></table></div>
+</details>
+  </section>
+
+  <section id="changes">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Was to became</h2></div>
+<p>The critique of the rewritten text, by class. The full log is <code>voice/docs/critique.md</code>.</p>
+<div class="tw"><table><thead><tr><th>Class</th><th>Found</th><th>Found by</th><th>Fixed</th><th>Withdrawn at verification</th><th>Deferred</th></tr></thead><tbody>
+<tr><td>A term not from the vocabulary</td><td>2</td><td>Codex</td><td>1</td><td>1: "registry" stands in the prototype route row, which is not product text</td><td>0</td></tr>
+<tr><td>One thing named two ways</td><td>1</td><td>Codex</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>Something banned got through</td><td>20</td><td>Codex 13, Claude 7</td><td>7</td><td>13: route rows and state switches of the prototype. The flattened list given to Codex should have left them out</td><td>0</td></tr>
+<tr><td>The tone of a state breaks its rule</td><td>2</td><td>Codex</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>A page contradicts itself, or claims what nothing supports</td><td>3</td><td>Claude 2, Codex 1 in the second pass</td><td>3</td><td>0</td><td>0</td></tr>
+<tr><td>SEO limits of the node</td><td>1</td><td>Codex</td><td>0</td><td>0</td><td>1: two H1 in the source of the search page. Only one is ever visible, and it is markup, which this stage does not change</td></tr>
+<tr><td>The string breaks the layout</td><td>1</td><td>Claude</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>A string that no screen carries</td><td>9</td><td>Claude</td><td>9 written</td><td>0</td><td>The screens themselves are not drawn</td></tr>
+</tbody></table></div>
+<h3>A string that breaks the layout</h3>
+<p>In a table of strings it looks fine. On a wide screen the two words wrapped inside the button. The first shorter version, "Cancel invite", wrapped as well.</p>
+<div class="shots wide"><figure><figcaption>Was</figcaption><img loading="lazy" src="screens/invite-1280-before.png" alt="The list of people: the button Cancel invitation wraps to two lines"></figure><figure><figcaption>Became</figcaption><img loading="lazy" src="screens/invite-1280-after.png" alt="The same list: the button Cancel fits on one line"></figure></div>
+<h3>Every finding</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>Where</th><th>As it was</th><th>As it is now</th><th>Found by</th><th>Status</th></tr></thead><tbody>
+<tr><td>1</td><td><code>product-page</code>, <code>product-page-card-down</code>, <code>cookie-notice</code></td><td class=neg>Open a real number card at its permanent link.</td><td>Open an example card at its permanent link.</td><td>Codex</td><td>Fixed</td></tr>
+<tr><td>2</td><td><code>metric-registry-empty</code></td><td class=neg>Metric name</td><td>Name</td><td>Codex</td><td>Fixed</td></tr>
+<tr><td>3</td><td><code>terms</code></td><td class=neg>The finished terms will appear on this page.</td><td>To ask about them, write to support@plumb.app.</td><td>Codex</td><td>Fixed</td></tr>
+<tr><td>4</td><td><code>trust-security</code>, <code>trust-security-document</code></td><td class=neg>No details needed. Not published yet.</td><td>Not published yet. To ask about it, write to support@plumb.app.</td><td>Codex</td><td>Fixed</td></tr>
+<tr><td>5</td><td><code>trust-security</code>, <code>trust-security-document</code></td><td class=neg>SSO over OIDC and SAML: in the product today</td><td>Sign-in: SSO over OIDC and SAML</td><td>Claude</td><td>Fixed. The same page says the provider is not chosen yet</td></tr>
+<tr><td>6</td><td><code>trust-security</code>, <code>trust-security-document</code></td><td class=neg>Our completed security questionnaire</td><td>Security questionnaire</td><td>Claude</td><td>Fixed. Nothing in the project says it is completed</td></tr>
+<tr><td>7</td><td><code>workspace-invitation-pending</code>, <code>workspace-no-seats</code></td><td class=neg>Cancel invitation</td><td>Cancel</td><td>Claude</td><td>Fixed at the second attempt. "Cancel invite" still wrapped at 1280</td></tr>
+<tr><td>8</td><td><code>trust-security</code>, <code>trust-security-document</code></td><td class=neg>There is no cached copy to leak and no export to secure.</td><td>removed</td><td>Claude</td><td>Fixed</td></tr>
+<tr><td>9</td><td><code>trust-security</code>, <code>trust-security-document</code></td><td class=neg>Plumb keeps no passwords, so there is no password here to steal.</td><td>Plumb keeps no passwords.</td><td>Claude</td><td>Fixed</td></tr>
+<tr><td>10</td><td><code>trust-security</code>, <code>trust-security-document</code></td><td class=neg>Certifications, including the one we do not have yet</td><td>Certifications</td><td>Claude</td><td>Fixed. The missing SOC 2 was said four times, now twice</td></tr>
+<tr><td>11</td><td><code>trust-security</code>, <code>trust-security-document</code></td><td class=neg>There is no SOC 2 Type II report to request, because we do not have the certification yet.</td><td>removed</td><td>Claude</td><td>Fixed, one paragraph gone</td></tr>
+<tr><td>12</td><td><code>trust-security</code>, <code>trust-security-document</code></td><td class=neg>The address is always open and there is no form to fill in.</td><td>removed</td><td>Claude</td><td>Fixed</td></tr>
+<tr><td>13</td><td><code>support-sent</code></td><td class=neg>Nothing else is needed from you.</td><td>removed</td><td>Claude</td><td>Fixed</td></tr>
+<tr><td>14</td><td><code>error-500</code></td><td class=neg>so this page has no older number to show</td><td>removed</td><td>Claude</td><td>Fixed</td></tr>
+<tr><td>15</td><td><code>metric-registry-search</code></td><td class=neg>Two H1 in the source</td><td>unchanged</td><td>Codex</td><td>Deferred to the build</td></tr>
+<tr><td>16</td><td>9 undrawn states</td><td class=neg>no words existed</td><td>written in <code>microcopy.md</code>, "States with no screen yet"</td><td>Claude</td><td>Words ready, screens not drawn</td></tr>
+</tbody></table></div>
+<h3>The second pass</h3>
+<p>Codex again, read-only, over the 11 edited pages (341 visible lines, prototype rows left out this time). Claude again in the browser, all 53 pages at 360 and 1280.</p>
+<div class="tw"><table><thead><tr><th>#</th><th>Where</th><th>As it was</th><th>As it is now</th><th>Found by</th><th>Status</th></tr></thead><tbody>
+<tr><td>17</td><td><code>trust-security-document</code></td><td class=neg>The two open documents are listed below and need no details from you.</td><td>removed</td><td>Codex</td><td>Fixed. The list right under it says both are not published yet</td></tr>
+<tr><td>18</td><td><code>workspace-invitation-pending</code>, <code>workspace-no-seats</code></td><td class=neg>Cancel invite</td><td>Cancel</td><td>Claude</td><td>Fixed. The first repair of finding 7 did not hold</td></tr>
+</tbody></table></div>
+<p>After it: no horizontal scroll, no page errors, one visible H1 on every page, no button on two lines.</p>
+<h3>The stage contract, line by line</h3>
+<p>A separate table on purpose. Both instruments read what exists, so a step that never happened is invisible to them.</p>
+<div class="tw"><table><thead><tr><th>Line of the contract</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Entry gate: every input file present before step 1</td><td>Done</td></tr>
+<tr><td>The question about an existing brand voice asked before the principles</td><td>Done. There is none, and the owner asked for an own voice</td></tr>
+<tr><td>Inventory in two sections, unique strings, counted, global strings from <code>_nav.js</code></td><td>Done</td></tr>
+<tr><td>Every principle has a rule, an example, a counter-example and a source</td><td>Done, 4 of 4</td></tr>
+<tr><td>Tone by phase carried over from the CJM, with the lowest point of the curve marked</td><td><strong>Not done as written.</strong> No emotion was ever measured, so the phase with the strongest evidence is marked instead</td></tr>
+<tr><td>Competitor language written into the research</td><td>Done, 13 pages read. Two could not be opened</td></tr>
+<tr><td>One primary action per screen checked</td><td>Done. Two real cases repaired in the button style, after the IA</td></tr>
+<tr><td>The sample accepted on the screen at 360 and wide, headings and buttons read aloud</td><td>Done, except that nobody outside the project read them</td></tr>
+<tr><td>Global strings rewritten before the fan-out</td><td>Done</td></tr>
+<tr><td>Coverage closed with a number</td><td>Done, 21 screens and 53 pages</td></tr>
+<tr><td>Only text changed</td><td><strong>Not entirely.</strong> One line added on the connect-source page, one on the owner-only card, one paragraph removed on the trust page, two button styles</td></tr>
+<tr><td>SEO strings synced back to the IA nodes and their renders</td><td>Done</td></tr>
+<tr><td>Second pass over the touched screens</td><td>Done</td></tr>
+<tr><td>A before and after pair from the layout class at 360</td><td><strong>Not done at 360.</strong> The only such defect left in the product appeared on the wide screen, so the pair is at 1280</td></tr>
+<tr><td>Words tested on a real reader</td><td><strong>Not done.</strong> No interview exists</td></tr>
+</tbody></table></div>
   </section>
 
   <footer class="page">
@@ -1058,7 +1134,8 @@
     { id:'banned',     label:'Banned' },
     { id:'microcopy',  label:'Microcopy' },
     { id:'sample',     label:'The sample' },
-    { id:'strings',    label:'Every string' }
+    { id:'strings',    label:'Every string' },
+    { id:'changes',    label:'Was to became' }
   ];
 </script>
 <script src="../_nav.js"></script>

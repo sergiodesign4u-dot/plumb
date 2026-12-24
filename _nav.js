@@ -45,7 +45,7 @@ window.NAV = [
   // wip знято на Кроці 9 разом зі статусом Done у README. Прапорець лишається в рендерері
   // для наступних етапів: він тримає Next на етапі, чия сторінка вже існує, але не закрита.
   { label:'Wireframes',  page:'wireframes/overview.html', done:true },
-  { label:'Voice',       page:'voice/voice.html',      done:true, wip:true },
+  { label:'Voice',       page:'voice/voice.html',      done:true },
   { label:'Concept', children:[
       { label:'Directions', page:'design/concept/directions.html', done:false },
       { label:'Concept',    page:'design/concept/concept.html',    done:false },

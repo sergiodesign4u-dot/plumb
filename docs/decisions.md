@@ -178,3 +178,21 @@ Full facts in `research/docs/competitors.md`. The grouping is the decision, the 
 **What the critique gave, and it is an argument for radii rather than opinions.** Five instruments: Codex on the source, three auditors in a browser, a grep, and a measurement of all 52 pages. **Codex found nothing at 360 because it cannot see a rendered page, and the auditors found four defects there**, including a placeholder that never rendered at all because height and width were set on an inline span. A grep saw that rule and was satisfied. In the other direction, Codex and the grep independently agreed that no rule survives on two screens, which is what proves the consolidation held.
 
 **Three findings were IA holes and were not repaired in the wireframe.** Search is specified twice, in node 0.1 as a persistent affordance in the bar and in node 4.1 as a block on the page, and rendering both put two search fields on one screen. The workspace tells an administrator to change seats on a page with no seat control and to change a role that no screen can change. And node 0.2 has three footer variants, none of which fits a gate. **The prototype carries a provisional treatment for the first and nothing for the other two**, because a wireframe that repairs an IA hole hides it.
+
+---
+
+## Stage 05 Voice, 2026-12-24
+
+**The voice is our own, because there was nothing to reconcile it with.** No brand voice, no style guide, no reader interview. It rests on the reader's situation, the competitor pages opened in this stage and the product itself. All ten competitor pages put AI or agents in the headline or the line under it, six promise trust there, and none of them names a person or a date. That gap is where the voice stands.
+
+**Two conflicts settled by the owner.** The reader wants a verdict and we give none: the card shows both definitions in full instead. The reader wants a person to ask, and whether a contact may be shown is still open, so the card names the owner and the date and promises no answer.
+
+**Readers never pay.** It was a hypothesis, and the pricing page was already promising it. The owner chose to keep the promise and make it a decision. The price of an analyst seat is still open.
+
+**American dates and times, in the reader's own time zone.** The market is the United States.
+
+**A rule we accepted and then withdrew.** "It used to count users. Now it counts accounts." reads well and cannot be produced: definitions are free text and no field records what changed.
+
+**What the critique taught.** One broad Codex prompt over 53 files returned a single finding on text with known defects. Three narrow prompts over a flattened list of every visible line returned 18. **A clean result from a broad prompt is not evidence.** Thirteen of the 18 were prototype navigation that the list should have left out, so the input matters as much as the prompt. And a string can pass every table and still break a button: "Cancel invitation" wrapped, and so did its first repair.
+
+**Left open.** No reader has read these words. Nine states have words and no screen. The privacy page says nothing about cookies while the public pages carry a cookie notice. The last administrator can still change their own role. Times in the source section name no time zone.
