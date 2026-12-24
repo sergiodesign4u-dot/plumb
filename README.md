@@ -54,6 +54,7 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 
 - `voice/docs/voice.md` holds the rules, `voice/docs/microcopy.md` owns every interface string, `voice/docs/critique.md` is the log of the critique. SEO strings stay in `ia/docs/pages/`.
 - `voice/screens/` holds the before and after shots.
+- `voice/build.py` builds the page from the three files: `python3 voice/build.py`. Do not edit `voice.html` by hand.
 
 ## Status
 
