@@ -70,7 +70,7 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Voice | Done. An own voice from scratch: four principles, tone by phase, one word per thing, microcopy rules. Text of all 21 screens on 53 pages rewritten, every string with its was and became, SEO strings synced back to the IA, critique in two instruments with a second pass, page published. Not tested on a real reader |
 | Concept | Done. The visual language is a measuring tape that shows the age of a number, proved on the card family and the registry: 27 pages in colour with no structural difference from the wireframes, critique in two instruments, page published. Not tested on a real reader |
 | UI + Visual | Done. Ready: the language, a kit of 43 components for the whole product, and a sample of 9 screens of 21 in colour, 48 pages with their states: the card, its source section, the send dialog, the registry, the product page, connecting a source, defining a metric, the privacy policy and the 404. The other 12 screens stay grey until Rollout. Not tested on a real reader or a real iPhone |
-| Tokens + Components | Not started |
+| Tokens + Components | In progress. Step 4 of 9: the foundations are accepted: the dark theme, one edge on the small tape, 11 spaces instead of 22, 18 sizes instead of 21. The 14 atoms are next |
 | Design System | Not started |
 | Responsive | Not started |
 | Animation | Not started |

@@ -1,5 +1,5 @@
 """Builds design/kit/kit.html, the showcase of the kit, and design/kit/shell.html, the markup of the frames.
-Reads design/kit/kit.css and design/kit/inventory.md. Run from the repository root: python3 design/_kit.py"""
+Reads design/kit/kit.css and design/kit/docs/inventory.md. Run from the repository root: python3 design/_kit.py"""
 import html, re
 css = open('design/kit/kit.css').read()
 roots = re.findall(r':root\{(.*?)\n\}', css, re.S)
@@ -204,7 +204,7 @@ code{{overflow-wrap:anywhere}}.k-table td:first-child code{{white-space:nowrap}}
 <h1 class="k-title">Kit of components</h1>
 {''.join(f'<section id="{slug(t)}"><h2 class="k-sec">{t}</h2>{"".join(comp(*c) for c in cs)}</section>' for t, cs in C)}
 <section id="tokens"><h2 class="k-sec">Tokens</h2><h3>From stage 06</h3>{tok(old)}<h3>Added at stage 07</h3>{tok(new)}</section>
-<section id="inventory" class="k-doc"><h2 class="k-sec">Inventory</h2>{doc(open('design/kit/inventory.md').read())}</section>
+<section id="inventory" class="k-doc"><h2 class="k-sec">Inventory</h2>{doc(open('design/kit/docs/inventory.md').read())}</section>
 </main>
 </div>
 <script>

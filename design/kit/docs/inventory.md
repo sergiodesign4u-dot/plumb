@@ -150,3 +150,143 @@ Members table (5.1), sign-in gate (1.1), cookie notice with two equal actions (7
 
 - Seven states have words in `voice/docs/microcopy.md` and no screen, so they are not in the tables.
 - The destructive button is red (`btn--danger`, `btn--danger-main`), accepted by the owner on 2026-12-24.
+
+## Consolidation
+
+Stage 08, step 2, 2026-12-24. **Accepted by the owner, 2026-12-24.** No code was written at this step. The owner had already decided, at step 1: the six drawings get files of their own, "seats used" becomes a component.
+
+**50 components: 14 atoms, 23 molecules, 13 organisms.** Before: 43 rows, 6 drawings without a level and one block counted as one-off, which makes 50. Two moves cancel out: "Field, many lines" folds into Field, and the source section leaves the card. The list got no shorter, because stage 07 had already folded it; what goes down is the number of drawings of one thing: the tape from four to one, the owner's mark from three to one, the wordmark from two to one.
+
+**Rule of division:** the zones and their order. A different look with the same zones is a variant.
+
+| Level | Component | Axes and values |
+| --- | --- | --- |
+| atoms | **Button** | **emphasis:** outline, main, on ink, delete, confirm deletion. **size:** 44, 52, 56px, set by the place. **content:** a label, always |
+| atoms | **Caption** | one form; display letters over a list of what is kept |
+| atoms | **Disclosure** | **place:** question, footer column |
+| atoms | **Field** | **content:** one line, number, text, definition, query. **state:** error, disabled. Takes in "Field, many lines" |
+| atoms | **Field label** | with a note or without |
+| atoms | **Hint** | help, error |
+| atoms | **Link** | in a sentence, on a line of its own |
+| atoms | **Mark** | **meaning:** changed (orange), found (yellow) |
+| atoms | **Owner's mark** | **size:** 36, 48, 104px. Black, inverted on ink |
+| atoms | **Radio** | one form, chosen or not |
+| atoms | **Select** | one form |
+| atoms | **Tape** | **size:** card, small (16px). **state:** as of, later, down, empty, loading, unprinted |
+| atoms | **Value** | **content:** number, words, skeleton. **size:** card, figure |
+| atoms | **Wordmark** | one form |
+| molecules | **Action row** | in a form, in a dialog, stuck to the bottom of a phone |
+| molecules | **Attribution** | owner, contact |
+| molecules | **Banner** | **emphasis:** problem (black), news (outline), refusal (concrete). **size:** ordinary, large |
+| molecules | **Breadcrumb** | one form |
+| molecules | **Comparison table** | one form |
+| molecules | **Connection** | **state:** not tested, testing, connected, broken. **content:** two names, a name and a value, a lost link |
+| molecules | **Definition block** | current, before the change |
+| molecules | **Empty list message** | one form, in a table or alone |
+| molecules | **Field row** | **content:** field, group of radios, secret already set |
+| molecules | **Kept and not kept** | one form |
+| molecules | **Key and value rows** | on paper, on ink |
+| molecules | **List head** | with a search, without |
+| molecules | **List row** | metric, source |
+| molecules | **Page heading** | with a lede, with a date |
+| molecules | **Panel** | **emphasis:** quiet, paper, gone (dashed). **size:** ordinary, large |
+| molecules | **Seats used** | one form. New: it stands on two screens |
+| molecules | **Side list** | a column, a line that scrolls on a phone |
+| molecules | **Slips** | one form |
+| molecules | **Source line** | one form |
+| molecules | **State line** | **state:** as of, later, down, empty, loading, changed |
+| molecules | **Tiles** | **emphasis:** yellow, quiet, ink |
+| molecules | **Toast** | in a dialog, a strip under the header |
+| molecules | **Transfer** | on a band, on a sheet |
+| organisms | **Dialog** | send, confirm deletion |
+| organisms | **Listing** | metrics, sources |
+| organisms | **Number card** | reader, analyst, public |
+| organisms | **Source section** | one form. Was a part of the card; its zones are its own: heading, rows, close |
+| organisms | **Analyst header** | one form |
+| organisms | **Footer** | full, app, minimal |
+| organisms | **Form** | page form, one line, inside a panel |
+| organisms | **Public bar** | guest, signed in |
+| organisms | **System page** | not found, our failure, maintenance |
+| organisms | **Hero** | one form |
+| organisms | **Page section** | **emphasis:** paper, concrete, yellow, ink. One column or two |
+| organisms | **Document shell** | with a side list, without |
+| organisms | **Settings shell** | people, plan and seats |
+
+**Emphasis of the button.** In the product: 170 buttons (52 main, 113 secondary, 4 open a deletion, 1 confirms it). In the coloured sample, 112 visible at one width: outline 65, main 34, on ink 8, delete 4, confirm 1. "Confirm deletion" occurs once in the product. It stays: the one place where a mistake cannot be undone has to look different.
+
+**Not an axis:** the width of a button. `--wide`, `--wide-phone`, `--fit-desktop`, `--snug-phone` and `--compact-phone` are layout, stage 10 decides which stay.
+
+**A fourth axis: state,** for Tape, State line and Connection. It does not fold into the three, because a state comes from data and not from a designer.
+
+### Drift that stays, with its reason
+
+| What | Why |
+| --- | --- |
+| State line, 17 to 19px | At 18px the main line of the ordinary card wraps to two lines at 360px. Measured |
+| Inset of the previous definition, 14 to 18px | With the 20px of a panel the changed card grows by 14px at 360px. Measured |
+| Size of the owner's mark: 36, 48, 104px | Size by place: row, card, tile |
+| Hatch of "source is down", two scales | Follows the size of the tape |
+| Corners of 12px and 99px | A sheet that rises from the bottom of a phone; the link drawn on a tile |
+| Three colours of a hairline | By ground: paper, ink, yellow |
+| Line heights from .86 to 1.8 | From the largest numeral to a line of small text |
+
+**Not decided: the 23 values of space.** Folding them into a short scale would move almost every screen by 1 to 3px. They go into `tokens.css` as they are, and the owner sees them side by side on the page of geometry at step 4. The same for eleven sizes of text.
+
+### Controls without a form, closed
+
+| Control | Screen | Decision |
+| --- | --- | --- |
+| Main button across a narrow column; signing in | Sign-in | Main, large, full width. While signing in: disabled, the label says so, as "Running" does |
+| Two equal buttons of the cookie notice | Cookie notice | Two outline buttons of 52px. Neither is main, because the choices are equal |
+| Small button in a row of a table | People | Outline, 44px |
+| Form in one line | People, Plan and seats | Form, one line; its button is 56px, the height of the field |
+| Number field with its button | Plan and seats | Field, number, in the same one-line form |
+| Form inside a panel, support form | Trust and security, Support | The ordinary form sheet. The paper panel is for a plan on the pricing page |
+| Link on its own line | Trust and security, People | Link, on a line of its own |
+| Found words in a list | Search in the registry | Mark, found: yellow |
+| List head without a search, row of a source | Sources | List head without a search; list row, source |
+| Message of an empty list on its own page | Sources | Empty list message, alone |
+| Comparison table | Trust and security, Pricing | As in the kit |
+| Side list of the settings | People, Plan and seats | Side list, column. On a phone it is the line that scrolls |
+| Link inside a banner | 500, Maintenance | Underlined, in the colour of the banner text |
+| Hover, pressed, disabled of everything but the button | All screens | Decided with each component at step 5. Links underline, controls take one shared ground |
+
+### Map of renames
+
+Step 6 carries it out in the generator, stage 12 reads the last column. Pages are counted in `design/`.
+
+| Was | Becomes | Coloured pages | Nodes in the grey product |
+| --- | --- | --- | --- |
+| `.header__mark` | `.wordmark` | 16: registry, both forms, 404 | analyst header |
+| `.attribution::before`, `.list__owner::before`, `.tile__owner::before` | `.owner-mark` with `--small`, `--large` | 32: card family, registry, product page | 2.1, 2.7, 2.8, 4.1, 6.1, 7.4 |
+| `.state[data-kind=time]::before/::after` | `.tape` | 30: card family, product page | 2.1, 2.7, 2.8, 6.1, 7.4 |
+| `.list__state::after`, `.tile__state::before` | `.tape--small` | 7: registry, product page | 3.1, 4.1, 6.1 |
+| `.empty::before`, `.list__empty td::before` | `.tape--blank` | 1: empty registry | 3.1, 4.1 |
+| `.list__empty` | `.empty` | 1: empty registry | 3.1, 4.1 |
+| `.list__frag mark` | `.mark--found` | 0 | 4.1 search |
+| `mark` | `.mark` | 17: card family, form of a metric, registry | 2.1, 2.7, 2.8, 4.1, 4.4 |
+| `.list__state[data-age=overdue] mark` | `.mark--late` | 2: registry | 4.1 |
+| `select.field` | `.select` | 12: both forms | 3.2, 4.4, 5.1, 6.2 |
+| `.choice__item`, `.choice input` | `.radio`; the group stays `.choice` | 6: connecting a source | 3.2 |
+| `.source-section .rows .row`, `.rows .row` | `.rows--ink`, `.rows` | 8: source section | 2.7 |
+| `.dialog .actions` | `.actions--dialog` | 10: dialogs | 2.8, 4.4 |
+| `.page--form .form>.actions` | `.actions--sticky` | 12: both forms | 3.2, 4.4 |
+| `.document>.side-list` | `.side-list--line` | 1: privacy policy | 6.4, 6.5, 6.6, settings |
+| `.document .page-heading`, `.page--form>h1`, `.connection` | `--band`, the yellow band, on the heading and the connection | 15: both forms, privacy policy, 404 | 3.2, 4.4, 6.4 to 6.7 |
+| `.holds .caption`, `.panel--gone strong` | `.caption--display` | 3: privacy policy, 404 | 6.5, 7.1 |
+| `.source-section`, `.toast--strip`, `.footer--full`, `.band--ink` over `:focus-visible` | one role for the ring, set by the ink ground | all of these | the same |
+| `.section .tile*` | `.tile*` | 4: product page | 6.1 |
+
+### Classes nobody wears
+
+| Class | Coloured pages | Grey product | Decision |
+| --- | --- | --- | --- |
+| `actions__apart` | 0 | 0 | Delete. The gap before a deletion is `actions__gap` |
+| `list__frag` | 0 | 1 page, search | Keep, waits for stage 12 |
+| `link` | 0 | 30 links in text | Keep |
+| `field--number` | 0 | 1 page | Keep |
+| `form--line` | 0 | 2 screens | Keep |
+| `panel--paper` | 0 | 1 screen | Keep |
+| `compare` | 0 | 2 screens | Keep |
+| `empty` | 0 | 1 page | Keep, takes in `list__empty` |
+| `settings` | 0 | 2 screens | Keep |

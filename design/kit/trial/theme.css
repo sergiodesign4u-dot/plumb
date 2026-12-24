@@ -1,0 +1,624 @@
+/* Plumb, tokens. The single source of values. Two levels and no third:
+   PRIMITIVE  a raw value with its origin. Geometry and type are read from here directly.
+   SEMANTIC   a role of colour, by var(). A component reads colour only from here.
+   Every role paints one surface and says so in its name: bg- and fill- are fills, text- is ink, line- is a line, tape- is the tape.
+   A number in a comment is where the role was seen in the 48 coloured pages, then the contrast measured in both themes.
+   Rules and their reasons: design/kit/docs/tokens-audit.md. States (hover, pressed, focus) arrive with the first component that wears them. */
+
+/* ---------- PRIMITIVE ---------- */
+:root{
+  /* colour */
+  --color-tape:#ffc917;  /* owner's choice of the tape direction, 2026-12-24 */
+  --color-ink:#17181a;  /* tape direction: black metal and printed numerals */
+  --color-paper:#ffffff;  /* tape direction */
+  --color-concrete:#e4e5e0;  /* tape direction: the ground under a card with no value, and of pages that are not a card */
+  --color-string:#f4502a;  /* tape direction: the mason's string, used only for a changed definition */
+  --color-soft:#55585c;  /* technical: secondary text, contrast */
+  --color-on-ink:#c4c7c9;  /* technical: secondary text on ink, contrast */
+  --color-rule:#c9cbc5;  /* tape direction */
+  --color-rule-ink:#3b3e42;  /* tape direction: hairline on ink */
+  --color-veil:rgb(23 24 26/.62);  /* ink behind the send dialog */
+  --color-danger:#b3002d;  /* owner, 2026-12-24: deleting is red. Colder than the string orange */
+
+  /* colour of the dark theme. New at stage 08: picked by contrast, wait for the owner */
+  --color-night:#121315;  /* the darkest ground, ink one step down */
+  --color-sheet:#1e2023;  /* a sheet one step above it */
+  --color-slate:#2b2e32;  /* a quiet area on the sheet */
+  --color-deep:#050506;  /* a black area that stays black */
+  --color-tape-dark:#523c00;  /* tape yellow, darkened until light text stands on it */
+  --color-rose:#ff8095;  /* delete red, lightened to 6.8:1 on the sheet */
+  --color-ash:#9a9ea2;  /* text of a disabled control */
+
+  /* shadow */
+  --shadow-card:0 26px 50px -18px rgb(70 48 0/.45);  /* tape yellow, darkened: the sheet lies on the ground */
+  --shadow-plain:0 22px 44px -20px rgb(23 24 26/.4);  /* the same on concrete */
+
+  /* type: families */
+  --font-display:"Big Shoulders Display",sans-serif;  /* matched to character: printed tape numerals */
+  --font-text:"Work Sans",sans-serif;  /* matched to character: plain, wide, legible small */
+  --font-code:monospace;  /* DESIGN.md: only the query and an address one copies */
+
+  /* type: sizes that had a name */
+  --size-value:clamp(6.75rem,26vw,15rem);  /* tape direction, enlarged for the card alone */
+  --size-figure:clamp(6rem,11cqi,9rem);  /* tape direction: the value on a card that shares its row, and on a slip */
+  --size-head:clamp(3.5rem,8cqi,6rem);  /* stage 07: every page heading */
+  --size-absent:clamp(2.5rem,9vw,4.5rem);  /* technical: the words must fit a 360px card */
+  --size-title:clamp(1.75rem,5vw,2.5rem);  /* technical, stage 06 */
+  --size-def:clamp(1.25rem,3.2vw,1.625rem);  /* tape direction */
+  --size-name:1.75rem;  /* stage 07: wordmark-sized names */
+  --size-lede:1.25rem;  /* stage 07: the sentence under a heading */
+  --size-body:1.0625rem;  /* tape direction */
+  --size-small:.875rem;  /* tape direction */
+
+  /* type: sizes that were numbers inside a rule, values unchanged */
+  --size-initials-large:3.25rem;  /* owner's mark, 104px */
+  --size-tile:clamp(1.875rem,3.6cqi,3rem);  /* words drawn on a tile */
+  --size-owner:2.25rem;  /* name on a tile */
+  --size-wordmark:2rem;  /* Plumb */
+  --size-tape:1.625rem;  /* the time on the tape */
+  --size-lost:clamp(1.25rem,3cqi,1.75rem);  /* the address in a lost link */
+  --size-drawing:1.5rem;  /* names over the transfer drawing */
+  --size-initials:1.375rem;  /* owner's mark, 48px */
+  --size-state:clamp(1.0625rem,3vw,1.1875rem);  /* main line of a state; at a flat 18px it wraps at 360px */
+  --size-strong:1.125rem;  /* question, sentence of a tile */
+  --size-initials-small:1rem;  /* owner's mark, 36px */
+
+  /* space: the number is the size in pixels. Folding this scale is decided at step 4 */
+  --space-2:2px;
+  --space-4:4px;
+  --space-6:6px;
+  --space-8:8px;  /* was --space-1 */
+  --space-10:10px;
+  --space-12:12px;
+  --space-14:14px;
+  --space-16:16px;  /* was --space-2 */
+  --space-18:18px;
+  --space-20:20px;
+  --space-22:22px;
+  --space-24:24px;  /* was --space-3 */
+  --space-26:26px;
+  --space-28:28px;
+  --space-32:32px;
+  --space-34:34px;
+  --space-40:40px;  /* was --space-4 */
+  --space-42:42px;
+  --space-48:48px;
+  --space-64:64px;
+  --space-72:72px;
+  --space-80:80px;
+
+  /* space that grows with its container */
+  --space-card:clamp(20px,5vw,48px);  /* technical, stage 06 */
+  --space-inset:clamp(20px,3cqi,32px);  /* large inset: banner, panel, kept, tile, transfer. Merged from three formulas, tokens-audit.md */
+  --space-band:clamp(56px,9cqi,120px);  /* tape direction: air above and below a band of a public page */
+  --space-gutter:max(16px,calc(50% - 600px));  /* side of a wide page: 1200px of content; was written by hand 14 times */
+  --space-tape:78px;  /* technical: two rows of marks and a time */
+
+  /* controls, corners, borders */
+  --control-small:44px;  /* smallest target */
+  --control:52px;  /* button */
+  --control-large:56px;  /* field, and the button beside it */
+  --control-question:60px;  /* question that opens */
+  --radius-card:6px;  /* tape direction */
+  --radius-sheet:12px;  /* a sheet that rises from the bottom of a phone */
+  --radius-pill:99px;  /* the link drawn on a tile */
+  --radius-round:50%;  /* owner's mark, radio */
+  --border-hair:1px;  /* divides */
+  --border-control:2px;  /* edge of a control, strong rule */
+  --width-card:760px;  /* the card and a form */
+}
+
+/* ---------- SEMANTIC ---------- */
+:root,[data-theme="light"]{
+  color-scheme:light;
+
+  /* GROUNDS. Fill. A ground is measured by the text that stands on it, see the text roles */
+  --bg-page-value:var(--color-tape);  /* page whose card holds a value: 4 screens (number card, source section, send, product page). Taste, the owner's choice of the tape. */
+  --bg-page:var(--color-concrete);  /* page with no value, or not a card: 9 screens. Tape direction; loud, not alarming. */
+  --bg-band:var(--color-tape);  /* brand band of a header, says nothing about a number: 6 screens (registry, forms, privacy). Same value as bg-page-value, another role. */
+  --bg-accent:var(--color-tape);  /* yellow sheet of a public page: 2 screens, 4 places (tiles, kept, transfer). Same value, another role. */
+  --bg-surface:var(--color-paper);  /* sheet: 9 screens, 11 places (card, form, dialog, list, prose). Tape direction. */
+  --bg-quiet:var(--color-concrete);  /* quiet area inside a sheet: 8 screens, 6 places (panel, previous definition, secret). Tape direction. */
+  --bg-field:var(--color-paper);  /* inside of a control one types in: 3 screens (forms, registry). Same value as bg-surface in light, apart in dark. */
+  --bg-highlight:var(--color-tape);  /* chosen or found: 2 screens and the search (radio, link in the dialog, found words). */
+  --bg-inverse:var(--color-ink);  /* black area: 9 screens, 10 places (source section, footer, banner, strip). Stays black in both themes. Tape direction. */
+  --bg-changed:var(--color-string);  /* a changed definition and nothing else: 6 screens, 3 places. Same in both themes, one colour for one meaning. Loud, not alarming. On surface: light 3.5, dark 4.7, limit 3. */
+  --bg-initials:var(--color-ink);  /* owner's mark: 5 screens, 2 places (attribution, row of the registry). On surface: light 17.8, dark 12.9, limit 3. */
+  --bg-action:var(--color-ink);  /* main button: 5 screens. In dark it turns light, so that it stays the strongest thing in the row. On surface, page: light 17.8/14.0, dark 16.3/18.6, limit 3. */
+  --bg-delete:var(--color-danger);  /* button that confirms a deletion: 1 screen, 1 place. Kept as a role by exception: red on a dark sheet gives 2.3:1. Owner, 2026-12-24. On surface: light 7.1, dark 6.8, limit 3. */
+  --bg-disabled:var(--color-concrete);  /* control that cannot be used: 3 screens (button, field). WCAG sets no limit for it. */
+
+  /* TEXT. Ink. Limit 4.5:1 */
+  --text-primary:var(--color-ink);  /* everything read: 9 screens. On surface, page, page-value, quiet, highlight: light 17.8/14.0/11.5/14.0/11.5, dark 12.9/14.7/8.3/10.8/8.3, limit 4.5. */
+  --text-secondary:var(--color-soft);  /* captions, hints, second lines: 9 screens, 8 places. Technical: contrast. On surface, page, band, quiet: light 7.2/5.6/4.6/5.6, dark 9.6/10.9/6.2/8.0, limit 4.5. */
+  --text-on-inverse:var(--color-paper);  /* text of a black area: 9 screens, 10 places. Same in both themes, because the area stays black. On inverse: light 17.8, dark 20.4, limit 4.5. */
+  --text-label-on-inverse:var(--color-tape);  /* labels and links of a black area: 3 screens (source section, product page, privacy). On inverse: light 11.5, dark 13.2, limit 4.5. */
+  --text-on-changed:var(--color-ink);  /* words on the orange: 6 screens. On changed: light 5.1, dark 5.1, limit 4.5. */
+  --text-on-tape:var(--color-ink);  /* time printed on the yellow of the tape: 4 screens. The tape stays yellow in both themes, so its text stays ink. Found at step 4 on real screens in dark. On tape-fill: light 11.5, dark 11.5, limit 4.5. */
+  --text-initials:var(--color-tape);  /* letters of the owner's mark: 5 screens. On initials: light 11.5, dark 14.0, limit 4.5. */
+  --text-on-action:var(--color-paper);  /* label of the main button: 5 screens. On action: light 17.8, dark 17.8, limit 4.5. */
+  --text-delete:var(--color-danger);  /* label of the button that opens a deletion: 2 screens (both forms). Owner, 2026-12-24. On surface, page: light 7.1/5.6, dark 6.8/7.8, limit 4.5. */
+  --text-on-delete:var(--color-paper);  /* label of the button that confirms: 1 screen. Goes with bg-delete. On delete: light 7.1, dark 7.4, limit 4.5. */
+  --text-disabled:var(--color-soft);  /* label of a control that cannot be used: 3 screens. Held to the limit although WCAG sets none. On disabled: light 5.6, dark 5.1, limit 4.5. */
+
+  /* LINES. Limit 3:1, a hairline that only divides has none */
+  --line-control:var(--color-ink);  /* edge of a control: 9 screens, 3 places (button, field, radio). On surface, page: light 17.8/14.0, dark 12.9/14.7, limit 3. */
+  --line-strong:var(--color-ink);  /* strong rule and edge: 9 screens, 8 places (banner, list head, question). On surface, page, page-value: light 17.8/14.0/11.5, dark 12.9/14.7/8.3, limit 3. */
+  --line-current:var(--color-ink);  /* where one is now: 4 screens (header, side list). On band, surface: light 11.5/17.8, dark 8.3/12.9, limit 3. */
+  --line-delete:var(--color-danger);  /* edge of both deletion buttons: 2 screens. On surface, page: light 7.1/5.6, dark 6.8/7.8, limit 3. */
+  --line-disabled:var(--color-soft);  /* dashed edge of a disabled button: 3 screens. On surface, page: light 7.2/5.6, dark 6.1/6.9, limit 3. */
+  --line-hair:var(--color-rule);  /* divides rows: 4 screens, 4 places. Never the edge of a control. On surface: light 1.6, dark 1.5, no limit. */
+  --line-hair-on-inverse:var(--color-rule-ink);  /* the same on black: 3 screens. On inverse: light 1.7, dark 1.9, no limit. */
+
+  /* DRAWINGS. Fill. Limit 3:1 */
+  --tape-fill:var(--color-tape);  /* the tape itself: 5 screens, 3 places (card, row, tile). An object, so the same in both themes. The age and the marks carry the meaning. On surface: light 1.5, dark 10.6, no limit. */
+  --tape-line:var(--color-ink);  /* age and marks on the tape: 5 screens, 3 places. On tape-fill: light 11.5, dark 11.5, limit 3. */
+  --fill-drawing:var(--color-ink);  /* lines of a drawing: 5 screens, 4 places (connection, plumb bob, arrow of a select). On surface, band: light 17.8/11.5, dark 12.9/8.3, limit 3. */
+  --fill-drawing-on-inverse:var(--color-tape);  /* the same on black: 2 screens (transfer, plumb bob). On inverse: light 11.5, dark 13.2, limit 3. */
+}
+
+/* The dark theme overrides roles only. The pairs are not mirrored: contrast is counted against the opposite ground. */
+[data-theme="dark"]{
+  color-scheme:dark;
+
+  /* grounds */
+  --bg-page-value:var(--color-tape-dark);
+  --bg-page:var(--color-night);
+  --bg-band:var(--color-tape-dark);
+  --bg-accent:var(--color-tape-dark);
+  --bg-surface:var(--color-sheet);
+  --bg-quiet:var(--color-slate);
+  --bg-field:var(--color-night);
+  --bg-highlight:var(--color-tape-dark);
+  --bg-inverse:var(--color-deep);
+  --bg-changed:var(--color-string);
+  --bg-initials:var(--color-concrete);
+  --bg-action:var(--color-paper);
+  --bg-delete:var(--color-rose);
+  --bg-disabled:var(--color-slate);
+
+  /* text */
+  --text-primary:var(--color-concrete);
+  --text-secondary:var(--color-on-ink);
+  --text-on-inverse:var(--color-paper);
+  --text-label-on-inverse:var(--color-tape);
+  --text-on-changed:var(--color-ink);
+  --text-on-tape:var(--color-ink);
+  --text-initials:var(--color-ink);
+  --text-on-action:var(--color-ink);
+  --text-delete:var(--color-rose);
+  --text-on-delete:var(--color-ink);
+  --text-disabled:var(--color-ash);
+
+  /* lines */
+  --line-control:var(--color-concrete);
+  --line-strong:var(--color-concrete);
+  --line-current:var(--color-concrete);
+  --line-delete:var(--color-rose);
+  --line-disabled:var(--color-ash);
+  --line-hair:var(--color-rule-ink);
+  --line-hair-on-inverse:var(--color-rule-ink);
+
+  /* drawings */
+  --tape-fill:var(--color-tape);
+  --tape-line:var(--color-ink);
+  --fill-drawing:var(--color-concrete);
+  --fill-drawing-on-inverse:var(--color-tape);
+}
+
+:root{--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+::selection{background:var(--color-ink);color:var(--color-tape)}
+body{margin:0;min-height:100vh;background:var(--bg-page-value);color:var(--text-primary);font:400 var(--size-body)/1.5 var(--font-text)}
+body[data-state=down],body[data-state=empty],body[data-state=loading],body[data-state=registry],body[data-state=plain]{background:var(--bg-page)}
+p,h1,h2,dl,dd{margin:0}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--line-strong);outline-offset:3px;box-shadow:0 0 0 3px var(--bg-surface)}
+mark{background:var(--bg-changed);color:var(--text-on-changed);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* page */
+.page{max-width:760px;margin:0 auto;padding:12px 12px 32px}
+.crumb{padding:6px 8px 12px;font-weight:600}
+.crumb a{display:inline-block;padding:8px 0}
+.footer{display:flex;flex-direction:column;gap:6px;font-size:var(--size-small)}
+.footer--minimal{padding:24px 8px 0}
+.footer__links{display:flex;flex-wrap:wrap;gap:0 22px}.footer__links a{padding:12px 0}
+
+/* card */
+.card{position:relative;background:var(--bg-surface);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-card)}
+/* the ground under the card follows its state, and so does the shadow: a state, not a variant */
+[data-state=down] .card,[data-state=empty] .card,[data-state=loading] .card{box-shadow:var(--shadow-plain)}
+.card__name{font-size:var(--size-lede);font-weight:600;line-height:1.2;padding:24px var(--space-card) 0}
+.value{font:900 var(--size-value)/.86 var(--font-display);letter-spacing:-.01em;padding:6px var(--space-card) .15em;margin-left:-.02em}
+.value--figure{font-size:var(--size-figure)}   /* the card shares its row */
+.value--absent{font-size:var(--size-absent);line-height:.95;padding:14px var(--space-card) 18px;text-wrap:balance}
+.skeleton{display:block;width:min(100%,3.1em);height:.74em;background:repeating-linear-gradient(90deg,var(--bg-quiet) 0 .5em,transparent .5em .62em);animation:wait 1.4s ease-in-out infinite alternate}
+@keyframes wait{to{opacity:.45}}
+.state{padding:14px var(--space-card)}
+.state b{display:block;font-size:clamp(1.0625rem,3vw,1.1875rem);font-weight:600;line-height:1.3}
+.state span{display:block;font-size:var(--size-small)}
+
+/* the tape */
+.state[data-kind=time]{position:relative;padding-top:0;padding-bottom:calc(var(--space-tape) + 16px)}
+.state[data-kind=time] span{color:var(--text-secondary)}
+.state[data-kind=time]::before,.state[data-kind=time]::after{position:absolute;bottom:0;font:800 1.625rem/1 var(--font-display)}
+.state[data-kind=time]::before{content:attr(data-run) / "";z-index:1;color:var(--color-tape);bottom:10px;left:calc(var(--run) + 10px)}
+.state[data-kind=time]::after{content:attr(data-now) / "";left:0;right:0;height:var(--space-tape);padding:42px 0 0 calc(var(--run) + var(--age) + 8px);
+  border-block:2px solid var(--line-strong);background-color:var(--tape-fill);background-repeat:no-repeat;
+  background-image:linear-gradient(var(--tape-line),var(--tape-line)),repeating-linear-gradient(90deg,var(--tape-line) 0 2px,transparent 2px var(--major)),repeating-linear-gradient(90deg,var(--tape-line) 0 1px,transparent 1px calc(var(--major)/5));
+  background-size:var(--age) 100%,100% 24px,100% 13px;background-position:var(--at) 0,0 0,0 0}
+/* 70 minutes across the tape: 20 minutes of age is 28.6 percent */
+[data-state=asof]{--run:8%;--age:28.6%;--at:11.2%;--major:14.286%}
+/* 7 hours across the tape: 5 hours 20 minutes of age is 76.2 percent */
+[data-state=overdue]{--run:2%;--age:76.2%;--at:8.4%;--major:14.286%}
+[data-state=down] .state[data-kind=time]::after{background:repeating-linear-gradient(-45deg,var(--line-strong) 0 10px,var(--bg-surface) 10px 26px)}
+[data-state=down] .state[data-kind=time]::before{left:var(--space-card);bottom:21px;background:var(--bg-surface);color:var(--text-primary);padding:6px 10px;border:2px solid var(--line-strong)}
+[data-state=empty]{--run:36.6%;--age:0%;--at:0%;--major:14.286%}
+[data-state=empty] .state[data-kind=time]::after{background-color:var(--bg-surface);border-left:0}
+[data-state=loading]{--run:0%;--age:18%;--at:0%;--major:14.286%}
+[data-state=loading] .state[data-kind=time]::after{animation:run 1.8s cubic-bezier(.65,0,.35,1) infinite alternate}
+@keyframes run{to{background-position:100% 0,0 0,0 0}}
+.state[data-kind=changed]{background:var(--bg-changed)}
+.state[data-kind=late]{background:var(--bg-inverse);color:var(--text-on-inverse)}.state[data-kind=late] span{color:var(--color-on-ink)}
+
+/* definition and owner */
+.definition{padding:22px var(--space-card) 0}
+.caption{font-size:var(--size-small);color:var(--text-secondary)}
+.definition>p:nth-child(2){font-size:var(--size-def);line-height:1.32;font-weight:500;text-wrap:pretty}
+.attribution{position:relative;margin:18px var(--space-card) 0;padding-left:64px;text-wrap:pretty}
+.attribution::before{content:attr(data-initials) / "";position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;background:var(--bg-initials);color:var(--text-initials);display:grid;place-items:center;font:800 1.375rem/1 var(--font-display)}
+.attribution--contact{margin-top:0;min-height:26px;overflow-wrap:anywhere}
+.attribution--contact a{display:inline-block;margin-block:-10px;padding-block:10px}   /* 44px of target, the look of a line */
+.attribution--contact::before{display:none}
+.card .definition--before{margin:22px var(--space-card) 0}
+
+/* actions */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border:2px solid var(--line-control);border-radius:var(--radius-card);font-weight:600;text-decoration:none;text-align:center;line-height:1.2;transition:background .2s,color .2s}
+.btn.btn:hover{background:var(--color-ink);color:var(--color-tape)}
+button.btn{font-family:inherit;font-size:inherit;line-height:inherit;color:inherit;background:none;cursor:pointer}
+.btn.btn--main{background:var(--bg-action);color:var(--text-on-action)}.btn.btn--main:hover{background:var(--color-tape);color:var(--color-ink)}
+.btn.btn--danger{border-color:var(--line-delete);color:var(--text-delete)}.btn.btn--danger:hover{background:var(--color-danger);color:var(--color-paper)}
+.btn.btn--danger-main{border-color:var(--line-delete);background:var(--bg-delete);color:var(--text-on-delete)}.btn.btn--danger-main:hover{background:var(--color-paper);color:var(--color-danger)}
+.btn--inverse{border-color:var(--color-paper)}.btn.btn--inverse:hover{background:var(--color-tape);color:var(--color-ink);border-color:var(--color-tape)}
+.btn--small{min-height:44px;padding:0 16px}.btn--large{min-height:56px}
+.btn--wide{width:100%;padding-inline:8px}
+@media(min-width:700px){.btn--fit-desktop{width:auto;padding-inline:22px}}
+.btn.btn:disabled,.btn.btn[aria-disabled=true],.btn.btn:disabled:hover{background:var(--bg-disabled);border:2px dashed var(--line-disabled);color:var(--text-disabled);cursor:not-allowed}
+@media(max-width:519px){.btn--wide-phone{width:100%;padding-inline:8px}.btn--snug-phone{padding-inline:8px}}
+@media(max-width:699px){.btn.btn--compact-phone{flex:1 1 auto;padding-inline:8px;font-size:var(--size-small)}}
+.definition .actions{padding:12px 0 0}
+.source-line{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:26px;padding:18px var(--space-card) 0;border-top:2px solid var(--line-strong)}
+.source-line--last{padding-bottom:var(--space-3)}
+.source-line span{font-weight:600;line-height:1.2}
+.card>.actions{padding:12px var(--space-card) var(--space-card)}
+
+/* the source section */
+.source-section{margin-top:18px;padding:26px var(--space-card) 14px;background:var(--bg-inverse);color:var(--text-on-inverse)}
+.source-section h2,.dialog h2{font:900 var(--size-title)/1 var(--font-display);margin-bottom:16px}
+.row{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--line-hair-on-inverse)}
+.row dt{font-size:var(--size-small);color:var(--text-label-on-inverse)}.row dd{overflow-wrap:anywhere}
+.source-section .btn{margin:10px 0 12px}
+.source-section :focus-visible,.toast--strip :focus-visible{outline-color:var(--color-tape);box-shadow:none}
+.source-section+.actions{padding-top:var(--space-card)}
+@media(min-width:620px){.row{grid-template-columns:12rem 1fr;gap:20px}.row dt{line-height:1.8}}
+
+/* the send dialog */
+.behind{padding-bottom:var(--space-card)}
+.dialog{position:fixed;z-index:5;inset:auto 0 0;background:var(--bg-surface);padding:26px 20px 20px;border-radius:12px 12px 0 0;box-shadow:0 0 0 100vmax var(--color-veil)}
+.dialog{max-height:86vh;overflow:auto}
+@media(max-width:699px){.page:has(.dialog){padding-bottom:70vh}}
+.toast{margin-bottom:12px;padding:12px 16px;border:2px solid var(--line-strong);border-radius:var(--radius-card);font-weight:600}
+/* on a page it is a strip under the header */
+.toast--strip{margin:0;padding:14px max(16px,calc(50% - 600px));border:0;border-radius:0;background:var(--bg-inverse);color:var(--text-on-inverse)}
+.toast--target{display:none}.toast--target:target{display:block}
+.dialog__link{background:var(--bg-highlight);border-radius:var(--radius-card);padding:16px;font-weight:600;overflow-wrap:anywhere;user-select:all}
+.dialog .muted{margin:14px 0 18px;font-size:var(--size-small);color:var(--text-secondary)}
+.dialog>p:not([class]){margin-bottom:18px}
+.dialog .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0}
+.dialog .btn--wide{grid-column:1/-1}
+@media(min-width:700px){.dialog{inset:50% auto auto 50%;translate:-50% -50%;width:520px;padding:34px;border-radius:var(--radius-card)}}
+
+/* the registry, the contrast screen */
+.page--wide{max-width:none;padding:0}
+.header{display:flex;align-items:center;gap:20px;background:var(--bg-band);padding:8px max(16px,calc(50% - 600px));font-weight:600}
+.header a,.header summary{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.header__mark{font:900 2rem/1 var(--font-display)}
+.header__nav{display:flex;gap:20px;margin-right:auto}.header__nav a[aria-current]{box-shadow:inset 0 -4px var(--line-current)}
+.header__account{position:relative}.header summary{list-style:none}.header summary::-webkit-details-marker{display:none}
+.header__menu{position:absolute;right:0;top:100%;z-index:3;background:var(--bg-surface);padding:4px 18px;border-radius:var(--radius-card);white-space:nowrap;box-shadow:var(--shadow-plain)}
+.list-head{display:grid;gap:14px;background:var(--bg-band);padding:16px max(16px,calc(50% - 600px)) 28px}
+.list-head h1{font:900 var(--size-head)/.9 var(--font-display)}
+.field{width:100%;min-height:56px;border:2px solid var(--line-control);border-radius:var(--radius-card);background:var(--bg-field);color:inherit;font:inherit;padding:0 16px;text-overflow:ellipsis}.field:placeholder-shown::-webkit-search-cancel-button{display:none}.field::placeholder{color:var(--text-secondary);opacity:1}
+.list{width:100%;border-collapse:collapse;background:var(--bg-surface)}
+.list th{text-align:left;font-size:var(--size-small);font-weight:600;padding:14px 20px;border-bottom:2px solid var(--line-strong)}
+.list td{padding:14px 20px;border-bottom:1px solid var(--line-hair);vertical-align:middle}
+.list__name a{font:800 var(--size-name)/1.05 var(--font-display);text-decoration:none}.list__name a:hover{text-decoration:underline}
+.list tbody tr{position:relative}.list__name a::after{content:"";position:absolute;inset:0}   /* the whole row opens the card */
+.list tbody tr:hover .list__name a{text-decoration:underline}
+.list__state::after{content:"";display:block;height:16px;margin-top:8px;max-width:420px;--w:4.2%;
+  background:linear-gradient(var(--tape-line),var(--tape-line)) 100% 0/var(--w) 100% no-repeat,repeating-linear-gradient(90deg,var(--tape-line) 0 1px,transparent 1px 12.5%) 0 0/100% 7px no-repeat,var(--tape-fill)}
+.list__state[data-age=overdue]::after{--w:66.7%}
+.list__state[data-age=down]::after{background:repeating-linear-gradient(-45deg,var(--line-strong) 0 3px,var(--bg-surface) 3px 9px);border:1px solid var(--line-strong)}
+.list__state[data-age=overdue] mark{background:var(--bg-inverse);color:var(--text-on-inverse)}
+.list__owner::before{content:attr(data-initials) / "";display:inline-grid;place-items:center;width:36px;height:36px;margin-right:10px;border-radius:50%;background:var(--bg-initials);color:var(--text-initials);font:800 1rem/1 var(--font-display)}
+.list-count{padding:16px max(16px,calc(50% - 600px));font-size:var(--size-small)}
+.footer--app{flex-direction:row;padding:0 max(16px,calc(50% - 600px)) 32px}
+@media(min-width:700px){
+  .list-head{grid-template-columns:auto 1fr auto;align-items:center;gap:28px}
+  .list{width:min(1200px,calc(100% - 32px));margin:0 auto}.list__owner{white-space:nowrap}
+}
+@media(max-width:699px){
+  .list,.list tbody{display:block}.list thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .list tr{display:grid;gap:8px;padding:16px;border-bottom:1px solid var(--line-hair)}.list td{padding:0;border:0}
+  .header{flex-wrap:wrap;gap:0 18px}.header__mark{margin-right:auto}.header__nav{order:3;margin-right:0;flex:1}
+  .header__search-route{order:4}
+  .list thead tr{display:block;padding:0}
+}
+
+/* ---- components that had no colour before stage 07 ---- */
+
+/* links, captions, wordmark */
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.wordmark{display:inline-flex;align-items:center;min-height:44px;font:900 2rem/1 var(--font-display);text-decoration:none}
+.lede{font-size:var(--size-lede);line-height:1.4;max-width:46ch;text-wrap:pretty}
+.muted{color:var(--text-secondary)}
+.list__frag{font-size:var(--size-small);color:var(--text-secondary)}.list__frag mark{background:var(--bg-highlight)}
+
+/* fields */
+.label{display:block;margin-bottom:6px;padding:0;font-weight:600}.label b{font-weight:600}.label span{font-weight:400;color:var(--text-secondary)}
+.hint{margin-top:6px;font-size:var(--size-small);color:var(--text-secondary);max-width:62ch}
+.hint--error{color:var(--text-primary);font-weight:600}
+.field:disabled{background:var(--bg-disabled);border-color:var(--bg-disabled);color:var(--text-disabled);opacity:1}
+.field--error{box-shadow:inset 0 -6px var(--line-control)}
+.field--text{padding-block:14px;line-height:1.5;resize:vertical;field-sizing:content;min-height:calc(3lh + 32px)}
+.field--definition{font-size:var(--size-def);line-height:1.32;font-weight:500}
+.field--code{font-family:monospace}
+@media(max-width:699px){.field--definition,.field--code{min-height:calc(6lh + 32px)}}
+.field--number{max-width:8rem;font-variant-numeric:tabular-nums}
+select.field{appearance:none;padding-right:48px;background-image:linear-gradient(45deg,transparent 50%,var(--fill-drawing) 50%),linear-gradient(-45deg,transparent 50%,var(--fill-drawing) 50%);background-size:8px 8px;background-position:right 24px center,right 16px center;background-repeat:no-repeat}
+select.field:disabled{background-image:none}
+.field-row{margin:0 0 var(--space-3);padding:0;border:0;min-width:0}
+.choice{display:grid;gap:var(--space-1)}
+.choice__item{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 var(--space-2);border:2px solid var(--line-control);border-radius:var(--radius-card);font-weight:600;cursor:pointer}
+.choice__item:has(:checked){background:var(--bg-highlight)}
+.choice__item:has(:focus-visible){outline:3px solid var(--line-strong);outline-offset:3px}
+.choice input{appearance:none;flex:none;width:20px;height:20px;margin:0;border:2px solid var(--line-control);border-radius:50%;background:var(--bg-field);outline:0;box-shadow:none}
+.choice input:checked{border-width:6px}
+.secret.field--error{background:var(--bg-field);box-shadow:inset 0 0 0 2px var(--line-control),inset 0 -6px var(--line-control)}
+.secret{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:56px;padding:4px 6px 4px var(--space-2);border-radius:var(--radius-card);background:var(--bg-quiet)}
+
+/* form: a sheet on concrete */
+.form{container-type:inline-size;padding:var(--space-card);border-radius:var(--radius-card);background:var(--bg-surface);box-shadow:var(--shadow-plain)}
+.form>.actions,.panel .actions,.system .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.actions__apart{margin-left:auto}.actions__gap{flex:1}.actions__gap:last-child{display:none}
+.form--line{display:grid;gap:var(--space-2);align-items:end}.form--line .field-row{margin:0}
+/* a page form: the fields, and beside them what they ask for */
+.form__grid{display:grid;gap:var(--space-3)}.form__top .field-row{margin:0}
+@container(min-width:480px){.choice{grid-template-columns:repeat(3,1fr)}}
+@container(min-width:760px){.form__grid{grid-template-columns:minmax(0,1fr) minmax(260px,340px);column-gap:clamp(32px,6cqi,72px);align-items:start}.form__top,.form__body{grid-column:1}.form__grid>.panel{grid-column:2;grid-row:1/span 2}}
+.form>.hint{margin-bottom:var(--space-2)}
+.form>.field-row:not(:has(.field--definition)){max-width:680px}   /* the definition is the widest field, because it is the main one */
+.versions{display:grid;gap:var(--space-2)}
+@container(min-width:760px){.versions{grid-template-columns:3fr 2fr}}
+@media(max-width:699px){
+  html:has(.page--form){scroll-padding-bottom:104px}   /* a field in focus stops above the row of buttons */
+  .page--form .form>.actions{position:sticky;bottom:0;z-index:1;flex-wrap:nowrap;gap:8px;margin:0 calc(var(--space-card)*-1) calc(var(--space-card)*-1);padding:12px;background:var(--bg-surface);border-top:2px solid var(--line-strong);border-radius:0 0 var(--radius-card) var(--radius-card)}
+}
+
+/* the page of a form: heading on the yellow band, sheets on concrete */
+.page--form>.crumb,.page--form>h1,.connection{padding-inline:max(16px,calc(50% - 600px));background:var(--bg-band)}
+.page--form>.crumb{padding-block:0 var(--space-2);line-height:1.3}
+.page--form>h1{padding-bottom:var(--space-3);font:900 var(--size-head)/.9 var(--font-display);text-wrap:balance}
+.page--form>.banner,.page--form>.form,.page--form>.behind>.form,.page--form>.actions{width:min(1200px,calc(100% - 32px));margin:var(--space-3) auto 0}
+.page--form>.banner+.actions{margin-top:var(--space-2)}
+.page--form>.footer{margin-top:var(--space-3)}
+
+/* connection: the line from the source to Plumb. The words beside it say the same */
+.connection{display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding-bottom:var(--space-4)}
+.connection b{padding:14px 18px;border:2px solid var(--line-control);border-radius:var(--radius-card);background:var(--bg-inverse);color:var(--text-on-inverse);font:800 var(--size-name)/1 var(--font-display)}
+.connection b:last-child{background:var(--bg-surface);color:var(--text-primary)}
+.connection .connection__value{display:flex;align-items:baseline;gap:12px;padding:10px 18px;font-weight:900;font-size:var(--size-title)}
+.connection__value .skeleton{width:3.1em}
+@media(max-width:519px){.connection .connection__value{padding-inline:12px}.connection__value .skeleton{width:1.8em}.connection__value>span:not(.skeleton){display:none}}
+.connection__value>span:not(.skeleton){font:500 var(--size-small)/1 var(--font-text)}
+.connection:not([data-line=try]) .skeleton{animation:none}
+.connection i{height:6px;background:var(--fill-drawing)}
+.connection[data-line=none] i,.connection[data-line=try] i{background:repeating-linear-gradient(90deg,var(--fill-drawing) 0 14px,transparent 14px 28px)}
+.connection[data-line=try] i{animation:line 1s linear infinite}
+@keyframes line{to{background-position:28px 0}}
+.connection[data-line=off] i{height:30px;background:linear-gradient(var(--fill-drawing),var(--fill-drawing)) 0 50%/40% 6px no-repeat,linear-gradient(var(--fill-drawing),var(--fill-drawing)) 100% 50%/40% 6px no-repeat,linear-gradient(var(--fill-drawing),var(--fill-drawing)) 40% 0/6px 100% no-repeat,linear-gradient(var(--fill-drawing),var(--fill-drawing)) 60% 0/6px 100% no-repeat}
+
+.connection--plain{padding:0;background:none}   /* on the ground of the page, without a band */
+.connection--lost{grid-template-columns:auto minmax(48px,1fr) clamp(72px,16cqi,200px)}
+.connection--lost b:first-child{font-size:clamp(1.25rem,3cqi,1.75rem);padding-inline:14px}
+@container(max-width:339px){.connection--lost{grid-template-columns:auto minmax(32px,1fr) 56px}.connection--lost b:first-child{padding-inline:10px}}
+.connection--lost b:last-child{height:clamp(88px,14cqi,150px);border-style:dashed;background:none}
+
+/* messages: one bold fact and an explanation */
+.banner{padding:var(--space-2) 20px;border:2px solid var(--line-strong);border-radius:var(--radius-card);background:var(--bg-inverse);color:var(--text-on-inverse)}
+.banner b{display:block;font-weight:600}.banner p{max-width:56ch}p.banner{padding-right:max(20px,calc(100% - 70ch))}
+.banner--large{padding:clamp(20px,3cqi,32px)}.banner--large strong{font-size:var(--size-lede);line-height:1.25}
+.banner--sheet{padding-inline:var(--space-card)}   /* its text stands in line with the text of the form under it */
+.banner--info{background:var(--bg-surface);color:var(--text-primary)}
+.banner--blocked{background:var(--bg-quiet);color:var(--text-primary)}
+.steps{list-style:none;margin:12px 0;padding:0}.steps li{padding:8px 0;border-top:1px solid var(--line-hair);color:var(--text-secondary)}
+.steps [aria-current]{color:var(--text-primary);font-weight:600}
+
+/* panel, definition before a change */
+.panel{padding:20px;border-radius:var(--radius-card);background:var(--bg-quiet)}
+.panel h2,.panel h3{margin:0 0 var(--space-1);font-size:var(--size-body);font-weight:600}.panel p+p{margin-top:var(--space-1)}
+.panel--large{padding:clamp(20px,3cqi,32px)}
+.panel--paper{background:var(--bg-surface)}
+.panel--gone{border:2px dashed var(--line-strong);background:none}.panel--gone strong{font:900 var(--size-name)/1 var(--font-display)}
+.definition--before{padding:14px 18px 16px;border-radius:var(--radius-card);background:var(--bg-quiet)}
+.definition--before>p:nth-child(2){font-size:var(--size-body);font-weight:500}
+
+/* disclosure */
+.disclosure{border-top:2px solid var(--line-strong)}
+.disclosure:last-child{border-bottom:2px solid var(--line-strong)}
+.disclosure summary{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:60px;padding-block:var(--space-1);font-size:1.125rem;font-weight:600;cursor:pointer;list-style:none}
+.disclosure summary::-webkit-details-marker{display:none}
+.disclosure summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) 50%/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 100% no-repeat}
+.disclosure[open] summary::after{background-size:100% 2px,0 0}
+.disclosure p{max-width:62ch;padding-bottom:20px}
+
+/* side list */
+.side-list{display:grid;align-content:start}.side-list .caption{padding-bottom:var(--space-1)}
+.side-list a{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;border-top:1px solid var(--line-hair)}
+.side-list a:hover{text-decoration:underline}
+.side-list a[aria-current]{padding-left:14px;box-shadow:inset 4px 0 var(--line-current)}
+
+/* rows on paper, comparison table */
+.rows .row dt{color:var(--text-secondary)}.rows .row{border-top-color:var(--line-hair)}
+.source-section .rows .row dt{color:var(--text-label-on-inverse)}.source-section .rows .row{border-top-color:var(--line-hair-on-inverse)}
+.compare{width:100%;border-collapse:collapse;text-align:left}
+.compare th{padding:0 20px 12px 0;border-bottom:2px solid var(--line-strong);font-weight:600}
+.compare td{width:50%;padding:14px 20px 14px 0;border-bottom:1px solid var(--line-hair);vertical-align:top}
+.compare .caption{display:none}
+@media(max-width:699px){
+  .compare,.compare tbody,.compare tr,.compare td{display:block;width:auto}.compare thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .compare tr{padding:12px 0;border-bottom:1px solid var(--line-hair)}.compare td{padding:4px 0;border:0}.compare .caption{display:block}
+}
+
+/* empty list: an unprinted tape over the sentence */
+.empty{padding:0 20px 28px;background:var(--bg-surface)}
+.list .list__empty td{padding:0 20px 28px;border:0;text-wrap:balance;font-size:var(--size-lede);font-weight:500;line-height:1.4}
+.empty::before,.list__empty td::before{content:"";display:block;height:44px;margin:0 -20px 20px;border-bottom:2px solid var(--line-strong);background:repeating-linear-gradient(90deg,var(--line-strong) 0 2px,transparent 2px 10%) 0 0/100% 18px no-repeat,repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px 2%) 0 0/100% 10px no-repeat}
+.empty b{display:block;font-weight:600}
+
+/* the labels of the list, shown on a phone where the head of the table is not */
+.list .list__ghost td{color:var(--text-secondary);font-size:var(--size-small);font-weight:600}.list__ghost td::before,.list__ghost td::after{display:none}
+@media(max-width:699px){.list .list__ghost{display:flex;justify-content:space-between;padding:14px 20px;border:0}.list .list__empty{display:block;padding:0}.list .list__empty td{display:block}}
+@media(min-width:700px){.list__ghost{display:none}}
+
+/* page heading, page section */
+.page-heading h1{font:900 var(--size-head)/.9 var(--font-display);text-wrap:balance}
+.page-heading .lede,.page-heading .caption{margin-top:var(--space-2)}
+.section h2{margin-bottom:var(--space-2);font:900 var(--size-title)/1 var(--font-display);text-wrap:balance}
+.section p{max-width:62ch}
+
+/* public bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px max(16px,calc(50% - 600px));background:var(--bg-band);font-weight:600}
+
+/* full footer */
+.footer--full{gap:var(--space-3);padding:var(--space-4) max(16px,calc(50% - 600px));background:var(--bg-inverse);color:var(--text-on-inverse)}
+.footer__columns{display:grid;gap:0 var(--space-4)}
+.footer__columns a{display:flex;align-items:center;min-height:44px}
+.footer--full :focus-visible{outline-color:var(--color-tape);box-shadow:none}
+.disclosure--column{border-color:var(--line-hair-on-inverse);border-width:1px}.disclosure--column:last-child{border-bottom:0}.disclosure--column summary{min-height:44px;font-size:var(--size-small);color:var(--text-label-on-inverse)}
+@media(min-width:700px){.footer__columns{grid-template-columns:repeat(3,1fr)}}
+
+/* a public page in bands, edge to edge. It answers to its own width, not to the window: beside the panel of the prototype
+   the two differ. cqi reads the window where there is no container */
+.page--bands{container-type:inline-size;max-width:none;padding:0;overflow-x:clip}
+.band{padding:var(--space-band) max(16px,calc(50% - 600px));background:var(--bg-surface)}
+.band--concrete{background:var(--bg-page)}.band--tape{background:var(--bg-accent);padding-block:var(--space-4);font-size:var(--size-lede);font-weight:500}
+.band--ink{background:var(--bg-inverse);color:var(--text-on-inverse)}.band--ink a{color:var(--text-label-on-inverse)}.band--ink :focus-visible{outline-color:var(--color-tape);box-shadow:none}
+.band h2{font-size:var(--size-absent)}.band>p+p{margin-top:var(--space-2)}
+.bar__who{padding-block:10px}
+
+/* hero: the claim beside a live card, on the ground of that card */
+.hero{display:grid;gap:var(--space-3);padding:var(--space-3) max(16px,calc(50% - 600px)) var(--space-band)}
+.hero h1{font:900 var(--size-head)/.9 var(--font-display);letter-spacing:-.01em}
+.hero .lede{margin-top:var(--space-3)}
+.hero__card{position:relative;min-width:0}
+.hero__strip p{max-width:46ch}.hero__strip .actions{margin-top:var(--space-2)}
+.bob{display:none}
+@container(min-width:900px){
+  .hero{grid-template-columns:1.08fr .92fr;grid-template-rows:min-content 1fr;column-gap:clamp(56px,11cqi,140px)}
+  .hero__claim,.hero__strip{grid-column:1}.hero__card{grid-column:2;grid-row:1/span 2}
+}
+@container(min-width:1200px){
+  .bob{display:block;position:absolute;top:0;left:-115px;width:90px;height:470px;overflow:visible;pointer-events:none}
+  .bob__string{fill:none;stroke:var(--color-string);stroke-width:4}.bob__body{fill:var(--fill-drawing)}.bob__light{fill:var(--color-soft)}.bob__ring{fill:none;stroke:var(--fill-drawing-on-inverse);stroke-width:3}
+}
+
+/* slips: the same thing counted twice */
+.slips{display:grid;gap:var(--space-3);margin-top:var(--space-4)}
+.slips span{display:block;padding:22px 24px 26px;border-radius:var(--radius-card);font-weight:500;background:var(--bg-inverse);color:var(--text-on-inverse);rotate:-2deg}
+.slips span+span{background:var(--color-string);color:var(--text-on-changed);rotate:1.6deg}
+.slips b{display:block;margin-bottom:.16em;font:900 var(--size-figure)/.9 var(--font-display);letter-spacing:-.01em}
+
+/* tiles: a drawing and one sentence each */
+.tiles{display:grid;gap:var(--space-2);margin-top:var(--space-4)}
+.section .tile{display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-4);max-width:none;padding:clamp(24px,3cqi,36px);border-radius:var(--radius-card);background:var(--bg-accent);font-size:1.125rem;font-weight:500}
+.section .tile--quiet{background:var(--bg-quiet)}.section .tile--ink{background:var(--bg-inverse);color:var(--text-on-inverse)}
+.tile__art{display:grid;gap:10px}
+.tile__words{font:800 clamp(1.875rem,3.6cqi,3rem)/1.2 var(--font-display)}
+.tile__words mark{background:var(--bg-surface)}   /* nothing changed here, so not the string orange */
+.tile__state{display:block;padding:10px 14px 12px;border-radius:4px;background:var(--bg-surface);font-size:var(--size-small);line-height:1.35}
+.tile__state::before{content:"";display:block;height:14px;margin-bottom:8px;background:linear-gradient(var(--tape-line),var(--tape-line)) 12% 0/29% 100% no-repeat,var(--tape-fill)}
+.tile__state[data-kind=down]::before{background:repeating-linear-gradient(-45deg,var(--line-strong) 0 3px,var(--bg-surface) 3px 9px)}
+.tile__state[data-kind=changed]::before{background:var(--bg-changed)}
+.tile__owner{display:flex;align-items:center;gap:20px;font-size:var(--size-small)}
+.tile__owner::before{content:attr(data-initials) / "";flex:none;display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:var(--color-tape);color:var(--color-ink);font:800 3.25rem/1 var(--font-display)}
+.tile__owner b{display:block;font:800 2.25rem/1 var(--font-display)}
+.tile__link{padding:14px 20px;border-radius:99px;background:var(--bg-surface);font-weight:600;overflow-wrap:anywhere}
+
+/* transfer: rows stay in the source, words come to Plumb */
+.transfer{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;margin-top:var(--space-4)}
+.transfer b{display:block;margin-bottom:10px;font:800 1.5rem/1 var(--font-display)}
+.transfer__rows::after{content:"";display:block;height:200px;background:linear-gradient(var(--fill-drawing),var(--fill-drawing)) 0 0/100% 0,repeating-linear-gradient(0deg,var(--fill-drawing) 0 5px,transparent 5px 30px),repeating-linear-gradient(90deg,var(--color-rule-ink) 0 21%,transparent 21% 25%)}
+.transfer__way{height:3px;background:var(--fill-drawing-on-inverse);position:relative}.transfer__way::after{content:"";position:absolute;right:-1px;top:-6px;border:7.5px solid transparent;border-left:12px solid var(--fill-drawing-on-inverse);border-right:0}
+.transfer__words{padding:20px;border-radius:var(--radius-card);background:var(--bg-accent);color:var(--text-primary);font-weight:500}
+@container(min-width:900px){
+  .slips{grid-template-columns:1fr 1fr;gap:72px;margin-top:72px}.slips b{font-size:calc(var(--size-figure)*1.3)}
+  .tiles{grid-template-columns:repeat(12,1fr)}.tile:nth-child(4n+1),.tile:nth-child(4n){grid-column:span 7}.tile:nth-child(4n+2),.tile:nth-child(4n+3){grid-column:span 5}
+  .band--split{display:grid;grid-template-columns:1fr 1fr;column-gap:80px;align-content:start}.band--split .slips{grid-column:1/-1}.band--split>.slips~*{grid-column:1/-1}
+  .band--split .transfer{grid-column:2;grid-row:1/span 4;align-self:center;margin:0}.band--split:has(.transfer)>:not(.transfer){grid-column:1}
+  .band--split:has(.faq){grid-template-columns:4fr 8fr}
+}
+
+/* what is kept and what is not: a full sheet beside an empty outline */
+.holds{display:grid;gap:var(--space-2);margin-top:var(--space-3)}
+.holds>div{padding:clamp(20px,3cqi,32px);border:2px solid var(--bg-accent);border-radius:var(--radius-card);background:var(--bg-accent)}
+.holds>div+div{border:2px dashed var(--line-strong);background:none}
+.holds .caption{margin-bottom:var(--space-2);color:inherit;font:900 var(--size-name)/1 var(--font-display)}
+.holds ul{margin:0;padding:0;list-style:none}.holds li{padding:12px 0;border-top:1px solid var(--line-strong);font-weight:500}
+@container(min-width:700px){.holds{grid-template-columns:1fr 1fr}}
+
+/* document: the heading on the yellow band, a sheet of prose on concrete, the list of documents beside it.
+   On a phone the list is one line that scrolls sideways, so the heading stays on the first screen */
+.document{display:grid;grid-template-columns:minmax(0,1fr);background:var(--bg-page)}
+.document__body{display:contents}
+.document .page-heading,.document>.side-list{padding-inline:max(16px,calc(50% - 600px));background:var(--bg-band)}
+.document .page-heading{padding-bottom:var(--space-4)}.document .crumb{padding:0 0 10px;font-weight:500}
+.document .page-heading .caption{color:inherit}
+.document>.side-list{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding-bottom:var(--space-2);white-space:nowrap}
+.document>.side-list .caption{position:absolute;clip-path:inset(50%)}.document>.side-list a{flex:none;border:0}
+.document>.side-list a[aria-current]{padding-left:0;box-shadow:inset 0 -4px var(--line-current)}
+.prose{margin:var(--space-3) 16px;padding:var(--space-card);background:var(--bg-surface);border-radius:var(--radius-card);box-shadow:var(--shadow-plain)}
+.prose>h2:not(:first-child){margin-top:clamp(48px,7cqi,80px)}.prose>.panel{margin-top:var(--space-4)}
+.prose>.transfer{margin-top:var(--space-3)}
+.transfer--sheet{padding:clamp(20px,4cqi,40px);border-radius:var(--radius-card);background:var(--bg-inverse);color:var(--text-on-inverse)}
+@container(max-width:519px){.transfer--sheet{grid-template-columns:1fr 28px 1.5fr;padding:16px}.transfer--sheet .transfer__words{padding:16px 12px;font-size:var(--size-small)}}
+@container(min-width:900px){
+  .document{grid-template-columns:max(16px,calc(50% - 600px)) minmax(0,1fr) 220px max(16px,calc(50% - 600px))}
+  .document .page-heading{grid-area:1/1/2/-1;padding-top:var(--space-3)}
+  .document>.side-list{grid-area:2/3;display:grid;align-content:start;gap:0;margin:var(--space-4) 0 0 var(--space-4);padding:0;background:none;white-space:normal}
+  .document>.side-list .caption{position:static;clip-path:none}.document>.side-list a{border-top:1px solid var(--color-soft)}
+  .document>.side-list a[aria-current]{padding-left:14px;box-shadow:inset 4px 0 var(--line-current)}
+  .document>.side-list .side-list__out{margin-top:var(--space-3)}
+  .prose{grid-area:2/2;margin:var(--space-4) 0}
+}
+
+/* shells */
+/* a page of the system: what happened, in one column; the fact and what is left of the metric side by side where there is room */
+.system{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2);padding:var(--space-4) max(16px,calc(50% - 600px))}
+.system h1{max-width:12ch;font:900 var(--size-head)/.9 var(--font-display);text-wrap:balance}
+.system>.connection{margin-block:var(--space-2)}
+.system>.actions{padding:0}
+.system~.footer{padding-inline:max(16px,calc(50% - 600px));padding-bottom:32px}
+@container(min-width:700px){.system{grid-template-columns:1fr 1fr}.system>*{grid-column:1/-1}.system>.banner{grid-column:1}.system>.panel{grid-column:2}}
+.settings{display:grid;gap:var(--space-4)}
+@media(min-width:900px){.settings{grid-template-columns:220px minmax(0,1fr)}}
+@media(min-width:700px){.form--line{grid-template-columns:1fr auto auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.state[data-kind=time]::after{color:var(--text-on-tape)}
+[data-state=empty] .state[data-kind=time]::after{color:var(--text-primary);background-image:repeating-linear-gradient(90deg,var(--line-strong) 0 2px,transparent 2px var(--major)),repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px calc(var(--major)/5));background-size:100% 24px,100% 13px;background-position:0 0,0 0}
+.state[data-kind=changed],.state[data-kind=changed] *{color:var(--text-on-changed)}   /* found at step 4: light words on orange */
+.tile__words mark{color:var(--text-primary)}   /* found at step 4: ink on a dark sheet */
+/* proposed: one thin edge on every small tape, as the hatched one has */
+.list__state::after,.tile__state:not([data-kind=changed])::before{border:1px solid var(--line-strong)}

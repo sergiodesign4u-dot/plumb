@@ -1,0 +1,26 @@
+/* Plumb, base: what belongs to no component. Needs tokens.css before it.
+   The focus ring is not here yet: it is a state and arrives at step 5 with --color-focus. */
+
+/* fonts, served from the project: no reader's address goes to a third party. Licence: fonts/OFL-*.txt */
+@font-face{font-family:"Big Shoulders Display";font-weight:800 900;font-display:swap;src:url(fonts/big-shoulders-display-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Big Shoulders Display";font-weight:800 900;font-display:swap;src:url(fonts/big-shoulders-display-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Work Sans";font-weight:400 600;font-display:swap;src:url(fonts/work-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Work Sans";font-weight:400 600;font-display:swap;src:url(fonts/work-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* reset */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+p,h1,h2,dl,dd{margin:0}
+
+/* page: the ground says whether there is a value */
+body{margin:0;min-height:100vh;background:var(--bg-page-value);color:var(--text-primary);font:400 var(--size-body)/1.5 var(--font-text)}
+body[data-state=down],body[data-state=empty],body[data-state=loading],body[data-state=registry],body[data-state=plain]{background:var(--bg-page)}
+.page{max-width:var(--width-card);margin:0 auto;padding:var(--space-12) var(--space-12) var(--space-32)}
+.page--wide{max-width:none;padding:0}
+
+/* text */
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
+.muted{color:var(--text-secondary)}
+::selection{background:var(--color-ink);color:var(--color-tape)}  /* one place, the same in both themes: primitive on purpose */
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

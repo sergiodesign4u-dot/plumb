@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokens + Components - Plumb</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../_nav.css">
+<link rel="stylesheet" href="../../research/_page.css">
+<style>
+/* the hub only: a page of the project, not of the product. Yellow is the tape of the product and means "in colour" */
+.main{flex:1}.sec-head .sec-num{margin-left:auto}
+.o-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;max-width:none;margin:0;padding:0;list-style:none}
+.o-card{position:relative;margin:0;padding:14px 16px 16px;border:1px solid var(--ink);border-radius:6px;font-family:var(--sans)}
+.o-card.is-colour{background:#ffc917}.o-card.is-grey{border:1px dashed var(--muted)}
+.o-card h3{margin:10px 0 2px;font-size:18px;line-height:1.25}.o-card h3 a{color:var(--ink);text-decoration:none}
+.o-card h3 a::after{content:"";position:absolute;inset:0;border-radius:6px}.o-card:hover h3 a{text-decoration:underline}
+.o-card h3 a:focus-visible{outline:0}.o-card h3 a:focus-visible::after{outline:3px solid var(--ink);outline-offset:2px}
+.o-top{display:flex;justify-content:space-between;margin:0;font-size:13px}.o-meta{margin:0;font-size:13px}.is-grey .o-top,.is-grey .o-meta{color:var(--muted)}
+.o-chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.o-chip{padding:4px 10px;border:1px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);font-size:12.5px;line-height:1.4;text-decoration:none}.o-chip:hover{background:var(--ink);color:#fff}
+.o-chip.is-grey{border:1px dashed var(--muted);background:none;color:var(--muted)}.is-colour .o-chip.is-grey{border-color:var(--ink);color:var(--ink)}.o-chip.is-grey:hover{background:#fff;color:var(--ink)}
+.o-scroll{overflow-x:auto}.o-scroll table{min-width:760px}
+.o-pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 24px;margin-top:28px}
+.o-pair{display:flex;flex-direction:column}.o-pair h3{margin:0;font-size:18px;line-height:1.25}.o-pair p{margin:4px 0 12px;font-size:15px}.o-pair>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.o-pair figure{margin:0}.o-pair img{display:block;width:100%;height:auto;border:1px solid var(--ink)}.o-pair figcaption{margin-top:4px;font-size:13px}
+@media(min-width:900px){.o-pair.is-wide{grid-column:1/-1}}
+</style>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body>
+<div class="shell">
+  <details class="nav-shell" id="navshell" open><summary>Contents</summary><aside id="sidebar"></aside></details>
+  <main class="main">
+  <header class="masthead"><p class="kicker">Plumb &middot; Stage 08</p><h1>Tokens + Components</h1>
+  <p class="standfirst lede">The kit of stage 07, split into a system: values with roles, two themes, one file for each of 50 components. The coloured screens move to it at step 8.</p></header>
+<section id="foundations"><div class="sec-head"><h2>Foundations</h2></div><p>What everything else is made of. Four decisions wait on three of these pages.</p><ul class="o-cards"><li class="o-card is-colour"><h3><a href="architecture.html">Rules</a></h3><p class="o-meta">Two ladders, names of roles, what a component reads</p></li><li class="o-card is-colour"><h3><a href="color.html">Colour</a></h3><p class="o-meta">Both themes on real screens, every role, every contrast</p></li><li class="o-card is-colour"><h3><a href="typography.html">Typography</a></h3><p class="o-meta">Two fonts and the scale of sizes</p></li><li class="o-card is-colour"><h3><a href="geometry.html">Geometry</a></h3><p class="o-meta">Spaces, corners, controls, the frame of a page</p></li><li class="o-card is-colour"><h3><a href="signs.html">Drawn signs</a></h3><p class="o-meta">The tape and the signs. Plumb has no icons</p></li></ul></section>
+<section id="atoms"><div class="sec-head"><h2>Atoms</h2></div><p>0 of 14 have their own file. Built at step 5.</p><p class="o-chips"><span class="o-chip is-grey">Button</span><span class="o-chip is-grey">Caption</span><span class="o-chip is-grey">Disclosure</span><span class="o-chip is-grey">Field</span><span class="o-chip is-grey">Field label</span><span class="o-chip is-grey">Hint</span><span class="o-chip is-grey">Link</span><span class="o-chip is-grey">Mark</span><span class="o-chip is-grey">Owner's mark</span><span class="o-chip is-grey">Radio</span><span class="o-chip is-grey">Select</span><span class="o-chip is-grey">Tape</span><span class="o-chip is-grey">Value</span><span class="o-chip is-grey">Wordmark</span></p></section>
+<section id="molecules"><div class="sec-head"><h2>Molecules</h2></div><p>0 of 23 have their own file. Built at step 5.</p><p class="o-chips"><span class="o-chip is-grey">Action row</span><span class="o-chip is-grey">Attribution</span><span class="o-chip is-grey">Banner</span><span class="o-chip is-grey">Breadcrumb</span><span class="o-chip is-grey">Comparison table</span><span class="o-chip is-grey">Connection</span><span class="o-chip is-grey">Definition block</span><span class="o-chip is-grey">Empty list message</span><span class="o-chip is-grey">Field row</span><span class="o-chip is-grey">Kept and not kept</span><span class="o-chip is-grey">Key and value rows</span><span class="o-chip is-grey">List head</span><span class="o-chip is-grey">List row</span><span class="o-chip is-grey">Page heading</span><span class="o-chip is-grey">Panel</span><span class="o-chip is-grey">Seats used</span><span class="o-chip is-grey">Side list</span><span class="o-chip is-grey">Slips</span><span class="o-chip is-grey">Source line</span><span class="o-chip is-grey">State line</span><span class="o-chip is-grey">Tiles</span><span class="o-chip is-grey">Toast</span><span class="o-chip is-grey">Transfer</span></p></section>
+<section id="organisms"><div class="sec-head"><h2>Organisms</h2></div><p>0 of 13 have their own file. Built at step 5.</p><p class="o-chips"><span class="o-chip is-grey">Dialog</span><span class="o-chip is-grey">Listing</span><span class="o-chip is-grey">Number card</span><span class="o-chip is-grey">Source section</span><span class="o-chip is-grey">Analyst header</span><span class="o-chip is-grey">Footer</span><span class="o-chip is-grey">Form</span><span class="o-chip is-grey">Public bar</span><span class="o-chip is-grey">System page</span><span class="o-chip is-grey">Hero</span><span class="o-chip is-grey">Page section</span><span class="o-chip is-grey">Document shell</span><span class="o-chip is-grey">Settings shell</span></p></section>
+<section id="checks"><div class="sec-head"><h2>Checks</h2></div><ul class="o-cards"><li class="o-card is-plain"><h3><a href="pixel-proof.html">The facts before</a></h3><p class="o-meta">Step 1: what the kit held before it was split</p></li><li class="o-card is-plain"><h3><a href="consolidation.html">The family, folded</a></h3><p class="o-meta">Step 2: 50 components and what was merged</p></li><li class="o-card is-plain"><h3><a href="kit.html">Kit of stage 07</a></h3><p class="o-meta">The flat kit the coloured screens still use</p></li></ul></section>
+</main>
+</div>
+<script>
+  (function(){ var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('navshell');
+    var sync = function(){ el.open = mq.matches; }; sync(); mq.addEventListener('change', sync); })();
+  window.NAV_BASE = '../../'; window.NAV_SECTIONS = [{id:'foundations',label:'Foundations'},{id:'atoms',label:'Atoms'},{id:'molecules',label:'Molecules'},{id:'organisms',label:'Organisms'},{id:'checks',label:'Checks'}];
+</script>
+<script src="../../_nav.js"></script>
+</body>
+</html>

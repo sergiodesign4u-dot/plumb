@@ -241,7 +241,7 @@ The owner asked for a full audit before stage 06. It ran in several instruments 
 2. **Every owner's mark is ink.** One person had a grey mark, keyed in the code to their initials, and all four metrics with a source down were theirs, so grey could read as "owner unavailable".
 3. **The source name on the card is body text.** At 360 it was 28px against 20px for the definition, which broke principle 3.
 
-**The inventory holds 43 components, and none of them needs a photograph or an icon.** Read from all 69 wireframe pages: `design/kit/inventory.md`.
+**The inventory holds 43 components, and none of them needs a photograph or an icon.** Read from all 69 wireframe pages: `design/kit/docs/inventory.md`.
 
 **The sample of screens in colour, approved by the owner:** product page, connect a source, define a metric, privacy policy, 404, and the empty registry as a state of the registry that already exists. With the coloured screens they cover 41 of 43 components, all of the MVP. Sign-in was dropped because it adds no component. Not covered: the comparison table and the settings shell, which stand only on screens outside the MVP.
 
@@ -312,3 +312,19 @@ The owner asked for one more audit of the whole project in several rounds and an
 **No pictures were made.** No component of the kit needs a photo or an icon, and the drawings are CSS. `design/visuals/` does not exist on purpose.
 
 **The kit stays flat.** Token levels and a file per component are the work of stage 08, which also takes D7 to D9 of the technical audit: landmarks, fonts served from the project, eleven sizes without a name.
+
+## 2026-12-24, stage 08 Tokens + Components opened
+
+**The four stages 08 to 11 stay separate in the project menu.** The pipeline wants them folded into one group, "Design System". The list on the hub and the table in the README count thirteen stages one by one, and the owner reads both, so the group was not made. Stage 08 carries WIP itself.
+
+**There is no role for trust among the colours.** The pipeline names one by default. Plumb gives no verdict on a number, so a colour of trust has nothing to mark.
+
+**The consolidation, accepted by the owner on 2026-12-24.** 50 components, seven small changes of the look, one dead class (`actions__apart`) deleted. The table is in `design/kit/docs/inventory.md`, the changes in `design/kit/docs/tokens-audit.md`.
+
+**In the dark theme yellow stays a meaning and stops being a ground.** The ground under a value becomes a dark yellow, the tape itself stays bright, the main button turns white and black areas stay black. The owner accepted the pairs at step 4; whether the product gets a switch is decided at step 7.
+
+**Fonts are served from the project.** The files are in `design/system/fonts/`; the coloured pages switch to them at step 8. Until then Google receives the address of every reader, which contradicts what the privacy policy promises.
+
+**The hub of the system carries the project menu and cards without pictures,** as the hub of UI + Visual does, because the owner asked for that shape. The pipeline puts the panel of the showcase on the hub as well. A card opens a page with the panel, which can be hidden.
+
+**The foundations, accepted by the owner on 2026-12-24.** The dark theme, an edge of 1px on every small tape, 11 spaces instead of 22 and 18 text sizes instead of 21. The table is in `design/kit/docs/tokens-audit.md`.

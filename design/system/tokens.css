@@ -1,0 +1,207 @@
+/* Plumb, tokens. The single source of values. Two levels and no third:
+   PRIMITIVE  a raw value with its origin. Geometry and type are read from here directly.
+   SEMANTIC   a role of colour, by var(). A component reads colour only from here.
+   Every role paints one surface and says so in its name: bg- and fill- are fills, text- is ink, line- is a line, tape- is the tape.
+   A number in a comment is where the role was seen in the 48 coloured pages, then the contrast measured in both themes.
+   Rules and their reasons: design/kit/docs/tokens-audit.md. States (hover, pressed, focus) arrive with the first component that wears them. */
+
+/* ---------- PRIMITIVE ---------- */
+:root{
+  /* colour */
+  --color-tape:#ffc917;  /* owner's choice of the tape direction, 2026-12-24 */
+  --color-ink:#17181a;  /* tape direction: black metal and printed numerals */
+  --color-paper:#ffffff;  /* tape direction */
+  --color-concrete:#e4e5e0;  /* tape direction: the ground under a card with no value, and of pages that are not a card */
+  --color-string:#f4502a;  /* tape direction: the mason's string, used only for a changed definition */
+  --color-soft:#55585c;  /* technical: secondary text, contrast */
+  --color-on-ink:#c4c7c9;  /* technical: secondary text on ink, contrast */
+  --color-rule:#c9cbc5;  /* tape direction */
+  --color-rule-ink:#3b3e42;  /* tape direction: hairline on ink */
+  --color-veil:rgb(23 24 26/.62);  /* ink behind the send dialog */
+  --color-danger:#b3002d;  /* owner, 2026-12-24: deleting is red. Colder than the string orange */
+
+  /* colour of the dark theme. New at stage 08: picked by contrast, wait for the owner */
+  --color-night:#121315;  /* the darkest ground, ink one step down */
+  --color-sheet:#1e2023;  /* a sheet one step above it */
+  --color-slate:#2b2e32;  /* a quiet area on the sheet */
+  --color-deep:#050506;  /* a black area that stays black */
+  --color-tape-dark:#523c00;  /* tape yellow, darkened until light text stands on it */
+  --color-rose:#ff8095;  /* delete red, lightened to 6.8:1 on the sheet */
+  --color-ash:#9a9ea2;  /* text of a disabled control */
+
+  /* shadow */
+  --shadow-card:0 26px 50px -18px rgb(70 48 0/.45);  /* tape yellow, darkened: the sheet lies on the ground */
+  --shadow-plain:0 22px 44px -20px rgb(23 24 26/.4);  /* the same on concrete */
+
+  /* type: families */
+  --font-display:"Big Shoulders Display",sans-serif;  /* matched to character: printed tape numerals */
+  --font-text:"Work Sans",sans-serif;  /* matched to character: plain, wide, legible small */
+  --font-code:monospace;  /* DESIGN.md: only the query and an address one copies */
+
+  /* type: sizes that had a name */
+  --size-value:clamp(6.75rem,26vw,15rem);  /* tape direction, enlarged for the card alone */
+  --size-figure:clamp(6rem,11cqi,9rem);  /* tape direction: the value on a card that shares its row, and on a slip */
+  --size-head:clamp(3.5rem,8cqi,6rem);  /* stage 07: every page heading */
+  --size-absent:clamp(2.5rem,9vw,4.5rem);  /* technical: the words must fit a 360px card */
+  --size-title:clamp(1.75rem,5vw,2.5rem);  /* technical, stage 06 */
+  --size-def:clamp(1.25rem,3.2vw,1.625rem);  /* tape direction */
+  --size-name:1.75rem;  /* stage 07: wordmark-sized names */
+  --size-lede:1.25rem;  /* stage 07: the sentence under a heading */
+  --size-body:1.0625rem;  /* tape direction */
+  --size-small:.875rem;  /* tape direction */
+
+  /* type: sizes that were numbers inside a rule, values unchanged */
+  --size-initials-large:3.25rem;  /* owner's mark, 104px */
+  --size-tile:clamp(1.875rem,3.6cqi,3rem);  /* words drawn on a tile */
+  --size-owner:2.25rem;  /* name on a tile */
+  --size-wordmark:2rem;  /* Plumb */
+  --size-tape:1.625rem;  /* the time on the tape */
+  --size-lost:clamp(1.25rem,3cqi,1.75rem);  /* the address in a lost link */
+  --size-drawing:1.5rem;  /* names over the transfer drawing */
+  --size-initials:1.375rem;  /* owner's mark, 48px */
+  --size-state:clamp(1.0625rem,3vw,1.1875rem);  /* main line of a state; at a flat 18px it wraps at 360px */
+  --size-strong:1.125rem;  /* question, sentence of a tile */
+  --size-initials-small:1rem;  /* owner's mark, 36px */
+
+  /* space: the number is the size in pixels. Folding this scale is decided at step 4 */
+  --space-2:2px;
+  --space-4:4px;
+  --space-6:6px;
+  --space-8:8px;  /* was --space-1 */
+  --space-10:10px;
+  --space-12:12px;
+  --space-14:14px;
+  --space-16:16px;  /* was --space-2 */
+  --space-18:18px;
+  --space-20:20px;
+  --space-22:22px;
+  --space-24:24px;  /* was --space-3 */
+  --space-26:26px;
+  --space-28:28px;
+  --space-32:32px;
+  --space-34:34px;
+  --space-40:40px;  /* was --space-4 */
+  --space-42:42px;
+  --space-48:48px;
+  --space-64:64px;
+  --space-72:72px;
+  --space-80:80px;
+
+  /* space that grows with its container */
+  --space-card:clamp(20px,5vw,48px);  /* technical, stage 06 */
+  --space-inset:clamp(20px,3cqi,32px);  /* large inset: banner, panel, kept, tile, transfer. Merged from three formulas, tokens-audit.md */
+  --space-band:clamp(56px,9cqi,120px);  /* tape direction: air above and below a band of a public page */
+  --space-gutter:max(16px,calc(50% - 600px));  /* side of a wide page: 1200px of content; was written by hand 14 times */
+  --space-tape:78px;  /* technical: two rows of marks and a time */
+
+  /* controls, corners, borders */
+  --control-small:44px;  /* smallest target */
+  --control:52px;  /* button */
+  --control-large:56px;  /* field, and the button beside it */
+  --control-question:60px;  /* question that opens */
+  --radius-card:6px;  /* tape direction */
+  --radius-sheet:12px;  /* a sheet that rises from the bottom of a phone */
+  --radius-pill:99px;  /* the link drawn on a tile */
+  --radius-round:50%;  /* owner's mark, radio */
+  --border-hair:1px;  /* divides */
+  --border-control:2px;  /* edge of a control, strong rule */
+  --width-card:760px;  /* the card and a form */
+}
+
+/* ---------- SEMANTIC ---------- */
+:root,[data-theme="light"]{
+  color-scheme:light;
+
+  /* GROUNDS. Fill. A ground is measured by the text that stands on it, see the text roles */
+  --bg-page-value:var(--color-tape);  /* page whose card holds a value: 4 screens (number card, source section, send, product page). Taste, the owner's choice of the tape. */
+  --bg-page:var(--color-concrete);  /* page with no value, or not a card: 9 screens. Tape direction; loud, not alarming. */
+  --bg-band:var(--color-tape);  /* brand band of a header, says nothing about a number: 6 screens (registry, forms, privacy). Same value as bg-page-value, another role. */
+  --bg-accent:var(--color-tape);  /* yellow sheet of a public page: 2 screens, 4 places (tiles, kept, transfer). Same value, another role. */
+  --bg-surface:var(--color-paper);  /* sheet: 9 screens, 11 places (card, form, dialog, list, prose). Tape direction. */
+  --bg-quiet:var(--color-concrete);  /* quiet area inside a sheet: 8 screens, 6 places (panel, previous definition, secret). Tape direction. */
+  --bg-field:var(--color-paper);  /* inside of a control one types in: 3 screens (forms, registry). Same value as bg-surface in light, apart in dark. */
+  --bg-highlight:var(--color-tape);  /* chosen or found: 2 screens and the search (radio, link in the dialog, found words). */
+  --bg-inverse:var(--color-ink);  /* black area: 9 screens, 10 places (source section, footer, banner, strip). Stays black in both themes. Tape direction. */
+  --bg-changed:var(--color-string);  /* a changed definition and nothing else: 6 screens, 3 places. Same in both themes, one colour for one meaning. Loud, not alarming. On surface: light 3.5, dark 4.7, limit 3. */
+  --bg-initials:var(--color-ink);  /* owner's mark: 5 screens, 2 places (attribution, row of the registry). On surface: light 17.8, dark 12.9, limit 3. */
+  --bg-action:var(--color-ink);  /* main button: 5 screens. In dark it turns light, so that it stays the strongest thing in the row. On surface, page: light 17.8/14.0, dark 16.3/18.6, limit 3. */
+  --bg-delete:var(--color-danger);  /* button that confirms a deletion: 1 screen, 1 place. Kept as a role by exception: red on a dark sheet gives 2.3:1. Owner, 2026-12-24. On surface: light 7.1, dark 6.8, limit 3. */
+  --bg-disabled:var(--color-concrete);  /* control that cannot be used: 3 screens (button, field). WCAG sets no limit for it. */
+
+  /* TEXT. Ink. Limit 4.5:1 */
+  --text-primary:var(--color-ink);  /* everything read: 9 screens. On surface, page, page-value, quiet, highlight: light 17.8/14.0/11.5/14.0/11.5, dark 12.9/14.7/8.3/10.8/8.3, limit 4.5. */
+  --text-secondary:var(--color-soft);  /* captions, hints, second lines: 9 screens, 8 places. Technical: contrast. On surface, page, band, quiet: light 7.2/5.6/4.6/5.6, dark 9.6/10.9/6.2/8.0, limit 4.5. */
+  --text-on-inverse:var(--color-paper);  /* text of a black area: 9 screens, 10 places. Same in both themes, because the area stays black. On inverse: light 17.8, dark 20.4, limit 4.5. */
+  --text-label-on-inverse:var(--color-tape);  /* labels and links of a black area: 3 screens (source section, product page, privacy). On inverse: light 11.5, dark 13.2, limit 4.5. */
+  --text-on-changed:var(--color-ink);  /* words on the orange: 6 screens. On changed: light 5.1, dark 5.1, limit 4.5. */
+  --text-on-tape:var(--color-ink);  /* time printed on the yellow of the tape: 4 screens. The tape stays yellow in both themes, so its text stays ink. Found at step 4 on real screens in dark. On tape-fill: light 11.5, dark 11.5, limit 4.5. */
+  --text-initials:var(--color-tape);  /* letters of the owner's mark: 5 screens. On initials: light 11.5, dark 14.0, limit 4.5. */
+  --text-on-action:var(--color-paper);  /* label of the main button: 5 screens. On action: light 17.8, dark 17.8, limit 4.5. */
+  --text-delete:var(--color-danger);  /* label of the button that opens a deletion: 2 screens (both forms). Owner, 2026-12-24. On surface, page: light 7.1/5.6, dark 6.8/7.8, limit 4.5. */
+  --text-on-delete:var(--color-paper);  /* label of the button that confirms: 1 screen. Goes with bg-delete. On delete: light 7.1, dark 7.4, limit 4.5. */
+  --text-disabled:var(--color-soft);  /* label of a control that cannot be used: 3 screens. Held to the limit although WCAG sets none. On disabled: light 5.6, dark 5.1, limit 4.5. */
+
+  /* LINES. Limit 3:1, a hairline that only divides has none */
+  --line-control:var(--color-ink);  /* edge of a control: 9 screens, 3 places (button, field, radio). On surface, page: light 17.8/14.0, dark 12.9/14.7, limit 3. */
+  --line-strong:var(--color-ink);  /* strong rule and edge: 9 screens, 8 places (banner, list head, question). On surface, page, page-value: light 17.8/14.0/11.5, dark 12.9/14.7/8.3, limit 3. */
+  --line-current:var(--color-ink);  /* where one is now: 4 screens (header, side list). On band, surface: light 11.5/17.8, dark 8.3/12.9, limit 3. */
+  --line-delete:var(--color-danger);  /* edge of both deletion buttons: 2 screens. On surface, page: light 7.1/5.6, dark 6.8/7.8, limit 3. */
+  --line-disabled:var(--color-soft);  /* dashed edge of a disabled button: 3 screens. On surface, page: light 7.2/5.6, dark 6.1/6.9, limit 3. */
+  --line-hair:var(--color-rule);  /* divides rows: 4 screens, 4 places. Never the edge of a control. On surface: light 1.6, dark 1.5, no limit. */
+  --line-hair-on-inverse:var(--color-rule-ink);  /* the same on black: 3 screens. On inverse: light 1.7, dark 1.9, no limit. */
+
+  /* DRAWINGS. Fill. Limit 3:1 */
+  --tape-fill:var(--color-tape);  /* the tape itself: 5 screens, 3 places (card, row, tile). An object, so the same in both themes. The age and the marks carry the meaning. On surface: light 1.5, dark 10.6, no limit. */
+  --tape-line:var(--color-ink);  /* age and marks on the tape: 5 screens, 3 places. On tape-fill: light 11.5, dark 11.5, limit 3. */
+  --fill-drawing:var(--color-ink);  /* lines of a drawing: 5 screens, 4 places (connection, plumb bob, arrow of a select). On surface, band: light 17.8/11.5, dark 12.9/8.3, limit 3. */
+  --fill-drawing-on-inverse:var(--color-tape);  /* the same on black: 2 screens (transfer, plumb bob). On inverse: light 11.5, dark 13.2, limit 3. */
+}
+
+/* The dark theme overrides roles only. The pairs are not mirrored: contrast is counted against the opposite ground. */
+[data-theme="dark"]{
+  color-scheme:dark;
+
+  /* grounds */
+  --bg-page-value:var(--color-tape-dark);
+  --bg-page:var(--color-night);
+  --bg-band:var(--color-tape-dark);
+  --bg-accent:var(--color-tape-dark);
+  --bg-surface:var(--color-sheet);
+  --bg-quiet:var(--color-slate);
+  --bg-field:var(--color-night);
+  --bg-highlight:var(--color-tape-dark);
+  --bg-inverse:var(--color-deep);
+  --bg-changed:var(--color-string);
+  --bg-initials:var(--color-concrete);
+  --bg-action:var(--color-paper);
+  --bg-delete:var(--color-rose);
+  --bg-disabled:var(--color-slate);
+
+  /* text */
+  --text-primary:var(--color-concrete);
+  --text-secondary:var(--color-on-ink);
+  --text-on-inverse:var(--color-paper);
+  --text-label-on-inverse:var(--color-tape);
+  --text-on-changed:var(--color-ink);
+  --text-on-tape:var(--color-ink);
+  --text-initials:var(--color-ink);
+  --text-on-action:var(--color-ink);
+  --text-delete:var(--color-rose);
+  --text-on-delete:var(--color-ink);
+  --text-disabled:var(--color-ash);
+
+  /* lines */
+  --line-control:var(--color-concrete);
+  --line-strong:var(--color-concrete);
+  --line-current:var(--color-concrete);
+  --line-delete:var(--color-rose);
+  --line-disabled:var(--color-ash);
+  --line-hair:var(--color-rule-ink);
+  --line-hair-on-inverse:var(--color-rule-ink);
+
+  /* drawings */
+  --tape-fill:var(--color-tape);
+  --tape-line:var(--color-ink);
+  --fill-drawing:var(--color-concrete);
+  --fill-drawing-on-inverse:var(--color-tape);
+}
