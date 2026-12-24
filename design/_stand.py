@@ -1,7 +1,7 @@
-"""Builds design/concept/concept.html. Colours are read from :root of design/_theme.css, contrasts are computed.
+"""Builds design/concept/concept.html. Colours are read from :root of design/kit/kit.css, contrasts are computed.
 Run from the repository root: python3 design/_stand.py"""
 import html, re
-css = open('design/_theme.css').read()
+css = open('design/kit/kit.css').read()
 C = {n: (v, c.strip()) for n, v, c in re.findall(r'--color-([\w-]+):(#[0-9a-f]{6});\s*/\*(.*?)\*/', css)}
 def lum(h):
     f = lambda x: x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4
@@ -17,7 +17,7 @@ D = 'design/concept/docs/'
 PAIRS = [('ink', 'tape'), ('ink', 'paper'), ('ink', 'concrete'), ('ink', 'string'), ('soft', 'paper'), ('soft', 'concrete'), ('paper', 'ink'), ('tape', 'ink'), ('on-ink', 'ink')]
 assert all(ratio(*p) >= 4.5 for p in PAIRS), 'a pair is below WCAG AA'
 STATES = [('number-card', 'Fresh'), ('number-card-overdue', 'Later than expected'), ('number-card-definition-changed', 'Definition changed'), ('number-card-source-down', 'Source is down'), ('number-card-empty', 'Empty'), ('number-card-loading', 'Loading')]
-SEC = [('live', 'The language, live', '<p>Real pages in frames. Scroll them and press the buttons. <a href="states.html">All states on one page, in Russian</a>.</p><div class="live">' + ''.join(f'<figure><figcaption><a href="../{f}.html">{n}</a></figcaption><iframe src="../{f}.html" title="{n}" loading="lazy"></iframe></figure>' for f, n in STATES) + '</div>'),
+SEC = [('live', 'The language, live', '<p>Real pages in frames. Scroll them and press the buttons. <a href="states.html">All states on one page</a>.</p><div class="live">' + ''.join(f'<figure><figcaption><a href="../{f}.html">{n}</a></figcaption><iframe src="../{f}.html" title="{n}" loading="lazy"></iframe></figure>' for f, n in STATES) + '</div>'),
  ('attributes', 'Attributes', '<p>Every visual decision answers to one of these or to the owner\'s taste.</p>' + table(D + 'concept.md', '## Attributes') + '<h3>Owner\'s taste</h3><p>Refused: three directions held by type alone, as boring. Approved: the tape. The owner named no products, so none are listed.</p>'),
  ('palette', 'Palette', '<div class="sw">' + ''.join(f'<div><i class="c-{n}"></i><b>{n}</b><code>{v}</code><span>{html.escape(c)}</span></div>' for n, (v, c) in C.items()) + '</div><h3>Contrast</h3><div class="scroll"><table><thead><tr><th>Text on ground</th><th>Sample</th><th>Ratio, AA needs 4.5</th></tr></thead><tbody>' + ''.join(f'<tr><td>{a} on {b}</td><td><span class="s c-{b} t-{a}">18,432 accounts</span></td><td>{ratio(a, b):.1f}</td></tr>' for a, b in PAIRS) + '</tbody></table></div>'),
  ('type', 'Type and form', '<p class="disp">18,432</p><p>Big Shoulders Display, 800 and 900. The value, headings, marks on the tape.</p><p class="txt">Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</p><p>Work Sans, 400 to 600. Everything that is read, the definition first.</p><p>One radius, 6px. One shadow, under the card. Inside the card, blocks run edge to edge.</p>'),
@@ -54,7 +54,7 @@ page = f'''<!doctype html>
   <main class="main">
   <header class="masthead"><p class="kicker">Plumb &middot; Stage 06 &middot; Concept</p><h1>A tape measure for numbers</h1>
   <p class="standfirst lede">Plumb is a builder's tool by name. The look comes from there: tape yellow, black metal, concrete, string. The tape shows how old a number is and never says whether it is good.</p>
-  <div class="dateline"><span>Assembled 2026-12-24</span><span>27 pages in colour</span><span>Source: <code>design/_theme.css</code> and <code>design/concept/docs/</code></span></div></header>
+  <div class="dateline"><span>Assembled 2026-12-24</span><span>27 pages in colour</span><span>Source: <code>design/kit/kit.css</code> and <code>design/concept/docs/</code></span></div></header>
   <div class="pull"><span class="label">What this does not prove</span><p>No reader has seen it. That the tape reads as age, and that the orange does not read as an error, are assumptions.</p></div>
 ''' + ''.join(f'<section id="{i}"><div class="sec-head"><span class="sec-num">{k:02d}</span><h2>{h}</h2></div>{b}</section>\n' for k, (i, h, b) in enumerate(SEC, 1)) + '''  </main>
 </div>

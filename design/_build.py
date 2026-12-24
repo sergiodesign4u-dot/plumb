@@ -1,32 +1,135 @@
-"""Builds the colour copies of the number card (2.1), its source section (2.7), the send dialog (2.8)
-and the metric registry (4.1) from the frozen wireframes. Run from the repository root: python3 design/_build.py
-The copy owns the visual layer only. It adds data attributes for the theme and one element, <mark>."""
+"""Builds the colour copies of the number card (2.1), its source section (2.7), the send dialog (2.8),
+connecting a source (3.2), defining a metric (4.4), the metric registry (4.1), the product page (6.1), the privacy policy (6.5) and the 404 (7.1) from the frozen wireframes. Run from the repository root: python3 design/_build.py
+The copy owns the visual layer only. It takes its classes from the kit (design/kit/kit.css), adds data attributes
+for the tape, one element, <mark>, and the drawings of DECOR, which are hidden from assistive technology."""
 import glob, html, os, re
 
 W, D = 'wireframes', 'design'
-files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html']
+files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send', 'product-page', 'connect-source', 'define-metric') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html', 'metric-registry-empty.html', 'metric-registry-saved.html', 'privacy.html', 'error-404.html', 'error-404-signed-in.html']
 STATE = [('down', 'Source is down'), ('empty', 'The query ran and returned nothing'), ('loading', 'wf-skeleton'), ('overdue', '<b>Later than expected</b>')]
 FOOT = ('<footer class="wf-footer wf-footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span>'
         '<span class="wf-footer__links"><a href="product-page.html">What Plumb is</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></footer>')
+FULLFOOT = open(f'{D}/kit/shell.html').read().split('<!-- PUBLIC -->')[1]
+FULLFOOT = re.search(r'<footer.*?</footer>', FULLFOOT, re.S)[0]
+for label, page in {'What Plumb is': 'product-page', 'Pricing': 'pricing', 'Documentation': 'documentation', 'Trust and security': 'trust-security', 'Privacy': 'privacy', 'Terms': 'terms', 'Support and contact': 'support'}.items():
+    FULLFOOT = FULLFOOT.replace(f'href="#shell">{label}<', f'href="{page}.html">{label}<')
+BAR = '<header class="pp-bar"><a class="pp-bar__mark" href="product-page.html">Plumb</a><a class="wf-btn wf-btn--quiet" href="sign-in.html">Sign in</a></header>'
 APPFOOT = '<footer class="wf-footer wf-footer--app"><span>Plumb</span><span>2026</span></footer>'
-HEAD = ('<header class="wf-header"><a href="metric-registry.html" class="wf-header__mark" aria-current="page">Plumb</a>'
-        '<nav class="wf-header__nav"><a href="metric-registry.html" aria-current="page">Metrics</a><a href="sources.html">Sources</a></nav>'
-        '<a href="metric-registry.html" class="wf-header__search-route" aria-current="page">Search</a>'
+def head(on, v='page'):   # a page inside a section marks the section, not itself
+    m = lambda k: f' aria-current="{v}"' if on == k else ''
+    return ('<header class="wf-header"><a href="metric-registry.html" class="wf-header__mark"' + (m('Metrics') if v == 'page' else '') + '>Plumb</a>'
+        '<nav class="wf-header__nav"><a href="metric-registry.html"' + m('Metrics') + '>Metrics</a><a href="sources.html"' + m('Sources') + '>Sources</a></nav>'
+        '<a href="metric-registry.html" class="wf-header__search-route"' + (m('Metrics') if v == 'page' else '') + '>Search</a>'
         '<details class="wf-header__account"><summary>Dana R.</summary><div class="wf-header__menu"><a href="sign-in.html">Sign out</a></div></details></header>')
+
+# wireframe class -> kit class. Longer names first where one starts another.
+KIT = {'sys__lead': 'lede', 'sys__said': 'banner', 'sys__tomb': 'panel panel--gone', 'sys': 'system', 'wf-ghost': 'list__ghost',
+       'wf-doc__head': 'page-heading', 'wf-doc__date': 'caption', 'wf-doc': 'document', 'wf-rail__item': '', 'wf-rail__out': 'side-list__out', 'wf-rail': 'side-list', 'wf-prose': 'section prose',
+       'wf-hold': 'holds', 'wf-mark': 'panel', 'wf-field--big': 'field--text field--definition', 'wf-field--code': 'field--text field--code', 'wf-field--bad': 'field--error', 'wf-hint--bad': 'hint--error', 'wf-fld': 'field-row',
+       'wf-formacts__gap': 'actions__gap', 'wf-formacts': 'actions', 'wf-run': 'banner banner--info', 'wf-versions': 'versions', 'wf-prev': 'definition--before',
+       'wf-choice__list': 'choice', 'wf-choice__item': 'choice__item', 'wf-choice': 'field-row', 'wf-form-grid__top': 'form__top', 'wf-form-grid__body': 'form__body', 'wf-form-grid': 'form__grid',
+       'wf-form__actions': '', 'wf-form': 'form', 'wf-crumbs': 'crumb', 'wf-aside': 'panel', 'wf-field-row': 'field-row', 'wf-field--flagged': 'field--error', 'wf-label': 'label',
+       'wf-help': 'hint', 'wf-hint': 'hint', 'wf-inline': 'hint hint--error', 'wf-pending': '', 'wf-secret': 'secret', 'wf-banner': 'banner', 'wf-steps': 'steps', 'wf-blocked': 'banner banner--blocked',
+       'wf-screen': 'page', 'wf-crumb': 'crumb', 'wf-footer': 'footer', 'wf-card': 'card', 'wf-value': 'value', 'wf-skeleton': 'skeleton', 'wf-state': 'state',
+       'wf-def': 'definition', 'wf-caps': 'caption', 'wf-att--ask': 'attribution--contact', 'wf-att': 'attribution', 'wf-actions': 'actions', 'wf-src': 'source-line',
+       'wf-layer': 'source-section', 'wf-dialog': 'dialog', 'wf-rows': 'rows', 'wf-row': 'row', 'wf-behind': 'behind', 'wf-toast': 'toast', 'wf-muted': 'muted',
+       'wf-header': 'header', 'wf-listhead': 'list-head', 'wf-list': 'list', 'wf-field': 'field', 'wf-tail': 'list-count',
+       'pp-page': 'page--bands', 'pp-bar__mark': 'wordmark', 'pp-bar': 'bar', 'pp-hero': 'hero', 'pp-lede': 'lede', 'pp-strip': 'hero__strip',
+       'pp-sect': 'section', 'pp-four': 'tiles', 'pp-faq': 'faq'}
+
+def kit_class(c):
+    if not c.startswith(('wf-', 'pp-', 'sys')): return c
+    for a, b in KIT.items():
+        if c == a or c.startswith((a + '--', a + '__')): return b + c[len(a):]
+    raise SystemExit(f'no kit class for {c}')
+
+# the container of a button sets its size and ground, its wireframe rank sets the emphasis
+PLACE = {'sys': 'btn--large', 'wf-card': 'btn--wide', 'wf-def': 'btn--small', 'wf-src': 'btn--wide-phone', 'wf-layer': 'btn--inverse btn--small', 'wf-dialog': '', 'wf-listhead': 'btn--large', 'pp-strip': 'btn--large', 'pp-bar': 'btn--small',
+         'wf-secret': 'btn--small', 'wf-form__actions': 'btn--compact-phone', 'wf-formacts': 'btn--compact-phone', 'wf-form': '', 'wf-screen': ''}
+VOID = {'input', 'br', 'img', 'hr', 'meta', 'link'}
+
+def to_kit(m):
+    stack = []
+    def tag(x):
+        end, name, attrs = x[1], x[2], x[3]
+        if end:
+            while stack.pop()[0] != name: pass
+            return x[0]
+        c = re.search(r'class="([^"]+)"', attrs)
+        names = c[1].split() if c else []
+        if name not in VOID: stack.append((name, names))
+        if not c: return x[0]
+        if 'wf-btn' in names:
+            place = next(k for _, ks in reversed(stack[:-1]) for k in ks if k in PLACE)
+            out = ['btn', ('btn--danger' if 'wf-btn--quiet' in names else 'btn--danger-main') if 'wf-btn--danger' in names else '' if 'wf-btn--quiet' in names else 'btn--main', PLACE[place], 'btn--wide' if 'wf-btn--full' in names else '']
+        else: out = map(kit_class, names)
+        out = ' '.join(filter(None, out))
+        return x[0].replace(c[0], f'class="{out}"') if out else x[0].replace(' ' + c[0], '')
+    return re.sub(r'<(/?)([a-z][a-z0-9]*)([^>]*)>', tag, m)
+
+# Drawings of the approved tape direction. They repeat the text beside them, so they are aria-hidden.
+def art(c, inner, tag='span'): return f'<{tag} class="{c}" aria-hidden="true">{inner}</{tag}>'
+DECOR = {
+ 'bob': '<svg class="bob" viewBox="0 0 90 470" aria-hidden="true"><path class="bob__string" d="M45-900V300"/><path class="bob__body" d="M36 296h18v16h14v50l18 0-41 104L4 362l18-30v-20h14z"/><path class="bob__light" d="M30 336h9l-8 26 12 82L14 362z"/><path class="bob__ring" d="M4 362h82"/></svg>',
+ 'slips': art('slips', '<span><b>18,432</b>Distinct accounts with at least one session in the last 7 days</span><span><b>21,960</b>Distinct users with at least one session in the last 7 days</span>', 'div'),
+ 'words': art('tile__art tile__words', '<span>Distinct <mark>accounts</mark> with at least one session in the last 7 days<mark>, counted on the account, not the user</mark></span>'),
+ 'states': art('tile__art', '<span class="tile__state">Data as of 2:05 PM, 20 minutes ago</span><span class="tile__state" data-kind="down">Source is down</span><span class="tile__state" data-kind="changed">The definition changed after this link was made</span>'),
+ 'owner': art('tile__art', '<span class="tile__owner" data-initials="DR"><span><b>Dana Reyes</b>Defined on August 3</span></span>'),
+ 'link': art('tile__art', '<span class="tile__link">plumb.app/m/8f2c41</span>'),
+ 'transfer': art('transfer', '<div class="transfer__rows"><b>Your source</b></div><div class="transfer__way"></div><div class="transfer__words"><b>Plumb</b>Definitions<br>Owners<br>Connection settings</div>', 'div')}
+for look in ('none', 'try', 'on', 'off'):   # the line from the source to Plumb: not tested, being tested, answers, does not answer
+    for source in ('Snowflake', 'BigQuery'): DECOR[f'line {look} {source}'] = art('connection', f'<b>{source}</b><i></i><b>Plumb</b>', 'div').replace(' aria', f' data-line="{look}" aria')
+
+    DECOR[f'query {look}'] = art('connection', '<b>Snowflake</b><i></i><b class="connection__value">' + ('18,432<span>2:25 PM</span>' if look == 'on' else '<span class="skeleton"></span>') + '</b>', 'div').replace(' aria', f' data-line="{look}" aria', 1)
+DECOR['lost'] = art('connection connection--lost', '<b>plumb.app/m/8f2c41</b><i></i><b></b>', 'div').replace(' aria', ' data-line="off" aria')
+
+def define(name, m):   # the slot at the end of the line waits for the number the query returns; a saved metric runs nothing yet
+    look = {'define-metric': 'none', 'define-metric-running': 'try', 'define-metric-ran': 'on', 'define-metric-error': 'off'}.get(name[:-5])
+    if look: m = one(m, '</h1>', '</h1>' + DECOR[f'query {look}'])
+    else: m = one(m, '<p>Distinct users with', '<p>Distinct <mark>users</mark> with')
+    return one(m, '<main class="page">', '<main class="page page--wide page--form">').replace('<label for=', '<label class="label" for=')
+
+def connect(name, m):
+    look = {'connect-source': 'none', 'connect-source-testing': 'try', 'connect-source-connected': 'on', 'connect-source-existing': 'on'}.get(name[:-5], 'off')
+    m = one(m, '</h1>', '</h1>' + DECOR[f"line {look} {'BigQuery' if 'finance-prod' in m else 'Snowflake'}"])
+    m = one(m, '<main class="page page--wide">', '<main class="page page--wide page--form">')
+    return m.replace('<legend class="caption">', '<legend class="label">').replace('<li class="is-now">', '<li aria-current="step">')
+
+def document(m):
+    m = one(m, '<main class="page">', '<main class="page page--bands">').replace(' class="is-current"', '')
+    return one(m, 'and it is not kept afterwards.</p>', 'and it is not kept afterwards.</p>' + DECOR['transfer'])
+
+def product(m):
+    m = one(m, '<div class="hero__card">', '<div class="hero__card">' + DECOR['bob'])
+    looks = iter(['band--split band--concrete', '', 'band--split band--ink', 'band--split', 'band--tape'])
+    m = re.sub(r'<section class="section">', lambda x: f'<section class="{("section band " + next(looks)).strip()}">', m)
+    m = one(m, 'and the decision waits.</p>', 'and the decision waits.</p>' + DECOR['slips'])
+    m = one(m, 'Trust and security</a></p>', 'Trust and security</a></p>' + DECOR['transfer'])
+    tiles = iter([('', 'words'), ('tile--quiet', 'states'), ('tile--ink', 'owner'), ('', 'link')])
+    def tile(x):
+        c, d = next(tiles); return f'<p class="{("tile " + c).strip()}">{DECOR[d]}{x[1]}</p>'
+    a, b = m.index('<div class="tiles">'), m.index('</div>', m.index('<div class="tiles">'))
+    m = m[:a] + re.sub(r'<p>(.*?)</p>', tile, m[a:b]) + m[b:]
+    return m.replace('<details>', '<details class="disclosure">')
 
 def one(t, a, b):
     assert t.count(a) == 1, (a, t.count(a))
     return t.replace(a, b)
 
+# a question that leads nowhere; out of the colour copies by the owner on 2026-12-24 until the documentation exists
+NOWHERE = r'\s*<p class="wf-(?:help|hint)"><span class="wf-pending">Where do I find this\?</span></p>'
+
 def build(name):
     src = open(f'{W}/{name}').read()
     m = re.sub(r'\n\s*<!--.*?-->', '', re.search(r'<main.*?</main>', src, re.S)[0], flags=re.S)
     m = re.sub(r'<!--.*?-->', '', m, flags=re.S)
-    if name == 'metric-registry.html':
-        m = one(m, '<div id="wf-header"></div>', HEAD)
+    m = re.sub(NOWHERE, '', m)
+    if name.startswith('metric-registry'):
+        m = one(m, '<div id="wf-header"></div>', head('Metrics'))
         m = re.sub(r'<div id="wf-footer"[^>]*></div>', APPFOOT, m)
         def row(x):
             s = x[1]
+            if s == 'Last known state': return x[0]   # the ghost row of the empty list has a label here, not a state
             age = 'down' if 'down' in s else 'overdue' if 'Later' in s else 'asof'
             s = re.sub(r'(Definition changed August 3|Later than expected)', r'<mark>\1</mark>', s)
             return f'<td class="wf-list__state" data-age="{age}">{s}</td>'
@@ -36,8 +139,20 @@ def build(name):
         for tag, role in (('table', 'table'), ('thead', 'rowgroup'), ('tbody', 'rowgroup'), ('tr', 'row'), ('th', 'columnheader'), ('td', 'cell')):
             m = re.sub(rf'<{tag}(?=[ >])', f'<{tag} role="{role}"', m)
         state = 'registry'
+    elif name.startswith('error-404'):
+        m = m.replace('<div id="wf-header"></div>', head(None))
+        m = re.sub(r'<div id="wf-footer"[^>]*></div>', APPFOOT if 'signed-in' in name else FOOT, m)
+        state = 'plain'
+    elif name == 'privacy.html':
+        m = one(m, '<div id="wf-publicbar"></div>', BAR)
+        m = re.sub(r'<div id="wf-footer"[^>]*></div>', FULLFOOT, m)
+        state = 'plain'
+    elif name.startswith(('connect-source', 'define-metric')):
+        m = one(m, '<div id="wf-header"></div>', head('Sources' if name[0] == 'c' else 'Metrics', 'true'))
+        m = re.sub(r'<div id="wf-footer"[^>]*></div>', APPFOOT, m)
+        state = 'plain'
     else:
-        m = re.sub(r'<div id="wf-footer"[^>]*></div>', FOOT, m)
+        m = re.sub(r'<div id="wf-footer"[^>]*></div>', FULLFOOT if name.startswith('product-page') else FOOT, m)
         state = next((s for s, k in STATE if k in m), 'asof')
         run, now = {'asof': ('2:05', '2:25'), 'overdue': ('9:05', '2:25'), 'down': ('2:05 PM yesterday', ''), 'empty': ('', '2:25'), 'loading': ('', '')}[state]
         m = m.replace('<p class="wf-state">', f'<p class="wf-state" data-kind="time" data-run="{run}" data-now="{now}">', 1)
@@ -52,6 +167,14 @@ def build(name):
         base = x[2].split('?')[0].split('#')[0]
         return x[0] if not base.endswith('.html') or base in files or '/' in base else f'{x[1]}="../{W}/{x[2]}"'
     m = re.sub(r'(href|action)="([^"]+)"', link, m)
+    m = to_kit(m)
+    if name.startswith('product-page'): m = product(m)
+    if name == 'privacy.html': m = document(m)
+    if name.startswith('error-404'):
+        m = one(m, '<main class="page">', '<main class="page page--bands">')
+        m = one(m, 'pointed to a number card.</p>', 'pointed to a number card.</p>' + DECOR['lost'])
+    if name.startswith('connect-source'): m = connect(name, m)
+    if name.startswith('define-metric'): m = define(name, m)
     title = re.search(r'<title>.*?</title>', src)[0]
     ctx = re.search(r'<body[^>]*data-wf-ctx="(\w+)"', src)
     body = f'<body data-state="{state}"' + (f' data-wf-ctx="{ctx[1]}"' if ctx else '') + '>'
@@ -65,11 +188,14 @@ def build(name):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Work+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="_theme.css">
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="_nav.css">
+<script src="_panel.js"></script>
 </head>
 {body}
 {m}
 <script src="_ctx.js"></script>
+<script src="_nav.js"></script>
 </body>
 </html>
 ''')
@@ -77,11 +203,13 @@ def build(name):
 def skeleton(t, strip):
     t = re.search(r'<main.*?</main>', t, re.S)[0]
     t = re.sub(r'<!--.*?-->', '', t, flags=re.S)
-    t = re.sub(r'<div id="wf-(footer|header)"[^>]*></div>|<footer.*?</footer>|<header.*?</header>', '', t, flags=re.S)
+    t = re.sub(NOWHERE, '', t)
+    for d in DECOR.values(): t = t.replace(d, '')
+    t = re.sub(r'<div id="wf-(footer|header|publicbar)"[^>]*></div>|<footer.*?</footer>|<header class="(bar|header|pp-bar)".*?</header>', '', t, flags=re.S)
     if strip: t = re.sub(r'</?mark>', '', t)
     t = re.sub(r' role="(table|rowgroup|row|columnheader|cell)"', '', t)
-    t = re.sub(r' data-(kind|run|now|initials|age)="[^"]*"', '', t).replace(f'../{W}/', '')
-    return re.sub(r'\s+', '', html.unescape(t))
+    t = re.sub(r' data-(kind|run|now|initials|age)="[^"]*"| aria-current="step"', '', t).replace(f'../{W}/', '')
+    return re.sub(r'\s+', '', html.unescape(re.sub(r' class="[^"]*"', '', t)))
 
 for f in files: build(f)
 bad = [f for f in files if skeleton(open(f'{W}/{f}').read(), 0) != skeleton(open(f'{D}/{f}').read(), 1)]

@@ -8,41 +8,44 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Work+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="_theme.css">
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="_nav.css">
+<script src="_panel.js"></script>
 </head>
 <body data-state="asof">
-<main class="wf-screen">
+<main class="page">
 
-      <article class="wf-card">
-        <div class="wf-behind">
-        <h1 class="wf-card__name">Weekly active accounts</h1>
-        <p class="wf-value">18,432</p>
-        <p class="wf-state" data-kind="time" data-run="2:05" data-now="2:25">
+      <article class="card">
+        <div class="behind">
+        <h1 class="card__name">Weekly active accounts</h1>
+        <p class="value">18,432</p>
+        <p class="state" data-kind="time" data-run="2:05" data-now="2:25">
           <b>Data as of 2:05 PM, 20 minutes ago</b>
           <span>Expected hourly. Queried at 2:25 PM</span>
         </p>
-        <div class="wf-def">
-          <p class="wf-caps">Definition</p>
+        <div class="definition">
+          <p class="caption">Definition</p>
           <p>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</p>
         </div>
-        <p class="wf-att" data-initials="DR">Owner: Dana Reyes, Analytics. Defined on August 3.</p>
-        <p class="wf-att wf-att--ask">Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p>
-        <p class="wf-src"><span>From Snowflake</span></p>
+        <p class="attribution" data-initials="DR">Owner: Dana Reyes, Analytics. Defined on August 3.</p>
+        <p class="attribution attribution--contact">Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p>
+        <p class="source-line"><span>From Snowflake</span></p>
         </div>
-        <section class="wf-dialog" role="dialog" aria-modal="true" aria-labelledby="send-title">
+        <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="send-title">
           <h2 id="send-title">Send this number</h2>
-          <p class="wf-dialog__link">plumb.app/m/8f2c41?v=7&amp;t=2026-08-12T14:25</p>
-          <p class="wf-muted">The link preview shows the metric name and its definition. It does not show the value.</p>
-          <p class="wf-actions">
-            <a class="wf-btn wf-btn--full" href="send-copied.html">Copy link</a>
-            <a class="wf-btn wf-btn--quiet" href="send-copied.html">Share</a>
-            <a class="wf-btn wf-btn--quiet" href="number-card.html">Close</a>
+          <p class="dialog__link">plumb.app/m/8f2c41?v=7&amp;t=2026-08-12T14:25</p>
+          <p class="muted">The link preview shows the metric name and its definition. It does not show the value.</p>
+          <p class="actions">
+            <a class="btn btn--main btn--wide" href="send-copied.html">Copy link</a>
+            <a class="btn" href="send-copied.html">Share</a>
+            <a class="btn" href="number-card.html">Close</a>
           </p>
         </section>
 
       </article>
-      <footer class="wf-footer wf-footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span><span class="wf-footer__links"><a href="../wireframes/product-page.html">What Plumb is</a><a href="../wireframes/privacy.html">Privacy</a><a href="../wireframes/terms.html">Terms</a></span></footer>
+      <footer class="footer footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span><span class="footer__links"><a href="product-page.html">What Plumb is</a><a href="privacy.html">Privacy</a><a href="../wireframes/terms.html">Terms</a></span></footer>
     </main>
 <script src="_ctx.js"></script>
+<script src="_nav.js"></script>
 </body>
 </html>

@@ -56,6 +56,7 @@
   ol.stages .st{ font-family:var(--sans); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
                  flex:0 0 auto; color:var(--muted); }
   ol.stages .st.done{ color:var(--accent); }
+  ol.stages .st.wip{ color:var(--accent); border:1px solid var(--accent); padding:1px 8px; border-radius:999px; }
   ol.stages .st.next{ color:#fff; background:var(--accent); padding:2px 8px; border-radius:999px; letter-spacing:.06em; }
 </style>
 </head>
@@ -95,13 +96,13 @@
     var pagesOf = function(it){ return (it.children || [it]).filter(function(c){ return c.page; }); };
     var next = window.NAV.filter(function(it){
       var ps = pagesOf(it);
-      return ps.length === 0 || ps.some(function(p){ return !p.done; });
+      return it.wip || ps.length === 0 || ps.some(function(p){ return !p.done; });
     })[0];
 
     window.NAV.forEach(function(item, i){
       var ps = pagesOf(item);
       var doneCount = ps.filter(function(p){ return p.done; }).length;
-      var fully = ps.length > 0 && doneCount === ps.length;
+      var fully = ps.length > 0 && doneCount === ps.length && !item.wip;
       var target = ps.filter(function(p){ return p.done; })[0];
 
       var li = document.createElement('li');
@@ -129,6 +130,7 @@
       var st = document.createElement('span');
       st.className = 'st';
       if (fully)            { st.className += ' done'; st.textContent = 'Done'; }
+      else if (item.wip)    { st.className += ' wip'; st.textContent = 'WIP'; }
       else if (doneCount)   { st.textContent = 'In progress'; }
       else if (item === next){ st.className += ' next'; st.textContent = 'Next'; }
       else                  { st.textContent = 'Not started'; }

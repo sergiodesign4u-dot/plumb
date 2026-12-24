@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect a source - Plumb</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="_nav.css">
+<script src="_panel.js"></script>
+</head>
+<body data-state="plain">
+<main class="page page--wide page--form">
+      <header class="header"><a href="metric-registry.html" class="header__mark">Plumb</a><nav class="header__nav"><a href="metric-registry.html">Metrics</a><a href="../wireframes/sources.html" aria-current="true">Sources</a></nav><a href="metric-registry.html" class="header__search-route">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="../wireframes/sign-in.html">Sign out</a></div></details></header>
+      <p class="crumb"><a href="../wireframes/sources.html">Sources</a> › Connect a source</p>
+      <h1>Connect a source</h1><div class="connection" data-line="none" aria-hidden="true"><b>Snowflake</b><i></i><b>Plumb</b></div>
+
+      <form class="form" action="connect-source-testing.html" method="get">
+        <div class="form__grid">
+        <div class="form__top">
+          <fieldset class="field-row">
+            <legend class="label">Source</legend>
+            <div class="choice">
+              <label class="choice__item"><input type="radio" name="warehouse" value="snowflake" checked> Snowflake</label>
+              <label class="choice__item"><input type="radio" name="warehouse" value="bigquery"> BigQuery</label>
+              <label class="choice__item"><input type="radio" name="warehouse" value="postgres"> Postgres</label>
+            </div>
+          </fieldset>
+        </div>
+        <aside class="panel">
+          <h2>What you will need</h2>
+          <p>An account identifier, a user with read access, and a key or password.</p>
+          <p>Your network may need to allow <code>52.9.0.0/24</code> before Plumb can connect.</p>
+        </aside>
+
+        <div class="form__body">
+          <div class="field-row">
+            <label class="label" for="user">User name</label>
+            <input class="field" id="user" name="user" type="text" value="plumb_reader">
+          </div>
+
+          <div class="field-row">
+            <label class="label" for="key">Private key</label>
+            <input class="field" id="key" name="key" type="password" value="0000000000000000" autocomplete="off">
+            <p class="hint">Nobody can read this key back. Plumb never shows it again.</p>
+          </div>
+
+          <div class="field-row">
+            <label class="label" for="account">Account identifier</label>
+            <input class="field" id="account" name="account" type="text" value="xy12345.us-east-1">
+          </div>
+
+          <div class="field-row">
+            <label class="label" for="database">Database</label>
+            <input class="field" id="database" name="database" type="text" value="ANALYTICS">
+          </div>
+
+          <div class="field-row">
+            <label class="label" for="name">Name</label>
+            <input class="field" id="name" name="name" type="text" value="">
+            <p class="hint">Choose a name your team will recognize.</p>
+          </div>
+          <div class="field-row">
+            <label class="label" for="cadence">Expected update</label>
+            <select class="field" id="cadence" name="cadence">
+              <option selected>Hourly</option>
+              <option>Every 15 minutes</option>
+              <option>Daily</option>
+              <option>Weekly</option>
+            </select>
+            <p class="hint">Readers see this beside the number. Choose how often this source actually updates.</p>
+          </div>
+        </div>
+
+        </div>
+      <p class="hint">Test the connection once to save this source.</p>
+      <p class="actions">
+        <a class="btn btn--main btn--compact-phone" href="connect-source-testing.html">Test the connection</a>
+        <button class="btn btn--main btn--compact-phone" type="submit" disabled>Save source</button>
+      </p>
+      </form>
+      <footer class="footer footer--app"><span>Plumb</span><span>2026</span></footer>
+    </main>
+<script src="_ctx.js"></script>
+<script src="_nav.js"></script>
+</body>
+</html>

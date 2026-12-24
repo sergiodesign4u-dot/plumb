@@ -1,5 +1,34 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Рулетка: карточка числа и список метрик - Plumb</title>
-<style>body{margin:0;background:#fff;color:#17181a;font:16px/1.5 system-ui,sans-serif}main{padding:32px 20px 72px;max-width:1540px;margin:0 auto}h1{font-size:28px;line-height:1.2;margin:0 0 8px}h2{font-size:22px;margin:56px 0 16px}h3{font-size:17px;margin:0}p{margin:0 0 10px;max-width:70ch}a{color:inherit}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),360px));gap:36px 16px}.g p{font-size:14px;min-height:42px}iframe{border:1px solid #b9bdc2;width:100%;height:740px;display:block}.w iframe{height:860px}</style></head><body><main>
-<h1>Карточка числа во всех состояниях</h1><p>Телефон 360 на 740. Экраны живые: их можно прокручивать и нажимать кнопки. Жёлтый фон значит, что число на странице есть, серый значит, что его нет.</p><div class="g" style="margin-top:28px"><section><h3><a href="../number-card.html">Свежие данные</a></h3><p>Чёрный кусок рулетки показывает 20 минут возраста.</p><iframe src="../number-card.html" title="Свежие данные" loading="lazy"></iframe></section><section><h3><a href="../number-card-overdue.html">Данные опаздывают</a></h3><p>Чёрное занимает почти всю рулетку и переходит в пояснение.</p><iframe src="../number-card-overdue.html" title="Данные опаздывают" loading="lazy"></iframe></section><section><h3><a href="../number-card-definition-changed.html">Определение изменилось</a></h3><p>Оранжевым отмечено, что стало другим.</p><iframe src="../number-card-definition-changed.html" title="Определение изменилось" loading="lazy"></iframe></section><section><h3><a href="../number-card-source-down.html">Источник упал</a></h3><p>Числа нет: жёлтый фон уходит, рулетка заштрихована.</p><iframe src="../number-card-source-down.html" title="Источник упал" loading="lazy"></iframe></section><section><h3><a href="../number-card-empty.html">Запрос ничего не вернул</a></h3><p>Рулетка пустая, на ней только время запроса.</p><iframe src="../number-card-empty.html" title="Запрос ничего не вернул" loading="lazy"></iframe></section><section><h3><a href="../number-card-loading.html">Загрузка</a></h3><p>Ждёт только число, остальное уже на месте.</p><iframe src="../number-card-loading.html" title="Загрузка" loading="lazy"></iframe></section><section><h3><a href="../source-layer-definition-changed.html">Раздел источника открыт</a></h3><p>Самый насыщенный экран.</p><iframe src="../source-layer-definition-changed.html" title="Раздел источника открыт" loading="lazy"></iframe></section><section><h3><a href="../send.html">Отправка ссылки</a></h3><p>Окно поверх карточки.</p><iframe src="../send.html" title="Отправка ссылки" loading="lazy"></iframe></section></div><section class="w"><h2><a href="../metric-registry.html">Список метрик</a></h2><p>Тот же язык на плотной таблице.</p><iframe src="../metric-registry.html" title="Список метрик" loading="lazy"></iframe></section>
-<h2>Откуда это</h2><p><a href="directions/tape.html">Страница продукта в этом же стиле</a>, <a href="references.html">референсы</a>, <a href="directions.html">направления</a>.</p></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The number card in every state - Plumb</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../_nav.css">
+<link rel="stylesheet" href="../../research/_page.css">
+<style>
+  iframe,.shot{ border:1px solid var(--rule); display:block; width:100%; }
+  figure{ margin:0; min-width:0; } figcaption{ font-family:var(--sans); font-size:14px; margin-bottom:6px; }
+  .g{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),360px)); gap:32px 16px; } .g figcaption{ min-height:64px; } iframe{ height:740px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <details class="nav-shell" id="navshell" open><summary>Contents</summary><aside id="sidebar"></aside></details>
+  <main class="main">
+  <header class="masthead"><p class="kicker">Plumb &middot; Concept</p><h1>The number card in every state</h1>
+  <p class="standfirst lede">Phone, 360 by 740. The screens are live: scroll them and press the buttons. Yellow ground means the number is on the page, grey means it is not.</p></header>
+<section id="card"><div class="sec-head"><h2>The card</h2></div><div class="g"><figure><figcaption><a href="../number-card.html">Fresh data</a><br>The black part of the tape shows 20 minutes of age.</figcaption><iframe src="../number-card.html" title="Fresh data" loading="lazy"></iframe></figure><figure><figcaption><a href="../number-card-overdue.html">Later than expected</a><br>Black takes most of the tape and runs into the explanation.</figcaption><iframe src="../number-card-overdue.html" title="Later than expected" loading="lazy"></iframe></figure><figure><figcaption><a href="../number-card-definition-changed.html">Definition changed</a><br>Orange marks the words that are different.</figcaption><iframe src="../number-card-definition-changed.html" title="Definition changed" loading="lazy"></iframe></figure><figure><figcaption><a href="../number-card-source-down.html">Source is down</a><br>There is no number: the yellow ground goes and the tape is hatched.</figcaption><iframe src="../number-card-source-down.html" title="Source is down" loading="lazy"></iframe></figure><figure><figcaption><a href="../number-card-empty.html">The query returned nothing</a><br>The tape is blank and carries only the time of the query.</figcaption><iframe src="../number-card-empty.html" title="The query returned nothing" loading="lazy"></iframe></figure><figure><figcaption><a href="../number-card-loading.html">Loading</a><br>Only the number is awaited. The rest is already in place.</figcaption><iframe src="../number-card-loading.html" title="Loading" loading="lazy"></iframe></figure><figure><figcaption><a href="../source-layer-definition-changed.html">Source section open</a><br>The densest screen.</figcaption><iframe src="../source-layer-definition-changed.html" title="Source section open" loading="lazy"></iframe></figure><figure><figcaption><a href="../send.html">Sending a link</a><br>A dialog over the card.</figcaption><iframe src="../send.html" title="Sending a link" loading="lazy"></iframe></figure></div></section><section id="registry"><div class="sec-head"><h2>Metric registry</h2></div><p>The same language in a dense table. <a href="../metric-registry.html">Open full size</a></p><iframe src="../metric-registry.html" title="Metric registry" loading="lazy"></iframe></section>
+  </main>
+</div>
+<script>
+  (function(){ var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('navshell');
+    var sync = function(){ el.open = mq.matches; }; sync(); mq.addEventListener('change', sync); })();
+  window.NAV_BASE = '../../';
+  window.NAV_SECTIONS = [{id:'card',label:'The card'},{id:'registry',label:'Metric registry'}];
+  window.NAV_ACTIVE = 'design/concept/concept.html'; window.NAV_ACTIVE_LABEL = 'The number card in every state';
+</script>
+<script src="../../_nav.js"></script>
+</body>
+</html>

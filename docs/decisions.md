@@ -230,3 +230,49 @@ The owner asked for a full audit before stage 06. It ran in several instruments 
 **Taken by the assistant, and the owner may reverse any of them.** The string colour marks only a changed definition. The words that differ between two definitions are marked with `<mark>`, the one element the copies add to the wireframes. The copies are built by `design/_build.py`, which also compares their structure with the wireframes.
 
 **Left open.** The product page sketch shows an invented second figure, 21,960. The product name world has not been tested with a reader. The string orange is close to red, and nobody has checked whether it reads as an error.
+
+---
+
+## Stage 07 UI + Visual, started 2026-12-24
+
+**Three places where the coloured screens disagreed with the concept, all settled by the owner.** The pairs are in `design/concept/divergences.html`.
+
+1. **Yellow in the registry stays and the rule is narrowed.** Only under the card does the ground say whether there is a value. Elsewhere yellow is the brand band of a header. Rejected: a concrete header, which would leave half of the product grey.
+2. **Every owner's mark is ink.** One person had a grey mark, keyed in the code to their initials, and all four metrics with a source down were theirs, so grey could read as "owner unavailable".
+3. **The source name on the card is body text.** At 360 it was 28px against 20px for the definition, which broke principle 3.
+
+**The inventory holds 43 components, and none of them needs a photograph or an icon.** Read from all 69 wireframe pages: `design/kit/inventory.md`.
+
+**The sample of screens in colour, approved by the owner:** product page, connect a source, define a metric, privacy policy, 404, and the empty registry as a state of the registry that already exists. With the coloured screens they cover 41 of 43 components, all of the MVP. Sign-in was dropped because it adds no component. Not covered: the comparison table and the settings shell, which stand only on screens outside the MVP.
+
+**Deleting is red, on trial.** Proposed was a black button with a clear sentence; the owner refused it because the main buttons are black and the two would be confused. The red is cold (`#b3002d`) to stay away from the string orange. To be judged on the showcase and then on the metric form.
+
+**The kit replaced `design/_theme.css` by a move, and its values did not change.** The 27 coloured copies now carry the classes of the kit. Compared by pixels at 360 and 1280, two things differ. The Close button of the source section is 12px narrower, because small buttons had two paddings and now have one. "Copy link" looks disabled where the clipboard is unavailable: it was disabled before and looked active.
+
+**The owner accepted the kit:** the red, seven more variables and the two differences above. Step 4, own visuals, is skipped because no component needs a picture.
+
+**The door to the stage opened early.** The owner could not enter UI + Visual from the project page, and the page said "Next" where the sidebar said "WIP". Both now read the same flag, and `design/overview.html` exists. Concept opens on its own page and no longer on Directions, and its four side pages are in English with the project panel.
+
+**Coloured screens carry the panel as a drawer, not as a column.** A column would take 288px from a screen whose layout answers to the width of the window. Rejected: no panel at all, which left a person with no way back. **Replaced the same day, see below.**
+
+**The product page follows the approved tape direction**, built from the kit with the text of the wireframe. Its drawings repeat the text beside them and are hidden from assistive technology.
+
+**The product page is accepted**, with its two variables, the number 21,960 and orange in two drawings of that page.
+
+**The hub is a page of cards, and the panel is a column that folds.** The owner asked for the pattern of the Sift project. `design/overview.html` is a page of the project with the project menu: one card per screen, no pictures, yellow when ready and dashed when grey. A screen opens with the list of all screens beside it, ready and grey, the current one marked and in sight. The column folds to a strip and the choice is kept. This replaces the drawer. The price named above is real, so the product page now answers to its own width through a container query.
+
+**A page form stands on concrete under a yellow band**, and the band carries a drawing: the line from the source to Plumb, dashed before the test, moving during it, whole when it passed, broken when it failed or the source is down. The words of the page say the same, the drawing is hidden from assistive technology. The tape was refused for this job: it measures age. The six pages of 3.2 needed no new variable. A disabled button got a dashed edge, because on concrete it had none and read as plain text.
+
+**Connecting a source is accepted**, with the drawing of the connection and the dashed edge of a disabled button. "Where do I find this?" led nowhere, so the coloured copies leave it out until the documentation page (6.4) exists. The wireframe keeps it, and the structure check knows about this one difference.
+
+**The form of a metric makes the definition its largest field**, in the size the reader sees on the card, and wider than the rest. The line of the connection ends here in a slot for the number: empty before the query runs, filled when it returned a value. A saved metric has no line, because nothing runs when it is opened. Orange marks the changed word of the previous definition, as on the card. The page of a deletion starts on Cancel. No new variable.
+
+**Defining a metric is accepted, and red for deleting is no longer on trial.** Beside the string orange on the edit page the two do not conflict: orange marks a word, red is a button. On a phone Delete stays in the row with Save, because the dialog stands between a slip and the loss.
+
+**A text page holds a drawing where the text makes a claim.** The privacy policy (6.5) reuses the drawing of the product page, rows stay and words move, and shows its two lists as a full sheet and an empty outline: what Plumb does not keep is drawn as absent. On a phone the list of documents is one line that scrolls sideways, so the heading stays on the first screen; the wireframe stacks it. No new variable.
+
+**The privacy policy is accepted**, with the list of documents as one line on a phone.
+
+**The 404 stands on concrete, because there is no value**, and draws the link that leads to an empty outline. Dashed means absent here as in the privacy policy. The reader gets no header and no button, as node 7.1 asks; the signed-in rendering has both. **Two states of the registry were coloured, not one:** the empty list, which was in the sample, and the list after a save, so that saving a metric no longer drops a person into a grey screen. No new variable.
+
+**The 404 and both states of the registry are accepted**, so the sample of stage 07 is complete: 9 of 21 screens, 48 pages with states.

@@ -47,10 +47,10 @@ window.NAV = [
   { label:'Wireframes',  page:'wireframes/overview.html', done:true },
   { label:'Voice',       page:'voice/voice.html',      done:true },
   { label:'Concept', children:[
-      { label:'Directions', page:'design/concept/directions.html', done:true },
       { label:'Concept',    page:'design/concept/concept.html',    done:true },
+      { label:'Directions', page:'design/concept/directions.html', done:true },
   ]},
-  { label:'UI + Visual',         page:'design/overview.html', done:false },
+  { label:'UI + Visual',         page:'design/overview.html', done:true, wip:true },
   { label:'Tokens + Components', page:'design/kit/overview.html',    done:false },
   { label:'Design System',       page:'design/kit/why.html',    done:false },
   { label:'Responsive',          page:null, done:false },

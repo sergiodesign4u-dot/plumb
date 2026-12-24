@@ -1,15 +1,15 @@
 # Design artifacts
 
-Draft of the visual language, stage 06. Stage 07 forms the product `DESIGN.md` from the code and this file. **Values live in `design/_theme.css`**; this file records the role, the origin and the attribute. Attributes are defined in `design/concept/docs/concept.md`.
+Draft of the visual language, stage 06. Stage 07 forms the product `DESIGN.md` from the code and this file. **Values live in `design/kit/kit.css`**; this file records the role, the origin and the attribute. Attributes are defined in `design/concept/docs/concept.md`.
 
 ## Colour
 
 | Variable | Value | Role | Origin |
 | --- | --- | --- | --- |
-| `--color-tape` | `#ffc917` | Ground when a value is on the page; the tape | Owner's choice of the tape. Exact, not judging |
+| `--color-tape` | `#ffc917` | Ground under a card with a value; the header band elsewhere; the tape | Owner's choice of the tape. Exact, not judging |
 | `--color-ink` | `#17181a` | Text, the age on the tape, the source section | Tape direction. Exact, not judging |
 | `--color-paper` | `#ffffff` | The card | Tape direction |
-| `--color-concrete` | `#e4e5e0` | Ground when there is no value; quiet areas | Tape direction. Loud, not alarming |
+| `--color-concrete` | `#e4e5e0` | Ground under a card with no value and of other pages; quiet areas | Tape direction. Loud, not alarming |
 | `--color-string` | `#f4502a` | A changed definition, and nothing else | Tape direction. Loud, not alarming |
 | `--color-soft` | `#55585c` | Secondary text | Matched for contrast |
 | `--color-on-ink` | `#c4c7c9` | Secondary text on ink | Matched for contrast |
@@ -44,4 +44,4 @@ The look of the documentation pages (`_nav.css`, `research/_page.css`: green, se
 
 ## Sources
 
-`design/_theme.css`, `design/concept/directions/tape.html`, `design/concept/docs/references.md`.
+`design/kit/kit.css`, `design/concept/directions/tape.html`, `design/concept/docs/references.md`.

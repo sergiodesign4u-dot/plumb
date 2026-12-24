@@ -1,0 +1,37 @@
+/* The panel of the coloured product, drawn by design/_nav.js. Chrome of the prototype, never a part of a screen.
+   From 1000px it stands beside the screen and folds to a strip; below that it is one line above the screen that opens the list.
+   design/_panel.js puts html[data-panel] before the first paint. Inside a frame there is no attribute and no panel. */
+:root{--dn-w:264px;--dn-strip:44px}
+.dn{position:relative;z-index:20;display:flex;flex-direction:column;background:var(--color-paper);color:var(--color-ink);font:400 14px/1.4 var(--font-text);border-bottom:1px solid var(--color-rule)}
+.dn a{color:inherit;text-decoration:none}.dn ul{list-style:none;margin:0;padding:0}
+.dn-bar{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 16px}
+.dn-hub{flex:none;display:inline-flex;align-items:center;min-height:32px;font-weight:600}.dn-hub:hover span{text-decoration:underline}
+.dn-now{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-soft)}
+.dn-fold{flex:none;width:36px;height:36px;padding:0;border:1px solid var(--color-rule);border-radius:var(--radius-card);background:none;color:inherit;font:600 16px/1 var(--font-text);cursor:pointer}
+.dn-fold:hover{background:var(--color-concrete)}
+.dn-tree{overflow-y:auto;overscroll-behavior:contain;padding:4px 8px 16px}
+.dn-group{padding:14px 8px 4px;font-size:12px;color:var(--color-soft)}
+.dn-link{display:flex;align-items:baseline;gap:8px;padding:6px 8px;border-radius:var(--radius-card)}
+.dn-link:hover{background:var(--color-concrete)}
+.dn-link i{flex:none;width:24px;font-style:normal;font-size:12px;color:var(--color-soft)}
+.dn-link b{flex:1;font-weight:600}.dn-link small{flex:none;font-size:12px}
+.dn-link.is-grey,.dn-link.is-grey b{color:var(--color-soft);font-weight:400}
+.dn-link.is-here{background:var(--color-concrete)}
+.dn-link[aria-current=page]{background:var(--color-tape)}.dn-link[aria-current=page] i{color:inherit}
+.dn-states .dn-link{padding-left:40px}.dn-states .dn-link b{font-weight:400}
+.dn-foot{display:flex;flex-wrap:wrap;gap:0 16px;padding:8px 16px;border-top:1px solid var(--color-rule);font-size:13px}.dn-foot a{padding:5px 0;color:var(--color-soft)}.dn-foot a:hover{color:var(--color-ink)}
+@media(max-width:999px){
+  .dn-tree{max-height:60vh}
+  [data-panel=closed] .dn-tree,[data-panel=closed] .dn-foot{display:none}
+}
+@media(min-width:1000px){
+  [data-panel=open] body{padding-left:var(--dn-w)}[data-panel=closed] body{padding-left:var(--dn-strip)}
+  .dn{position:fixed;inset:0 auto 0 0;width:var(--dn-w);border:0;border-right:1px solid var(--color-rule)}
+  .dn-bar{flex-wrap:wrap;padding:12px 12px 12px 16px;border-bottom:1px solid var(--color-rule)}.dn-hub{flex:1}.dn-now{order:3;flex:0 0 100%;white-space:normal}
+  .dn-tree{flex:1;min-height:0}.dn-foot{flex-direction:column}
+  [data-panel=closed] .dn{width:var(--dn-strip)}[data-panel=closed] .dn-tree,[data-panel=closed] .dn-foot,[data-panel=closed] .dn-hub span{display:none}
+  [data-panel=closed] .dn-bar{flex-direction:column;flex-wrap:nowrap;height:100%;padding:12px 0;border:0}[data-panel=closed] .dn-hub{flex:none;order:2;padding:0 12px}
+  [data-panel=closed] .dn-now{flex:0 1 auto;min-height:0;writing-mode:vertical-rl;white-space:nowrap}
+  /* a fixed dialog is centred on the screen and not on the window */
+  [data-panel=open] .dialog{left:calc(50% + var(--dn-w)/2)}[data-panel=closed] .dialog{left:calc(50% + var(--dn-strip)/2)}
+}

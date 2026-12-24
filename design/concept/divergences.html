@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three places where screens and concept disagreed - Plumb</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../_nav.css">
+<link rel="stylesheet" href="../../research/_page.css">
+<style>
+  iframe,.shot{ border:1px solid var(--rule); display:block; width:100%; }
+  figure{ margin:0; min-width:0; } figcaption{ font-family:var(--sans); font-size:14px; margin-bottom:6px; }
+  .g{ display:grid; gap:24px; margin:20px 0; } .shot{ height:auto; } .phone{ grid-template-columns:repeat(2,minmax(0,360px)); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <details class="nav-shell" id="navshell" open><summary>Contents</summary><aside id="sidebar"></aside></details>
+  <main class="main">
+  <header class="masthead"><p class="kicker">Plumb &middot; Concept</p><h1>Three places where screens and concept disagreed</h1>
+  <p class="standfirst lede">Found at the start of stage 07 and settled by the owner on December 24, 2026: 1A, 2B, 3B. The screens and the rules follow.</p></header>
+<section id="ground"><div class="sec-head"><h2>1. Yellow in the registry</h2></div><p>The rule was: yellow ground means a number is on the page. The registry shows no metric value and its header is yellow. The answer also sets sign-in, forms and legal pages.</p><p><b>Attribute:</b> Exact, without a grade (personas.md, P1, choice triggers)</p><div class="g"><figure><figcaption>A. The yellow header stays and the rule is narrowed</figcaption><img class="shot" src="screens/div-ground-now.jpg" alt="A. The yellow header stays and the rule is narrowed"></figure><figure><figcaption>B. A concrete header, the rule stays</figcaption><img class="shot" src="screens/div-ground-alt.jpg" alt="B. A concrete header, the rule stays"></figure></div><p><b>Chosen: A.</b> The ground speaks about a number only under the card. Elsewhere yellow is the brand band of the header. B would leave half of the product grey.</p></section><section id="mark"><div class="sec-head"><h2>2. The grey mark</h2></div><p>One owner had a black mark and the other a grey one, tied in the code to initials. All four metrics with a source down belonged to the grey one, so grey could read as “owner unavailable”.</p><p><b>Attribute:</b> Personal, not anonymous (jtbd.md, R1)</p><div class="g"><figure><figcaption>A. Two colours</figcaption><img class="shot" src="screens/div-mark-now.jpg" alt="A. Two colours"></figure><figure><figcaption>B. Every mark is black</figcaption><img class="shot" src="screens/div-mark-alt.jpg" alt="B. Every mark is black"></figure></div><p><b>Chosen: B.</b> Initials and the name tell people apart. A colour per person does not survive a third owner.</p></section><section id="source"><div class="sec-head"><h2>3. Snowflake larger than the definition</h2></div><p>On a phone “From Snowflake” was 28px and the definition 20px. By principle 3 the definition is the main object on the screen.</p><p><b>Attribute:</b> Plain, not technical (personas.md, P1, context)</p><div class="g phone"><figure><figcaption>A. A large source name</figcaption><img class="shot" src="screens/div-source-now.jpg" alt="A. A large source name"></figure><figure><figcaption>B. Body text, 17px</figcaption><img class="shot" src="screens/div-source-alt.jpg" alt="B. Body text, 17px"></figure></div><p><b>Chosen: B.</b> The source stays in sight and stops competing with the definition.</p></section>
+  </main>
+</div>
+<script>
+  (function(){ var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('navshell');
+    var sync = function(){ el.open = mq.matches; }; sync(); mq.addEventListener('change', sync); })();
+  window.NAV_BASE = '../../';
+  window.NAV_SECTIONS = [{id:'ground',label:'Yellow in the registry'},{id:'mark',label:'The grey mark'},{id:'source',label:'Snowflake larger than the definition'}];
+  window.NAV_ACTIVE = 'design/concept/concept.html'; window.NAV_ACTIVE_LABEL = 'Three places where screens and concept disagreed';
+</script>
+<script src="../../_nav.js"></script>
+</body>
+</html>

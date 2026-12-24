@@ -1,15 +1,36 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>Рулетка - Plumb</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tape, and three directions before it - Plumb</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../_nav.css">
+<link rel="stylesheet" href="../../research/_page.css">
 <style>
-body{margin:0;background:#fff;color:#16181c;font:16px/1.5 system-ui,sans-serif}
-main{max-width:1160px;margin:0 auto;padding:32px 16px 72px}
-h1{font-size:28px;line-height:1.2;margin:0 0 8px}h2{font-size:22px;margin:0 0 6px}p{margin:0 0 8px;max-width:72ch}a{color:inherit}
-section{margin-top:56px}.f{display:flex;gap:32px;margin-top:20px;align-items:flex-start}
-iframe{border:1px solid #b9bdc2;display:block;background:#fff}
-.p{width:360px;height:740px;flex:none;max-width:100%}
-.d{width:720px;height:740px;overflow:hidden;display:none}.d iframe{width:1100px;height:1131px;transform:scale(.6545);transform-origin:0 0}
-@media(min-width:1150px){.d{display:block}}
-</style></head><body><main>
-<h1>Рулетка: новое направление</h1>
-<p>Plumb это отвес, значит мир продукта: измерительные инструменты. Жёлтая рулетка, чёрный металл, шнур. Рулетка здесь работает: чёрный кусок на ней показывает возраст числа.</p><section><h2>Страница продукта</h2><p><a href="directions/tape.html">Открыть на весь экран</a></p><div class="f"><iframe class="p" src="directions/tape.html" title="Страница продукта, телефон"></iframe><div class="d"><iframe src="directions/tape.html" title="Страница продукта, десктоп"></iframe></div></div></section><section><h2>Список метрик</h2><p><a href="directions/tape-registry.html">Открыть на весь экран</a></p><div class="f"><iframe class="p" src="directions/tape-registry.html" title="Список метрик, телефон"></iframe><div class="d"><iframe src="directions/tape-registry.html" title="Список метрик, десктоп"></iframe></div></div></section><section><h2>Дальше</h2><p><a href="concept.html">Страница концепта</a>, <a href="states.html">Карточка числа во всех состояниях и список метрик</a></p></section><section><h2>Отклонено: первые три варианта</h2><p>Скучно, один текст. Оставлены для истории: <a href="directions/slip.html">Чек</a>, <a href="directions/record.html">Запись</a>, <a href="directions/line.html">Отвес</a>.</p></section></main></body></html>
+  iframe,.shot{ border:1px solid var(--rule); display:block; width:100%; }
+  figure{ margin:0; min-width:0; } figcaption{ font-family:var(--sans); font-size:14px; margin-bottom:6px; }
+  .f{ display:flex; gap:24px; align-items:flex-start; } .p{ width:360px; max-width:100%; height:740px; flex:none; }
+  .d{ display:none; width:720px; height:740px; overflow:hidden; } .d iframe{ width:1100px; height:1131px; transform:scale(.6545); transform-origin:0 0; }
+  @media (min-width:1480px){ .d{ display:block; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <details class="nav-shell" id="navshell" open><summary>Contents</summary><aside id="sidebar"></aside></details>
+  <main class="main">
+  <header class="masthead"><p class="kicker">Plumb &middot; Concept</p><h1>The tape, and three directions before it</h1>
+  <p class="standfirst lede">Plumb is a mason's tool, so the product lives among measuring tools: a yellow tape, black metal, string. The tape does work here. Its black part shows the age of a number.</p></header>
+<section id="product"><div class="sec-head"><h2>Product page</h2></div><p><a href="directions/tape.html">Open full size</a></p><div class="f"><iframe class="p" src="directions/tape.html" title="Product page, phone" loading="lazy"></iframe><div class="d"><iframe src="directions/tape.html" title="Product page, desktop" loading="lazy"></iframe></div></div></section><section id="registry"><div class="sec-head"><h2>Metric registry</h2></div><p><a href="directions/tape-registry.html">Open full size</a></p><div class="f"><iframe class="p" src="directions/tape-registry.html" title="Metric registry, phone" loading="lazy"></iframe><div class="d"><iframe src="directions/tape-registry.html" title="Metric registry, desktop" loading="lazy"></iframe></div></div></section><section id="refused"><div class="sec-head"><h2>Refused: the first three</h2></div><p>The owner found them boring, text and nothing else. They stay for the record: <a href="directions/slip.html">Slip</a>, <a href="directions/record.html">Record</a>, <a href="directions/line.html">Plumb line</a>.</p></section>
+  </main>
+</div>
+<script>
+  (function(){ var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('navshell');
+    var sync = function(){ el.open = mq.matches; }; sync(); mq.addEventListener('change', sync); })();
+  window.NAV_BASE = '../../';
+  window.NAV_SECTIONS = [{id:'product',label:'Product page'},{id:'registry',label:'Metric registry'},{id:'refused',label:'Refused'}];
+
+</script>
+<script src="../../_nav.js"></script>
+</body>
+</html>

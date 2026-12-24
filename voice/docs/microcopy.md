@@ -760,6 +760,16 @@ Strings added when the owner opened the wireframes for one round after the audit
 | (nothing) | Project ID | BigQuery's own name | `connect-source-existing-down` |
 | (nothing) | Dataset | BigQuery's own name | `connect-source-existing-down` |
 
+### Drawings of the product page, stage 07
+
+Hidden from assistive technology. The rest of their words repeat strings above.
+
+| Was | Became | Why | Where |
+| --- | --- | --- | --- |
+| (nothing) | 21,960 | the same metric counted on users: the second number of the meeting | `product-page` in `design/` |
+| (nothing) | Your source | names the side where the rows stay | `product-page` in `design/` |
+| (nothing) | Definitions, Owners, Connection settings | the three things Plumb keeps, as a list | `product-page` in `design/` |
+
 ### States with no screen yet
 
 Written at step 8 for states the IA names and stage 04 did not draw. No page carries them, so whoever draws the state takes the words from here. Names and addresses are examples.

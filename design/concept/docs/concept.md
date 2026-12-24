@@ -16,8 +16,8 @@ The owner's own words are the data. No products were named, and none is invented
 | --- | --- | --- |
 | **Exact, not judging** | `personas.md`, P1, choice triggers: a trust score that cannot be interrogated is expected to repel `[?]`. `voice.md`, principle 1 | The tape measures the age of the number in time. No score, no green, no traffic light |
 | **Loud, not alarming** | `personas.md`, P1, pains: states exist in the market and sit where the reader has no reason to go. `CLAUDE.md`, design principle 2 | Every doubt has its own large look: black block, orange block, hatching, empty tape. None borrows an incident pattern |
-| **Plain, not technical** | `personas.md`, P1, demographic facts: non-technical, depth must be legible without the stack | One plain text face at reading size. No monospace, table names only inside the source section |
-| **Personal, not anonymous** | `jtbd.md`, R1: who is answerable. `CLAUDE.md`, design principle 5 | The owner has a mark with initials next to the definition and in every registry row |
+| **Plain, not technical** | `personas.md`, P1, demographic facts: non-technical, depth must be legible without the stack | One plain text face at reading size. No monospace, table names only inside the source section. The source name on the card is body text, smaller than the definition |
+| **Personal, not anonymous** | `jtbd.md`, R1: who is answerable. `CLAUDE.md`, design principle 5 | The owner has a mark with initials next to the definition and in every registry row. One look for every person: initials and the name tell people apart, colour never does |
 
 ## Brand
 
@@ -27,7 +27,9 @@ The owner's own words are the data. No products were named, and none is invented
 
 ## Layout
 
-**A sheet on a coloured ground.** One column, the value first and largest, then the tape edge to edge, then the definition. The ground carries the first answer: yellow means a value is on the page, concrete means there is none. The words always say it too.
+**A sheet on a coloured ground.** One column, the value first and largest, then the tape edge to edge, then the definition. Under the card the ground carries the first answer: yellow means the value is on the page, concrete means there is none. On every other page yellow is the brand band of the header (owner, 2026-12-24). The words always say it too.
+
+The registry is the wide layout: a header band across the window and dense rows, each with its own small tape. Added at stage 07 from the code; the card alone was described here.
 
 Refused: the slip, the record, the line (`design/concept/directions/`).
 
