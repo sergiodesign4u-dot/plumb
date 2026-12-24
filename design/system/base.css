@@ -23,4 +23,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
 .muted{color:var(--text-secondary)}
 ::selection{background:var(--color-ink);color:var(--color-tape)}  /* one place, the same in both themes: primitive on purpose */
 
+/* focus: only for the keyboard. A black area turns the ring yellow in the file of its component */
+:focus-visible{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

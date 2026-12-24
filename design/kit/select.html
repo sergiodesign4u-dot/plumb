@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+.field[data-show~=hover]{background-color:var(--bg-hover-quiet)}
+.field--error[data-show~=focus]{box-shadow:inset 0 -6px var(--line-strong),0 0 0 var(--border-focus) var(--line-focus-gap)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>Select</h1><p>One choice out of four or more. The list opens the way the phone or the computer opens every list.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-stage kit-stage--plain"><div class="kit-wide"><select class="field select" aria-label="Expected update"><option>Hourly</option><option>Daily</option><option>Weekly</option></select></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Box</td><td><code>.field</code>, see <a href="field.html">Field</a></td></tr><tr><td>Arrow, 16px</td><td><code>.select</code>, <code>--fill-drawing</code></td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Look</th><th scope="col">Class</th><th scope="col">When</th><th scope="col">Stands</th></tr></thead><tbody><tr><td><div class="kit-w"><select class="field select" aria-label="Expected update"><option>Hourly</option><option>Daily</option><option>Weekly</option></select></div></td><td><code>field select</code></td><td>A list the analyst knows by heart: how often, which source</td><td>Both forms</td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>The expected update decides when a card says "Later than expected", so the hint under it explains that.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-stage kit-stage--plain"><div class="kit-wide"><label class="label" for="do3">Expected update</label><select class="field select" aria-label="Expected update" id=do3><option>Hourly</option><option>Daily</option><option>Weekly</option></select></div></div><p>A label above and the usual answer chosen.</p></div><div><h3>Do not</h3><div class="kit-stage kit-stage--plain"><div class="kit-wide"><select class="field select" aria-label="Warehouse"><option>Choose</option><option>Snowflake</option><option>BigQuery</option></select></div></div><p>Two or three choices do not have to be hidden. Take <b>Radio</b>.</p></div></div>
+<p>To find one metric among many, take <b>Field</b> with a search.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>The first column is live. The others are drawn by the same rules, copied out of the css by the script that builds this page.</p>
+<div class="kit-theme-box" data-theme="light"><h3>Light</h3><div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Live</th><th scope="col">Pointed at</th><th scope="col">Keyboard focus</th></tr></thead><tbody><tr><td>Ordinary</td><td><div class="kit-w"><select class="field select" aria-label="Expected update"><option>Hourly</option><option>Daily</option><option>Weekly</option></select></div></td><td><div class="kit-w"><select class="field select" aria-label="Expected update" data-show="hover" tabindex="-1"><option>Hourly</option><option>Daily</option><option>Weekly</option></select></div></td><td><div class="kit-w"><select class="field select" aria-label="Expected update" data-show="focus" tabindex="-1"><option>Hourly</option><option>Daily</option><option>Weekly</option></select></div></td></tr></tbody></table></div></div><div class="kit-theme-box" data-theme="dark"><h3>Dark</h3><div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Live</th><th scope="col">Pointed at</th><th scope="col">Keyboard focus</th></tr></thead><tbody><tr><td>Ordinary</td><td><div class="kit-w"><select class="field select" aria-label="Expected update"><option>Hourly</option><option>Daily</option><option>Weekly</option></select></div></td><td><div class="kit-w"><select class="field select" aria-label="Expected update" data-show="hover" tabindex="-1"><option>Hourly</option><option>Daily</option><option>Weekly</option></select></div></td><td><div class="kit-w"><select class="field select" aria-label="Expected update" data-show="focus" tabindex="-1"><option>Hourly</option><option>Daily</option><option>Weekly</option></select></div></td></tr></tbody></table></div></div>
+<div class="kit-theme-box kit-looks" data-theme="light"><h3>Light</h3><div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Look</th></tr></thead><tbody><tr><td>Disabled</td><td><div class="kit-w"><select class="field select" aria-label="Expected update" disabled><option>Hourly</option><option>Daily</option><option>Weekly</option></select></div></td></tr></tbody></table></div></div><div class="kit-theme-box kit-looks" data-theme="dark"><h3>Dark</h3><div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Look</th></tr></thead><tbody><tr><td>Disabled</td><td><div class="kit-w"><select class="field select" aria-label="Expected update" disabled><option>Hourly</option><option>Daily</option><option>Weekly</option></select></div></td></tr></tbody></table></div></div>
+<p>There is no pressed look: a press opens the list.</p></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;select class="field select" id="cadence">
+  &lt;option>Hourly&lt;/option>
+&lt;/select></code></pre>
+
+<h3>File</h3><p><code>design/system/components/select.css</code></p><h3>Roles it reads</h3><div class="kit-scroll" tabindex="0"><table class=""><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody><tr><td><code>--fill-drawing</code></td><td>ink</td><td>concrete</td></tr></tbody></table></div><p><small>Read directly: <code>--space-48</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>12 coloured pages</summary><ul><li><a href="../connect-source-connected.html">connect-source-connected</a></li><li><a href="../connect-source-error.html">connect-source-error</a></li><li><a href="../connect-source-existing-down.html">connect-source-existing-down</a></li><li><a href="../connect-source-existing.html">connect-source-existing</a></li><li><a href="../connect-source-testing.html">connect-source-testing</a></li><li><a href="../connect-source.html">connect-source</a></li><li><a href="../define-metric-delete.html">define-metric-delete</a></li><li><a href="../define-metric-editing.html">define-metric-editing</a></li><li><a href="../define-metric-error.html">define-metric-error</a></li><li><a href="../define-metric-ran.html">define-metric-ran</a></li><li><a href="../define-metric-running.html">define-metric-running</a></li><li><a href="../define-metric.html">define-metric</a></li></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

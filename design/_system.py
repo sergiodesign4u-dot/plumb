@@ -1,7 +1,7 @@
 """Builds the foundation pages of the showcase in design/kit/ from design/system/tokens.css and docs/architecture.md.
 Every colour, size and contrast on a page is read or computed from the tokens. It also rewrites the measured figures in the comments
 of tokens.css and stops when a pair with a limit fails. Run from the repository root: python3 design/_system.py"""
-import html, re
+import glob, html, re
 T = 'design/system/tokens.css'
 src = open(T).read()
 esc = lambda s: html.escape(s, quote=False)
@@ -51,8 +51,8 @@ def md(t):
         if l.strip(): out.append(f'<p>{md1(l)}</p>')
         i += 1
     return ''.join(out)
-def page(f, title, lead, secs):
-    b = ''.join(f'<section class="kit-sheet{" kit-ask" if i.startswith("decide") else ""}" id="{i}"><h2>{h}</h2>{t}</section>\n' for i, h, t in secs)
+def page(f, title, lead, secs, head=''):
+    b = ''.join(f'<section class="kit-sheet" id="{i}"><h2>{h}</h2>{t}</section>\n' for i, h, t in secs)
     nav = ','.join(f'["{i}","{h}"]' for i, h, _ in secs)
     open(f'design/kit/{f}.html', 'w').write(f'''<!doctype html>
 <html lang="en">
@@ -61,10 +61,9 @@ def page(f, title, lead, secs):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} - Plumb system</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="../system/tokens.css">
-<link rel="stylesheet" href="../system/base.css">
+<link rel="stylesheet" href="../system/index.css">
 <link rel="stylesheet" href="_page.css">
-<script src="_theme.js"></script>
+{head}<script src="_theme.js"></script>
 </head>
 <!-- Built by python3 design/_system.py. Do not edit by hand. -->
 <body data-state="plain">
@@ -102,38 +101,33 @@ SCREENS = [('number-card', 'Number card'), ('number-card-definition-changed', 'D
 sw = lambda ns: '<div class="kit-sw">' + ''.join(f'<div><i style="background:var(--{n})"></i><b>{n[6:]}</b><code>{v}</code><small>{esc(c)}</small></div>' for n, v, c in ns) + '</div>'
 cols = [x for x in PRIM if x[0].startswith('color-')]; i = next(k for k, x in enumerate(cols) if x[0] == 'color-night')
 page('color', 'Colour', f'{len(cols)} colours, {len(ROLES)} roles. A colour is a paint, a role is a job. The dark theme changes the roles and leaves the colours alone.', [
- ('decide-dark', 'Dark theme, to accept', '<p>Real screens, light and dark. The dark ones are a trial: the roles were put under the present kit by a script. The product itself does not have a dark theme yet.</p><p>The ground under a number becomes a dark yellow. The tape stays bright. The main button turns white. Orange still means only a changed definition.</p>' + ''.join(f'<h3>{n}</h3>' + pair(frame(f, 'Light'), frame(f, 'Dark', 'theme', True)) for f, n in SCREENS)),
- ('decide-edge', 'One thin edge, to accept', '<p>In the registry the black end of the small tape is the age of the number. On a dark sheet it disappears, so every small tape gets an edge of 1px, as the hatched one already has. In the light theme the change is hardly visible.</p><div class="kit-pair">' + ''.join(f'<div class="kit-role" data-theme="{t}" style="width:auto;height:auto;padding:24px;background:var(--bg-surface);color:var(--text-primary);display:block;place-items:normal"><b>{h}, now</b><span class="sign sign-small is-now" style="margin:12px 0 24px"></span><b>{h}, with the edge</b><span class="sign sign-small" style="margin-top:12px"></span></div>' for t, h in (('light', 'Light'), ('dark', 'Dark'))) + '</div>'),
+ ('dark', 'Both themes', '<p>Real screens, light and dark. The dark theme was accepted by the owner on 2026-12-24. The screens still stand on the kit of stage 07, so a script puts the roles under it. The product has no switch of its own yet.</p><p>The ground under a number becomes a dark yellow. The tape stays bright. The main button turns white. Orange still means only a changed definition.</p>' + ''.join(f'<h3>{n}</h3>' + pair(frame(f, 'Light'), frame(f, 'Dark', 'theme', True)) for f, n in SCREENS)),
  ('roles', 'Roles', '<p>The sample stands on the ground it is measured on. Contrast is written light / dark.</p><div class="kit-scroll" tabindex="0"><table class="kit-roles"><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Measured</th><th scope="col">Contrast</th><th scope="col">Limit</th></tr></thead><tbody>' + rows + '</tbody></table></div>'),
  ('palette', 'Colours', '<h3>In the product since stage 06 and 07</h3>' + sw(cols[:i]) + '<h3>New, for the dark theme only</h3>' + sw(cols[i:]))])
 
 # typography
 TXT = {'value': '18,432', 'figure': '18,432', 'head': 'Metrics 12', 'absent': 'No value can be shown', 'title': 'Where this number came from', 'def': 'Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.', 'name': 'Weekly active accounts', 'lede': 'Weekly active accounts', 'body': 'Owner: Dana Reyes, Analytics. Defined on August 3.', 'small': 'Expected hourly. Queried at 2:25 PM',
- 'initials-large': 'DR', 'tile': 'Distinct accounts', 'owner': 'Dana Reyes', 'wordmark': 'Plumb', 'tape': '2:25', 'lost': 'plumb.app/m/8f2c41', 'drawing': 'Your source', 'initials': 'DR', 'state': 'Data as of 2:05 PM, 20 minutes ago', 'strong': 'Is this a BI tool?', 'initials-small': 'DR'}
-W = dict(value=(900, .86), figure=(900, .9), head=(900, .9), absent=(900, .95), title=(900, 1), name=(800, 1.05), tile=(800, 1.2), owner=(800, 1), wordmark=(900, 1), tape=(800, 1), lost=(800, 1), drawing=(800, 1), initials=(800, 1)); W['initials-large'] = W['initials-small'] = (800, 1); W['def'] = (500, 1.32); W['lede'] = W['state'] = W['strong'] = (600, 1.3)
+ 'initials-large': 'DR', 'tile': 'Distinct accounts', 'wordmark': 'Plumb', 'tape': '2:25', 'initials': 'DR', 'state': 'Data as of 2:05 PM, 20 minutes ago', 'strong': 'Is this a BI tool?', 'initials-small': 'DR'}
+W = dict(value=(900, .86), figure=(900, .9), head=(900, .9), absent=(900, .95), title=(900, 1), name=(800, 1.05), tile=(800, 1.2), wordmark=(900, 1), tape=(800, 1), initials=(800, 1)); W['initials-large'] = W['initials-small'] = (800, 1); W['def'] = (500, 1.32); W['lede'] = W['state'] = W['strong'] = (600, 1.3)
 def px(v, w):
     m = re.match(r'clamp\(([\d.]+)rem,([\d.]+)(vw|cqi),([\d.]+)rem\)', v)
     return round(float(v[:-3]) * 16, 1) if not m else round(min(max(float(m[1]) * 16, float(m[2]) * w / 100), float(m[4]) * 16), 1)
 sizes = sorted(((n[5:], v, c) for n, v, c in PRIM if n.startswith('size-')), key=lambda x: (-px(x[1], 360), -px(x[1], 1280)))
-OUT = {'drawing': ('name', '24px becomes 28px'), 'owner': ('wordmark', '36px becomes 32px'), 'lost': ('def', 'a second fluid 20 to 28px becomes 20 to 26px')}
 def ty(n, v, c):
     w, lh = W.get(n, (400, 1.5)); disp = w >= 800; p, d = px(v, 360), px(v, 1280)
     drop = ';padding-bottom:.14em' if n in ('value', 'figure') else ''  # the comma hangs below the line
-    return f'<div class="kit-type"><span style="font:{w} var(--size-{n})/{lh} var(--font-{"display" if disp else "text"}){drop}">{TXT[n]}</span><small><b>--size-{n}</b> &middot; {p:g}px' + (f' on a phone, {d:g}px at 1280' if p != d else '') + f' &middot; {w} &middot; line {lh:g}' + (f' &middot; {esc(c)}' if c else '') + (f' &middot; <b>proposed: goes into --size-{OUT[n][0]}</b>' if n in OUT else '') + '</small></div>'
-n0 = len(sizes)
+    return f'<div class="kit-type"><span style="font:{w} var(--size-{n})/{lh} var(--font-{"display" if disp else "text"}){drop}">{TXT[n]}</span><small><b>--size-{n}</b> &middot; {p:g}px' + (f' on a phone, {d:g}px at 1280' if p != d else '') + f' &middot; {w} &middot; line {lh:g}' + (f' &middot; {esc(c)}' if c else '') + '</small></div>'
 page('typography', 'Typography', f'Two fonts, both served from the project. Big Shoulders Display carries numbers and headings, Work Sans everything that is read.', [
- ('decide-sizes', f'From {n0} sizes to {n0 - len(OUT)}, to accept', '<p>Three sizes are one step away from a neighbour and do the same work. Tried on 48 pages at 320, 360 and 1280px: nothing leaves the edge, no line wraps anew.</p>' + table(['Size', 'Goes into', 'Change', 'Where'], [('drawing', 'name', OUT['drawing'][1], 'Names over the drawing: product page, privacy'), ('owner', 'wordmark', OUT['owner'][1], 'Name of the owner on a tile: product page'), ('lost', 'def', OUT['lost'][1], 'The address in the drawing: 404')]) + ''.join(f'<h3>{t}</h3>' + pair(frame(f, 'Now', h=h, to=s), frame(f, 'Proposed', 'trial-text', h=h, to=s)) for t, f, s, h in (('Names over the drawing', 'product-page', '.transfer', 560), ('Name of the owner', 'product-page', '.tile__owner,.tile--ink', 420), ('Address of a lost link', 'error-404', 'main', 520)))),
  ('scale', 'The scale', '<p>From the largest to the smallest, in words from the product.</p>' + ''.join(ty(*x) for x in sizes)),
  ('weights', 'Fonts and weights', table(['Font', 'Weight', 'Work'], [('Big Shoulders Display', '900', 'Value, headings, wordmark'), ('Big Shoulders Display', '800', 'Name in a row, time on the tape, initials'), ('Work Sans', '600', 'Buttons, labels, main line of a state'), ('Work Sans', '500', 'The definition, sentence of a tile'), ('Work Sans', '400', 'Everything else'), ('The system monospace', '400', 'Only the query and an address that is copied')])),
  ('measure', 'Lines', table(['What', 'Value', 'Where'], [('Line height, display', '.86 to 1.05', 'Value, headings, names'), ('Line height, reading', '1.3 to 1.5', 'Definition 1.32, text 1.5'), ('Length of a line', '62 characters', 'Text of a section, a hint'), ('Length of a line', '46 characters', 'Sentence under a heading')]) + '<p style="max-width:62ch">The person presenting a number usually did not compute it and often cannot see how it was built. When somebody asks about it in the meeting, they have no way to check.</p><p><small>The paragraph above is 62 characters wide.</small></p>')])
 
 # geometry
-FOLD = {2: 4, 6: 8, 10: 12, 14: 12, 18: 16, 22: 24, 26: 24, 28: 24, 34: 32, 42: 40, 72: 64}
-sp = [int(n[6:]) for n in P if re.fullmatch(r'space-\d+', n)]; keep = [x for x in sp if x not in FOLD]
-step = lambda x, out: f'<div class="kit-step{" is-out" if out else ""}"><b>{x}</b><span><i style="width:{x * 2}px"></i>' + ('leaves the scale: a measure of the tape' if x == 42 else f'goes into {FOLD[x]}' if out else '') + '</span></div>'
+sp = [int(n[6:]) for n in P if re.fullmatch(r'space-\d+', n)]
+step = lambda x: f'<div class="kit-step"><b>{x}</b><span><i style="width:{x * 2}px"></i></span></div>'
 val = lambda n: f'<code>--{n}</code><small>{P[n]}</small>'
 page('geometry', 'Geometry', 'Spaces, controls, corners and the frame of a page. A theme changes none of them.', [
- ('decide-spaces', f'From {len(sp)} spaces to {len(keep)}, to accept', f'<p>The kit grew by eye, so 10, 12 and 14px do the same work. The proposal keeps {len(keep)} steps and moves every other space to its neighbour. The rulers of the tape keep their own numbers.</p><p>Tried on 48 pages at 320, 360 and 1280px: nothing leaves the edge, no button changes its height, no line wraps anew. A page grows by at most 22px. The registry gets 60px shorter on a computer, because its rows close up by 4px.</p><div class="kit-steps">' + ''.join(step(x, x in FOLD) for x in sp) + '</div><p><small>Bars are drawn at double size.</small></p>' + ''.join(f'<h3>{n}</h3>' + pair(frame(f, 'Now'), frame(f, 'Proposed', 'trial-spaces')) for f, n in (('number-card-definition-changed', 'Number card'), ('metric-registry', 'Registry'), ('define-metric-editing', 'Form')))),
+ ('spaces', 'Spaces', '<p>Eleven steps, folded from 22 on 2026-12-24. The name is the size in pixels: <code>--space-16</code>. The rulers of the tape keep their own numbers.</p><div class="kit-steps">' + ''.join(step(x) for x in sp) + '</div><p><small>Bars are drawn at double size.</small></p>'),
  ('fluid', 'Spaces that follow the width', table(['Name', 'Value', 'Work'], [(f'<code>--{n}</code>', f'<code>{v}</code>', esc(c)) for n, v, c in PRIM if n.startswith('space-') and not n[6:].isdigit()])),
  ('controls', 'Controls', '<div class="kit-boxes">' + ''.join(f'<div><i style="height:{P[n]};border-radius:var(--radius-card)">{P[n]}</i>{val(n)}<small>{esc(c)}</small></div>' for n, v, c in PRIM if n.startswith('control')) + '</div>'),
  ('corners', 'Corners, borders, shadows', '<div class="kit-boxes">' + ''.join(f'<div><i style="border-radius:var(--{n})' + (';width:84px' if n == 'radius-round' else '') + f'"></i>{val(n)}</div>' for n in P if n.startswith('radius')) + '</div><div class="kit-boxes">' + ''.join(f'<div><i style="border:0;border-bottom:var(--{n}) solid var(--line-strong)"></i>{val(n)}</div>' for n in P if n.startswith('border')) + '</div><div class="kit-pair">' + ''.join(f'<div data-theme="light" style="padding:32px 32px 72px;background:var(--{g});color:var(--text-primary)"><div style="padding:24px;border-radius:var(--radius-card);background:var(--bg-surface);box-shadow:var(--{n})"><code>--{n}</code></div></div>' for n, g in (('shadow-card', 'bg-page-value'), ('shadow-plain', 'bg-page'))) + '</div>'),
@@ -143,10 +137,63 @@ page('geometry', 'Geometry', 'Spaces, controls, corners and the frame of a page.
 # drawn signs
 sg = lambda cls, n, t, inner='', st='': f'<div><span class="sign {cls}"' + (f' style="{st}"' if st else '') + f'>{inner}</span><b>{n}</b><small>{t}</small></div>'
 page('signs', 'Drawn signs', 'Plumb has no icons. Its signs are drawn by the stylesheet, and each one always stands beside words that say the same.', [
- ('tape', 'The tape on a card', '<div class="kit-signs">' + sg('sign-tape', 'Data as of', 'The black part is the age, 70 minutes across') + sg('sign-tape is-late', 'Later than expected', '7 hours across') + sg('sign-tape is-down', 'Source is down', 'Hatch in place of a scale') + sg('sign-tape is-empty', 'Empty', 'A scale without yellow') + sg('sign-changed', 'Definition changed', 'Orange, and nowhere else', 'The definition changed after this link was made') + '</div>'),
- ('small', 'The tape in a row', '<div class="kit-signs">' + sg('sign-small', 'As of', '16px high, black at the end', st='--w:4.2%') + sg('sign-small', 'Later than expected', 'More black', st='--w:66.7%') + sg('sign-small is-down', 'Source is down', 'Hatch') + '</div>'),
+ ('tape', 'The tape', '<div class="kit-signs">' + sg('tape" data-run="2:05" data-now="2:25', 'Data as of', 'The black part is the age') + sg('tape tape--small', 'In a row', '16px high, black at the end') + '</div><p>All its states: <a href="tape.html">Tape</a>.</p>'),
  ('line', 'The line of a connection', '<div class="kit-signs">' + sg('sign-line is-none', 'Not tested', 'Dashes. While testing they move') + sg('sign-line', 'Connected', 'Solid') + sg('sign-line is-off', 'Broken', 'The test failed, the source is down or the link is lost') + '</div>'),
- ('signs', 'Signs of controls', '<div class="kit-signs">' + sg('sign-plus', 'Opens', 'A question, 18px') + sg('sign-minus', 'Closes', 'The same question, open') + sg('sign-arrow', 'Choice from a list', 'Select, 16px') + sg('sign-owner', 'Owner', 'Initials, one look for every person', 'DR') + '</div>')])
+ ('signs', 'Signs of controls', '<div class="kit-signs">' + sg('sign-plus', 'Opens', 'A question, 18px') + sg('sign-minus', 'Closes', 'The same question, open') + sg('sign-arrow', 'Choice from a list', 'Select, 16px') + sg('owner-mark', 'Owner', 'Initials, one look for every person', 'DR') + '</div>')])
+
+# components: design/kit/src/<name>.html holds the words, everything countable is read from the code
+STATES = {':hover': 'hover', ':active': 'active', ':focus-visible': 'focus'}
+def drawn(css):
+    """The rules of the states with [data-show] in place of the pseudo-class, so a sample can hold a state. Never written by hand."""
+    out = []
+    for sel, d in re.findall(r'([^{}]+)\{([^{}]*)\}', re.sub(r'/\*.*?\*/', '', css, flags=re.S)):
+        parts = [x.strip() for x in sel.split(',') if any(s in x for s in STATES)]
+        for a, b in STATES.items(): parts = [x.replace(a, f'[data-show~={b}]') for x in parts]
+        if parts: out.append(','.join(parts) + '{' + d + '}')
+    return '\n'.join(out)
+BASE = open('design/system/base.css').read()
+def tech(name, css, cls):
+    used = [n for n in dict.fromkeys(re.findall(r'var\(--([\w-]+)\)', css))]
+    roles = [(f'<code>--{n}</code>', LV[n][0][6:], LV[n][1][6:]) for n in used if n in LV]
+    raw = ', '.join(f'<code>--{n}</code>' for n in used if n not in LV)
+    pat = cls if re.search(r'[<="]|data-', cls) else rf'class="(?:[^"]* )?{cls}(?: [^"]*)?"'
+    where = [f for f in sorted(glob.glob('design/*.html')) if re.search(pat, open(f).read())]
+    li = ''.join(f'<li><a href="../{f[7:]}">{f[7:-5]}</a></li>' for f in where)
+    return f'<h3>File</h3><p><code>design/system/components/{name}.css</code></p><h3>Roles it reads</h3>' + (table(['Role', 'Light', 'Dark'], roles) if roles else '<p>None. It takes the colour of the text around it.</p>') + (f'<p><small>Read directly: {raw}.</small></p>' if raw else '') + f'<h3>Where it stands</h3><details class="kit-where"><summary>{len(where)} coloured pages</summary><ul>{li}</ul></details>'
+def button_states():
+    rows = [('Outlined', '', 'Run again'), ('Main', 'btn--main', 'Copy link'), ('On black', 'btn--inverse', 'Close'), ('Opens a deletion', 'btn--danger', 'Delete metric'), ('Confirms it', 'btn--danger-main', 'Delete metric')]
+    b = lambda c, l, s='': f'<button type="button" class="{("btn " + c).strip()}"' + (f' data-show="{s}" tabindex="-1"' if s else '') + f'>{l}</button>'
+    def box(k, h):
+        r = ''.join(f'<tr{" class=is-ink" if c == "btn--inverse" else ""}><td>{n}</td><td>{b(c, l)}</td><td>{b(c, l, "hover")}</td><td>{b(c, l, "active")}</td><td>{b(c, l, "focus")}</td></tr>' for n, c, l in rows)
+        return f'<div class="kit-theme-box" data-theme="{k}"><h3>{h}</h3><div class="kit-scroll" tabindex="0"><table><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in ('', 'Live', 'Pointed at', 'Pressed', 'Keyboard focus')) + f'</tr></thead><tbody>{r}<tr><td>Disabled, one look for all</td><td><button type="button" class="btn" disabled>Running</button></td><td colspan="3"><small>Does not react. The label says what is going on.</small></td></tr></tbody></table></div></div>'
+    return box('light', 'Light') + box('dark', 'Dark') + table(['State', 'Reads', 'Where it differs'], [
+        ('Pointed at', '<code>--bg-hover</code>, <code>--text-on-hover</code>', 'Main and on black: <code>--bg-action-hover</code>. Delete: the two looks trade places'),
+        ('Pressed', '<code>--shadow-press</code>', 'The ground of "pointed at" and a ring of 3px inside the edge. Nothing moves'),
+        ('Keyboard focus', '<code>--line-focus</code>, <code>--line-focus-gap</code>', 'On black: <code>--line-focus-on-inverse</code>. A mouse click shows no ring'),
+        ('Disabled', '<code>--bg-disabled</code>, <code>--text-disabled</code>, <code>--line-disabled</code>', 'Dashed edge, words still readable. No transparency')])
+def boxes(rows, cols, cls=''):
+    """One table a theme. rows: name, ground, cells."""
+    return ''.join(f'<div class="kit-theme-box{cls}" data-theme="{k}"><h3>{h}</h3><div class="kit-scroll" tabindex="0"><table><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in cols) + '</tr></thead><tbody>' + ''.join(f'<tr{f" class=is-{g}" if g else ""}><td>{n}</td>' + ''.join(f'<td>{x.replace("#k", k)}</td>' for x in cells) + '</tr>' for n, g, cells in rows) + '</tbody></table></div></div>' for k, h in (('light', 'Light'), ('dark', 'Dark')))
+def lines(block): return [[y.strip() for y in x.split('|', 2)] for x in block.strip().split('\n')]
+SHOW = lambda s: f' data-show="{s}" tabindex="-1"'
+def live(m): return boxes([(n, g, [x.replace('{s}', '')] + [x.replace('{s}', SHOW(s)) for s in ('hover', 'focus')]) for n, g, x in lines(m[1])], ('', 'Live', 'Pointed at', 'Keyboard focus'))
+def looks(m): return boxes([(n, g, [x]) for n, g, x in lines(m[1])], ('', 'Look'), ' kit-looks')
+def radios():
+    r = lambda i, l, ch, a='', b='': f'<div class="kit-w"><label class="radio"{a}><input type="radio" name="{i}-#k"{ch}{b}> {l}</label></div>'
+    return boxes([(n, '', [r('live', l, ch)] + [r(f'{s}{n[:3]}', l, ch, f' data-show="{"hover active" if s == "active" else s}"' if s != 'focus' else '', SHOW(s) if s == 'focus' else ' tabindex="-1"') for s in ('hover', 'active', 'focus')]) for n, l, ch in (('Chosen', 'Snowflake', ' checked'), ('Not chosen', 'BigQuery', ''))], ('', 'Live', 'Pointed at', 'Pressed', 'Keyboard focus'))
+# what shows on the coloured screens before step 6 renames the classes
+OLD = {'button': 'btn', 'label': 'label', 'select': r'<select', 'mark': r'<mark', 'owner-mark': r'data-initials', 'radio': 'choice__item', 'tape': r'data-kind="time"|class="(?:list__state|tile__state)"', 'wordmark': r'class="(?:wordmark|header__mark)"', 'link': r'<p[^>]*>[^<]*<a '}
+MADE = {f[:-5]: l.replace('&rsquo;', "'") for f, l, _ in dict(re.findall(r"group: '(\w+)', pages: \[(.*?)\n  \]", open('design/kit/_nav.js').read(), re.S)) and re.findall(r"file: '(.*?)', label: '(.*?)', blurb: '(.*?)'", dict(re.findall(r"group: '(\w+)', pages: \[(.*?)\n  \]", open('design/kit/_nav.js').read(), re.S))['Atoms'])}
+for f, label in MADE.items():
+    css = open(f'design/system/components/{f}.css').read()
+    s = open(f'design/kit/src/{f}.html').read()
+    if f == 'button': s = s.replace('{{states}}', button_states())
+    s = re.sub(r'\{\{live\n(.*?)\n\}\}', live, s, flags=re.S); s = re.sub(r'\{\{looks\n(.*?)\n\}\}', looks, s, flags=re.S)
+    if '{{radio}}' in s: s = s.replace('{{radio}}', radios())
+    s = s.replace('{{tech}}', tech(f, css, OLD.get(f, f))); assert '{{' not in s, f
+    lead, *secs = re.split(r'<!-- section ', s.replace('<!-- lead -->', ''))
+    secs = [(x.split(' | ')[0], x.split(' | ')[1].split(' -->')[0], x.split(' -->', 1)[1].strip()) for x in secs]
+    page(f, label, lead.strip(), secs, f'<style>/* states drawn from the css of the system */\n{drawn(BASE + open("design/system/components/link.css").read() + (css if f != "link" else "") + (open("design/system/components/field.css").read() if f == "select" else ""))}\n</style>\n')
 
 # hub
 inv = open('design/kit/docs/inventory.md').read(); inv = inv[inv.index('## Consolidation'):]
@@ -154,10 +201,11 @@ COMP = re.findall(r'^\| (atoms|molecules|organisms) \| \*\*(.+?)\*\* \|', inv, r
 reg = [(g, re.findall(r"file: '(.*?)', label: '(.*?)', blurb: '(.*?)'", b)) for g, b in re.findall(r"group: '(\w+)', pages: \[(.*?)\n  \]", open('design/kit/_nav.js').read(), re.S)]
 card = lambda f, l, b, cls='is-colour': f'<li class="o-card {cls}"><h3><a href="{f}">{l}</a></h3><p class="o-meta">{b}</p></li>'
 css = re.search(r'<style>.*?</style>', open('design/overview.html').read(), re.S)[0]
-sec = [('foundations', 'Foundations', '<p>What everything else is made of. Four decisions wait on three of these pages.</p><ul class="o-cards">' + ''.join(card(*x) for x in reg[0][1]) + '</ul>')]
+sec = [('foundations', 'Foundations', '<p>What everything else is made of. Accepted by the owner on 2026-12-24.</p><ul class="o-cards">' + ''.join(card(*x) for x in reg[0][1]) + '</ul>')]
 for l in ('atoms', 'molecules', 'organisms'):
-    c = [n for x, n in COMP if x == l]; sec.append((l, l.capitalize(), f'<p>0 of {len(c)} have their own file. Built at step 5.</p><p class="o-chips">' + ''.join(f'<span class="o-chip is-grey">{n}</span>' for n in c) + '</p>'))
-sec.append(('checks', 'Checks', '<ul class="o-cards">' + ''.join(card(*x, 'is-plain') for x in reg[1][1]) + '</ul>'))
+    c = [n for x, n in COMP if x == l]; made = dict(reg).get(l.capitalize(), []); n0 = len(c); c = [n for n in c if n not in [x[1].replace('&rsquo;', "'") for x in made]]
+    sec.append((l, l.capitalize(), f'<p>{len(made)} of {n0} have their own file and page.</p>' + ('<ul class="o-cards">' + ''.join(card(*x) for x in made) + '</ul>' if made else '') + '<p class="o-chips">' + ''.join(f'<span class="o-chip is-grey">{n}</span>' for n in c) + '</p>'))
+sec.append(('checks', 'Checks', '<ul class="o-cards">' + ''.join(card(*x, 'is-plain') for x in dict(reg)['Checks']) + '</ul>'))
 open('design/kit/overview.html', 'w').write(f'''<!doctype html>
 <html lang="en">
 <head>

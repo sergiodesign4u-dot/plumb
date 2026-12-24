@@ -1,0 +1,18 @@
+/* Field. Atom: input and textarea. Page: design/kit/field.html. A select wears it too, see select.css.
+   Reads: line-control, line-strong, bg-field, bg-hover-quiet, line-focus-gap, bg-disabled, text-primary, text-secondary, text-disabled. */
+.field{width:100%;min-height:var(--control-large);padding:0 var(--space-16);border:var(--border-control) solid var(--line-control);border-radius:var(--radius-card);background-color:var(--bg-field);color:var(--text-primary);font:inherit;text-overflow:ellipsis;transition:background-color .2s}
+.field::placeholder{color:var(--text-secondary);opacity:1}
+.field:placeholder-shown::-webkit-search-cancel-button{display:none}
+
+/* content */
+.field--text{min-height:calc(3lh + var(--space-32));padding-block:var(--space-12);line-height:1.5;resize:vertical;field-sizing:content}
+.field--definition{font-size:var(--size-def);font-weight:500;line-height:1.32}   /* the size the reader will see */
+.field--code{font-family:var(--font-code)}
+@media(max-width:699px){.field--definition,.field--code{min-height:calc(6lh + var(--space-32))}}
+.field--number{max-width:8rem;font-variant-numeric:tabular-nums}
+
+/* states */
+.field:hover{background-color:var(--bg-hover-quiet)}
+.field--error{box-shadow:inset 0 -6px var(--line-strong)}
+.field--error:focus-visible{box-shadow:inset 0 -6px var(--line-strong),0 0 0 var(--border-focus) var(--line-focus-gap)}   /* the bar stays under the ring */
+.field:disabled{border-color:transparent;background-color:var(--bg-disabled);color:var(--text-disabled);opacity:1;cursor:not-allowed}

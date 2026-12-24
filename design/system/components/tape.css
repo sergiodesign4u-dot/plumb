@@ -1,0 +1,29 @@
+/* Tape. Atom, the drawing of the age of a number. Page: design/kit/tape.html. aria-hidden: the words above it say the same.
+   Reads: tape-fill, tape-line, text-on-tape, line-strong, bg-surface, text-primary, bg-changed.
+   Markup: data-state (none is "as of", late, down, empty, loading), data-run and data-now for the printed times.
+   The rulers keep their own numbers: 24 and 13px for the marks of the card, 18 and 10 of the empty list, 7 of the row. */
+.tape{--run:8%;--age:28.6%;--at:11.2%;--major:14.286%;position:relative;display:block;height:var(--space-tape);overflow:hidden;border-block:var(--border-control) solid var(--line-strong);color:var(--text-on-tape);font:800 var(--size-tape)/1 var(--font-display);
+  background-color:var(--tape-fill);background-repeat:no-repeat;
+  background-image:linear-gradient(var(--tape-line),var(--tape-line)),repeating-linear-gradient(90deg,var(--tape-line) 0 2px,transparent 2px var(--major)),repeating-linear-gradient(90deg,var(--tape-line) 0 1px,transparent 1px calc(var(--major)/5));
+  background-position:var(--at) 0,0 0,0 0;background-size:var(--age) 100%,100% 24px,100% 13px}   /* 70 minutes across: 20 minutes of age is 28.6 percent */
+.tape::before,.tape::after{position:absolute;white-space:nowrap}
+.tape::before{content:attr(data-run) / "";bottom:8px;left:calc(var(--run) + 10px);color:var(--tape-fill)}
+.tape::after{content:attr(data-now) / "";top:42px;left:calc(var(--run) + var(--age) + 8px)}
+
+/* state: it comes from the data, never from a designer */
+.tape[data-state=late]{--run:2%;--age:76.2%;--at:8.4%}   /* 7 hours across: 5 hours 20 minutes of age is 76.2 percent */
+.tape[data-state=down]{background:repeating-linear-gradient(-45deg,var(--line-strong) 0 10px,var(--bg-surface) 10px 26px)}
+.tape[data-state=down]::before{bottom:19px;left:var(--space-card);padding:var(--space-8) var(--space-12);border:var(--border-control) solid var(--line-strong);background:var(--bg-surface);color:var(--text-primary)}
+.tape[data-state=empty],.tape--blank{--run:36.6%;--age:0%;color:var(--text-primary);background-color:transparent;
+  background-image:repeating-linear-gradient(90deg,var(--line-strong) 0 2px,transparent 2px var(--major)),repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px calc(var(--major)/5));background-position:0 0;background-size:100% 24px,100% 13px}
+.tape[data-state=loading]{--run:0%;--age:18%;--at:0%;animation:tape-run 1.8s cubic-bezier(.65,0,.35,1) infinite alternate}
+@keyframes tape-run{to{background-position:100% 0,0 0,0 0}}
+
+/* small: in a row of the registry and on a tile */
+.tape--small{--w:4.2%;height:var(--space-16);border:var(--border-hair) solid var(--line-strong);background-image:linear-gradient(var(--tape-line),var(--tape-line)),repeating-linear-gradient(90deg,var(--tape-line) 0 1px,transparent 1px 12.5%);background-position:100% 0,0 0;background-size:var(--w) 100%,100% 7px}
+.tape--small[data-state=late]{--w:66.7%}
+.tape--small[data-state=down]{background:repeating-linear-gradient(-45deg,var(--line-strong) 0 3px,var(--bg-surface) 3px 9px)}
+.tape--small[data-state=changed]{border-color:transparent;background:var(--bg-changed)}
+
+/* blank: over an empty list, nothing to measure yet */
+.tape--blank{--major:10%;height:44px;border-top:0;background-size:100% 18px,100% 10px}

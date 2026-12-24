@@ -1,0 +1,25 @@
+/* The one entry of the system. A page connects this file and nothing else.
+   The order is the ladder: a composed thing comes after its parts, so it can place them without !important.
+   A new component goes into the group of its level, not to the end of the file. */
+@import url("tokens.css");
+@import url("base.css");
+
+/* atoms: contain nothing from the system */
+@import url("components/button.css");
+@import url("components/caption.css");
+@import url("components/disclosure.css");
+@import url("components/field.css");
+@import url("components/hint.css");
+@import url("components/label.css");
+@import url("components/link.css");
+@import url("components/mark.css");
+@import url("components/owner-mark.css");
+@import url("components/radio.css");
+@import url("components/select.css");
+@import url("components/tape.css");
+@import url("components/value.css");
+@import url("components/wordmark.css");
+
+/* molecules: contain atoms */
+
+/* organisms: contain molecules or frame a page; one that contains another organism goes last */

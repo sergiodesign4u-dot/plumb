@@ -1,0 +1,24 @@
+<!-- lead -->A link takes a person to a page or an address. It is always underlined, so it is found without colour.
+<!-- section anatomy | Anatomy -->
+<div class="kit-stage kit-stage--plain"><p>Questions: <a href="#anatomy">analytics@northwind.com</a></p></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Underline, 2px</td><td><code>a</code> in <code>base.css</code></td></tr><tr><td>Colour</td><td>That of the text around it</td></tr><tr><td>Height of 44px on its own line</td><td><code>.link</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Look</th><th scope="col">Class</th><th scope="col">When</th><th scope="col">Stands</th></tr></thead><tbody><tr><td><p>Questions: <a href="#variants">analytics@northwind.com</a></p></td><td>none</td><td>Inside a sentence</td><td>Card, public pages</td></tr><tr><td><a class="link" href="#variants">Trust and security</a></td><td><code>link</code></td><td>On a line of its own. 44px, so a thumb hits it</td><td>Trust and security, People, not coloured yet</td></tr></tbody></table></div>
+<!-- section use | When to use it -->
+<p>The words of a link name the place: "Privacy", "Open the card". Never "here".</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-stage kit-stage--plain"><p>The full list is in <a href="#rule">Trust and security</a>.</p></div><p>The link is the name of the page.</p></div><div><h3>Do not</h3><div class="kit-stage kit-stage--plain"><p>For the full list click <a href="#rule">here</a>.</p></div><p>Out of the sentence the word says nothing.</p></div></div>
+<p>For the next step of the work, take <b>Button</b>.</p>
+<!-- section states | States -->
+<p>The first column is live. The others are drawn by the same rules, copied out of the css by the script that builds this page.</p>
+{{live
+In a sentence | | <a href="#states"{s}>analytics@northwind.com</a>
+On its own line | | <a class="link" href="#states"{s}>Trust and security</a>
+On black | ink | <a class="link" href="#states"{s}>Trust and security</a>
+}}
+<p>Pressed looks the same as pointed at. A visited link does not change. It is never disabled: a page that does not exist gets no link. On black the ground of the block will turn the ring yellow, that arrives with the blocks.</p>
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;a href="...">analytics@northwind.com&lt;/a>
+&lt;a class="link" href="...">Trust and security&lt;/a></code></pre>
+
+{{tech}}

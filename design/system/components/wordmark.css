@@ -1,0 +1,5 @@
+/* Wordmark. Atom, always a link. Page: design/kit/wordmark.html. Takes the colour of the bar it stands in. */
+.wordmark{display:inline-flex;align-items:center;min-height:var(--control-small);font:900 var(--size-wordmark)/1 var(--font-display);text-decoration:none}
+
+/* states */
+.wordmark:hover,.wordmark:active{text-decoration:underline;text-decoration-thickness:var(--border-focus)}

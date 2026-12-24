@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drawn signs - Plumb system</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="../system/tokens.css">
-<link rel="stylesheet" href="../system/base.css">
+<link rel="stylesheet" href="../system/index.css">
 <link rel="stylesheet" href="_page.css">
 <script src="_theme.js"></script>
 </head>
@@ -15,12 +14,11 @@
 <nav id="kit-panel" aria-label="Pages of the system"></nav>
 <main class="kit">
 <header class="kit-top"><h1>Drawn signs</h1><p>Plumb has no icons. Its signs are drawn by the stylesheet, and each one always stands beside words that say the same.</p></header>
-<section class="kit-sheet" id="tape"><h2>The tape on a card</h2><div class="kit-signs"><div><span class="sign sign-tape"></span><b>Data as of</b><small>The black part is the age, 70 minutes across</small></div><div><span class="sign sign-tape is-late"></span><b>Later than expected</b><small>7 hours across</small></div><div><span class="sign sign-tape is-down"></span><b>Source is down</b><small>Hatch in place of a scale</small></div><div><span class="sign sign-tape is-empty"></span><b>Empty</b><small>A scale without yellow</small></div><div><span class="sign sign-changed">The definition changed after this link was made</span><b>Definition changed</b><small>Orange, and nowhere else</small></div></div></section>
-<section class="kit-sheet" id="small"><h2>The tape in a row</h2><div class="kit-signs"><div><span class="sign sign-small" style="--w:4.2%"></span><b>As of</b><small>16px high, black at the end</small></div><div><span class="sign sign-small" style="--w:66.7%"></span><b>Later than expected</b><small>More black</small></div><div><span class="sign sign-small is-down"></span><b>Source is down</b><small>Hatch</small></div></div></section>
+<section class="kit-sheet" id="tape"><h2>The tape</h2><div class="kit-signs"><div><span class="sign tape" data-run="2:05" data-now="2:25"></span><b>Data as of</b><small>The black part is the age</small></div><div><span class="sign tape tape--small"></span><b>In a row</b><small>16px high, black at the end</small></div></div><p>All its states: <a href="tape.html">Tape</a>.</p></section>
 <section class="kit-sheet" id="line"><h2>The line of a connection</h2><div class="kit-signs"><div><span class="sign sign-line is-none"></span><b>Not tested</b><small>Dashes. While testing they move</small></div><div><span class="sign sign-line"></span><b>Connected</b><small>Solid</small></div><div><span class="sign sign-line is-off"></span><b>Broken</b><small>The test failed, the source is down or the link is lost</small></div></div></section>
-<section class="kit-sheet" id="signs"><h2>Signs of controls</h2><div class="kit-signs"><div><span class="sign sign-plus"></span><b>Opens</b><small>A question, 18px</small></div><div><span class="sign sign-minus"></span><b>Closes</b><small>The same question, open</small></div><div><span class="sign sign-arrow"></span><b>Choice from a list</b><small>Select, 16px</small></div><div><span class="sign sign-owner">DR</span><b>Owner</b><small>Initials, one look for every person</small></div></div></section>
+<section class="kit-sheet" id="signs"><h2>Signs of controls</h2><div class="kit-signs"><div><span class="sign sign-plus"></span><b>Opens</b><small>A question, 18px</small></div><div><span class="sign sign-minus"></span><b>Closes</b><small>The same question, open</small></div><div><span class="sign sign-arrow"></span><b>Choice from a list</b><small>Select, 16px</small></div><div><span class="sign owner-mark">DR</span><b>Owner</b><small>Initials, one look for every person</small></div></div></section>
 </main>
-<script>window.KIT_SECTIONS=[["tape","The tape on a card"],["small","The tape in a row"],["line","The line of a connection"],["signs","Signs of controls"]]</script>
+<script>window.KIT_SECTIONS=[["tape","The tape"],["line","The line of a connection"],["signs","Signs of controls"]]</script>
 <script src="_nav.js"></script>
 </body>
 </html>

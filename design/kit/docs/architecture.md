@@ -38,7 +38,7 @@ Two purposes are two roles, even when the value is the same today. A colour used
 
 - Colour: roles only. A component that reads a raw colour breaks in the other theme.
 - Space, size, radius: raw values directly. A theme does not change them.
-- A state (hover, pressed, focus, disabled) is a token and never a new colour in the file of a component.
+- A state (hover, pressed, focus, disabled) is a token and never a new colour in the file of a component. Pressed is a ring inside the edge in the colour of the label, so it needs no colour and moves nothing. Disabled has its own roles instead of transparency, so its words stay readable.
 - A look depends on a named variant, never on the container.
 
 ## Two themes
@@ -57,7 +57,7 @@ The order of files in `index.css` follows the level: atoms, molecules, organisms
 ## Adding a component
 
 1. `design/system/components/<name>.css`
-2. `design/kit/<name>.html`
+2. `design/kit/src/<name>.html`, the words of its page. The page itself is built by `python3 design/_system.py`
 3. An entry in the registry of the showcase, in the group of its level
 4. A row in `design/kit/docs/inventory.md`
 5. An `@import` in the group of its level in `index.css`, not at the end of the file

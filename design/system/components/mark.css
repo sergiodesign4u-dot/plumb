@@ -1,0 +1,6 @@
+/* Mark. Atom, on <mark>. Page: design/kit/mark.html.
+   Reads: bg-changed, text-on-changed; bg-highlight, bg-inverse, text-on-inverse, bg-surface, text-primary. */
+.mark{padding:0 .14em;background:var(--bg-changed);color:var(--text-on-changed);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mark--found{background:var(--bg-highlight);color:var(--text-primary)}
+.mark--late{background:var(--bg-inverse);color:var(--text-on-inverse)}
+.mark--plain{background:var(--bg-surface);color:var(--text-primary)}   /* on a yellow tile, where nothing changed */

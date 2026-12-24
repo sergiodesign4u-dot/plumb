@@ -1,0 +1,6 @@
+/* Link. Atom. Page: design/kit/link.html. A link in a sentence is a bare <a>, its underline is in base.css.
+   Takes the colour of the text it stands in, so it needs no role. */
+.link{display:inline-flex;align-items:center;min-height:var(--control-small);font-weight:600}   /* on a line of its own */
+
+/* states */
+a:hover,a:active{text-decoration-thickness:var(--space-4)}

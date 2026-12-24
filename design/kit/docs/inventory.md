@@ -290,3 +290,22 @@ Step 6 carries it out in the generator, stage 12 reads the last column. Pages ar
 | `compare` | 0 | 2 screens | Keep |
 | `empty` | 0 | 1 page | Keep, takes in `list__empty` |
 | `settings` | 0 | 2 screens | Keep |
+
+## Built (step 5)
+
+| Component | Level | File | Page | States |
+| --- | --- | --- | --- | --- |
+| Button | atoms | `design/system/components/button.css` | `design/kit/button.html` | pointed at, pressed, keyboard focus, disabled |
+| Caption | atoms | `design/system/components/caption.css` | `design/kit/caption.html` | none, not interactive |
+| Disclosure | atoms | `design/system/components/disclosure.css` | `design/kit/disclosure.html` | pointed at, pressed (the same), keyboard focus |
+| Field | atoms | `design/system/components/field.css` | `design/kit/field.html` | pointed at, keyboard focus, error, disabled |
+| Field label | atoms | `design/system/components/label.css` | `design/kit/label.html` | none, not interactive |
+| Hint | atoms | `design/system/components/hint.css` | `design/kit/hint.html` | none, not interactive |
+| Link | atoms | `design/system/components/link.css` | `design/kit/link.html` | pointed at, pressed (the same), keyboard focus |
+| Mark | atoms | `design/system/components/mark.css` | `design/kit/mark.html` | none, not interactive |
+| Owner's mark | atoms | `design/system/components/owner-mark.css` | `design/kit/owner-mark.html` | none, not interactive |
+| Radio | atoms | `design/system/components/radio.css` | `design/kit/radio.html` | pointed at, pressed, keyboard focus, chosen |
+| Select | atoms | `design/system/components/select.css` | `design/kit/select.html` | pointed at, keyboard focus, disabled |
+| Tape | atoms | `design/system/components/tape.css` | `design/kit/tape.html` | none of a control; five states of the data |
+| Value | atoms | `design/system/components/value.css` | `design/kit/value.html` | none, not interactive |
+| Wordmark | atoms | `design/system/components/wordmark.css` | `design/kit/wordmark.html` | pointed at, pressed (the same), keyboard focus |

@@ -282,7 +282,7 @@ Accepted by the owner, 2026-12-24. The insets are merged in `tokens.css` (`--spa
 
 ### Review of the foundations (step 4)
 
-**Accepted by the owner on 2026-12-24.** Step 5 applies the table together with the components.
+**Accepted by the owner on 2026-12-24.** The scales are folded in `tokens.css`; the edge comes with the file of the tape. Side padding of a button is therefore 24px, was 22px.
 
 | What | Was | Proposed | Why | Seen where |
 | --- | --- | --- | --- | --- |
@@ -301,6 +301,36 @@ Accepted by the owner, 2026-12-24. The insets are merged in `tokens.css` (`--spa
 | `--color-tape-dark` leaned to olive | `#443700` became `#523c00` |
 
 After the repairs the text of 48 pages was measured in the dark theme at 360px: every pair of text and solid ground passes its limit. Step 5 carries the repairs into the files of the components.
+
+### States (step 5, the button)
+
+Eight roles for the states joined the 36: `--bg-hover`, `--text-on-hover`, `--bg-action-hover`, `--text-on-action-hover`, `--line-focus`, `--line-focus-gap`, `--line-focus-on-inverse` and, with the field, `--bg-hover-quiet`. Two raw values: `--shadow-press`, `--border-focus`. No token belongs to one component:
+
+| Variant of the button | Hover | Fits a role? |
+| --- | --- | --- |
+| Outlined | `--bg-hover` | yes |
+| Main, on black | `--bg-action-hover` | yes, one role for both |
+| Opens a deletion | `--bg-delete` | yes, the look of the button that confirms |
+| Confirms it | `--bg-surface` with `--text-delete` | yes, the look of the button that opens |
+
+Pressed is new to the product: a ring of 3px inside the edge. Everything else about the button looks as it did in `kit.css`, except the two named changes, the side padding and the line height.
+
+### Atoms (step 5)
+
+Compared with `kit.css` at 360 and 1280px, 21 cases by computed style, the tape and the owner's mark by eye. Everything else is equal.
+
+| Class | Was | Became | Why |
+| --- | --- | --- | --- |
+| `.hint`, `.label`, gap to the field | 6px | 8px | The fold of spaces |
+| `.field--text`, inset above and below | 14px | 12px | The fold; the height is set by the lines |
+| `.value`, inset above | 6px | 8px | The fold, the card is 2px taller |
+| `.value--absent`, inset above and below | 14 and 18px | 12 and 16px | The fold, 4px shorter |
+| `.tape`, time of the data | 10px from the bottom | 8px | The fold; with the edge the letters stand where they stood |
+| `.tape[data-state=down]`, box of the time | 6 by 10px | 8 by 12px | The fold |
+| `.tape--small` | no edge | 1px edge | Accepted at step 4 |
+| `.wordmark` in the header of the analyst | `.header__mark` | the same letters | One wordmark, accepted at step 2 |
+
+New looks that the product did not have: the quiet ground of a field, a select and a radio that is pointed at (`--bg-hover-quiet`); the ring inside a pressed radio; a thicker underline of a link that is pointed at; an underline under the wordmark and the question; the bar of an error that stays under the ring of focus. New raw values: `--mark-small`, `--mark`, `--mark-large`, the three sizes the owner's mark already had.
 
 ### Moved to classes of the system (step 6)
 

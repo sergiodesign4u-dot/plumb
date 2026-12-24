@@ -1,0 +1,5 @@
+/* Field label. Atom. Page: design/kit/label.html.
+   Reads: text-secondary for the note beside the name. */
+.label{display:block;margin-bottom:var(--space-8);padding:0;font-weight:600}
+.label b{font-weight:600}
+.label span{font-weight:400;color:var(--text-secondary)}

@@ -1,0 +1,36 @@
+<!-- lead -->A button does something or takes a person to the next step. A name inside a sentence stays a link.
+<!-- section anatomy | Anatomy -->
+<div class="kit-anatomy"><a class="btn btn--main btn--large" href="#anatomy">Define a metric</a></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody>
+<tr><td>Ground and label</td><td><code>.btn--main</code>, the emphasis</td></tr>
+<tr><td>Edge, 2px</td><td><code>.btn</code>, <code>--line-control</code></td></tr>
+<tr><td>Height, 56px here</td><td><code>.btn--large</code>, the size</td></tr>
+<tr><td>Corner, 6px</td><td><code>.btn</code>, <code>--radius-card</code></td></tr>
+<tr><td>Label, always words</td><td><code>voice/docs/microcopy.md</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+<h3>Emphasis: one main action in an area</h3>
+<div class="kit-scroll" tabindex="0"><table class="kit-variants"><thead><tr><th scope="col">Look</th><th scope="col">Class</th><th scope="col">When</th><th scope="col">Stands</th></tr></thead><tbody>
+<tr><td><a class="btn btn--main" href="#variants">Copy link</a></td><td><code>btn--main</code></td><td>The one thing this area is for</td><td>Send, both forms, registry, product page</td></tr>
+<tr><td><a class="btn" href="#variants">Send this number</a></td><td>none</td><td>Every other action. Two equal choices are both like this</td><td>Card, dialogs, forms</td></tr>
+<tr><td><span class="kit-ink"><a class="btn btn--inverse" href="#variants">Close</a></span></td><td><code>btn--inverse</code></td><td>On a black area</td><td>Source section</td></tr>
+<tr><td><a class="btn btn--danger" href="#variants">Delete metric</a></td><td><code>btn--danger</code></td><td>Opens the question about deleting</td><td>Both forms</td></tr>
+<tr><td><a class="btn btn--danger-main" href="#variants">Delete metric</a></td><td><code>btn--danger-main</code></td><td>Answers that question, only in the dialog</td><td>Deleting a metric</td></tr></tbody></table></div>
+<h3>Size: set by the place, never by importance</h3>
+<div class="kit-row"><div><a class="btn btn--small" href="#variants">Edit metric</a><small><b>44px</b>, <code>btn--small</code><br>Inside a field or a line of text</small></div><div><a class="btn" href="#variants">Send this number</a><small><b>52px</b>, no class<br>Card, dialog, form</small></div><div><a class="btn btn--large" href="#variants">Back to metrics</a><small><b>56px</b>, <code>btn--large</code><br>Beside a field, or alone on a page</small></div></div>
+<h3>What is missing on purpose</h3>
+<ul><li>No button with an icon or without words. Plumb has no icons.</li><li>No delete button on a black area, none in 44 or 56px: the product has no such place.</li><li>Width is layout: <code>btn--wide</code>, <code>btn--wide-phone</code>, <code>btn--fit-desktop</code>, <code>btn--snug-phone</code>, <code>btn--compact-phone</code>. Stage 10 decides which stay.</li></ul>
+<!-- section use | When to use it -->
+<p>The reader meets two on the card: one opens the source of the number, the other sends the number on. The analyst meets them at the end of a form, where the main one moves from "Test the connection" to "Save source" as the work goes on.</p>
+<p>The label names the action and its object: "Save metric", "Copy link".</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-stage"><a class="btn btn--main" href="#rule">Save metric</a><a class="btn" href="#rule">Run again</a></div><p>One main button, the rest are outlined.</p></div><div><h3>Do not</h3><div class="kit-stage"><a class="btn btn--main" href="#rule">Save metric</a><a class="btn btn--main" href="#rule">Run again</a></div><p>Two main buttons leave the choice to the person. Take the outlined one for the second.</p></div></div>
+<p>To go to a page named in a sentence, take <b>Link</b>. To open an answer in place, take <b>Disclosure</b>. Red only deletes: an error takes a <b>Banner</b>, never a red button.</p>
+<!-- section states | States -->
+<p>The first column is live: point at it, press it, walk through it with Tab. The other columns are drawn by the same rules, copied out of <code>button.css</code> by the script that builds this page.</p>
+{{states}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;button class="btn btn--main" type="button"&gt;Copy link&lt;/button&gt;
+&lt;a class="btn" href="..."&gt;Send this number&lt;/a&gt;
+&lt;button class="btn btn--main" type="button" disabled&gt;Save metric&lt;/button&gt;</code></pre>
+<p>An action is a <code>button</code>, a way to another page is an <code>a</code>. Both look the same.</p>
+{{tech}}

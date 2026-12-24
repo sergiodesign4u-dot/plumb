@@ -1,0 +1,4 @@
+/* Hint. Atom. Page: design/kit/hint.html. Stands under a field and is tied to it with aria-describedby.
+   Reads: text-secondary, text-primary. */
+.hint{max-width:62ch;margin-top:var(--space-8);font-size:var(--size-small);color:var(--text-secondary)}
+.hint--error{color:var(--text-primary);font-weight:600}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field label - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>Field label</h1><p>The name of a field. Always above it, always visible.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-stage kit-stage--plain"><label class="label" for="an1">Owner</label></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Name, semibold</td><td><code>.label</code></td></tr><tr><td>Note beside it, regular and grey</td><td><code>.label span</code></td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Look</th><th scope="col">Class</th><th scope="col">When</th><th scope="col">Stands</th></tr></thead><tbody><tr><td><span class="label">Expected update</span></td><td><code>label</code></td><td>Every field, select and group of radios</td><td>Both forms</td></tr><tr><td><span class="label"><b>Contact for questions</b> <span>optional</span></span></td><td><code>label</code> with <code>span</code></td><td>The field may stay empty</td><td>Form of a metric</td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>Two or three words, a noun. A select and a field take a <code>label</code>, a group of radios takes a <code>legend</code> with the same class.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-stage kit-stage--plain"><div class="kit-wide"><label class="label" for="do2"><b>Contact for questions</b> <span>optional</span></label><input class="field" id="do2" type="text" value="analytics@northwind.com"></div></div><p>Mark the few fields that may stay empty.</p></div><div><h3>Do not</h3><div class="kit-stage kit-stage--plain"><div class="kit-wide"><span class="label">Name *</span></div></div><p>A star has to be explained somewhere else.</p></div></div>
+<p>To name a block that is only read, take <b>Caption</b>.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>It has no states of its own: nobody points at it or presses it. Below are its looks in both themes.</p>
+<div class="kit-theme-box kit-looks" data-theme="light"><h3>Light</h3><div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Look</th></tr></thead><tbody><tr><td>Name</td><td><span class="label">Expected update</span></td></tr><tr><td>With a note</td><td><span class="label"><b>Contact for questions</b> <span>optional</span></span></td></tr></tbody></table></div></div><div class="kit-theme-box kit-looks" data-theme="dark"><h3>Dark</h3><div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Look</th></tr></thead><tbody><tr><td>Name</td><td><span class="label">Expected update</span></td></tr><tr><td>With a note</td><td><span class="label"><b>Contact for questions</b> <span>optional</span></span></td></tr></tbody></table></div></div></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;label class="label" for="owner">Owner&lt;/label>
+&lt;input class="field" id="owner" type="text"></code></pre>
+
+<h3>File</h3><p><code>design/system/components/label.css</code></p><h3>Roles it reads</h3><div class="kit-scroll" tabindex="0"><table class=""><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody><tr><td><code>--text-secondary</code></td><td>soft</td><td>on-ink</td></tr></tbody></table></div><p><small>Read directly: <code>--space-8</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>12 coloured pages</summary><ul><li><a href="../connect-source-connected.html">connect-source-connected</a></li><li><a href="../connect-source-error.html">connect-source-error</a></li><li><a href="../connect-source-existing-down.html">connect-source-existing-down</a></li><li><a href="../connect-source-existing.html">connect-source-existing</a></li><li><a href="../connect-source-testing.html">connect-source-testing</a></li><li><a href="../connect-source.html">connect-source</a></li><li><a href="../define-metric-delete.html">define-metric-delete</a></li><li><a href="../define-metric-editing.html">define-metric-editing</a></li><li><a href="../define-metric-error.html">define-metric-error</a></li><li><a href="../define-metric-ran.html">define-metric-ran</a></li><li><a href="../define-metric-running.html">define-metric-running</a></li><li><a href="../define-metric.html">define-metric</a></li></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

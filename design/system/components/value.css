@@ -1,0 +1,7 @@
+/* Value. Atom. Page: design/kit/value.html. The largest thing on the card, or the words that stand in its place.
+   Reads: bg-quiet for the bars of the wait. The colour is the text of the page. */
+.value{margin-left:-.02em;padding:var(--space-8) var(--space-card) .15em;font:900 var(--size-value)/.86 var(--font-display);letter-spacing:-.01em}
+.value--figure{font-size:var(--size-figure)}   /* the card shares its row */
+.value--absent{padding-block:var(--space-12) var(--space-16);font-size:var(--size-absent);line-height:.95;text-wrap:balance}
+.skeleton{display:block;width:min(100%,3.1em);height:.74em;background:repeating-linear-gradient(90deg,var(--bg-quiet) 0 .5em,transparent .5em .62em);animation:value-wait 1.4s ease-in-out infinite alternate}
+@keyframes value-wait{to{opacity:.45}}

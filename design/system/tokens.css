@@ -3,7 +3,7 @@
    SEMANTIC   a role of colour, by var(). A component reads colour only from here.
    Every role paints one surface and says so in its name: bg- and fill- are fills, text- is ink, line- is a line, tape- is the tape.
    A number in a comment is where the role was seen in the 48 coloured pages, then the contrast measured in both themes.
-   Rules and their reasons: design/kit/docs/tokens-audit.md. States (hover, pressed, focus) arrive with the first component that wears them. */
+   Rules and their reasons: design/kit/docs/tokens-audit.md. States stand last among the roles. A disabled control has its roles beside the others: bg-, text- and line-disabled. */
 
 /* ---------- PRIMITIVE ---------- */
 :root{
@@ -20,7 +20,7 @@
   --color-veil:rgb(23 24 26/.62);  /* ink behind the send dialog */
   --color-danger:#b3002d;  /* owner, 2026-12-24: deleting is red. Colder than the string orange */
 
-  /* colour of the dark theme. New at stage 08: picked by contrast, wait for the owner */
+  /* colour of the dark theme. New at stage 08: picked by contrast, accepted by the owner on 2026-12-24 */
   --color-night:#121315;  /* the darkest ground, ink one step down */
   --color-sheet:#1e2023;  /* a sheet one step above it */
   --color-slate:#2b2e32;  /* a quiet area on the sheet */
@@ -32,6 +32,8 @@
   /* shadow */
   --shadow-card:0 26px 50px -18px rgb(70 48 0/.45);  /* tape yellow, darkened: the sheet lies on the ground */
   --shadow-plain:0 22px 44px -20px rgb(23 24 26/.4);  /* the same on concrete */
+
+  --shadow-press:inset 0 0 0 3px currentColor;  /* pressed: a ring inside the edge, in the colour of the label. Follows the theme by itself */
 
   /* type: families */
   --font-display:"Big Shoulders Display",sans-serif;  /* matched to character: printed tape numerals */
@@ -53,38 +55,24 @@
   /* type: sizes that were numbers inside a rule, values unchanged */
   --size-initials-large:3.25rem;  /* owner's mark, 104px */
   --size-tile:clamp(1.875rem,3.6cqi,3rem);  /* words drawn on a tile */
-  --size-owner:2.25rem;  /* name on a tile */
   --size-wordmark:2rem;  /* Plumb */
   --size-tape:1.625rem;  /* the time on the tape */
-  --size-lost:clamp(1.25rem,3cqi,1.75rem);  /* the address in a lost link */
-  --size-drawing:1.5rem;  /* names over the transfer drawing */
   --size-initials:1.375rem;  /* owner's mark, 48px */
   --size-state:clamp(1.0625rem,3vw,1.1875rem);  /* main line of a state; at a flat 18px it wraps at 360px */
   --size-strong:1.125rem;  /* question, sentence of a tile */
   --size-initials-small:1rem;  /* owner's mark, 36px */
 
-  /* space: the number is the size in pixels. Folding this scale is decided at step 4 */
-  --space-2:2px;
+  /* space: the number is the size in pixels. 11 steps, folded from 22 at step 4 of stage 08 */
   --space-4:4px;
-  --space-6:6px;
   --space-8:8px;  /* was --space-1 */
-  --space-10:10px;
   --space-12:12px;
-  --space-14:14px;
   --space-16:16px;  /* was --space-2 */
-  --space-18:18px;
   --space-20:20px;
-  --space-22:22px;
   --space-24:24px;  /* was --space-3 */
-  --space-26:26px;
-  --space-28:28px;
   --space-32:32px;
-  --space-34:34px;
   --space-40:40px;  /* was --space-4 */
-  --space-42:42px;
   --space-48:48px;
   --space-64:64px;
-  --space-72:72px;
   --space-80:80px;
 
   /* space that grows with its container */
@@ -99,12 +87,16 @@
   --control:52px;  /* button */
   --control-large:56px;  /* field, and the button beside it */
   --control-question:60px;  /* question that opens */
+  --mark-small:36px;  /* owner's mark in a row */
+  --mark:48px;  /* owner's mark on the card */
+  --mark-large:104px;  /* owner's mark on a tile */
   --radius-card:6px;  /* tape direction */
   --radius-sheet:12px;  /* a sheet that rises from the bottom of a phone */
   --radius-pill:99px;  /* the link drawn on a tile */
   --radius-round:50%;  /* owner's mark, radio */
   --border-hair:1px;  /* divides */
   --border-control:2px;  /* edge of a control, strong rule */
+  --border-focus:3px;  /* ring around what the keyboard is on, and the gap inside it */
   --width-card:760px;  /* the card and a form */
 }
 
@@ -155,6 +147,16 @@
   --tape-line:var(--color-ink);  /* age and marks on the tape: 5 screens, 3 places. On tape-fill: light 11.5, dark 11.5, limit 3. */
   --fill-drawing:var(--color-ink);  /* lines of a drawing: 5 screens, 4 places (connection, plumb bob, arrow of a select). On surface, band: light 17.8/11.5, dark 12.9/8.3, limit 3. */
   --fill-drawing-on-inverse:var(--color-tape);  /* the same on black: 2 screens (transfer, plumb bob). On inverse: light 11.5, dark 13.2, limit 3. */
+
+  /* STATES. Fill, ink and line, limits as above */
+  --bg-hover:var(--color-ink);  /* pointed at or pressed, outlined button. Stage 06. On surface, page: light 17.8/14.0, dark 12.9/14.7, limit 3. */
+  --text-on-hover:var(--color-tape);  /* its label. On hover: light 11.5, dark 14.0, limit 4.5. */
+  --bg-hover-quiet:var(--color-concrete);  /* pointed at, a control that holds an answer: field, select, radio. Its edge carries the contrast. On surface: light 1.3, dark 1.2, no limit. */
+  --bg-action-hover:var(--color-tape);  /* pointed at or pressed, main button and button on black. The edge and the label carry the contrast. On surface: light 1.5, dark 10.6, no limit. */
+  --text-on-action-hover:var(--color-ink);  /* its label. On action-hover: light 11.5, dark 11.5, limit 4.5. */
+  --line-focus:var(--color-ink);  /* ring around what the keyboard is on. On surface, page, page-value, quiet: light 17.8/14.0/11.5/14.0, dark 16.3/18.6/10.5/13.6, limit 3. */
+  --line-focus-gap:var(--color-paper);  /* gap between the ring and the control, so the ring shows on any ground. */
+  --line-focus-on-inverse:var(--color-tape);  /* the ring on a black area. On inverse: light 11.5, dark 13.2, limit 3. */
 }
 
 /* The dark theme overrides roles only. The pairs are not mirrored: contrast is counted against the opposite ground. */
@@ -204,4 +206,14 @@
   --tape-line:var(--color-ink);
   --fill-drawing:var(--color-concrete);
   --fill-drawing-on-inverse:var(--color-tape);
+
+  /* states */
+  --bg-hover:var(--color-concrete);
+  --text-on-hover:var(--color-ink);
+  --bg-hover-quiet:var(--color-slate);
+  --bg-action-hover:var(--color-tape);
+  --text-on-action-hover:var(--color-ink);
+  --line-focus:var(--color-paper);
+  --line-focus-gap:var(--color-deep);
+  --line-focus-on-inverse:var(--color-tape);
 }

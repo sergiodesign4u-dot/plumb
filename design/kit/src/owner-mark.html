@@ -1,0 +1,22 @@
+<!-- lead -->The initials of the person who declared the definition. The name always stands beside it.
+<!-- section anatomy | Anatomy -->
+<div class="kit-stage kit-stage--plain"><div class="kit-line"><span class="owner-mark" aria-hidden="true">DR</span><span>Owner: Dana Reyes, Analytics. Defined on August 3.</span></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Circle, 48px</td><td><code>.owner-mark</code>, <code>--mark</code></td></tr><tr><td>Ground</td><td><code>--bg-initials</code></td></tr><tr><td>Letters</td><td><code>--text-initials</code>, <code>--size-initials</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+<h3>Size: set by the place</h3><div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Look</th><th scope="col">Class</th><th scope="col">When</th><th scope="col">Stands</th></tr></thead><tbody><tr><td><span class="owner-mark owner-mark--small" aria-hidden="true">PR</span></td><td><code>owner-mark--small</code></td><td>36px, a row of a list</td><td>Registry</td></tr><tr><td><span class="owner-mark" aria-hidden="true">DR</span></td><td><code>owner-mark</code></td><td>48px, beside two lines of text</td><td>Card, dialog</td></tr><tr><td><span class="kit-ink"><span class="owner-mark owner-mark--large" aria-hidden="true">DR</span></span></td><td><code>owner-mark--large</code></td><td>104px, a drawing on a black tile</td><td>Product page</td></tr></tbody></table></div>
+<!-- section use | When to use it -->
+<p>The reader looks for a person to ask. The mark makes the name easy to find under the definition.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-stage kit-stage--plain"><div class="kit-line"><span class="owner-mark owner-mark--small" aria-hidden="true">DR</span> Dana Reyes <span class="owner-mark owner-mark--small" aria-hidden="true">PR</span> Priya Raman</div></div><p>One look for everybody.</p></div><div><h3>Do not</h3><div class="kit-stage kit-stage--plain"><div class="kit-line"><span class="owner-mark owner-mark--small" aria-hidden="true">PR</span></div></div><p>Without the name nobody knows who PR is.</p></div></div>
+<p>A photo or a colour for each person is refused: a grey mark beside a failed source read as "the owner is away".</p>
+<!-- section states | States -->
+<p>It has no states of its own: nobody points at it or presses it. Below are its looks in both themes.</p>
+{{looks
+36px | | <span class="owner-mark owner-mark--small" aria-hidden="true">PR</span>
+48px | | <span class="owner-mark" aria-hidden="true">DR</span>
+104px, on black | ink | <span class="owner-mark owner-mark--large" aria-hidden="true">DR</span>
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;span class="owner-mark" aria-hidden="true">DR&lt;/span> Dana Reyes</code></pre>
+
+{{tech}}

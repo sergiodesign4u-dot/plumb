@@ -1,0 +1,30 @@
+/* Button. Atom. Page: design/kit/button.html. Stands on 9 of the coloured screens.
+   Reads: line-control, line-delete, line-disabled, bg-action, bg-delete, bg-disabled, text-*, and the states
+   bg-hover, bg-action-hover, line-focus-on-inverse, shadow-press. The focus ring itself is in base.css. */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--control);padding:0 var(--space-24);border:var(--border-control) solid var(--line-control);border-radius:var(--radius-card);background:none;color:var(--text-primary);font:600 1em/1.2 var(--font-text);text-align:center;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+
+/* emphasis */
+.btn--main{background:var(--bg-action);color:var(--text-on-action)}
+.btn--inverse{border-color:var(--text-on-inverse);color:var(--text-on-inverse)}
+.btn--danger{border-color:var(--line-delete);color:var(--text-delete)}
+.btn--danger-main{border-color:var(--line-delete);background:var(--bg-delete);color:var(--text-on-delete)}
+
+/* size: set by the place, not by importance */
+.btn--small{min-height:var(--control-small);padding-inline:var(--space-16)}
+.btn--large{min-height:var(--control-large)}
+
+/* width: layout, stage 10 decides which stay */
+.btn--wide{width:100%;padding-inline:var(--space-8)}
+@media(min-width:700px){.btn--fit-desktop{width:auto;padding-inline:var(--space-24)}}
+@media(max-width:519px){.btn--wide-phone{width:100%;padding-inline:var(--space-8)}.btn--snug-phone{padding-inline:var(--space-8)}}
+@media(max-width:699px){.btn--compact-phone{flex:1 1 auto;padding-inline:var(--space-8);font-size:var(--size-small)}}
+
+/* states: pressed keeps the ground of hover and adds a ring inside the edge, so nothing moves */
+.btn:hover,.btn:active{background:var(--bg-hover);color:var(--text-on-hover)}
+.btn--main:hover,.btn--main:active,.btn--inverse:hover,.btn--inverse:active{background:var(--bg-action-hover);color:var(--text-on-action-hover)}
+.btn--inverse:hover,.btn--inverse:active{border-color:transparent}
+.btn--danger:hover,.btn--danger:active{background:var(--bg-delete);color:var(--text-on-delete)}
+.btn--danger-main:hover,.btn--danger-main:active{background:var(--bg-surface);color:var(--text-delete)}
+.btn:active{box-shadow:var(--shadow-press)}
+.btn--inverse:focus-visible{outline-color:var(--line-focus-on-inverse);box-shadow:none}
+.btn:disabled,.btn[aria-disabled=true]{border:var(--border-control) dashed var(--line-disabled);background:var(--bg-disabled);color:var(--text-disabled);box-shadow:none;cursor:not-allowed}

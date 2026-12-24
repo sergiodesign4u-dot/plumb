@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+.radio[data-show~=hover]:not(:has(:checked)){background-color:var(--bg-hover-quiet)}
+.radio[data-show~=active]{box-shadow:var(--shadow-press)}
+.radio input[data-show~=focus]{outline:0;box-shadow:none}
+.radio:has([data-show~=focus]){outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>Radio</h1><p>One choice out of two or three, all of them visible at once.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-stage kit-stage--plain"><div class="kit-wide kit-gap"><label class="radio"><input type="radio" name="an" checked> Snowflake</label><label class="radio"><input type="radio" name="an"> BigQuery</label><label class="radio"><input type="radio" name="an"> Postgres</label></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Tile, 52px high</td><td><code>.radio</code></td></tr><tr><td>Circle, 20px</td><td><code>.radio input</code></td></tr><tr><td>Ground of the chosen one</td><td><code>--bg-highlight</code></td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Look</th><th scope="col">Class</th><th scope="col">When</th><th scope="col">Stands</th></tr></thead><tbody><tr><td><div class="kit-w"><label class="radio"><input type="radio" name="v1" checked> Snowflake</label></div></td><td>input is <code>checked</code></td><td>Chosen. Yellow and a thick circle</td><td>Connecting a source</td></tr><tr><td><div class="kit-w"><label class="radio"><input type="radio" name="v2"> BigQuery</label></div></td><td><code>radio</code></td><td>Not chosen</td><td>Connecting a source</td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>The analyst chooses the warehouse first, because the fields below depend on it. The whole tile answers to a press.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-stage kit-stage--plain"><div class="kit-wide kit-gap"><label class="radio"><input type="radio" name="d1" checked> Snowflake</label><label class="radio"><input type="radio" name="d1"> BigQuery</label></div></div><p>One is chosen from the start, the most frequent.</p></div><div><h3>Do not</h3><div class="kit-stage kit-stage--plain"><div class="kit-wide kit-gap"><label class="radio"><input type="radio" name="d2"> Yes</label><label class="radio"><input type="radio" name="d3"> No</label></div></div><p>Two unrelated radios let a person choose both. One name for the group.</p></div></div>
+<p>From four choices up, take <b>Select</b>. To act at once, take <b>Button</b>.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>The first column is live. The others are drawn by the same rules.</p>
+<div class="kit-theme-box" data-theme="light"><h3>Light</h3><div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Live</th><th scope="col">Pointed at</th><th scope="col">Pressed</th><th scope="col">Keyboard focus</th></tr></thead><tbody><tr><td>Chosen</td><td><div class="kit-w"><label class="radio"><input type="radio" name="live-light" checked> Snowflake</label></div></td><td><div class="kit-w"><label class="radio" data-show="hover"><input type="radio" name="hoverCho-light" checked tabindex="-1"> Snowflake</label></div></td><td><div class="kit-w"><label class="radio" data-show="hover active"><input type="radio" name="activeCho-light" checked tabindex="-1"> Snowflake</label></div></td><td><div class="kit-w"><label class="radio"><input type="radio" name="focusCho-light" checked data-show="focus" tabindex="-1"> Snowflake</label></div></td></tr><tr><td>Not chosen</td><td><div class="kit-w"><label class="radio"><input type="radio" name="live-light"> BigQuery</label></div></td><td><div class="kit-w"><label class="radio" data-show="hover"><input type="radio" name="hoverNot-light" tabindex="-1"> BigQuery</label></div></td><td><div class="kit-w"><label class="radio" data-show="hover active"><input type="radio" name="activeNot-light" tabindex="-1"> BigQuery</label></div></td><td><div class="kit-w"><label class="radio"><input type="radio" name="focusNot-light" data-show="focus" tabindex="-1"> BigQuery</label></div></td></tr></tbody></table></div></div><div class="kit-theme-box" data-theme="dark"><h3>Dark</h3><div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Live</th><th scope="col">Pointed at</th><th scope="col">Pressed</th><th scope="col">Keyboard focus</th></tr></thead><tbody><tr><td>Chosen</td><td><div class="kit-w"><label class="radio"><input type="radio" name="live-dark" checked> Snowflake</label></div></td><td><div class="kit-w"><label class="radio" data-show="hover"><input type="radio" name="hoverCho-dark" checked tabindex="-1"> Snowflake</label></div></td><td><div class="kit-w"><label class="radio" data-show="hover active"><input type="radio" name="activeCho-dark" checked tabindex="-1"> Snowflake</label></div></td><td><div class="kit-w"><label class="radio"><input type="radio" name="focusCho-dark" checked data-show="focus" tabindex="-1"> Snowflake</label></div></td></tr><tr><td>Not chosen</td><td><div class="kit-w"><label class="radio"><input type="radio" name="live-dark"> BigQuery</label></div></td><td><div class="kit-w"><label class="radio" data-show="hover"><input type="radio" name="hoverNot-dark" tabindex="-1"> BigQuery</label></div></td><td><div class="kit-w"><label class="radio" data-show="hover active"><input type="radio" name="activeNot-dark" tabindex="-1"> BigQuery</label></div></td><td><div class="kit-w"><label class="radio"><input type="radio" name="focusNot-dark" data-show="focus" tabindex="-1"> BigQuery</label></div></td></tr></tbody></table></div></div>
+<p>No disabled look: no screen of the product has one.</p></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;fieldset class="field-row">
+  &lt;legend class="label">Warehouse&lt;/legend>
+  &lt;div class="choice">
+    &lt;label class="radio">&lt;input type="radio" name="warehouse" value="snowflake" checked> Snowflake&lt;/label>
+  &lt;/div>
+&lt;/fieldset></code></pre>
+
+<h3>File</h3><p><code>design/system/components/radio.css</code></p><h3>Roles it reads</h3><div class="kit-scroll" tabindex="0"><table class=""><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody><tr><td><code>--line-control</code></td><td>ink</td><td>concrete</td></tr><tr><td><code>--bg-field</code></td><td>paper</td><td>night</td></tr><tr><td><code>--bg-hover-quiet</code></td><td>concrete</td><td>slate</td></tr><tr><td><code>--bg-highlight</code></td><td>tape</td><td>tape-dark</td></tr><tr><td><code>--line-focus</code></td><td>ink</td><td>paper</td></tr><tr><td><code>--line-focus-gap</code></td><td>paper</td><td>deep</td></tr></tbody></table></div><p><small>Read directly: <code>--space-12</code>, <code>--control</code>, <code>--space-16</code>, <code>--border-control</code>, <code>--radius-card</code>, <code>--radius-round</code>, <code>--shadow-press</code>, <code>--border-focus</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>6 coloured pages</summary><ul><li><a href="../connect-source-connected.html">connect-source-connected</a></li><li><a href="../connect-source-error.html">connect-source-error</a></li><li><a href="../connect-source-existing-down.html">connect-source-existing-down</a></li><li><a href="../connect-source-existing.html">connect-source-existing</a></li><li><a href="../connect-source-testing.html">connect-source-testing</a></li><li><a href="../connect-source.html">connect-source</a></li></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

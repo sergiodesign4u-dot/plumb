@@ -328,3 +328,11 @@ The owner asked for one more audit of the whole project in several rounds and an
 **The hub of the system carries the project menu and cards without pictures,** as the hub of UI + Visual does, because the owner asked for that shape. The pipeline puts the panel of the showcase on the hub as well. A card opens a page with the panel, which can be hidden.
 
 **The foundations, accepted by the owner on 2026-12-24.** The dark theme, an edge of 1px on every small tape, 11 spaces instead of 22 and 18 text sizes instead of 21. The table is in `design/kit/docs/tokens-audit.md`.
+
+**States on the pages of components are drawn from the code, not photographed.** The pipeline asks for screenshots of hover, pressed and focus. `design/_system.py` copies the rules of these states out of the css of the component and lets a sample hold them, so a page cannot show a state that the code does not have, and there is nothing to retake.
+
+**`kit.html` stays on `kit.css` until step 8.** The pipeline moves it to the system at the first component, which would leave 49 components without a look for the whole of step 5.
+
+**The format of a component page and the pressed look are accepted by the owner, 2026-12-24.** The button is the model: anatomy, variants, when to use, rule and counter-rule, states in two themes, code. Pressed is a ring inside the edge.
+
+**A control that holds an answer answers a pointer more quietly than a button.** Accepted by the owner with the other atoms, 2026-12-24. Field, select and radio take a grey ground, buttons turn over. A form where every field turned black under the pointer would flicker.

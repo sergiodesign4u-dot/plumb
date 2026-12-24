@@ -1,0 +1,22 @@
+<!-- lead -->One sentence under a field: what to enter, or what went wrong and what to do.
+<!-- section anatomy | Anatomy -->
+<div class="kit-stage kit-stage--plain"><p class="hint">Readers see this name in the source section. Choose one your team will recognize.</p></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Words, 14px</td><td><code>.hint</code></td></tr><tr><td>Line up to 62 characters</td><td><code>.hint</code></td></tr><tr><td>Weight of an error</td><td><code>.hint--error</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Look</th><th scope="col">Class</th><th scope="col">When</th><th scope="col">Stands</th></tr></thead><tbody><tr><td><p class="hint">Test the connection once to save this source.</p></td><td><code>hint</code></td><td>Help before a mistake, or why a button is disabled</td><td>Both forms</td></tr><tr><td><p class="hint hint--error">Table FACT_SESSION was not found in ANALYTICS.PROD. Check the table name.</p></td><td><code>hint--error</code></td><td>After a mistake, under the field it is about</td><td>Both forms</td></tr></tbody></table></div>
+<!-- section use | When to use it -->
+<p>An error names the field, the cause and the next step. The field points to it with <code>aria-describedby</code>, so a screen reader reads both together.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-stage kit-stage--plain"><p class="hint hint--error">Table FACT_SESSION was not found in ANALYTICS.PROD. Check the table name.</p></div><p>Say what was not found and what to check.</p></div><div><h3>Do not</h3><div class="kit-stage kit-stage--plain"><p class="hint hint--error">Invalid value.</p></div><p>Leaves the person to guess.</p></div></div>
+<p>When the whole form failed, take <b>Banner</b>. It stands above the fields.</p>
+<!-- section states | States -->
+<p>It has no states of its own: nobody points at it or presses it. Below are its looks in both themes.</p>
+{{looks
+Help | | <p class="hint">Test the connection once to save this source.</p>
+Error | | <p class="hint hint--error">Check this first. Plumb never shows a saved key, so select Replace to enter it again.</p>
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;p class="hint" id="name-hint">...&lt;/p>
+&lt;p class="hint hint--error" id="name-msg">...&lt;/p></code></pre>
+
+{{tech}}

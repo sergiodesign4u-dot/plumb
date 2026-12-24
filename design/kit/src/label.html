@@ -1,0 +1,22 @@
+<!-- lead -->The name of a field. Always above it, always visible.
+<!-- section anatomy | Anatomy -->
+<div class="kit-stage kit-stage--plain"><label class="label" for="an1">Owner</label></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Name, semibold</td><td><code>.label</code></td></tr><tr><td>Note beside it, regular and grey</td><td><code>.label span</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Look</th><th scope="col">Class</th><th scope="col">When</th><th scope="col">Stands</th></tr></thead><tbody><tr><td><span class="label">Expected update</span></td><td><code>label</code></td><td>Every field, select and group of radios</td><td>Both forms</td></tr><tr><td><span class="label"><b>Contact for questions</b> <span>optional</span></span></td><td><code>label</code> with <code>span</code></td><td>The field may stay empty</td><td>Form of a metric</td></tr></tbody></table></div>
+<!-- section use | When to use it -->
+<p>Two or three words, a noun. A select and a field take a <code>label</code>, a group of radios takes a <code>legend</code> with the same class.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-stage kit-stage--plain"><div class="kit-wide"><label class="label" for="do2"><b>Contact for questions</b> <span>optional</span></label><input class="field" id="do2" type="text" value="analytics@northwind.com"></div></div><p>Mark the few fields that may stay empty.</p></div><div><h3>Do not</h3><div class="kit-stage kit-stage--plain"><div class="kit-wide"><span class="label">Name *</span></div></div><p>A star has to be explained somewhere else.</p></div></div>
+<p>To name a block that is only read, take <b>Caption</b>.</p>
+<!-- section states | States -->
+<p>It has no states of its own: nobody points at it or presses it. Below are its looks in both themes.</p>
+{{looks
+Name | | <span class="label">Expected update</span>
+With a note | | <span class="label"><b>Contact for questions</b> <span>optional</span></span>
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;label class="label" for="owner">Owner&lt;/label>
+&lt;input class="field" id="owner" type="text"></code></pre>
+
+{{tech}}

@@ -1,0 +1,23 @@
+<!-- lead -->The number itself, or the words that say why there is none.
+<!-- section anatomy | Anatomy -->
+<div class="kit-stage kit-stage--plain"><div class="kit-paper kit-wide"><p class="value value--figure">18,432</p></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Numerals</td><td><code>.value</code>, <code>--size-value</code></td></tr><tr><td>Side inset</td><td><code>--space-card</code></td></tr><tr><td>Words instead of it</td><td><code>.value--absent</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Look</th><th scope="col">Class</th><th scope="col">When</th><th scope="col">Stands</th></tr></thead><tbody><tr><td><p class="value">18,432</p></td><td><code>value</code></td><td>The card alone on its page. 108 to 240px, by the width of the window</td><td>Number card</td></tr><tr><td><p class="value value--figure">18,432</p></td><td><code>value--figure</code></td><td>The card shares its row</td><td>Product page</td></tr><tr><td><p class="value value--absent">No value can be shown</p></td><td><code>value--absent</code></td><td>The source is down or returned nothing</td><td>Number card</td></tr><tr><td><p class="value value--figure"><span class="skeleton" role="img" aria-label="Querying Snowflake, no value yet"></span></p></td><td><code>skeleton</code></td><td>The query is running</td><td>Number card, form of a metric</td></tr></tbody></table></div>
+<!-- section use | When to use it -->
+<p>It is never shown bare. The state with its time stands right under it.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-stage kit-stage--plain"><div class="kit-paper kit-wide"><p class="value value--absent">No value can be shown</p></div></div><p>Say in words that there is no number.</p></div><div><h3>Do not</h3><div class="kit-stage kit-stage--plain"><div class="kit-paper kit-wide"><p class="value value--figure">0</p></div></div><p>A zero or a dash in place of a missing number is a false number.</p></div></div>
+<p>For a number in a sentence, plain text is enough.</p>
+<!-- section states | States -->
+<p>It has no states of its own: nobody points at it or presses it. Below are its looks in both themes.</p>
+{{looks
+Number | | <p class="value value--figure">18,432</p>
+Words | | <p class="value value--absent">The query ran and returned nothing</p>
+Waiting | | <p class="value value--figure"><span class="skeleton" role="img" aria-label="Querying Snowflake, no value yet"></span></p>
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;p class="value">18,432&lt;/p>
+&lt;p class="value value--absent">No value can be shown&lt;/p></code></pre>
+
+{{tech}}

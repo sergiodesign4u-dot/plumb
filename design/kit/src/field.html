@@ -1,0 +1,28 @@
+<!-- lead -->One line, a number or several lines of text. The analyst types here; the reader never meets a field.
+<!-- section anatomy | Anatomy -->
+<div class="kit-stage kit-stage--plain"><div class="kit-wide"><input class="field" type="text" aria-label="Name" value="Weekly active accounts"></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Edge, 2px</td><td><code>.field</code>, <code>--line-control</code></td></tr><tr><td>Height, 56px</td><td><code>.field</code>, <code>--control-large</code></td></tr><tr><td>Ground</td><td><code>--bg-field</code></td></tr><tr><td>Bar of an error, 6px</td><td><code>.field--error</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+<h3>Content</h3><div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Look</th><th scope="col">Class</th><th scope="col">When</th><th scope="col">Stands</th></tr></thead><tbody><tr><td><div class="kit-w"><input class="field" type="text" aria-label="Name" value="Weekly active accounts"></div></td><td><code>field</code></td><td>A name, a contact, an address, a search</td><td>Both forms, registry</td></tr><tr><td><div class="kit-w"><input class="field field--number" type="number" aria-label="Seats on this plan" value="5"></div></td><td><code>field--number</code></td><td>A short number</td><td>Plan and seats, not coloured yet</td></tr><tr><td><div class="kit-w"><textarea class="field field--text field--definition" aria-label="Definition" rows="3">Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</textarea></div></td><td><code>field--text field--definition</code></td><td>The definition, in the size the reader sees</td><td>Form of a metric</td></tr><tr><td><div class="kit-w"><textarea class="field field--text field--code" aria-label="Query" rows="3" spellcheck="false">select count(distinct account_id) from fact_sessions</textarea></div></td><td><code>field--text field--code</code></td><td>The query. One of two places with a monospace font</td><td>Form of a metric</td></tr></tbody></table></div>
+<!-- section use | When to use it -->
+<p>Every field has a visible <b>Field label</b> above it. The words inside an empty field are an example and never the only name.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-stage kit-stage--plain"><div class="kit-wide"><label class="label" for="do1">Name</label><input class="field" id="do1" type="text" value="Weekly active accounts"></div></div><p>A label above, always visible.</p></div><div><h3>Do not</h3><div class="kit-stage kit-stage--plain"><div class="kit-wide"><input class="field" type="text" placeholder="Name" aria-label="Name"></div></div><p>The name disappears with the first letter.</p></div></div>
+<p>To choose one of three, take <b>Radio</b>. From four up, take <b>Select</b>.</p>
+<!-- section states | States -->
+<p>The first column is live. The others are drawn by the same rules, copied out of the css by the script that builds this page.</p>
+{{live
+One line | | <div class="kit-w"><input class="field" type="text" aria-label="Name" value="Weekly active accounts"{s}></div>
+With an error | | <div class="kit-w"><input class="field field--error" type="text" aria-label="Name" value="ANALYTIC" aria-invalid="true"{s}></div>
+}}
+{{looks
+Empty, with an example | | <div class="kit-w"><input class="field" type="text" aria-label="Name" placeholder="Search names and definition text"></div>
+Disabled | | <div class="kit-w"><input class="field" type="text" aria-label="Name" value="Weekly active accounts" disabled></div>
+}}
+<p>There is no pressed look: a press puts the cursor inside, and the ring shows it. An error is a black bar and words under the field, never red: red only deletes.</p>
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;input class="field" id="name" type="text">
+&lt;textarea class="field field--text field--definition" rows="4">&lt;/textarea>
+&lt;input class="field field--error" aria-invalid="true" aria-describedby="name-msg"></code></pre>
+
+{{tech}}

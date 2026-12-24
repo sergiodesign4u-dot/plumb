@@ -1,0 +1,17 @@
+/* Disclosure. Atom, built on <details>. Page: design/kit/disclosure.html.
+   Reads: line-strong; in the footer line-hair-on-inverse, text-label-on-inverse, line-focus-on-inverse. */
+.disclosure{border-top:var(--border-control) solid var(--line-strong)}
+.disclosure:last-child{border-bottom:var(--border-control) solid var(--line-strong)}
+.disclosure summary{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);min-height:var(--control-question);padding-block:var(--space-8);font-size:var(--size-strong);font-weight:600;cursor:pointer;list-style:none}
+.disclosure summary::-webkit-details-marker{display:none}
+.disclosure summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) 50%/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 100% no-repeat}
+.disclosure[open] summary::after{background-size:100% 2px,0 0}
+.disclosure p{max-width:62ch;padding-bottom:var(--space-20)}
+
+/* column of the footer: on black, open on a computer */
+.disclosure--column,.disclosure--column:last-child{border-width:var(--border-hair) 0 0;border-color:var(--line-hair-on-inverse)}
+.disclosure--column summary{min-height:var(--control-small);font-size:var(--size-small);color:var(--text-label-on-inverse)}
+
+/* states */
+.disclosure summary:hover,.disclosure summary:active{text-decoration:underline;text-decoration-thickness:var(--border-control);text-underline-offset:var(--space-4)}
+.disclosure--column summary:focus-visible{outline-color:var(--line-focus-on-inverse);box-shadow:none}

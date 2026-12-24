@@ -1,0 +1,23 @@
+<!-- lead -->A mark lays a ground under a few words of a text. The colour says why they are marked.
+<!-- section anatomy | Anatomy -->
+<div class="kit-stage kit-stage--plain"><p class="kit-def">Distinct <mark class="mark">accounts</mark> with at least one session in the last 7 days</p></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Ground</td><td><code>.mark</code>, <code>--bg-changed</code></td></tr><tr><td>Letters</td><td><code>--text-on-changed</code></td></tr><tr><td>Ends of a wrapped line</td><td><code>box-decoration-break</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Look</th><th scope="col">Class</th><th scope="col">When</th><th scope="col">Stands</th></tr></thead><tbody><tr><td><mark class="mark">accounts</mark></td><td><code>mark</code></td><td>These words of a definition changed. Orange means nothing else</td><td>Card, form of a metric, registry</td></tr><tr><td><mark class="mark mark--found">7 days</mark></td><td><code>mark--found</code></td><td>These words matched the search</td><td>Search in the registry, not coloured yet</td></tr><tr><td><mark class="mark mark--late">Later than expected</mark></td><td><code>mark--late</code></td><td>The number is older than it should be</td><td>Registry</td></tr><tr><td><span class="kit-yellow"><mark class="mark mark--plain">accounts</mark></span></td><td><code>mark--plain</code></td><td>Example on a yellow tile, where nothing changed</td><td>Product page</td></tr></tbody></table></div>
+<!-- section use | When to use it -->
+<p>On a changed card the reader sees at once which words are new. The strip above the definition says it in words: a colour never speaks alone.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-stage kit-stage--plain"><p>Distinct <mark class="mark">users</mark> with at least one session</p></div><p>Mark the words that differ.</p></div><div><h3>Do not</h3><div class="kit-stage kit-stage--plain"><p><mark class="mark">Distinct users with at least one session in the last 7 days</mark></p></div><p>When everything is marked, the change cannot be found.</p></div></div>
+<p>For an important sentence, take <b>Banner</b>.</p>
+<!-- section states | States -->
+<p>It has no states of its own: nobody points at it or presses it. Below are its looks in both themes.</p>
+{{looks
+Changed | | <mark class="mark">accounts</mark>
+Found | | <mark class="mark mark--found">7 days</mark>
+Late | | <mark class="mark mark--late">Later than expected</mark>
+Plain, on yellow | | <span class="kit-yellow"><mark class="mark mark--plain">accounts</mark></span>
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;mark class="mark">accounts&lt;/mark></code></pre>
+
+{{tech}}

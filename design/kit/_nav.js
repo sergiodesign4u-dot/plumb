@@ -9,6 +9,22 @@ window.KIT_NAV = [
     { file: 'geometry.html', label: 'Geometry', blurb: 'Spaces, corners, controls, the frame of a page' },
     { file: 'signs.html', label: 'Drawn signs', blurb: 'The tape and the signs. Plumb has no icons' }
   ] },
+  { group: 'Atoms', pages: [
+    { file: 'button.html', label: 'Button', blurb: 'Five looks, three sizes, four states' },
+    { file: 'caption.html', label: 'Caption', blurb: 'Names the block under it' },
+    { file: 'disclosure.html', label: 'Disclosure', blurb: 'A question that opens in place' },
+    { file: 'field.html', label: 'Field', blurb: 'One line, a number, text, a definition, a query' },
+    { file: 'label.html', label: 'Field label', blurb: 'The name above a field' },
+    { file: 'hint.html', label: 'Hint', blurb: 'Help or an error under a field' },
+    { file: 'link.html', label: 'Link', blurb: 'In a sentence or on its own line' },
+    { file: 'mark.html', label: 'Mark', blurb: 'Changed, found, late' },
+    { file: 'owner-mark.html', label: 'Owner&rsquo;s mark', blurb: 'Initials in three sizes' },
+    { file: 'radio.html', label: 'Radio', blurb: 'One of two or three' },
+    { file: 'select.html', label: 'Select', blurb: 'One of four or more' },
+    { file: 'tape.html', label: 'Tape', blurb: 'The age of a number, drawn' },
+    { file: 'value.html', label: 'Value', blurb: 'The number, or why there is none' },
+    { file: 'wordmark.html', label: 'Wordmark', blurb: 'Plumb' }
+  ] },
   { group: 'Checks', pages: [
     { file: 'pixel-proof.html', label: 'The facts before', blurb: 'Step 1: what the kit held before it was split' },
     { file: 'consolidation.html', label: 'The family, folded', blurb: 'Step 2: 50 components and what was merged' },

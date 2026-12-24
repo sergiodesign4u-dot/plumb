@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caption - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>Caption</h1><p>A caption names the block under it. The block itself is always more important than its caption.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-stage kit-stage--plain"><div><p class="caption">Definition</p><p>Distinct accounts with at least one session in the last 7 days.</p></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Words, 14px, grey</td><td><code>.caption</code></td></tr><tr><td>Words, 28px, display</td><td><code>.caption--display</code></td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Look</th><th scope="col">Class</th><th scope="col">When</th><th scope="col">Stands</th></tr></thead><tbody><tr><td><p class="caption">Definition</p></td><td><code>caption</code></td><td>Over a definition, a panel, a list of documents</td><td>Card, forms, privacy policy</td></tr><tr><td><p class="caption caption--display">We keep</p></td><td><code>caption--display</code></td><td>Over a list that is a sheet of its own</td><td>Privacy policy, 404</td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>The reader sees one on the card, over the definition. It says what the words below are, and nothing about the number.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-stage kit-stage--plain"><div><p class="caption">Definition before August 3</p><p><b>Distinct users with at least one session.</b></p></div></div><p>Name the block and give the date if there is one.</p></div><div><h3>Do not</h3><div class="kit-stage kit-stage--plain"><div><p class="caption">Expected hourly</p></div></div><p>A fact about the number is not a caption. It belongs to the <b>State line</b>.</p></div></div>
+<p>To name a control, take <b>Field label</b>. To head a part of a page, take a heading.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>It has no states of its own: nobody points at it or presses it. Below are its looks in both themes.</p>
+<div class="kit-theme-box kit-looks" data-theme="light"><h3>Light</h3><div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Look</th></tr></thead><tbody><tr><td>Ordinary</td><td><p class="caption">Definition</p></td></tr><tr><td>Display</td><td><p class="caption caption--display">We keep</p></td></tr></tbody></table></div></div><div class="kit-theme-box kit-looks" data-theme="dark"><h3>Dark</h3><div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Look</th></tr></thead><tbody><tr><td>Ordinary</td><td><p class="caption">Definition</p></td></tr><tr><td>Display</td><td><p class="caption caption--display">We keep</p></td></tr></tbody></table></div></div></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;p class="caption">Definition&lt;/p></code></pre>
+
+<h3>File</h3><p><code>design/system/components/caption.css</code></p><h3>Roles it reads</h3><div class="kit-scroll" tabindex="0"><table class=""><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody><tr><td><code>--text-secondary</code></td><td>soft</td><td>on-ink</td></tr></tbody></table></div><p><small>Read directly: <code>--size-small</code>, <code>--size-name</code>, <code>--font-display</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>35 coloured pages</summary><ul><li><a href="../define-metric-delete.html">define-metric-delete</a></li><li><a href="../define-metric-editing.html">define-metric-editing</a></li><li><a href="../error-404-signed-in.html">error-404-signed-in</a></li><li><a href="../error-404.html">error-404</a></li><li><a href="../number-card-analyst.html">number-card-analyst</a></li><li><a href="../number-card-definition-changed.html">number-card-definition-changed</a></li><li><a href="../number-card-down-and-changed.html">number-card-down-and-changed</a></li><li><a href="../number-card-empty-and-changed.html">number-card-empty-and-changed</a></li><li><a href="../number-card-empty.html">number-card-empty</a></li><li><a href="../number-card-loading.html">number-card-loading</a></li><li><a href="../number-card-overdue.html">number-card-overdue</a></li><li><a href="../number-card-source-down.html">number-card-source-down</a></li><li><a href="../number-card.html">number-card</a></li><li><a href="../privacy.html">privacy</a></li><li><a href="../product-page-analyst.html">product-page-analyst</a></li><li><a href="../product-page-card-down.html">product-page-card-down</a></li><li><a href="../product-page-no-workspace.html">product-page-no-workspace</a></li><li><a href="../product-page.html">product-page</a></li><li><a href="../send-clipboard-unavailable.html">send-clipboard-unavailable</a></li><li><a href="../send-copied.html">send-copied</a></li><li><a href="../send-definition-changed.html">send-definition-changed</a></li><li><a href="../send-down-and-changed.html">send-down-and-changed</a></li><li><a href="../send-empty-and-changed.html">send-empty-and-changed</a></li><li><a href="../send-empty.html">send-empty</a></li><li><a href="../send-overdue.html">send-overdue</a></li><li><a href="../send-source-down.html">send-source-down</a></li><li><a href="../send.html">send</a></li><li><a href="../source-layer-bare-url.html">source-layer-bare-url</a></li><li><a href="../source-layer-definition-changed.html">source-layer-definition-changed</a></li><li><a href="../source-layer-down-and-changed.html">source-layer-down-and-changed</a></li><li><a href="../source-layer-empty-and-changed.html">source-layer-empty-and-changed</a></li><li><a href="../source-layer-empty.html">source-layer-empty</a></li><li><a href="../source-layer-overdue.html">source-layer-overdue</a></li><li><a href="../source-layer-source-down.html">source-layer-source-down</a></li><li><a href="../source-layer.html">source-layer</a></li></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

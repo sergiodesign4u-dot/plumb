@@ -1,0 +1,4 @@
+/* Caption. Atom. Page: design/kit/caption.html. Names the block under it, in small grey words.
+   Reads: text-secondary. */
+.caption{font-size:var(--size-small);color:var(--text-secondary)}
+.caption--display{color:inherit;font:900 var(--size-name)/1 var(--font-display)}   /* over a list that is a sheet of its own */

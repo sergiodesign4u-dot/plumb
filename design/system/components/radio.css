@@ -1,0 +1,12 @@
+/* Radio. Atom: a label that holds its input. Page: design/kit/radio.html. The group is part of the field row.
+   Reads: line-control, bg-field, bg-highlight, bg-hover-quiet, line-focus, line-focus-gap, shadow-press. */
+.radio{display:flex;align-items:center;gap:var(--space-12);min-height:var(--control);padding:0 var(--space-16);border:var(--border-control) solid var(--line-control);border-radius:var(--radius-card);font-weight:600;cursor:pointer;transition:background-color .2s}
+.radio input{appearance:none;flex:none;width:20px;height:20px;margin:0;border:var(--border-control) solid var(--line-control);border-radius:var(--radius-round);background:var(--bg-field);cursor:inherit}
+.radio input:checked{border-width:6px}
+
+/* states: the whole tile answers, not the circle */
+.radio:hover:not(:has(:checked)){background-color:var(--bg-hover-quiet)}
+.radio:has(:checked){background-color:var(--bg-highlight)}
+.radio:active{box-shadow:var(--shadow-press)}
+.radio input:focus-visible{outline:0;box-shadow:none}
+.radio:has(:focus-visible){outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
