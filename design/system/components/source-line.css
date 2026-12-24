@@ -1,0 +1,4 @@
+/* Source line. Molecule. Page: design/kit/source-line.html.
+   Reads: line-strong. */
+.source-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-12) var(--space-20);padding-top:var(--space-16);border-top:var(--border-control) solid var(--line-strong)}
+.source-line span{font-weight:600;line-height:1.2}

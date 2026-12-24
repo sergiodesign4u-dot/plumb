@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>Transfer</h1><p>Data rows stay in the source, words come to Plumb. The promise of the product in one drawing.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-box"><div class="transfer transfer--sheet" aria-hidden="true"><div class="transfer__rows"><b>Your source</b></div><div class="transfer__way"></div><div class="transfer__words"><b>Plumb</b>Definitions<br>Owners<br>Connection settings</div></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Rows that stay</td><td><code>.transfer__rows</code></td></tr><tr><td>Way, one direction</td><td><code>.transfer__way</code></td></tr><tr><td>What Plumb keeps</td><td><code>.transfer__words</code>, <code>--bg-accent</code></td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-case"><h3>On a black band</h3><p><small><code>transfer</code>. Product page</small></p><div class="kit-box"><div class="kit-inkbox"><div class="transfer" aria-hidden="true"><div class="transfer__rows"><b>Your source</b></div><div class="transfer__way"></div><div class="transfer__words"><b>Plumb</b>Definitions<br>Owners<br>Connection settings</div></div></div></div></div><div class="kit-case"><h3>On a sheet of its own</h3><p><small><code>transfer--sheet</code>. Where the page is not black. Privacy policy</small></p><div class="kit-box"><div class="transfer transfer--sheet" aria-hidden="true"><div class="transfer__rows"><b>Your source</b></div><div class="transfer__way"></div><div class="transfer__words"><b>Plumb</b>Definitions<br>Owners<br>Connection settings</div></div></div></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>Somebody from security sees in a second what moves and what does not. The text beside it says the same.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><div class="transfer transfer--sheet" aria-hidden="true"><div class="transfer__rows"><b>Your source</b></div><div class="transfer__way"></div><div class="transfer__words"><b>Plumb</b>Definitions<br>Owners<br>Connection settings</div></div></div><p>Only words arrive.</p></div><div><h3>Do not</h3><div class="kit-box"><div class="transfer transfer--sheet" aria-hidden="true"><div class="transfer__rows"><b>Your source</b></div><div class="transfer__way"></div><div class="transfer__words"><b>Plumb</b>Your data</div></div></div><p>Data rows are not kept, and the drawing may not suggest it.</p></div></div>
+<p>Whether a source answers is shown by a <b>Connection</b>.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+<div class="kit-theme-box" data-theme="light"><h3>Light</h3><p class="kit-name"><small>On a sheet</small></p><div class="kit-box"><div class="transfer transfer--sheet" aria-hidden="true"><div class="transfer__rows"><b>Your source</b></div><div class="transfer__way"></div><div class="transfer__words"><b>Plumb</b>Definitions<br>Owners<br>Connection settings</div></div></div></div><div class="kit-theme-box" data-theme="dark"><h3>Dark</h3><p class="kit-name"><small>On a sheet</small></p><div class="kit-box"><div class="transfer transfer--sheet" aria-hidden="true"><div class="transfer__rows"><b>Your source</b></div><div class="transfer__way"></div><div class="transfer__words"><b>Plumb</b>Definitions<br>Owners<br>Connection settings</div></div></div></div></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;div class="transfer transfer--sheet" aria-hidden="true"&gt;
+  &lt;div class="transfer__rows"&gt;&lt;b&gt;Your source&lt;/b&gt;&lt;/div&gt;
+  &lt;div class="transfer__way"&gt;&lt;/div&gt;
+  &lt;div class="transfer__words"&gt;&lt;b&gt;Plumb&lt;/b&gt;Definitions&lt;br&gt;Owners&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3>File</h3><p><code>design/system/components/transfer.css</code></p><h3>Roles it reads</h3><div class="kit-scroll" tabindex="0"><table class=""><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody><tr><td><code>--text-on-inverse</code></td><td>paper</td><td>paper</td></tr><tr><td><code>--bg-inverse</code></td><td>ink</td><td>deep</td></tr><tr><td><code>--line-hair-on-inverse</code></td><td>rule-ink</td><td>rule-ink</td></tr><tr><td><code>--fill-drawing-on-inverse</code></td><td>tape</td><td>tape</td></tr><tr><td><code>--bg-accent</code></td><td>tape</td><td>tape-dark</td></tr><tr><td><code>--text-primary</code></td><td>ink</td><td>concrete</td></tr></tbody></table></div><p><small>Read directly: <code>--space-12</code>, <code>--size-name</code>, <code>--font-display</code>, <code>--space-20</code>, <code>--radius-card</code>, <code>--space-inset</code>, <code>--space-16</code>, <code>--size-small</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>5 coloured pages</summary><ul><li><a href="../privacy.html">privacy</a></li><li><a href="../product-page-analyst.html">product-page-analyst</a></li><li><a href="../product-page-card-down.html">product-page-card-down</a></li><li><a href="../product-page-no-workspace.html">product-page-no-workspace</a></li><li><a href="../product-page.html">product-page</a></li></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* Action row. Molecule. Page: design/kit/actions.html.
+   Reads: bg-surface and line-strong, only when it sticks. */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-12)}
+.actions__gap{flex:1}.actions__gap:last-child{display:none}   /* pushes a deletion to the far side; nothing to push when it is last */
+.actions--dialog{display:grid;grid-template-columns:1fr 1fr}.actions--dialog>.btn--wide{grid-column:1/-1}
+
+/* a long form on a phone: the row stays at the bottom of the window. It stands last inside the sheet of the form */
+@media(max-width:699px){
+  .actions--sticky{position:sticky;bottom:0;z-index:1;flex-wrap:nowrap;gap:var(--space-8);margin:0 calc(var(--space-card)*-1) calc(var(--space-card)*-1);padding:var(--space-12);border-top:var(--border-control) solid var(--line-strong);border-radius:0 0 var(--radius-card) var(--radius-card);background:var(--bg-surface)}
+  html:has(.actions--sticky){scroll-padding-bottom:104px}   /* a field in focus stops above the row */
+}

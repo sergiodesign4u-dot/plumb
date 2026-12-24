@@ -332,6 +332,23 @@ Compared with `kit.css` at 360 and 1280px, 21 cases by computed style, the tape 
 
 New looks that the product did not have: the quiet ground of a field, a select and a radio that is pointed at (`--bg-hover-quiet`); the ring inside a pressed radio; a thicker underline of a link that is pointed at; an underline under the wordmark and the question; the bar of an error that stays under the ring of focus. New raw values: `--mark-small`, `--mark`, `--mark-large`, the three sizes the owner's mark already had.
 
+### Molecules (step 5)
+
+Compared with `kit.css` at 360 and 1280px, 65 pairs of elements by computed style on the coloured screens and on the new pages. Comparison table and Seats used have no coloured screen, so they had nothing to be compared with. Everything else is equal.
+
+| Class | Was | Became | Why |
+| --- | --- | --- | --- |
+| Insets of 14, 18, 22, 26, 28 and 36px | per rule | the nearest step of the scale, 1 to 4px away | The fold of spaces, accepted at step 4 |
+| `.actions--dialog`, gap | 10px | 12px | Accepted at step 2 |
+| `.crumb`, line height | 1.5 on a card, 1.3 on a form | 1.3 | Accepted at step 2 |
+| `.row`, gap between name and value on a phone | 2px | 4px | The fold |
+| `.tile`, `.transfer--sheet`, inset | 24 to 36px, 20 to 40px | `--space-inset`, 20 to 32px | Accepted at step 2 |
+| `.tile__state`, corner | 4px | 6px | Accepted at step 2 |
+| `.tile__owner b`, `.transfer b` | 36px, 24px | 32px, 28px | Three captions, accepted at step 4 |
+| Lines of the side list | `--color-soft` read directly | `--line-hair-on-page` | A component reads roles only. New role, the same colour in light |
+
+New looks that the product did not have: the name of a list row is underlined when any part of the row is pointed at; a line of the side list is underlined; Seats used, which stood only in grey. New role: `--line-hair-on-page`. No new raw values.
+
 ### Moved to classes of the system (step 6)
 
 None yet.

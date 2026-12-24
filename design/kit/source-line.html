@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source line - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>Source line</h1><p>One line about where the number came from, and the way to the rest.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-box"><div class="source-line"><span>From Snowflake</span><button type="button" class="btn btn--wide-phone">Where this number came from</button></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Name of the source</td><td><code>.source-line span</code></td></tr><tr><td>Way to the source section</td><td><a href="button.html">Button</a></td></tr><tr><td>Strong rule above</td><td><code>--line-strong</code></td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-case"><h3>One form</h3><p><small><code>source-line</code>. The last line of every card. On a phone the button takes the whole width</small></p><div class="kit-box"><div class="source-line"><span>From Snowflake</span><button type="button" class="btn btn--wide-phone">Where this number came from</button></div></div></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>The reader sees the source without a press and opens the details with one. It never opens a page of its own.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><div class="source-line"><span>From Snowflake</span><button type="button" class="btn btn--wide-phone">Where this number came from</button></div></div><p>The name first, the depth on request.</p></div><div><h3>Do not</h3><div class="kit-box"><div class="source-line"><span>Verified source</span><button type="button" class="btn">View lineage</button></div></div><p>A verdict, and a word the reader does not know.</p></div></div>
+<p>The details behind the button are the <b>Source section</b>.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+<div class="kit-theme-box" data-theme="light"><h3>Light</h3><p class="kit-name"><small>One form</small></p><div class="kit-box"><div class="source-line"><span>From Snowflake</span><button type="button" class="btn btn--wide-phone">Where this number came from</button></div></div></div><div class="kit-theme-box" data-theme="dark"><h3>Dark</h3><p class="kit-name"><small>One form</small></p><div class="kit-box"><div class="source-line"><span>From Snowflake</span><button type="button" class="btn btn--wide-phone">Where this number came from</button></div></div></div></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;div class="source-line"&gt;
+  &lt;span&gt;From Snowflake&lt;/span&gt;
+  &lt;a class="btn btn--wide-phone" href="..."&gt;Where this number came from&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+<h3>File</h3><p><code>design/system/components/source-line.css</code></p><h3>Roles it reads</h3><div class="kit-scroll" tabindex="0"><table class=""><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody><tr><td><code>--line-strong</code></td><td>ink</td><td>concrete</td></tr></tbody></table></div><p><small>Read directly: <code>--space-12</code>, <code>--space-20</code>, <code>--space-16</code>, <code>--border-control</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>30 coloured pages</summary><ul><li><a href="../number-card-analyst.html">number-card-analyst</a></li><li><a href="../number-card-definition-changed.html">number-card-definition-changed</a></li><li><a href="../number-card-down-and-changed.html">number-card-down-and-changed</a></li><li><a href="../number-card-empty-and-changed.html">number-card-empty-and-changed</a></li><li><a href="../number-card-empty.html">number-card-empty</a></li><li><a href="../number-card-loading.html">number-card-loading</a></li><li><a href="../number-card-overdue.html">number-card-overdue</a></li><li><a href="../number-card-source-down.html">number-card-source-down</a></li><li><a href="../number-card.html">number-card</a></li><li><a href="../product-page-analyst.html">product-page-analyst</a></li><li><a href="../product-page-card-down.html">product-page-card-down</a></li><li><a href="../product-page-no-workspace.html">product-page-no-workspace</a></li><li><a href="../product-page.html">product-page</a></li><li><a href="../send-clipboard-unavailable.html">send-clipboard-unavailable</a></li><li><a href="../send-copied.html">send-copied</a></li><li><a href="../send-definition-changed.html">send-definition-changed</a></li><li><a href="../send-down-and-changed.html">send-down-and-changed</a></li><li><a href="../send-empty-and-changed.html">send-empty-and-changed</a></li><li><a href="../send-empty.html">send-empty</a></li><li><a href="../send-overdue.html">send-overdue</a></li><li><a href="../send-source-down.html">send-source-down</a></li><li><a href="../send.html">send</a></li><li><a href="../source-layer-bare-url.html">source-layer-bare-url</a></li><li><a href="../source-layer-definition-changed.html">source-layer-definition-changed</a></li><li><a href="../source-layer-down-and-changed.html">source-layer-down-and-changed</a></li><li><a href="../source-layer-empty-and-changed.html">source-layer-empty-and-changed</a></li><li><a href="../source-layer-empty.html">source-layer-empty</a></li><li><a href="../source-layer-overdue.html">source-layer-overdue</a></li><li><a href="../source-layer-source-down.html">source-layer-source-down</a></li><li><a href="../source-layer.html">source-layer</a></li></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

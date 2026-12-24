@@ -1,0 +1,30 @@
+<!-- lead -->A name, a control and a sentence of help, always in this order.
+<!-- section anatomy | Anatomy -->
+<div class="kit-box"><div class="field-row"><label class="label" for="fa">Name</label><input class="field" id="fa" type="text" value="Snowflake, ANALYTICS.PROD"><p class="hint">Readers see this name in the source section. Choose one your team will recognize.</p></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Name</td><td><a href="label.html">Field label</a></td></tr><tr><td>Control</td><td><a href="field.html">Field</a>, <a href="select.html">Select</a>, <a href="radio.html">Radio</a></td></tr><tr><td>Help or an error</td><td><a href="hint.html">Hint</a></td></tr><tr><td>Gap to the next row, 24px</td><td><code>.field-row</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+{{cases
+Field | <code>field-row</code> | Both forms | <div class="field-row"><label class="label" for="fb">User name</label><input class="field" id="fb" type="text" value="plumb_reader"></div>
+Group of radios | <code>choice</code> | Three in a row where there is room, a column on a phone. Connecting a source | <fieldset class="field-row"><legend class="label">Source</legend><div class="choice"><label class="radio"><input type="radio" name="w1" checked> Snowflake</label><label class="radio"><input type="radio" name="w1"> BigQuery</label><label class="radio"><input type="radio" name="w1"> Postgres</label></div></fieldset>
+Secret already set | <code>secret</code> | A key that Plumb keeps and never shows. Editing a source | <div class="field-row"><span class="label">Private key</span><div class="secret"><span>Set, not shown</span><button type="button" class="btn btn--small">Replace</button></div><p class="hint">Nobody can read this key back. Plumb never shows it again.</p></div>
+Secret with an error | <code>secret--error</code> | The bar and the edge of a field with an error | <div class="field-row"><span class="label">Private key</span><div class="secret secret--error"><span>Set, not shown</span><button type="button" class="btn btn--small">Replace</button></div><p class="hint hint--error">Check this first. Plumb never shows a saved key, so select Replace to enter it again.</p></div>
+}}
+<!-- section use | When to use it -->
+<p>The analyst goes down the rows with the Tab key. A problem is described in the row where it is repaired.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><div class="field-row"><label class="label" for="fc">Query</label><input class="field field--error" id="fc" type="text" value="SELECT COUNT(DISTINCT account_id) FROM FACT_SESSION"><p class="hint hint--error">Table FACT_SESSION was not found in ANALYTICS.PROD. Check the table name.</p></div></div><p>The error stands under its field.</p></div><div><h3>Do not</h3><div class="kit-box"><div class="field-row"><label class="label" for="fd">Private key</label><input class="field" id="fd" type="text" value="••••••••••••"></div></div><p>Dots look as if the key could be read. Say "Set, not shown".</p></div></div>
+<p>A button that sits beside a field belongs to a form in one line, which arrives with the <b>Form</b>.</p>
+<!-- section states | States -->
+<p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+{{themes
+Group of radios | <fieldset class="field-row"><legend class="label">Source</legend><div class="choice"><label class="radio"><input type="radio" name="#k" checked> Snowflake</label><label class="radio"><input type="radio" name="#k"> BigQuery</label><label class="radio"><input type="radio" name="#k"> Postgres</label></div></fieldset>
+Secret already set | <div class="field-row"><span class="label">Private key</span><div class="secret"><span>Set, not shown</span><button type="button" class="btn btn--small">Replace</button></div><p class="hint">Nobody can read this key back. Plumb never shows it again.</p></div>
+Secret with an error | <div class="field-row"><span class="label">Private key</span><div class="secret secret--error"><span>Set, not shown</span><button type="button" class="btn btn--small">Replace</button></div><p class="hint hint--error">Check this first. Plumb never shows a saved key, so select Replace to enter it again.</p></div>
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;div class="field-row"&gt;
+  &lt;label class="label" for="user"&gt;User name&lt;/label&gt;
+  &lt;input class="field" id="user" type="text" aria-describedby="user-hint"&gt;
+  &lt;p class="hint" id="user-hint"&gt;...&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+{{tech}}

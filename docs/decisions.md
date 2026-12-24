@@ -336,3 +336,7 @@ The owner asked for one more audit of the whole project in several rounds and an
 **The format of a component page and the pressed look are accepted by the owner, 2026-12-24.** The button is the model: anatomy, variants, when to use, rule and counter-rule, states in two themes, code. Pressed is a ring inside the edge.
 
 **A control that holds an answer answers a pointer more quietly than a button.** Accepted by the owner with the other atoms, 2026-12-24. Field, select and radio take a grey ground, buttons turn over. A form where every field turned black under the pointer would flicker.
+
+**A row of a list answers as a whole, and only its name shows it.** Accepted by the owner with the 23 molecules, 2026-12-24. The name is underlined wherever the pointer stands in the row. The ground stays, because the small tape stands on it.
+
+**Seats used has no bar.** Accepted by the owner, 2026-12-24. A yellow bar would look like the tape, and the tape measures the age of a number and nothing else.

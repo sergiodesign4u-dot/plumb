@@ -1,0 +1,25 @@
+<!-- lead -->What stands in a list with nothing in it: a tape without a print and one sentence with the next step.
+<!-- section anatomy | Anatomy -->
+<div class="kit-box"><div class="empty"><span class="tape tape--blank" aria-hidden="true"></span><p>No metrics yet. Snowflake is connected. Define the first one: you need a name, a sentence saying what it means, and the query you already have.</p></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Unprinted tape, 44px</td><td><code>.tape--blank</code></td></tr><tr><td>Sentence, 20px</td><td><code>.empty>p</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+{{cases
+In a table | <code>empty</code> | Inside a cell across all columns. The registry before the first metric | <div class="empty"><span class="tape tape--blank" aria-hidden="true"></span><p>No metrics yet. Snowflake is connected. Define the first one: you need a name, a sentence saying what it means, and the query you already have.</p></div>
+Alone | <code>empty</code> | The same block. Sources, not coloured yet | <div class="empty"><span class="tape tape--blank" aria-hidden="true"></span><p>No source is connected, so no metric can show a number. Connect a Snowflake, BigQuery or Postgres source.</p></div>
+}}
+<!-- section use | When to use it -->
+<p>A new analyst sees it right after connecting a source. It says what they need to have at hand before they begin.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><div class="empty"><span class="tape tape--blank" aria-hidden="true"></span><p>No source is connected, so no metric can show a number. Connect a Snowflake, BigQuery or Postgres source.</p></div></div><p>What follows from it, and what to do.</p></div><div><h3>Do not</h3><div class="kit-box"><div class="empty"><span class="tape tape--blank" aria-hidden="true"></span><p>Nothing here yet!</p></div></div><p>True and useless.</p></div></div>
+<p>A query that returned nothing is a state of a number: <b>State line</b> with the empty <b>Tape</b>.</p>
+<!-- section states | States -->
+<p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+{{themes
+One form | <div class="empty"><span class="tape tape--blank" aria-hidden="true"></span><p>No metrics yet. Snowflake is connected. Define the first one: you need a name, a sentence saying what it means, and the query you already have.</p></div>
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;div class="empty"&gt;
+  &lt;span class="tape tape--blank" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;p&gt;No metrics yet. ...&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+{{tech}}

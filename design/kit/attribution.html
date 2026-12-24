@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attribution - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>Attribution</h1><p>Who declared the definition, when, and whom to ask. No number stands without it.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-box"><div class="attribution"><span class="owner-mark" aria-hidden="true">DR</span><div><p>Owner: Dana Reyes, Analytics. Defined on August 3.</p><p>Questions: <a href="#anatomy">analytics@northwind.com</a></p></div></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Mark, 48px</td><td><a href="owner-mark.html">Owner's mark</a></td></tr><tr><td>Name and date, 17px</td><td><code>.attribution</code></td></tr><tr><td>Address with 44px to press</td><td><code>.attribution a</code></td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-case"><h3>Owner and contact</h3><p><small><code>attribution</code>. The owner gave an address. Card, source section, dialog</small></p><div class="kit-box"><div class="attribution"><span class="owner-mark" aria-hidden="true">DR</span><div><p>Owner: Dana Reyes, Analytics. Defined on August 3.</p><p>Questions: <a href="#anatomy">analytics@northwind.com</a></p></div></div></div></div><div class="kit-case"><h3>Owner only</h3><p><small>the second line is left out. Nobody gave an address</small></p><div class="kit-box"><div class="attribution"><span class="owner-mark" aria-hidden="true">DR</span><div><p>Owner: Dana Reyes, Analytics. Defined on August 3.</p></div></div></div></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>The reader has a question about the number and looks for a person. This line answers the second main job of the product, so it is as large as the text around it.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><div class="attribution"><span class="owner-mark" aria-hidden="true">DR</span><div><p>Owner: Dana Reyes, Analytics. Defined on August 3.</p></div></div></div><p>A name and an exact date.</p></div><div><h3>Do not</h3><div class="kit-box"><div class="attribution"><span class="owner-mark" aria-hidden="true">AT</span><div><p>Analytics team, updated recently</p></div></div></div><p>Nobody in particular, at no particular time.</p></div></div>
+<p>In a row of a list the owner is a name with a small mark: <b>List row</b>.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+<div class="kit-theme-box" data-theme="light"><h3>Light</h3><p class="kit-name"><small>Owner and contact</small></p><div class="kit-box"><div class="attribution"><span class="owner-mark" aria-hidden="true">DR</span><div><p>Owner: Dana Reyes, Analytics. Defined on August 3.</p><p>Questions: <a href="#anatomy">analytics@northwind.com</a></p></div></div></div></div><div class="kit-theme-box" data-theme="dark"><h3>Dark</h3><p class="kit-name"><small>Owner and contact</small></p><div class="kit-box"><div class="attribution"><span class="owner-mark" aria-hidden="true">DR</span><div><p>Owner: Dana Reyes, Analytics. Defined on August 3.</p><p>Questions: <a href="#anatomy">analytics@northwind.com</a></p></div></div></div></div></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;div class="attribution"&gt;
+  &lt;span class="owner-mark" aria-hidden="true"&gt;DR&lt;/span&gt;
+  &lt;div&gt;
+    &lt;p&gt;Owner: Dana Reyes, Analytics. Defined on August 3.&lt;/p&gt;
+    &lt;p&gt;Questions: &lt;a href="mailto:..."&gt;analytics@northwind.com&lt;/a&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3>File</h3><p><code>design/system/components/attribution.css</code></p><h3>Roles it reads</h3><p>None. It takes the colour of the text around it.</p><p><small>Read directly: <code>--space-16</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>30 coloured pages</summary><ul><li><a href="../number-card-analyst.html">number-card-analyst</a></li><li><a href="../number-card-definition-changed.html">number-card-definition-changed</a></li><li><a href="../number-card-down-and-changed.html">number-card-down-and-changed</a></li><li><a href="../number-card-empty-and-changed.html">number-card-empty-and-changed</a></li><li><a href="../number-card-empty.html">number-card-empty</a></li><li><a href="../number-card-loading.html">number-card-loading</a></li><li><a href="../number-card-overdue.html">number-card-overdue</a></li><li><a href="../number-card-source-down.html">number-card-source-down</a></li><li><a href="../number-card.html">number-card</a></li><li><a href="../product-page-analyst.html">product-page-analyst</a></li><li><a href="../product-page-card-down.html">product-page-card-down</a></li><li><a href="../product-page-no-workspace.html">product-page-no-workspace</a></li><li><a href="../product-page.html">product-page</a></li><li><a href="../send-clipboard-unavailable.html">send-clipboard-unavailable</a></li><li><a href="../send-copied.html">send-copied</a></li><li><a href="../send-definition-changed.html">send-definition-changed</a></li><li><a href="../send-down-and-changed.html">send-down-and-changed</a></li><li><a href="../send-empty-and-changed.html">send-empty-and-changed</a></li><li><a href="../send-empty.html">send-empty</a></li><li><a href="../send-overdue.html">send-overdue</a></li><li><a href="../send-source-down.html">send-source-down</a></li><li><a href="../send.html">send</a></li><li><a href="../source-layer-bare-url.html">source-layer-bare-url</a></li><li><a href="../source-layer-definition-changed.html">source-layer-definition-changed</a></li><li><a href="../source-layer-down-and-changed.html">source-layer-down-and-changed</a></li><li><a href="../source-layer-empty-and-changed.html">source-layer-empty-and-changed</a></li><li><a href="../source-layer-empty.html">source-layer-empty</a></li><li><a href="../source-layer-overdue.html">source-layer-overdue</a></li><li><a href="../source-layer-source-down.html">source-layer-source-down</a></li><li><a href="../source-layer.html">source-layer</a></li></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

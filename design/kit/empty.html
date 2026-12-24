@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empty list message - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>Empty list message</h1><p>What stands in a list with nothing in it: a tape without a print and one sentence with the next step.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-box"><div class="empty"><span class="tape tape--blank" aria-hidden="true"></span><p>No metrics yet. Snowflake is connected. Define the first one: you need a name, a sentence saying what it means, and the query you already have.</p></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Unprinted tape, 44px</td><td><code>.tape--blank</code></td></tr><tr><td>Sentence, 20px</td><td><code>.empty>p</code></td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-case"><h3>In a table</h3><p><small><code>empty</code>. Inside a cell across all columns. The registry before the first metric</small></p><div class="kit-box"><div class="empty"><span class="tape tape--blank" aria-hidden="true"></span><p>No metrics yet. Snowflake is connected. Define the first one: you need a name, a sentence saying what it means, and the query you already have.</p></div></div></div><div class="kit-case"><h3>Alone</h3><p><small><code>empty</code>. The same block. Sources, not coloured yet</small></p><div class="kit-box"><div class="empty"><span class="tape tape--blank" aria-hidden="true"></span><p>No source is connected, so no metric can show a number. Connect a Snowflake, BigQuery or Postgres source.</p></div></div></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>A new analyst sees it right after connecting a source. It says what they need to have at hand before they begin.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><div class="empty"><span class="tape tape--blank" aria-hidden="true"></span><p>No source is connected, so no metric can show a number. Connect a Snowflake, BigQuery or Postgres source.</p></div></div><p>What follows from it, and what to do.</p></div><div><h3>Do not</h3><div class="kit-box"><div class="empty"><span class="tape tape--blank" aria-hidden="true"></span><p>Nothing here yet!</p></div></div><p>True and useless.</p></div></div>
+<p>A query that returned nothing is a state of a number: <b>State line</b> with the empty <b>Tape</b>.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+<div class="kit-theme-box" data-theme="light"><h3>Light</h3><p class="kit-name"><small>One form</small></p><div class="kit-box"><div class="empty"><span class="tape tape--blank" aria-hidden="true"></span><p>No metrics yet. Snowflake is connected. Define the first one: you need a name, a sentence saying what it means, and the query you already have.</p></div></div></div><div class="kit-theme-box" data-theme="dark"><h3>Dark</h3><p class="kit-name"><small>One form</small></p><div class="kit-box"><div class="empty"><span class="tape tape--blank" aria-hidden="true"></span><p>No metrics yet. Snowflake is connected. Define the first one: you need a name, a sentence saying what it means, and the query you already have.</p></div></div></div></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;div class="empty"&gt;
+  &lt;span class="tape tape--blank" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;p&gt;No metrics yet. ...&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+<h3>File</h3><p><code>design/system/components/empty.css</code></p><h3>Roles it reads</h3><div class="kit-scroll" tabindex="0"><table class=""><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody><tr><td><code>--bg-surface</code></td><td>paper</td><td>sheet</td></tr></tbody></table></div><p><small>Read directly: <code>--space-20</code>, <code>--space-24</code>, <code>--size-lede</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>1 coloured pages</summary><ul><li><a href="../metric-registry-empty.html">metric-registry-empty</a></li></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

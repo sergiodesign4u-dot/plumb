@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key and value rows - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>Key and value rows</h1><p>A name on the left, its value on the right. For facts that are read one at a time.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-box"><dl class="rows"><div class="row"><dt>Source</dt><dd>Snowflake, ANALYTICS.PROD</dd></div><div class="row"><dt>Last successful run</dt><dd>2:05 PM today</dd></div><div class="row"><dt>Expected update</dt><dd>Hourly</dd></div></dl></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Name, 14px</td><td><code>.row dt</code></td></tr><tr><td>Value, 17px</td><td><code>.row dd</code></td></tr><tr><td>Hairline above each</td><td><code>--line-hair</code></td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-case"><h3>On paper</h3><p><small><code>rows</code>. Plan and seats, not coloured yet</small></p><div class="kit-box"><dl class="rows"><div class="row"><dt>Source</dt><dd>Snowflake, ANALYTICS.PROD</dd></div><div class="row"><dt>Last successful run</dt><dd>2:05 PM today</dd></div><div class="row"><dt>Expected update</dt><dd>Hourly</dd></div></dl></div></div><div class="kit-case"><h3>On black</h3><p><small><code>rows--ink</code>. The source section</small></p><div class="kit-box"><div class="kit-inkbox"><dl class="rows rows--ink"><div class="row"><dt>Source</dt><dd>Snowflake, ANALYTICS.PROD</dd></div><div class="row"><dt>Last successful run</dt><dd>2:05 PM today</dd></div><div class="row"><dt>Expected update</dt><dd>Hourly</dd></div></dl></div></div></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>The reader opens the source section with one question, usually "when did it run", and finds the row by its name.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><dl class="rows"><div class="row"><dt>Source</dt><dd>Snowflake, ANALYTICS.PROD</dd></div><div class="row"><dt>Last successful run</dt><dd>2:05 PM today</dd></div><div class="row"><dt>Expected update</dt><dd>Hourly</dd></div></dl></div><p>A short name and one fact.</p></div><div><h3>Do not</h3><div class="kit-box"><dl class="rows"><div class="row"><dt>Status</dt><dd>Good</dd></div></dl></div><p>A verdict is not a fact.</p></div></div>
+<p>Two sides of one question are a <b>Comparison table</b>. Several things of one kind are rows of a list.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+<div class="kit-theme-box" data-theme="light"><h3>Light</h3><p class="kit-name"><small>On paper</small></p><div class="kit-box"><dl class="rows"><div class="row"><dt>Source</dt><dd>Snowflake, ANALYTICS.PROD</dd></div><div class="row"><dt>Last successful run</dt><dd>2:05 PM today</dd></div><div class="row"><dt>Expected update</dt><dd>Hourly</dd></div></dl></div><p class="kit-name"><small>On black</small></p><div class="kit-box"><div class="kit-inkbox"><dl class="rows rows--ink"><div class="row"><dt>Source</dt><dd>Snowflake, ANALYTICS.PROD</dd></div><div class="row"><dt>Last successful run</dt><dd>2:05 PM today</dd></div><div class="row"><dt>Expected update</dt><dd>Hourly</dd></div></dl></div></div></div><div class="kit-theme-box" data-theme="dark"><h3>Dark</h3><p class="kit-name"><small>On paper</small></p><div class="kit-box"><dl class="rows"><div class="row"><dt>Source</dt><dd>Snowflake, ANALYTICS.PROD</dd></div><div class="row"><dt>Last successful run</dt><dd>2:05 PM today</dd></div><div class="row"><dt>Expected update</dt><dd>Hourly</dd></div></dl></div><p class="kit-name"><small>On black</small></p><div class="kit-box"><div class="kit-inkbox"><dl class="rows rows--ink"><div class="row"><dt>Source</dt><dd>Snowflake, ANALYTICS.PROD</dd></div><div class="row"><dt>Last successful run</dt><dd>2:05 PM today</dd></div><div class="row"><dt>Expected update</dt><dd>Hourly</dd></div></dl></div></div></div></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;dl class="rows rows--ink"&gt;
+  &lt;div class="row"&gt;&lt;dt&gt;Source&lt;/dt&gt;&lt;dd&gt;Snowflake, ANALYTICS.PROD&lt;/dd&gt;&lt;/div&gt;
+&lt;/dl&gt;</code></pre>
+<h3>File</h3><p><code>design/system/components/rows.css</code></p><h3>Roles it reads</h3><div class="kit-scroll" tabindex="0"><table class=""><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody><tr><td><code>--line-hair</code></td><td>rule</td><td>rule-ink</td></tr><tr><td><code>--text-secondary</code></td><td>soft</td><td>on-ink</td></tr><tr><td><code>--line-hair-on-inverse</code></td><td>rule-ink</td><td>rule-ink</td></tr><tr><td><code>--text-label-on-inverse</code></td><td>tape</td><td>tape</td></tr></tbody></table></div><p><small>Read directly: <code>--space-4</code>, <code>--space-12</code>, <code>--border-hair</code>, <code>--size-small</code>, <code>--space-20</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>8 coloured pages</summary><ul><li><a href="../source-layer-bare-url.html">source-layer-bare-url</a></li><li><a href="../source-layer-definition-changed.html">source-layer-definition-changed</a></li><li><a href="../source-layer-down-and-changed.html">source-layer-down-and-changed</a></li><li><a href="../source-layer-empty-and-changed.html">source-layer-empty-and-changed</a></li><li><a href="../source-layer-empty.html">source-layer-empty</a></li><li><a href="../source-layer-overdue.html">source-layer-overdue</a></li><li><a href="../source-layer-source-down.html">source-layer-source-down</a></li><li><a href="../source-layer.html">source-layer</a></li></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

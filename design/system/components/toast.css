@@ -1,0 +1,5 @@
+/* Toast. Molecule. Page: design/kit/toast.html.
+   Reads: line-strong; the strip bg-inverse, text-on-inverse. */
+.toast{padding:var(--space-12) var(--space-16);border:var(--border-control) solid var(--line-strong);border-radius:var(--radius-card);font-weight:600}
+.toast--strip{padding:var(--space-12) var(--space-gutter);border:0;border-radius:0;background:var(--bg-inverse);color:var(--text-on-inverse);--line-focus:var(--line-focus-on-inverse);--line-focus-gap:var(--bg-inverse)}   /* across the page, under the header */
+.toast--target{display:none}.toast--target:target{display:block}   /* prototype only: shown by a link, without a script */

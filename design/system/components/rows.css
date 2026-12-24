@@ -1,0 +1,6 @@
+/* Key and value rows. Molecule. Page: design/kit/rows.html.
+   Reads: line-hair, text-secondary; on black line-hair-on-inverse, text-label-on-inverse. */
+.row{display:grid;gap:var(--space-4);padding:var(--space-12) 0;border-top:var(--border-hair) solid var(--line-hair)}
+.row dt{font-size:var(--size-small);color:var(--text-secondary)}.row dd{overflow-wrap:anywhere}
+.rows--ink .row{border-top-color:var(--line-hair-on-inverse)}.rows--ink dt{color:var(--text-label-on-inverse)}
+@media(min-width:620px){.row{grid-template-columns:12rem 1fr;gap:var(--space-20)}.row dt{line-height:1.8}}

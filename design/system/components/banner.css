@@ -1,0 +1,19 @@
+/* Banner. Molecule. Page: design/kit/banner.html.
+   Reads: line-strong, bg-inverse, text-on-inverse; news bg-surface, refusal bg-quiet, both text-primary; steps line-hair, text-secondary. */
+.banner{padding:var(--space-16) var(--space-20);border:var(--border-control) solid var(--line-strong);border-radius:var(--radius-card);background:var(--bg-inverse);color:var(--text-on-inverse)}
+.banner b,.banner strong{display:block;font-weight:600}.banner p{max-width:56ch}
+p.banner{padding-right:max(var(--space-20),calc(100% - 70ch))}
+
+/* emphasis */
+.banner:not(.banner--info,.banner--blocked){--line-focus:var(--line-focus-on-inverse);--line-focus-gap:var(--bg-inverse)}   /* on black the ring is yellow */
+.banner--info{background:var(--bg-surface);color:var(--text-primary)}
+.banner--blocked{background:var(--bg-quiet);color:var(--text-primary)}
+
+/* size */
+.banner--large{padding:var(--space-inset)}.banner--large strong{font-size:var(--size-lede);line-height:1.25}
+.banner--sheet{padding-inline:var(--space-card)}   /* in line with the text of the form under it */
+
+/* steps of a test that is running */
+.steps{margin:var(--space-12) 0;padding:0;list-style:none}
+.steps li{padding:var(--space-8) 0;border-top:var(--border-hair) solid var(--line-hair);color:var(--text-secondary)}
+.steps [aria-current]{color:var(--text-primary);font-weight:600}

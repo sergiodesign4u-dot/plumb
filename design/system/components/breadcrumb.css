@@ -1,0 +1,5 @@
+/* Breadcrumb. Molecule. Page: design/kit/breadcrumb.html.
+   Reads: nothing, it takes the colour of the ground it stands on. */
+.crumb{padding:var(--space-8) var(--space-8) var(--space-12);font-weight:600;line-height:1.3}
+.crumb a{display:inline-block;padding:var(--space-8) 0}
+.crumb--flush{padding:0 0 var(--space-12)}   /* inside a page heading, which has its own sides */

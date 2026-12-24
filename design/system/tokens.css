@@ -141,6 +141,7 @@
   --line-disabled:var(--color-soft);  /* dashed edge of a disabled button: 3 screens. On surface, page: light 7.2/5.6, dark 6.1/6.9, limit 3. */
   --line-hair:var(--color-rule);  /* divides rows: 4 screens, 4 places. Never the edge of a control. On surface: light 1.6, dark 1.5, no limit. */
   --line-hair-on-inverse:var(--color-rule-ink);  /* the same on black: 3 screens. On inverse: light 1.7, dark 1.9, no limit. */
+  --line-hair-on-page:var(--color-soft);  /* divides rows straight on the ground of a page, where the light rule would not be seen: 1 screen, 1 place (side list). On page: light 5.6, dark 6.9, no limit. */
 
   /* DRAWINGS. Fill. Limit 3:1 */
   --tape-fill:var(--color-tape);  /* the tape itself: 5 screens, 3 places (card, row, tile). An object, so the same in both themes. The age and the marks carry the meaning. On surface: light 1.5, dark 10.6, no limit. */
@@ -200,6 +201,7 @@
   --line-disabled:var(--color-ash);
   --line-hair:var(--color-rule-ink);
   --line-hair-on-inverse:var(--color-rule-ink);
+  --line-hair-on-page:var(--color-ash);
 
   /* drawings */
   --tape-fill:var(--color-tape);

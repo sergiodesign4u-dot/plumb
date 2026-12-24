@@ -182,13 +182,22 @@ def radios():
     r = lambda i, l, ch, a='', b='': f'<div class="kit-w"><label class="radio"{a}><input type="radio" name="{i}-#k"{ch}{b}> {l}</label></div>'
     return boxes([(n, '', [r('live', l, ch)] + [r(f'{s}{n[:3]}', l, ch, f' data-show="{"hover active" if s == "active" else s}"' if s != 'focus' else '', SHOW(s) if s == 'focus' else ' tabindex="-1"') for s in ('hover', 'active', 'focus')]) for n, l, ch in (('Chosen', 'Snowflake', ' checked'), ('Not chosen', 'BigQuery', ''))], ('', 'Live', 'Pointed at', 'Pressed', 'Keyboard focus'))
 # what shows on the coloured screens before step 6 renames the classes
-OLD = {'button': 'btn', 'label': 'label', 'select': r'<select', 'mark': r'<mark', 'owner-mark': r'data-initials', 'radio': 'choice__item', 'tape': r'data-kind="time"|class="(?:list__state|tile__state)"', 'wordmark': r'class="(?:wordmark|header__mark)"', 'link': r'<p[^>]*>[^<]*<a '}
-MADE = {f[:-5]: l.replace('&rsquo;', "'") for f, l, _ in dict(re.findall(r"group: '(\w+)', pages: \[(.*?)\n  \]", open('design/kit/_nav.js').read(), re.S)) and re.findall(r"file: '(.*?)', label: '(.*?)', blurb: '(.*?)'", dict(re.findall(r"group: '(\w+)', pages: \[(.*?)\n  \]", open('design/kit/_nav.js').read(), re.S))['Atoms'])}
+OLD = {'button': 'btn', 'label': 'label', 'select': r'<select', 'mark': r'<mark', 'owner-mark': r'data-initials', 'radio': 'choice__item', 'tape': r'data-kind="time"|class="(?:list__state|tile__state)"', 'wordmark': r'class="(?:wordmark|header__mark)"', 'link': r'<p[^>]*>[^<]*<a ',
+       'breadcrumb': 'crumb', 'empty': 'list__empty', 'list-row': 'list__state', 'page-heading': r'class="page-heading"|page--form', 'state': 'state'}
+REG = re.findall(r"group: '(\w+)', pages: \[(.*?)\n  \]", open('design/kit/_nav.js').read(), re.S)
+MADE = {f[:-5]: l.replace('&rsquo;', "'") for g, b in REG if g in ('Atoms', 'Molecules', 'Organisms') for f, l in re.findall(r"file: '(.*?)', label: '(.*?)'", b)}
+def cases(m):
+    """Variants of a wide component, one under another: name | class | when and where | sample."""
+    return ''.join(f'<div class="kit-case"><h3>{a}</h3><p><small>{b}. {d}</small></p><div class="kit-box">{h}</div></div>' for a, b, d, h in ([y.strip() for y in x.split(' | ', 3)] for x in m[1].split('\n')))
+def themes(m):
+    it = [x.split(' | ', 1) for x in m[1].split('\n')]
+    return ''.join(f'<div class="kit-theme-box" data-theme="{k}"><h3>{h}</h3>' + ''.join(f'<p class="kit-name"><small>{a}</small></p><div class="kit-box">{x.replace("#k", k)}</div>' for a, x in it) + '</div>' for k, h in (('light', 'Light'), ('dark', 'Dark')))
 for f, label in MADE.items():
     css = open(f'design/system/components/{f}.css').read()
     s = open(f'design/kit/src/{f}.html').read()
     if f == 'button': s = s.replace('{{states}}', button_states())
     s = re.sub(r'\{\{live\n(.*?)\n\}\}', live, s, flags=re.S); s = re.sub(r'\{\{looks\n(.*?)\n\}\}', looks, s, flags=re.S)
+    s = re.sub(r'\{\{cases\n(.*?)\n\}\}', cases, s, flags=re.S); s = re.sub(r'\{\{themes\n(.*?)\n\}\}', themes, s, flags=re.S)
     if '{{radio}}' in s: s = s.replace('{{radio}}', radios())
     s = s.replace('{{tech}}', tech(f, css, OLD.get(f, f))); assert '{{' not in s, f
     lead, *secs = re.split(r'<!-- section ', s.replace('<!-- lead -->', ''))

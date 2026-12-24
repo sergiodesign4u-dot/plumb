@@ -1,0 +1,27 @@
+<!-- lead -->The name of the page, in the largest letters after the number itself.
+<!-- section anatomy | Anatomy -->
+<div class="kit-box"><header class="page-heading"><h1>Connect a source</h1></header></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Name, 56 to 96px</td><td><code>.page-heading h1</code>, <code>--size-head</code></td></tr><tr><td>Sentence under it, 20px</td><td><code>.lede</code></td></tr><tr><td>Date</td><td><code>.page-heading__date</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+{{cases
+Name only | <code>page-heading</code> | Both forms | <header class="page-heading"><h1>Connect a source</h1></header>
+With a sentence | <code>lede</code> | Pages that explain. Product page | <header class="page-heading"><h1>Every number carries its source, its age and its owner</h1><p class="lede">Two people bring different numbers for the same thing to a meeting, and the next half hour goes to working out which one is right.</p></header>
+On the yellow band, with a date | <code>page-heading--band</code> | Documents. Privacy policy | <header class="page-heading page-heading--band"><p class="crumb crumb--flush kit-pad-top"><span>Legal</span> › Privacy policy</p><h1>Privacy policy</h1><p class="page-heading__date">Last updated August 12, 2026</p></header>
+}}
+<!-- section use | When to use it -->
+<p>One on a page, and it is the only first-level heading. On a card this place belongs to the number, so the card has none.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><header class="page-heading"><h1>Connect a source</h1></header></div><p>Says what is done here.</p></div><div><h3>Do not</h3><div class="kit-box"><header class="page-heading"><h1>Welcome back!</h1></header></div><p>A greeting is not the name of a page.</p></div></div>
+<p>Over a list take a <b>List head</b>.</p>
+<!-- section states | States -->
+<p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+{{themes
+With a sentence | <header class="page-heading"><h1>Every number carries its source, its age and its owner</h1><p class="lede">Two people bring different numbers for the same thing to a meeting, and the next half hour goes to working out which one is right.</p></header>
+On the band | <header class="page-heading page-heading--band"><p class="crumb crumb--flush kit-pad-top"><span>Legal</span> › Privacy policy</p><h1>Privacy policy</h1><p class="page-heading__date">Last updated August 12, 2026</p></header>
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;header class="page-heading page-heading--band"&gt;
+  &lt;h1&gt;Privacy policy&lt;/h1&gt;
+  &lt;p class="page-heading__date"&gt;Last updated August 12, 2026&lt;/p&gt;
+&lt;/header&gt;</code></pre>
+{{tech}}

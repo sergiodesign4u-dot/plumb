@@ -1,0 +1,12 @@
+/* Transfer. Molecule. Page: design/kit/transfer.html.
+   Reads: bg-inverse, text-on-inverse, line-hair-on-inverse, fill-drawing-on-inverse, bg-accent, text-primary. A drawing: aria-hidden. It always stands on black. */
+.transfer{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;color:var(--text-on-inverse)}
+.transfer b{display:block;margin-bottom:var(--space-12);font:800 var(--size-name)/1 var(--font-display)}
+.transfer__rows::after{content:"";display:block;height:200px;background:repeating-linear-gradient(0deg,var(--bg-inverse) 0 5px,transparent 5px 30px),repeating-linear-gradient(90deg,var(--line-hair-on-inverse) 0 21%,transparent 21% 25%)}
+.transfer__way{position:relative;height:3px;background:var(--fill-drawing-on-inverse)}
+.transfer__way::after{content:"";position:absolute;top:-6px;right:-1px;border:7.5px solid transparent;border-right:0;border-left:12px solid var(--fill-drawing-on-inverse)}
+.transfer__words{padding:var(--space-20);border-radius:var(--radius-card);background:var(--bg-accent);color:var(--text-primary);font-weight:500}
+
+/* a black sheet of its own, on a page that is not black */
+.transfer--sheet{padding:var(--space-inset);border-radius:var(--radius-card);background:var(--bg-inverse)}
+@container(max-width:519px){.transfer--sheet{grid-template-columns:1fr 28px 1.5fr;padding:var(--space-16)}.transfer--sheet .transfer__words{padding:var(--space-16) var(--space-12);font-size:var(--size-small)}}

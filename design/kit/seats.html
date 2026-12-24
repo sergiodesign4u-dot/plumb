@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seats used - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>Seats used</h1><p>How many paid places are taken, and a reminder that readers need none.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-box"><div class="seats"><p class="seats__count">3 of 5 seats used</p><p class="muted">Readers do not need an account or a seat.</p><p><a href="#anatomy">Plan and seats</a></p></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Count, 28px</td><td><code>.seats__count</code></td></tr><tr><td>Sentence about readers</td><td><code>.muted</code></td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-case"><h3>One form</h3><p><small><code>seats</code>. People, and Plan and seats. Neither is coloured yet, so this look is new</small></p><div class="kit-box"><div class="seats"><p class="seats__count">3 of 5 seats used</p><p class="muted">Readers do not need an account or a seat.</p><p><a href="#anatomy">Plan and seats</a></p></div></div></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>An admin sees it before inviting somebody. The link leads to the other of the two pages.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><div class="seats"><p class="seats__count">3 of 5 seats used</p><p class="muted">Readers do not need an account or a seat.</p><p><a href="#anatomy">Plan and seats</a></p></div></div><p>The words carry the count.</p></div><div><h3>Do not</h3><div class="kit-box"><div class="seats"><p class="seats__count">60% used</p></div></div><p>A share does not say whether one more person fits.</p></div></div>
+<p>It has no bar on purpose: a yellow bar would look like the <b>Tape</b>, which measures age and nothing else.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+<div class="kit-theme-box" data-theme="light"><h3>Light</h3><p class="kit-name"><small>One form</small></p><div class="kit-box"><div class="seats"><p class="seats__count">3 of 5 seats used</p><p class="muted">Readers do not need an account or a seat.</p><p><a href="#anatomy">Plan and seats</a></p></div></div></div><div class="kit-theme-box" data-theme="dark"><h3>Dark</h3><p class="kit-name"><small>One form</small></p><div class="kit-box"><div class="seats"><p class="seats__count">3 of 5 seats used</p><p class="muted">Readers do not need an account or a seat.</p><p><a href="#anatomy">Plan and seats</a></p></div></div></div></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;div class="seats"&gt;
+  &lt;p class="seats__count"&gt;3 of 5 seats used&lt;/p&gt;
+  &lt;p class="muted"&gt;Readers do not need an account or a seat.&lt;/p&gt;
+  &lt;p&gt;&lt;a href="..."&gt;Plan and seats&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+<h3>File</h3><p><code>design/system/components/seats.css</code></p><h3>Roles it reads</h3><p>None. It takes the colour of the text around it.</p><p><small>Read directly: <code>--size-name</code>, <code>--font-display</code>, <code>--space-8</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>0 coloured pages</summary><ul></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

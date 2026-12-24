@@ -1,0 +1,14 @@
+/* Comparison table. Molecule. Page: design/kit/compare.html.
+   Reads: line-strong, line-hair. */
+.compare{width:100%;border-collapse:collapse;text-align:left}
+.compare th{padding:0 var(--space-20) var(--space-12) 0;border-bottom:var(--border-control) solid var(--line-strong);font-weight:600}
+.compare td{width:50%;padding:var(--space-12) var(--space-20) var(--space-12) 0;border-bottom:var(--border-hair) solid var(--line-hair);vertical-align:top}
+.compare .caption{display:none}
+
+/* on a phone each pair is a block, and the caption says which side it is */
+@media(max-width:699px){
+  .compare,.compare tbody,.compare tr,.compare td{display:block;width:auto}
+  .compare thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .compare tr{padding:var(--space-12) 0;border-bottom:var(--border-hair) solid var(--line-hair)}
+  .compare td{padding:var(--space-4) 0;border:0}.compare .caption{display:block}
+}

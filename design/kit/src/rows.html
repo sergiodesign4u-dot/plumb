@@ -1,0 +1,25 @@
+<!-- lead -->A name on the left, its value on the right. For facts that are read one at a time.
+<!-- section anatomy | Anatomy -->
+<div class="kit-box"><dl class="rows"><div class="row"><dt>Source</dt><dd>Snowflake, ANALYTICS.PROD</dd></div><div class="row"><dt>Last successful run</dt><dd>2:05 PM today</dd></div><div class="row"><dt>Expected update</dt><dd>Hourly</dd></div></dl></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Name, 14px</td><td><code>.row dt</code></td></tr><tr><td>Value, 17px</td><td><code>.row dd</code></td></tr><tr><td>Hairline above each</td><td><code>--line-hair</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+{{cases
+On paper | <code>rows</code> | Plan and seats, not coloured yet | <dl class="rows"><div class="row"><dt>Source</dt><dd>Snowflake, ANALYTICS.PROD</dd></div><div class="row"><dt>Last successful run</dt><dd>2:05 PM today</dd></div><div class="row"><dt>Expected update</dt><dd>Hourly</dd></div></dl>
+On black | <code>rows--ink</code> | The source section | <div class="kit-inkbox"><dl class="rows rows--ink"><div class="row"><dt>Source</dt><dd>Snowflake, ANALYTICS.PROD</dd></div><div class="row"><dt>Last successful run</dt><dd>2:05 PM today</dd></div><div class="row"><dt>Expected update</dt><dd>Hourly</dd></div></dl></div>
+}}
+<!-- section use | When to use it -->
+<p>The reader opens the source section with one question, usually "when did it run", and finds the row by its name.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><dl class="rows"><div class="row"><dt>Source</dt><dd>Snowflake, ANALYTICS.PROD</dd></div><div class="row"><dt>Last successful run</dt><dd>2:05 PM today</dd></div><div class="row"><dt>Expected update</dt><dd>Hourly</dd></div></dl></div><p>A short name and one fact.</p></div><div><h3>Do not</h3><div class="kit-box"><dl class="rows"><div class="row"><dt>Status</dt><dd>Good</dd></div></dl></div><p>A verdict is not a fact.</p></div></div>
+<p>Two sides of one question are a <b>Comparison table</b>. Several things of one kind are rows of a list.</p>
+<!-- section states | States -->
+<p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+{{themes
+On paper | <dl class="rows"><div class="row"><dt>Source</dt><dd>Snowflake, ANALYTICS.PROD</dd></div><div class="row"><dt>Last successful run</dt><dd>2:05 PM today</dd></div><div class="row"><dt>Expected update</dt><dd>Hourly</dd></div></dl>
+On black | <div class="kit-inkbox"><dl class="rows rows--ink"><div class="row"><dt>Source</dt><dd>Snowflake, ANALYTICS.PROD</dd></div><div class="row"><dt>Last successful run</dt><dd>2:05 PM today</dd></div><div class="row"><dt>Expected update</dt><dd>Hourly</dd></div></dl></div>
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;dl class="rows rows--ink"&gt;
+  &lt;div class="row"&gt;&lt;dt&gt;Source&lt;/dt&gt;&lt;dd&gt;Snowflake, ANALYTICS.PROD&lt;/dd&gt;&lt;/div&gt;
+&lt;/dl&gt;</code></pre>
+{{tech}}

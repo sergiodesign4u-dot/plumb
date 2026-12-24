@@ -1,0 +1,29 @@
+<!-- lead -->The buttons that end a piece of work, in one row. One of them is the main one.
+<!-- section anatomy | Anatomy -->
+<div class="kit-box"><div class="actions"><button type="button" class="btn">Run again</button><button type="button" class="btn btn--main">Save metric</button><span class="actions__gap"></span><button type="button" class="btn btn--danger">Delete metric</button></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Gap, 12px</td><td><code>.actions</code></td></tr><tr><td>Empty room before a deletion</td><td><code>.actions__gap</code></td></tr><tr><td>Two equal columns</td><td><code>.actions--dialog</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+{{cases
+In a form | <code>actions</code> | From the left. A deletion stands at the far side. Both forms, 404 | <div class="actions"><button type="button" class="btn">Run again</button><button type="button" class="btn btn--main">Save metric</button><span class="actions__gap"></span><button type="button" class="btn btn--danger">Delete metric</button></div>
+In a dialog | <code>actions--dialog</code> | Two columns; the main one may take the whole width. Send, delete a metric | <div class="actions actions--dialog"><button type="button" class="btn btn--main btn--wide">Copy link</button><button type="button" class="btn">Cancel</button><button type="button" class="btn">Open the card</button></div>
+Stuck to the bottom of a phone | <code>actions--sticky</code> | Added to a long form. It sticks below 700px, here it is an ordinary row. Both forms | <div class="kit-paper kit-sides"><div class="actions actions--sticky"><button type="button" class="btn btn--compact-phone">Run again</button><button type="button" class="btn btn--main btn--compact-phone">Save metric</button></div></div>
+}}
+<!-- section use | When to use it -->
+<p>The analyst reads a form from top to bottom and finds the row where the work ends. On a phone the form is longer than the window, so the row waits at the bottom of it.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><div class="actions"><button type="button" class="btn btn--main">Save metric</button><button type="button" class="btn">Run again</button></div></div><p>One main button in a row.</p></div><div><h3>Do not</h3><div class="kit-box"><div class="actions"><button type="button" class="btn btn--main">Save metric</button><button type="button" class="btn btn--danger">Delete metric</button></div></div><p>A deletion right beside saving is pressed by mistake.</p></div></div>
+<p>One button beside a sentence on the card is a <b>Source line</b>.</p>
+<!-- section states | States -->
+<p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+{{themes
+In a form | <div class="actions"><button type="button" class="btn">Run again</button><button type="button" class="btn btn--main">Save metric</button><span class="actions__gap"></span><button type="button" class="btn btn--danger">Delete metric</button></div>
+In a dialog | <div class="actions actions--dialog"><button type="button" class="btn">Cancel</button><button type="button" class="btn btn--danger-main">Delete metric</button></div>
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;p class="actions"&gt;
+  &lt;a class="btn" href="..."&gt;Run again&lt;/a&gt;
+  &lt;button class="btn btn--main" type="submit"&gt;Save metric&lt;/button&gt;
+  &lt;span class="actions__gap"&gt;&lt;/span&gt;
+  &lt;a class="btn btn--danger" href="..."&gt;Delete metric&lt;/a&gt;
+&lt;/p&gt;</code></pre>
+{{tech}}

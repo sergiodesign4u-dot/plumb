@@ -1,0 +1,30 @@
+<!-- lead -->One bold fact and one explanation: what happened and what to do now.
+<!-- section anatomy | Anatomy -->
+<div class="kit-box"><div class="banner"><b>Snowflake refused the sign-in.</b><p>Plumb reached Snowflake, so your network is not the cause. Check the user name and the private key, then test the connection again.</p></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Fact, semibold</td><td><code>.banner b</code></td></tr><tr><td>Explanation, up to 56 characters in a line</td><td><code>.banner p</code></td></tr><tr><td>Ground and edge</td><td><code>--bg-inverse</code>, <code>--line-strong</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+{{cases
+Problem | <code>banner</code> | Something did not work and there is a next step. Both forms | <div class="banner"><b>Snowflake refused the sign-in.</b><p>Plumb reached Snowflake, so your network is not the cause. Check the user name and the private key, then test the connection again.</p></div>
+News | <code>banner--info</code> | Something went well or is running. Both forms | <div class="banner banner--info"><b>Snowflake is connected.</b><p>Plumb reached xy12345.us-east-1, signed in as plumb_reader and found ANALYTICS. You can save this source.</p></div>
+News with steps | <code>steps</code> | A test in several parts; the current part is bold. Connecting a source | <div class="banner banner--info"><b>Testing the connection</b><ol class="steps"><li aria-current="step">Reaching xy12345.us-east-1</li><li>Signing in as plumb_reader</li><li>Looking for ANALYTICS</li></ol><p class="muted">You can save the source after the test passes.</p></div>
+Refusal | <code>banner--blocked</code> | The action is not possible, and why. Editing a source | <div class="banner banner--blocked"><b>This source cannot be deleted.</b><p>4 metrics read from it. Delete them or move them to another source first.</p></div>
+Large | <code>banner--large</code> | The banner is the main thing on the page. 404 | <div class="banner banner--large"><p><strong>Dana Reyes deleted this metric on August 11.</strong></p><p>Links to this metric no longer work.</p></div>
+}}
+<!-- section use | When to use it -->
+<p>It stands above the fields it is about. A screen reader hears it at once: a problem has the role <code>alert</code>, news has <code>status</code>.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><div class="banner"><b>Snowflake refused the sign-in.</b><p>Plumb reached Snowflake, so your network is not the cause. Check the user name and the private key, then test the connection again.</p></div></div><p>Name the cause and the next step.</p></div><div><h3>Do not</h3><div class="kit-box"><div class="banner"><b>Something went wrong.</b><p>Please try again later.</p></div></div><p>Neither a cause nor a step.</p></div></div>
+<p>A mistake in one field takes a <b>Hint</b>. Doubt about a number takes a <b>State line</b>, never a banner: doubt is not an error.</p>
+<!-- section states | States -->
+<p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+{{themes
+Problem | <div class="banner"><b>Snowflake refused the sign-in.</b><p>Plumb reached Snowflake, so your network is not the cause. Check the user name and the private key, then test the connection again.</p></div>
+News with steps | <div class="banner banner--info"><b>Testing the connection</b><ol class="steps"><li aria-current="step">Reaching xy12345.us-east-1</li><li>Signing in as plumb_reader</li><li>Looking for ANALYTICS</li></ol><p class="muted">You can save the source after the test passes.</p></div>
+Refusal | <div class="banner banner--blocked"><b>This source cannot be deleted.</b><p>4 metrics read from it. Delete them or move them to another source first.</p></div>
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;div class="banner" role="alert"&gt;
+  &lt;b&gt;Snowflake refused the sign-in.&lt;/b&gt;
+  &lt;p&gt;Check the user name and the private key, then test the connection again.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+{{tech}}

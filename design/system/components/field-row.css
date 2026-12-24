@@ -1,0 +1,11 @@
+/* Field row. Molecule. Page: design/kit/field-row.html.
+   Reads: bg-quiet, bg-field, line-control for a secret that is already set. */
+.field-row{min-width:0;margin:0 0 var(--space-24);padding:0;border:0}
+
+/* a group of radios */
+.choice{display:grid;gap:var(--space-8)}
+@container(min-width:480px){.choice{grid-template-columns:repeat(3,1fr)}}
+
+/* a key that is saved and never shown */
+.secret{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);min-height:var(--control-large);padding:var(--space-4) var(--space-8) var(--space-4) var(--space-16);border-radius:var(--radius-card);background:var(--bg-quiet)}
+.secret--error{background:var(--bg-field);box-shadow:inset 0 0 0 var(--border-control) var(--line-control),inset 0 -6px var(--line-control)}

@@ -1,0 +1,24 @@
+<!-- lead -->A short answer to something that has just been done. It does not ask for anything.
+<!-- section anatomy | Anatomy -->
+<div class="kit-box"><p class="toast">Link copied</p></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Edge, 2px</td><td><code>--line-strong</code></td></tr><tr><td>Words, semibold</td><td><code>.toast</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+{{cases
+In a dialog | <code>toast</code> | Two or three words. Sending a number | <p class="toast">Link copied</p>
+A strip under the header | <code>toast--strip</code> | It may carry one link to the thing. The registry after saving | <p class="toast toast--strip">Weekly active accounts is saved. <a href="#anatomy">Open the card</a></p>
+}}
+<!-- section use | When to use it -->
+<p>It has the role <code>status</code>, so a screen reader says it without moving the focus. It stays until the next page: nothing disappears while somebody is reading.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><p class="toast toast--strip">Weekly active accounts is saved. <a href="#anatomy">Open the card</a></p></div><p>Names the thing and leads to it.</p></div><div><h3>Do not</h3><div class="kit-box"><p class="toast">Success!</p></div><p>Success of what?</p></div></div>
+<p>If a next step is needed, take a <b>Banner</b>.</p>
+<!-- section states | States -->
+<p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+{{themes
+In a dialog | <p class="toast">Link copied</p>
+A strip | <p class="toast toast--strip">Weekly active accounts is saved. <a href="#anatomy">Open the card</a></p>
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;p class="toast" role="status"&gt;Link copied&lt;/p&gt;
+&lt;p class="toast toast--strip" role="status"&gt;Weekly active accounts is saved. &lt;a href="..."&gt;Open the card&lt;/a&gt;&lt;/p&gt;</code></pre>
+{{tech}}

@@ -1,0 +1,4 @@
+/* Seats used. Molecule. Page: design/kit/seats.html.
+   Reads: nothing itself. */
+.seats__count{font:900 var(--size-name)/1.05 var(--font-display)}
+.seats>p+p{margin-top:var(--space-8)}

@@ -1,0 +1,20 @@
+/* Side list. Molecule. Page: design/kit/side-list.html.
+   Reads: line-hair, line-current, bg-band. */
+.side-list{display:grid;align-content:start}
+.side-list .caption{padding-bottom:var(--space-8)}
+.side-list a{display:flex;align-items:center;min-height:var(--control-small);border-top:var(--border-hair) solid var(--line-hair-on-page);font-weight:600;text-decoration:none}
+.side-list a[aria-current]{padding-left:var(--space-12);box-shadow:inset 4px 0 var(--line-current)}
+.side-list__out{margin-top:var(--space-24)}   /* leads out of this set of pages */
+
+/* states */
+.side-list a:hover,.side-list a:active{text-decoration:underline;text-decoration-thickness:var(--border-control)}
+.side-list a[aria-current]:focus-visible{box-shadow:inset 4px 0 var(--line-current),0 0 0 var(--border-focus) var(--line-focus-gap)}
+
+/* where there is no room for a column it is one line that scrolls sideways, so the heading stays on the first screen */
+@container(max-width:899px){
+  .side-list--line{display:flex;gap:var(--space-20);overflow-x:auto;padding:0 var(--space-gutter) var(--space-16);background:var(--bg-band);white-space:nowrap;scrollbar-width:none}
+  .side-list--line .caption{position:absolute;clip-path:inset(50%)}
+  .side-list--line a{flex:none;margin:0;border:0}
+  .side-list--line a[aria-current]{padding-left:0;box-shadow:inset 0 -4px var(--line-current)}
+  .side-list--line a:focus-visible{outline-offset:calc(var(--border-focus)*-1)}   /* inside, the line cuts what sticks out */
+}

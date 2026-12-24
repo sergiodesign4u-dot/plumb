@@ -1,0 +1,10 @@
+/* State line. Molecule. Page: design/kit/state.html.
+   Reads: text-secondary; changed bg-changed, text-on-changed; late bg-inverse, text-on-inverse. */
+.state{padding:0 var(--space-card) var(--space-16)}
+.state b{display:block;font-size:var(--size-state);font-weight:600;line-height:1.3}
+.state span{display:block;font-size:var(--size-small);color:var(--text-secondary)}
+
+/* a strip of its own: it says one more thing about the number and stands over the state with the time */
+.state[data-kind]{padding-block:var(--space-12)}
+.state[data-kind=changed]{background:var(--bg-changed);color:var(--text-on-changed)}.state[data-kind=changed] span{color:inherit}
+.state[data-kind=late]{background:var(--bg-inverse);color:var(--text-on-inverse)}.state[data-kind=late] span{color:inherit}

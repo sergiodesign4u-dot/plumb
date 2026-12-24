@@ -1,0 +1,28 @@
+<!-- lead -->The pages of one set, with the current one marked.
+<!-- section anatomy | Anatomy -->
+<div class="kit-box"><div class="kit-w"><nav class="side-list" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Line of 44px</td><td><code>.side-list a</code></td></tr><tr><td>Current page, a bar of 4px</td><td><code>--line-current</code></td></tr><tr><td>Hairline</td><td><code>--line-hair-on-page</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+{{cases
+Column | <code>side-list</code> | Beside the text where there is room. Privacy policy | <div class="kit-w"><nav class="side-list" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div>
+Line that scrolls | <code>side-list--line</code> | Below 900px the same list is one line on the yellow band | <div class="kit-phone"><nav class="side-list side-list--line" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div>
+}}
+<!-- section use | When to use it -->
+<p>A person who came for the terms and landed on the privacy policy moves over without going back.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><div class="kit-w"><nav class="side-list" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div></div><p>The current page stays in the list.</p></div><div><h3>Do not</h3><div class="kit-box"><div class="kit-w"><nav class="side-list" aria-label="Wrong example"><a href="#rule">Metrics</a><a href="#rule">Sources</a><a href="#rule">Privacy policy</a></nav></div></div><p>Places of the product and documents are not one set.</p></div></div>
+<p>The two places of the analyst are in the header of the product.</p>
+<!-- section states | States -->
+<p>The first list is live. In the others the first line is drawn by the same rules. Pressed looks the same as pointed at.</p>
+{{themes
+Live | <div class="kit-w"><nav class="side-list" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div>
+Pointed at | <div class="kit-w"><nav class="side-list" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy" data-show="hover" tabindex="-1">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div>
+Keyboard focus | <div class="kit-w"><nav class="side-list" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy" data-show="focus" tabindex="-1">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div>
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;nav class="side-list side-list--line" aria-label="Documents"&gt;
+  &lt;p class="caption"&gt;Legal and content&lt;/p&gt;
+  &lt;a href="..."&gt;Documentation&lt;/a&gt;
+  &lt;a href="..." aria-current="page"&gt;Privacy policy&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+{{tech}}

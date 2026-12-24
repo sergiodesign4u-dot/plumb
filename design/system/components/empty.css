@@ -1,0 +1,4 @@
+/* Empty list message. Molecule. Page: design/kit/empty.html.
+   Reads: bg-surface. */
+.empty{background:var(--bg-surface)}
+.empty>p{padding:var(--space-20) var(--space-20) var(--space-24);font-size:var(--size-lede);font-weight:500;line-height:1.4;text-wrap:balance}

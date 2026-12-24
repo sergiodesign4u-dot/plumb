@@ -309,3 +309,26 @@ Step 6 carries it out in the generator, stage 12 reads the last column. Pages ar
 | Tape | atoms | `design/system/components/tape.css` | `design/kit/tape.html` | none of a control; five states of the data |
 | Value | atoms | `design/system/components/value.css` | `design/kit/value.html` | none, not interactive |
 | Wordmark | atoms | `design/system/components/wordmark.css` | `design/kit/wordmark.html` | pointed at, pressed (the same), keyboard focus |
+| Action row | molecules | `design/system/components/actions.css` | `design/kit/actions.html` | none, the buttons keep theirs |
+| Attribution | molecules | `design/system/components/attribution.css` | `design/kit/attribution.html` | none, the address is a Link |
+| Banner | molecules | `design/system/components/banner.css` | `design/kit/banner.html` | none, not interactive |
+| Breadcrumb | molecules | `design/system/components/breadcrumb.css` | `design/kit/breadcrumb.html` | none, the parent is a Link |
+| Comparison table | molecules | `design/system/components/compare.css` | `design/kit/compare.html` | none, not interactive |
+| Connection | molecules | `design/system/components/connection.css` | `design/kit/connection.html` | none of a control; four states of the test |
+| Definition block | molecules | `design/system/components/definition.css` | `design/kit/definition.html` | none, not interactive |
+| Empty list message | molecules | `design/system/components/empty.css` | `design/kit/empty.html` | none, not interactive |
+| Field row | molecules | `design/system/components/field-row.css` | `design/kit/field-row.html` | none, the control keeps its own; the secret has an error |
+| Kept and not kept | molecules | `design/system/components/holds.css` | `design/kit/holds.html` | none, not interactive |
+| Key and value rows | molecules | `design/system/components/rows.css` | `design/kit/rows.html` | none, not interactive |
+| List head | molecules | `design/system/components/list-head.css` | `design/kit/list-head.html` | none, the field and the button keep theirs |
+| List row | molecules | `design/system/components/list-row.css` | `design/kit/list-row.html` | pointed at (the whole row), pressed (the same), keyboard focus |
+| Page heading | molecules | `design/system/components/page-heading.css` | `design/kit/page-heading.html` | none, not interactive |
+| Panel | molecules | `design/system/components/panel.css` | `design/kit/panel.html` | none, not interactive |
+| Seats used | molecules | `design/system/components/seats.css` | `design/kit/seats.html` | none, the way out is a Link |
+| Side list | molecules | `design/system/components/side-list.css` | `design/kit/side-list.html` | pointed at, pressed (the same), keyboard focus, current page |
+| Slips | molecules | `design/system/components/slips.css` | `design/kit/slips.html` | none, a drawing |
+| Source line | molecules | `design/system/components/source-line.css` | `design/kit/source-line.html` | none, the button keeps its own |
+| State line | molecules | `design/system/components/state.css` | `design/kit/state.html` | none of a control; six states of the data |
+| Tiles | molecules | `design/system/components/tiles.css` | `design/kit/tiles.html` | none, not interactive |
+| Toast | molecules | `design/system/components/toast.css` | `design/kit/toast.html` | none, the link inside is a Link |
+| Transfer | molecules | `design/system/components/transfer.css` | `design/kit/transfer.html` | none, a drawing |

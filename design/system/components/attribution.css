@@ -1,0 +1,5 @@
+/* Attribution. Molecule. Page: design/kit/attribution.html.
+   Reads: nothing itself, the mark brings its colours. */
+.attribution{display:flex;align-items:flex-start;gap:var(--space-16);text-wrap:pretty}
+.attribution>:last-child{min-width:0;overflow-wrap:anywhere}
+.attribution a{display:inline-block;margin-block:-10px;padding-block:10px}   /* 44px of target, the look of a line */

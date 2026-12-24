@@ -1,0 +1,20 @@
+/* Tiles. Molecule. Page: design/kit/tiles.html.
+   Reads: bg-accent, bg-quiet, bg-inverse, text-on-inverse, bg-surface. */
+.tiles{display:grid;gap:var(--space-16)}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-40);padding:var(--space-inset);border-radius:var(--radius-card);background:var(--bg-accent);font-size:var(--size-strong);font-weight:500}
+.tile--quiet{background:var(--bg-quiet)}
+.tile--ink{background:var(--bg-inverse);color:var(--text-on-inverse)}
+
+/* the drawing over the sentence, aria-hidden */
+.tile__art{display:grid;gap:var(--space-12)}
+.tile__words{font:800 var(--size-tile)/1.2 var(--font-display)}
+.tile__state{display:block;padding:var(--space-12);border-radius:var(--radius-card);background:var(--bg-surface);font-size:var(--size-small);line-height:1.35}
+.tile__state .tape{margin-bottom:var(--space-8)}
+.tile__owner{display:flex;align-items:center;gap:var(--space-20);font-size:var(--size-small)}
+.tile__owner b{display:block;font:800 var(--size-wordmark)/1 var(--font-display)}
+.tile__link{padding:var(--space-12) var(--space-20);border-radius:var(--radius-pill);background:var(--bg-surface);font-weight:600;overflow-wrap:anywhere}
+
+@container(min-width:900px){
+  .tiles{grid-template-columns:repeat(12,1fr)}
+  .tile:nth-child(4n+1),.tile:nth-child(4n){grid-column:span 7}.tile:nth-child(4n+2),.tile:nth-child(4n+3){grid-column:span 5}
+}

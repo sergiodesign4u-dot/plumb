@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side list - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+.side-list a[data-show~=hover],.side-list a[data-show~=active]{text-decoration:underline;text-decoration-thickness:var(--border-control)}
+.side-list a[aria-current][data-show~=focus]{box-shadow:inset 4px 0 var(--line-current),0 0 0 var(--border-focus) var(--line-focus-gap)}
+.side-list--line a[data-show~=focus]{outline-offset:calc(var(--border-focus)*-1)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>Side list</h1><p>The pages of one set, with the current one marked.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-box"><div class="kit-w"><nav class="side-list" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Line of 44px</td><td><code>.side-list a</code></td></tr><tr><td>Current page, a bar of 4px</td><td><code>--line-current</code></td></tr><tr><td>Hairline</td><td><code>--line-hair-on-page</code></td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-case"><h3>Column</h3><p><small><code>side-list</code>. Beside the text where there is room. Privacy policy</small></p><div class="kit-box"><div class="kit-w"><nav class="side-list" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div></div></div><div class="kit-case"><h3>Line that scrolls</h3><p><small><code>side-list--line</code>. Below 900px the same list is one line on the yellow band</small></p><div class="kit-box"><div class="kit-phone"><nav class="side-list side-list--line" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div></div></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>A person who came for the terms and landed on the privacy policy moves over without going back.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><div class="kit-w"><nav class="side-list" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div></div><p>The current page stays in the list.</p></div><div><h3>Do not</h3><div class="kit-box"><div class="kit-w"><nav class="side-list" aria-label="Wrong example"><a href="#rule">Metrics</a><a href="#rule">Sources</a><a href="#rule">Privacy policy</a></nav></div></div><p>Places of the product and documents are not one set.</p></div></div>
+<p>The two places of the analyst are in the header of the product.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>The first list is live. In the others the first line is drawn by the same rules. Pressed looks the same as pointed at.</p>
+<div class="kit-theme-box" data-theme="light"><h3>Light</h3><p class="kit-name"><small>Live</small></p><div class="kit-box"><div class="kit-w"><nav class="side-list" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div></div><p class="kit-name"><small>Pointed at</small></p><div class="kit-box"><div class="kit-w"><nav class="side-list" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy" data-show="hover" tabindex="-1">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div></div><p class="kit-name"><small>Keyboard focus</small></p><div class="kit-box"><div class="kit-w"><nav class="side-list" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy" data-show="focus" tabindex="-1">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div></div></div><div class="kit-theme-box" data-theme="dark"><h3>Dark</h3><p class="kit-name"><small>Live</small></p><div class="kit-box"><div class="kit-w"><nav class="side-list" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div></div><p class="kit-name"><small>Pointed at</small></p><div class="kit-box"><div class="kit-w"><nav class="side-list" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy" data-show="hover" tabindex="-1">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div></div><p class="kit-name"><small>Keyboard focus</small></p><div class="kit-box"><div class="kit-w"><nav class="side-list" aria-label="Documents"><p class="caption">Legal and content</p><a href="#anatomy" data-show="focus" tabindex="-1">Documentation</a><a href="#anatomy" aria-current="page">Privacy policy</a><a href="#anatomy">Terms of service</a><a href="#anatomy">Support and contact</a></nav></div></div></div></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;nav class="side-list side-list--line" aria-label="Documents"&gt;
+  &lt;p class="caption"&gt;Legal and content&lt;/p&gt;
+  &lt;a href="..."&gt;Documentation&lt;/a&gt;
+  &lt;a href="..." aria-current="page"&gt;Privacy policy&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+<h3>File</h3><p><code>design/system/components/side-list.css</code></p><h3>Roles it reads</h3><div class="kit-scroll" tabindex="0"><table class=""><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody><tr><td><code>--line-hair-on-page</code></td><td>soft</td><td>ash</td></tr><tr><td><code>--line-current</code></td><td>ink</td><td>concrete</td></tr><tr><td><code>--line-focus-gap</code></td><td>paper</td><td>deep</td></tr><tr><td><code>--bg-band</code></td><td>tape</td><td>tape-dark</td></tr></tbody></table></div><p><small>Read directly: <code>--space-8</code>, <code>--control-small</code>, <code>--border-hair</code>, <code>--space-12</code>, <code>--space-24</code>, <code>--border-control</code>, <code>--border-focus</code>, <code>--space-20</code>, <code>--space-gutter</code>, <code>--space-16</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>1 coloured pages</summary><ul><li><a href="../privacy.html">privacy</a></li></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

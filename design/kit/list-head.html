@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List head - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>List head</h1><p>The name of a list, how many things are in it, the search and the way to add one.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-box"><div class="list-head"><h1>Metrics <span>12</span></h1><form role="search"><input class="field" type="search" placeholder="Search names and definition text" aria-label="Search names and definition text"></form><p><a class="btn btn--main btn--large btn--fit-desktop btn--wide" href="#anatomy">Define a metric</a></p></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Name and count</td><td><code>.list-head h1</code></td></tr><tr><td>Search</td><td><a href="field.html">Field</a></td></tr><tr><td>Button, 56px, the height of the field</td><td><code>btn--large</code></td></tr><tr><td>Yellow band</td><td><code>--bg-band</code></td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-case"><h3>With a search</h3><p><small><code>list-head</code>. The registry of metrics</small></p><div class="kit-box"><div class="list-head"><h1>Metrics <span>12</span></h1><form role="search"><input class="field" type="search" placeholder="Search names and definition text" aria-label="Search names and definition text"></form><p><a class="btn btn--main btn--large btn--fit-desktop btn--wide" href="#anatomy">Define a metric</a></p></div></div></div><div class="kit-case"><h3>Without a search</h3><p><small>the form is left out. Sources, not coloured yet: there are two or three</small></p><div class="kit-box"><div class="list-head"><h1>Sources <span>2</span></h1><p><a class="btn btn--main btn--large btn--fit-desktop btn--wide" href="#variants">Connect a source</a></p></div></div></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>The analyst comes to find one metric by its name. The search therefore takes all the room that is left.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><div class="list-head"><h1>Sources <span>2</span></h1><p><a class="btn btn--main btn--large btn--fit-desktop btn--wide" href="#variants">Connect a source</a></p></div></div><p>No search over three rows.</p></div><div><h3>Do not</h3><div class="kit-box"><div class="list-head"><h1>Metrics</h1><p><button type="button" class="btn btn--large">Filter</button> <button type="button" class="btn btn--large">Export</button></p></div></div><p>Controls that do nothing for the job of finding a metric.</p></div></div>
+<p>A page that is not a list takes a <b>Page heading</b>.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+<div class="kit-theme-box" data-theme="light"><h3>Light</h3><p class="kit-name"><small>With a search</small></p><div class="kit-box"><div class="list-head"><h1>Metrics <span>12</span></h1><form role="search"><input class="field" type="search" placeholder="Search names and definition text" aria-label="Search names and definition text"></form><p><a class="btn btn--main btn--large btn--fit-desktop btn--wide" href="#anatomy">Define a metric</a></p></div></div><p class="kit-name"><small>Without a search</small></p><div class="kit-box"><div class="list-head"><h1>Sources <span>2</span></h1><p><a class="btn btn--main btn--large btn--fit-desktop btn--wide" href="#variants">Connect a source</a></p></div></div></div><div class="kit-theme-box" data-theme="dark"><h3>Dark</h3><p class="kit-name"><small>With a search</small></p><div class="kit-box"><div class="list-head"><h1>Metrics <span>12</span></h1><form role="search"><input class="field" type="search" placeholder="Search names and definition text" aria-label="Search names and definition text"></form><p><a class="btn btn--main btn--large btn--fit-desktop btn--wide" href="#anatomy">Define a metric</a></p></div></div><p class="kit-name"><small>Without a search</small></p><div class="kit-box"><div class="list-head"><h1>Sources <span>2</span></h1><p><a class="btn btn--main btn--large btn--fit-desktop btn--wide" href="#variants">Connect a source</a></p></div></div></div></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;div class="list-head"&gt;
+  &lt;h1&gt;Metrics &lt;span&gt;12&lt;/span&gt;&lt;/h1&gt;
+  &lt;form role="search"&gt;...&lt;/form&gt;
+  &lt;p&gt;&lt;a class="btn btn--main btn--large btn--fit-desktop btn--wide" href="..."&gt;Define a metric&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+<h3>File</h3><p><code>design/system/components/list-head.css</code></p><h3>Roles it reads</h3><div class="kit-scroll" tabindex="0"><table class=""><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody><tr><td><code>--bg-band</code></td><td>tape</td><td>tape-dark</td></tr></tbody></table></div><p><small>Read directly: <code>--space-12</code>, <code>--space-16</code>, <code>--space-gutter</code>, <code>--space-24</code>, <code>--size-head</code>, <code>--font-display</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>3 coloured pages</summary><ul><li><a href="../metric-registry-empty.html">metric-registry-empty</a></li><li><a href="../metric-registry-saved.html">metric-registry-saved</a></li><li><a href="../metric-registry.html">metric-registry</a></li></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

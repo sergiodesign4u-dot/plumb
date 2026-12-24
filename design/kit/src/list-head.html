@@ -1,0 +1,27 @@
+<!-- lead -->The name of a list, how many things are in it, the search and the way to add one.
+<!-- section anatomy | Anatomy -->
+<div class="kit-box"><div class="list-head"><h1>Metrics <span>12</span></h1><form role="search"><input class="field" type="search" placeholder="Search names and definition text" aria-label="Search names and definition text"></form><p><a class="btn btn--main btn--large btn--fit-desktop btn--wide" href="#anatomy">Define a metric</a></p></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Name and count</td><td><code>.list-head h1</code></td></tr><tr><td>Search</td><td><a href="field.html">Field</a></td></tr><tr><td>Button, 56px, the height of the field</td><td><code>btn--large</code></td></tr><tr><td>Yellow band</td><td><code>--bg-band</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+{{cases
+With a search | <code>list-head</code> | The registry of metrics | <div class="list-head"><h1>Metrics <span>12</span></h1><form role="search"><input class="field" type="search" placeholder="Search names and definition text" aria-label="Search names and definition text"></form><p><a class="btn btn--main btn--large btn--fit-desktop btn--wide" href="#anatomy">Define a metric</a></p></div>
+Without a search | the form is left out | Sources, not coloured yet: there are two or three | <div class="list-head"><h1>Sources <span>2</span></h1><p><a class="btn btn--main btn--large btn--fit-desktop btn--wide" href="#variants">Connect a source</a></p></div>
+}}
+<!-- section use | When to use it -->
+<p>The analyst comes to find one metric by its name. The search therefore takes all the room that is left.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><div class="list-head"><h1>Sources <span>2</span></h1><p><a class="btn btn--main btn--large btn--fit-desktop btn--wide" href="#variants">Connect a source</a></p></div></div><p>No search over three rows.</p></div><div><h3>Do not</h3><div class="kit-box"><div class="list-head"><h1>Metrics</h1><p><button type="button" class="btn btn--large">Filter</button> <button type="button" class="btn btn--large">Export</button></p></div></div><p>Controls that do nothing for the job of finding a metric.</p></div></div>
+<p>A page that is not a list takes a <b>Page heading</b>.</p>
+<!-- section states | States -->
+<p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+{{themes
+With a search | <div class="list-head"><h1>Metrics <span>12</span></h1><form role="search"><input class="field" type="search" placeholder="Search names and definition text" aria-label="Search names and definition text"></form><p><a class="btn btn--main btn--large btn--fit-desktop btn--wide" href="#anatomy">Define a metric</a></p></div>
+Without a search | <div class="list-head"><h1>Sources <span>2</span></h1><p><a class="btn btn--main btn--large btn--fit-desktop btn--wide" href="#variants">Connect a source</a></p></div>
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;div class="list-head"&gt;
+  &lt;h1&gt;Metrics &lt;span&gt;12&lt;/span&gt;&lt;/h1&gt;
+  &lt;form role="search"&gt;...&lt;/form&gt;
+  &lt;p&gt;&lt;a class="btn btn--main btn--large btn--fit-desktop btn--wide" href="..."&gt;Define a metric&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+{{tech}}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breadcrumb - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>Breadcrumb</h1><p>One step back and the name of this page. Two levels, never more.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-box"><nav class="crumb" aria-label="Breadcrumb"><a href="#anatomy">Metrics</a> › Weekly active accounts</nav></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Link with 44px to press</td><td><code>.crumb a</code></td></tr><tr><td>Line height, 1.3</td><td><code>.crumb</code></td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-case"><h3>On the ground of a page</h3><p><small><code>crumb</code>. Card of an analyst, both forms</small></p><div class="kit-box"><nav class="crumb" aria-label="Breadcrumb"><a href="#anatomy">Metrics</a> › Weekly active accounts</nav></div></div><div class="kit-case"><h3>Inside a page heading</h3><p><small><code>crumb--flush</code>. The heading has sides of its own. Privacy policy</small></p><div class="kit-box"><p class="crumb crumb--flush"><span>Legal</span> › Privacy policy</p></div></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>Only the analyst meets it over a card. The reader came from a link and has nowhere to go back to.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><nav class="crumb" aria-label="Breadcrumb"><a href="#anatomy">Metrics</a> › Weekly active accounts</nav></div><p>The parent is a link, this page is not.</p></div><div><h3>Do not</h3><div class="kit-box"><nav class="crumb" aria-label="Wrong example"><a href="#rule">Home</a> › <a href="#rule">Workspace</a> › <a href="#rule">Metrics</a> › <a href="#rule">Weekly active accounts</a></nav></div><p>Four levels describe a tree the product does not have.</p></div></div>
+<p>To move between pages of one set, take a <b>Side list</b>.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>The link answers as every <a href="link.html">Link</a> does.</p>
+<div class="kit-theme-box" data-theme="light"><h3>Light</h3><p class="kit-name"><small>Ordinary</small></p><div class="kit-box"><nav class="crumb" aria-label="Breadcrumb"><a href="#anatomy">Metrics</a> › Weekly active accounts</nav></div></div><div class="kit-theme-box" data-theme="dark"><h3>Dark</h3><p class="kit-name"><small>Ordinary</small></p><div class="kit-box"><nav class="crumb" aria-label="Breadcrumb"><a href="#anatomy">Metrics</a> › Weekly active accounts</nav></div></div></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;nav class="crumb" aria-label="Breadcrumb"&gt;&lt;a href="..."&gt;Metrics&lt;/a&gt; › Weekly active accounts&lt;/nav&gt;</code></pre>
+<h3>File</h3><p><code>design/system/components/breadcrumb.css</code></p><h3>Roles it reads</h3><p>None. It takes the colour of the text around it.</p><p><small>Read directly: <code>--space-8</code>, <code>--space-12</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>28 coloured pages</summary><ul><li><a href="../connect-source-connected.html">connect-source-connected</a></li><li><a href="../connect-source-error.html">connect-source-error</a></li><li><a href="../connect-source-existing-down.html">connect-source-existing-down</a></li><li><a href="../connect-source-existing.html">connect-source-existing</a></li><li><a href="../connect-source-testing.html">connect-source-testing</a></li><li><a href="../connect-source.html">connect-source</a></li><li><a href="../define-metric-delete.html">define-metric-delete</a></li><li><a href="../define-metric-editing.html">define-metric-editing</a></li><li><a href="../define-metric-error.html">define-metric-error</a></li><li><a href="../define-metric-ran.html">define-metric-ran</a></li><li><a href="../define-metric-running.html">define-metric-running</a></li><li><a href="../define-metric.html">define-metric</a></li><li><a href="../number-card-analyst.html">number-card-analyst</a></li><li><a href="../number-card-definition-changed.html">number-card-definition-changed</a></li><li><a href="../number-card-down-and-changed.html">number-card-down-and-changed</a></li><li><a href="../number-card-empty-and-changed.html">number-card-empty-and-changed</a></li><li><a href="../number-card-empty.html">number-card-empty</a></li><li><a href="../number-card-overdue.html">number-card-overdue</a></li><li><a href="../number-card-source-down.html">number-card-source-down</a></li><li><a href="../number-card.html">number-card</a></li><li><a href="../privacy.html">privacy</a></li><li><a href="../source-layer-definition-changed.html">source-layer-definition-changed</a></li><li><a href="../source-layer-down-and-changed.html">source-layer-down-and-changed</a></li><li><a href="../source-layer-empty-and-changed.html">source-layer-empty-and-changed</a></li><li><a href="../source-layer-empty.html">source-layer-empty</a></li><li><a href="../source-layer-overdue.html">source-layer-overdue</a></li><li><a href="../source-layer-source-down.html">source-layer-source-down</a></li><li><a href="../source-layer.html">source-layer</a></li></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kept and not kept - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>Kept and not kept</h1><p>Two lists: a full yellow sheet and an empty outline. What is not kept is drawn empty.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-box"><div class="holds"><div><p class="caption caption--display">We keep</p><ul><li>Metric names and definitions, including the previous one, and the query behind each</li><li>Connection settings, with secrets nobody can read back, and the time of the last successful run</li></ul></div><div><p class="caption caption--display">We do not keep</p><ul><li>Any copy of your data rows</li><li>Anything that identifies who opened a card</li></ul></div></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Full sheet</td><td><code>--bg-accent</code></td></tr><tr><td>Empty outline</td><td><code>.holds>div+div</code></td></tr><tr><td>Titles</td><td><code>.caption--display</code></td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-case"><h3>One form</h3><p><small><code>holds</code>. Privacy policy. Two columns from 700px, one above the other on a phone</small></p><div class="kit-box"><div class="holds"><div><p class="caption caption--display">We keep</p><ul><li>Metric names and definitions, including the previous one, and the query behind each</li><li>Connection settings, with secrets nobody can read back, and the time of the last successful run</li></ul></div><div><p class="caption caption--display">We do not keep</p><ul><li>Any copy of your data rows</li><li>Anything that identifies who opened a card</li></ul></div></div></div></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>Somebody from security looks for one answer: whether data rows leave their source. The shape answers before the text does.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><div class="holds"><div><p class="caption caption--display">We keep</p><ul><li>Metric names and definitions, including the previous one, and the query behind each</li></ul></div><div><p class="caption caption--display">We do not keep</p><ul><li>Any copy of your data rows</li></ul></div></div></div><p>Full is kept, empty is not.</p></div><div><h3>Do not</h3><div class="kit-box"><div class="holds"><div><p class="caption caption--display">Pros</p><ul><li>Simple</li></ul></div><div><p class="caption caption--display">Cons</p><ul><li>New</li></ul></div></div></div><p>The empty outline means absence, not a drawback.</p></div></div>
+<p>When the lines form pairs, take a <b>Comparison table</b>.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+<div class="kit-theme-box" data-theme="light"><h3>Light</h3><p class="kit-name"><small>One form</small></p><div class="kit-box"><div class="holds"><div><p class="caption caption--display">We keep</p><ul><li>Metric names and definitions, including the previous one, and the query behind each</li><li>Connection settings, with secrets nobody can read back, and the time of the last successful run</li></ul></div><div><p class="caption caption--display">We do not keep</p><ul><li>Any copy of your data rows</li><li>Anything that identifies who opened a card</li></ul></div></div></div></div><div class="kit-theme-box" data-theme="dark"><h3>Dark</h3><p class="kit-name"><small>One form</small></p><div class="kit-box"><div class="holds"><div><p class="caption caption--display">We keep</p><ul><li>Metric names and definitions, including the previous one, and the query behind each</li><li>Connection settings, with secrets nobody can read back, and the time of the last successful run</li></ul></div><div><p class="caption caption--display">We do not keep</p><ul><li>Any copy of your data rows</li><li>Anything that identifies who opened a card</li></ul></div></div></div></div></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;div class="holds"&gt;
+  &lt;div&gt;&lt;p class="caption caption--display"&gt;We keep&lt;/p&gt;&lt;ul&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;p class="caption caption--display"&gt;We do not keep&lt;/p&gt;&lt;ul&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3>File</h3><p><code>design/system/components/holds.css</code></p><h3>Roles it reads</h3><div class="kit-scroll" tabindex="0"><table class=""><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody><tr><td><code>--bg-accent</code></td><td>tape</td><td>tape-dark</td></tr><tr><td><code>--line-strong</code></td><td>ink</td><td>concrete</td></tr></tbody></table></div><p><small>Read directly: <code>--space-16</code>, <code>--space-inset</code>, <code>--border-control</code>, <code>--radius-card</code>, <code>--space-12</code>, <code>--border-hair</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>1 coloured pages</summary><ul><li><a href="../privacy.html">privacy</a></li></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!-- lead -->Two columns that answer one question from two sides, row by row.
+<!-- section anatomy | Anatomy -->
+<div class="kit-box"><table class="compare"><thead><tr><th scope="col">Without an account, free</th><th scope="col">Needs a seat</th></tr></thead><tbody><tr><td><span class="caption">Without an account, free</span>Open a number card from a link somebody sent</td><td><span class="caption">Needs a seat</span>Connect a source</td></tr><tr><td><span class="caption">Without an account, free</span>Read the definition, the owner and the date on it</td><td><span class="caption">Needs a seat</span>Define a metric, or edit one</td></tr><tr><td><span class="caption">Without an account, free</span>See where the number came from</td><td><span class="caption">Needs a seat</span>Own a metric</td></tr></tbody></table></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Heads of the columns</td><td><code>.compare th</code></td></tr><tr><td>Side of a pair, shown on a phone</td><td><code>.compare .caption</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+{{cases
+One form | <code>compare</code> | Always two columns. Trust and security, Pricing, neither is coloured yet | <table class="compare"><thead><tr><th scope="col">Without an account, free</th><th scope="col">Needs a seat</th></tr></thead><tbody><tr><td><span class="caption">Without an account, free</span>Open a number card from a link somebody sent</td><td><span class="caption">Needs a seat</span>Connect a source</td></tr><tr><td><span class="caption">Without an account, free</span>Read the definition, the owner and the date on it</td><td><span class="caption">Needs a seat</span>Define a metric, or edit one</td></tr><tr><td><span class="caption">Without an account, free</span>See where the number came from</td><td><span class="caption">Needs a seat</span>Own a metric</td></tr></tbody></table>
+}}
+<!-- section use | When to use it -->
+<p>A buyer compares what is free with what is paid. On a phone each pair becomes a block, and every line says which side it is.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><table class="compare"><thead><tr><th scope="col">Free</th><th scope="col">Needs a seat</th></tr></thead><tbody><tr><td><span class="caption">Free</span>Read the definition</td><td><span class="caption">Needs a seat</span>Define a metric</td></tr></tbody></table></div><p>Pairs that belong together.</p></div><div><h3>Do not</h3><div class="kit-box"><table class="compare"><thead><tr><th scope="col">Plan A</th><th scope="col">Plan B</th></tr></thead><tbody><tr><td><span class="caption">Plan A</span>Yes</td><td><span class="caption">Plan B</span>No</td></tr><tr><td><span class="caption">Plan A</span>Yes</td><td><span class="caption">Plan B</span>Yes</td></tr></tbody></table></div><p>Yes and no without a sentence force a person to look back at the head.</p></div></div>
+<p>Two lists without pairs are <b>Kept and not kept</b>. A name and its value are <b>Key and value rows</b>.</p>
+<!-- section states | States -->
+<p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+{{themes
+One form | <table class="compare"><thead><tr><th scope="col">Without an account, free</th><th scope="col">Needs a seat</th></tr></thead><tbody><tr><td><span class="caption">Without an account, free</span>Open a number card from a link somebody sent</td><td><span class="caption">Needs a seat</span>Connect a source</td></tr><tr><td><span class="caption">Without an account, free</span>Read the definition, the owner and the date on it</td><td><span class="caption">Needs a seat</span>Define a metric, or edit one</td></tr><tr><td><span class="caption">Without an account, free</span>See where the number came from</td><td><span class="caption">Needs a seat</span>Own a metric</td></tr></tbody></table>
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;table class="compare"&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;We keep&lt;/th&gt;&lt;th scope="col"&gt;We do not keep&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;
+    &lt;td&gt;&lt;span class="caption"&gt;We keep&lt;/span&gt;...&lt;/td&gt;
+    &lt;td&gt;&lt;span class="caption"&gt;We do not keep&lt;/span&gt;...&lt;/td&gt;
+  &lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+{{tech}}

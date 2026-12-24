@@ -1,0 +1,7 @@
+/* Slips. Molecule. Page: design/kit/slips.html.
+   Reads: bg-inverse, text-on-inverse, bg-changed, text-on-changed. A drawing: aria-hidden. */
+.slips{display:grid;gap:var(--space-24)}
+.slips span{display:block;padding:var(--space-24);border-radius:var(--radius-card);background:var(--bg-inverse);color:var(--text-on-inverse);font-weight:500;rotate:-2deg}
+.slips span+span{background:var(--bg-changed);color:var(--text-on-changed);rotate:1.6deg}
+.slips b{display:block;margin-bottom:.16em;font:900 var(--size-figure)/.9 var(--font-display);letter-spacing:-.01em}
+@container(min-width:900px){.slips{grid-template-columns:1fr 1fr;gap:var(--space-64)}.slips b{font-size:calc(var(--size-figure)*1.3)}}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>Panel</h1><p>A quiet sheet inside a page: something useful beside the main thing.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-box"><aside class="panel"><h2>What you will need</h2><p>An account identifier, a user with read access, and a key or password.</p></aside></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Ground</td><td><code>--bg-quiet</code></td></tr><tr><td>Title, 17px</td><td><code>.panel h2</code></td></tr><tr><td>Inset, 20px</td><td><code>.panel</code></td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-case"><h3>Quiet</h3><p><small><code>panel</code>. Beside the fields of a form. Both forms</small></p><div class="kit-box"><aside class="panel"><h2>What you will need</h2><p>An account identifier, a user with read access, and a key or password.</p></aside></div></div><div class="kit-case"><h3>On paper</h3><p><small><code>panel--paper</code>. Where the page itself is grey. Pricing, not coloured yet</small></p><div class="kit-box"><div class="kit-greybox"><div class="panel panel--paper"><h2>What you will need</h2><p>An account identifier, a user with read access, and a key or password.</p></div></div></div></div><div class="kit-case"><h3>Gone</h3><p><small><code>panel--gone</code>. What is left of a thing that was here. Large. 404</small></p><div class="kit-box"><div class="panel panel--large panel--gone"><p class="caption">The metric that was here</p><p class="caption caption--display">Weekly active accounts</p><p>Owner: Dana Reyes, Analytics.</p><p class="muted">If somebody sent you this link, you can ask them about it.</p></div></div></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>The analyst looks here when a field asks for something they do not have at hand. The work goes on without it.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><aside class="panel"><h2>What you will need</h2><p>An account identifier, a user with read access, and a key or password.</p></aside></div><p>Help that can be skipped.</p></div><div><h3>Do not</h3><div class="kit-box"><aside class="panel"><h2>Snowflake refused the sign-in</h2><p>Check the private key.</p></aside></div><p>A problem in a quiet sheet is missed. Take a <b>Banner</b>.</p></div></div>
+<p>A list of facts takes <b>Key and value rows</b>.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+<div class="kit-theme-box" data-theme="light"><h3>Light</h3><p class="kit-name"><small>Quiet</small></p><div class="kit-box"><aside class="panel"><h2>What you will need</h2><p>An account identifier, a user with read access, and a key or password.</p></aside></div><p class="kit-name"><small>Gone</small></p><div class="kit-box"><div class="panel panel--large panel--gone"><p class="caption">The metric that was here</p><p class="caption caption--display">Weekly active accounts</p><p>Owner: Dana Reyes, Analytics.</p><p class="muted">If somebody sent you this link, you can ask them about it.</p></div></div></div><div class="kit-theme-box" data-theme="dark"><h3>Dark</h3><p class="kit-name"><small>Quiet</small></p><div class="kit-box"><aside class="panel"><h2>What you will need</h2><p>An account identifier, a user with read access, and a key or password.</p></aside></div><p class="kit-name"><small>Gone</small></p><div class="kit-box"><div class="panel panel--large panel--gone"><p class="caption">The metric that was here</p><p class="caption caption--display">Weekly active accounts</p><p>Owner: Dana Reyes, Analytics.</p><p class="muted">If somebody sent you this link, you can ask them about it.</p></div></div></div></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;aside class="panel"&gt;
+  &lt;h2&gt;What you will need&lt;/h2&gt;
+  &lt;p&gt;...&lt;/p&gt;
+&lt;/aside&gt;</code></pre>
+<h3>File</h3><p><code>design/system/components/panel.css</code></p><h3>Roles it reads</h3><div class="kit-scroll" tabindex="0"><table class=""><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody><tr><td><code>--bg-quiet</code></td><td>concrete</td><td>slate</td></tr><tr><td><code>--bg-surface</code></td><td>paper</td><td>sheet</td></tr><tr><td><code>--line-strong</code></td><td>ink</td><td>concrete</td></tr></tbody></table></div><p><small>Read directly: <code>--space-20</code>, <code>--radius-card</code>, <code>--space-8</code>, <code>--size-body</code>, <code>--space-inset</code>, <code>--border-control</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>9 coloured pages</summary><ul><li><a href="../connect-source-connected.html">connect-source-connected</a></li><li><a href="../connect-source-error.html">connect-source-error</a></li><li><a href="../connect-source-existing-down.html">connect-source-existing-down</a></li><li><a href="../connect-source-existing.html">connect-source-existing</a></li><li><a href="../connect-source-testing.html">connect-source-testing</a></li><li><a href="../connect-source.html">connect-source</a></li><li><a href="../error-404-signed-in.html">error-404-signed-in</a></li><li><a href="../error-404.html">error-404</a></li><li><a href="../privacy.html">privacy</a></li></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

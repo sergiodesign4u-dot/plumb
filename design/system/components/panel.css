@@ -1,0 +1,8 @@
+/* Panel. Molecule. Page: design/kit/panel.html.
+   Reads: bg-quiet, bg-surface, line-strong. */
+.panel{padding:var(--space-20);border-radius:var(--radius-card);background:var(--bg-quiet)}
+.panel h2,.panel h3{margin:0 0 var(--space-8);font-size:var(--size-body);font-weight:600}
+.panel p+p{margin-top:var(--space-8)}
+.panel--large{padding:var(--space-inset)}
+.panel--paper{background:var(--bg-surface)}   /* on a grey page */
+.panel--gone{border:var(--border-control) dashed var(--line-strong);background:none}   /* what is left of a thing that was here */

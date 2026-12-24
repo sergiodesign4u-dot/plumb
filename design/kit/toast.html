@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>Toast</h1><p>A short answer to something that has just been done. It does not ask for anything.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-box"><p class="toast">Link copied</p></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Edge, 2px</td><td><code>--line-strong</code></td></tr><tr><td>Words, semibold</td><td><code>.toast</code></td></tr></tbody></table></div></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-case"><h3>In a dialog</h3><p><small><code>toast</code>. Two or three words. Sending a number</small></p><div class="kit-box"><p class="toast">Link copied</p></div></div><div class="kit-case"><h3>A strip under the header</h3><p><small><code>toast--strip</code>. It may carry one link to the thing. The registry after saving</small></p><div class="kit-box"><p class="toast toast--strip">Weekly active accounts is saved. <a href="#anatomy">Open the card</a></p></div></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>It has the role <code>status</code>, so a screen reader says it without moving the focus. It stays until the next page: nothing disappears while somebody is reading.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><p class="toast toast--strip">Weekly active accounts is saved. <a href="#anatomy">Open the card</a></p></div><p>Names the thing and leads to it.</p></div><div><h3>Do not</h3><div class="kit-box"><p class="toast">Success!</p></div><p>Success of what?</p></div></div>
+<p>If a next step is needed, take a <b>Banner</b>.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
+<div class="kit-theme-box" data-theme="light"><h3>Light</h3><p class="kit-name"><small>In a dialog</small></p><div class="kit-box"><p class="toast">Link copied</p></div><p class="kit-name"><small>A strip</small></p><div class="kit-box"><p class="toast toast--strip">Weekly active accounts is saved. <a href="#anatomy">Open the card</a></p></div></div><div class="kit-theme-box" data-theme="dark"><h3>Dark</h3><p class="kit-name"><small>In a dialog</small></p><div class="kit-box"><p class="toast">Link copied</p></div><p class="kit-name"><small>A strip</small></p><div class="kit-box"><p class="toast toast--strip">Weekly active accounts is saved. <a href="#anatomy">Open the card</a></p></div></div></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;p class="toast" role="status"&gt;Link copied&lt;/p&gt;
+&lt;p class="toast toast--strip" role="status"&gt;Weekly active accounts is saved. &lt;a href="..."&gt;Open the card&lt;/a&gt;&lt;/p&gt;</code></pre>
+<h3>File</h3><p><code>design/system/components/toast.css</code></p><h3>Roles it reads</h3><div class="kit-scroll" tabindex="0"><table class=""><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody><tr><td><code>--line-strong</code></td><td>ink</td><td>concrete</td></tr><tr><td><code>--bg-inverse</code></td><td>ink</td><td>deep</td></tr><tr><td><code>--text-on-inverse</code></td><td>paper</td><td>paper</td></tr><tr><td><code>--line-focus-on-inverse</code></td><td>tape</td><td>tape</td></tr></tbody></table></div><p><small>Read directly: <code>--space-12</code>, <code>--space-16</code>, <code>--border-control</code>, <code>--radius-card</code>, <code>--space-gutter</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>8 coloured pages</summary><ul><li><a href="../metric-registry-saved.html">metric-registry-saved</a></li><li><a href="../send-copied.html">send-copied</a></li><li><a href="../send-definition-changed.html">send-definition-changed</a></li><li><a href="../send-down-and-changed.html">send-down-and-changed</a></li><li><a href="../send-empty-and-changed.html">send-empty-and-changed</a></li><li><a href="../send-empty.html">send-empty</a></li><li><a href="../send-overdue.html">send-overdue</a></li><li><a href="../send-source-down.html">send-source-down</a></li></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

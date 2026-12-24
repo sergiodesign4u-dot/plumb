@@ -1,0 +1,8 @@
+/* List head. Molecule. Page: design/kit/list-head.html.
+   Reads: bg-band. */
+.list-head{display:grid;gap:var(--space-12);padding:var(--space-16) var(--space-gutter) var(--space-24);background:var(--bg-band)}
+.list-head h1{font:900 var(--size-head)/.9 var(--font-display)}
+@media(min-width:700px){
+  .list-head{grid-template-columns:auto 1fr auto;align-items:center;gap:var(--space-24)}
+  .list-head>:last-child{grid-column:3}   /* without a search the button keeps its side */
+}
