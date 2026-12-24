@@ -58,11 +58,11 @@
 
 **"Ask whoever sent it" is only useful if we can say who that might be.** For a link that never existed we know nothing. For a metric that existed and was removed, we could know, and until now we would have thrown that away.
 
-**So a deleted metric leaves a tombstone: its name, its owner, and the date it was removed. Nothing else.** No definition, no value, no history.
+**So a deleted metric leaves a tombstone: its name, its owner, who deleted it, and the date. Nothing else.** No definition, no value, no history.
 
 | Why it is worth an object | Why it is small |
 | --- | --- |
-| It is the difference between "this is gone" and "this was *Weekly active accounts*, Dana Reyes deleted it on August 3, and they are who to ask" | Three fields. It stores nothing about the reader and nothing about the data |
+| It is the difference between "this is gone" and "this was *Weekly active accounts*, Dana Reyes deleted it on August 11, and its owner is who to ask" | Four fields, since 2026-12-24: the owner and the person who deleted it can be two people. It stores nothing about the reader and nothing about the data |
 | It closes the case node 4.4's delete confirmation already promises the reader will get | It is metadata about our own object, which is the only thing this product stores anyway |
 
 **Recorded as a new decision at step 7** and added to the entity inventory in `ia/docs/sitemap.md`, rather than smuggled in as a paragraph.
@@ -140,7 +140,7 @@ Nodes 4.7 and 6.2 say we cannot count anything about readers. **That was stated 
 | Precise position | |
 | --- | --- |
 | **Nothing that identifies a reader is stored.** No cookie, no device identifier, no per-reader log, no name, no address | Unchanged, and it is what the trust page sells |
-| **An anonymous counter on the metric is allowed**, server side, holding no identity | **This is what makes the activation metric measurable at all.** `aarrr.md` defines activation as the first time a card is opened by somebody other than the author, and a product that counted nothing could not observe its own activation |
+| **An anonymous counter on the metric is allowed**, server side, holding no identity | **This is what makes the activation metric measurable at all.** `aarrr.md` defines activation as a card opened at least once outside the author's signed-in session, and a product that counted nothing could not observe its own activation |
 | **No count is ever shown in the product** | Node 4.7's banner still names no number, **for a better reason than "we cannot":** a count of links minted is not a count of people who will see the change, and putting it in front of the analyst invites them to read it as people |
 
 **Both nodes are repaired upwards** rather than left disagreeing with this one.
@@ -158,7 +158,7 @@ Nodes 4.7 and 6.2 say we cannot count anything about readers. **That was stated 
 
 **One mechanism does land here, and it is the only system page in this product where that is true.**
 
-**P1, emotional.** Stop feeling exposed when presenting a number I did not compute myself → **trouble named in words rather than raised as an alarm** → 7.1 block 2 and 7.2 block 2. A reader who followed a dead link did not break anything, and **naming two possible causes without blaming them is the same discipline node 0.4 applies to a number's states.**
+**P1, emotional.** Stop feeling exposed when presenting a number I did not compute myself → **trouble named in words rather than raised as an alarm** → 7.1 block 2 and 7.2 block 2. A reader who followed a dead link did not break anything, and **saying what happened without blaming them is the same discipline node 0.4 applies to a number's states.**
 
 ## Responsive
 

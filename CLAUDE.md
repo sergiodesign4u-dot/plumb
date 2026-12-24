@@ -14,7 +14,7 @@ Statuses do not go here, they already have two owners: the table in `README.md` 
 
 Plumb is a metric trust tool for B2B teams. It keeps the canonical definition of every metric in one place and shows, right next to the number, where that number came from, how fresh it is and what changed since it was last read.
 
-The difference from BI and analytics tools: Plumb is not built to visualise data, it is built to make a number defensible. It stores definitions, lineage and metadata, never the customer's data rows.
+The difference from BI and analytics tools: Plumb is not built to visualise data, it is built to make a number defensible. It stores definitions, owners and connection settings, never the customer's data rows.
 
 **Goal.** Remove the daily friction of reconciliation, when two people arrive at a meeting with different numbers for the same thing and spend half an hour working out whose number is right. The side effect matters more in money: decisions stop being made on a number nobody owns.
 
@@ -46,9 +46,9 @@ Narrowed at stage 02 from the rough scope of stage 01 to the two core jobs above
 
 **Necessary, but not the core:** one data source connection; metric registry with definition and owner; search and jump to a metric by name. These are here because the core cannot run without them, not because we win on them. The registry in particular is the one thing the market already closes.
 
-**Refined at CJM, and this is the current version.** The full table with parents and success signals is the backlog in `research/docs/cjm-to-be.md`; three results come back here because they change what gets built. **The definition is visible on the card, the source opens on request**, since principle 3 makes the definition the main object and the first CJM draft had it collapsed. **Two capabilities were missing and are now in:** a definition snapshot taken at read time, without which the "definition changed" state has nothing to compare against, and sending a metric as a link in one action, without which the card never reaches anybody. **One was cut as an orphan:** the full lineage tree, which had a priority label and no parent.
+**Refined at CJM, and this is the current version.** The full table with parents and success signals is the backlog in `research/docs/cjm-to-be.md`; three results come back here because they change what gets built. **The definition is visible on the card, the source opens on request**, since principle 3 makes the definition the main object and the first CJM draft had it collapsed. **Two capabilities were missing and are now in:** a definition snapshot, the version carried in a sent link, stamped when Send is pressed, without which the "definition changed" state has nothing to compare against, and sending a metric as a link in one action, without which the card never reaches anybody. **One was cut as an orphan:** the full lineage tree, which had a priority label and no parent.
 
-**Build order, and 07 reads this.** The first test of the riskiest assumption needs four capabilities only: the card at a permanent URL, the named states, the visible definition with source on request, and sending it as a link. Everything else is the product that follows if the risk clears.
+**Build order, and 07 reads this.** The first test of the riskiest assumption needs six capabilities only: the card at a permanent URL, the value with its age and expected cadence, the named states, the visible definition with name and date, the source on request, and the link that sends it. No connection, registry, search or snapshot: the cards are made by hand. Everything else is the product that follows if the risk clears.
 
 **Out:** building dashboards; SQL editor; row-level permissions; notification routing; comments and discussion; version history deeper than the previous definition. Cut logic: everything outside the line is either a separate large product (dashboards, SQL) or only makes sense once trust already works (discussion, permissions).
 
@@ -89,7 +89,7 @@ Six decisions from the research stages that later stages read rather than re-der
 1. **Strategic dimension: trust without leaving the place of reading.** Can a person tell how far a number can be trusted, right where they read it, without going anywhere to find out. Grounds and scoring in `research/docs/benchmark.md`. Read by 04 step 4, 06 step 1, 07 step 6.
 2. **Riskiest assumption: a business consumer will read the number in Plumb, before using it, instead of the figure they already have.** Value risk, not feasibility. Everything downstream pays off only if the reader arrives at the moment of acting. Test and kill condition in `research/docs/lean-ux-canvas.md`, block 8. Read by 02, CJM step 9, 07 step 6.
 3. **Chosen UX pattern: evidence on the claim.** Trust information lives on the object being read and travels with it, one line immediately, depth on request. Rejected: catalog and search, lineage graph, dedicated doubt surface, conversational answer, each with grounds in `research/docs/ux-patterns.md`. Read by 03a step 2.
-4. **Activation is the first time a metric card is opened by somebody other than the author of its definition.** Connecting a source and writing a definition are setup, not activation. Funnel in `research/docs/aarrr.md`. Read by 03a step 4.
+4. **Activation is the first time a metric card is opened outside the signed-in session of its author.** Opens are counted, people are not, and an open does not prove that the number was trusted. Connecting a source and writing a definition are setup, not activation. Funnel in `research/docs/aarrr.md`. Read by 03a step 4.
 5. **The one account we have of a frictionless destination points against arrival, and we act on it as a bet.** One practitioner wrote that a dashboard with no login, embedded in the tool people already worked in, was entered one to two times per year (`research/docs/cjm-as-is.md`, S1; one comment, no method or sample, clinicians). It is not a measurement and nothing may cite it as one. *Forbids:* designing trust information as a place the reader is expected to travel to. What we build has to arrive with the number. Read by 03a, 04 and 07.
 6. **Nobody knows what the reader feels, and no stage may assert it.** After two mining rounds the As-Is map carries barriers at four phases and **no measured emotion at any of them**; the one plotted point was withdrawn under critique. *Forbids:* an emotional claim about the reader anywhere downstream without an interview behind it, including in copy at 05 and in state design at 04. Designed target states are allowed and must say they are designed.
 
@@ -107,9 +107,11 @@ Rules from stage 03a, not a retelling of the map. The map itself is `ia/docs/sit
 
 **The registry never appears in the reader's navigation.** A list with search is the rejected "catalog and search" pattern, and the moment it becomes the reader's entry point we have changed the chosen pattern without saying so.
 
+**A changed query or source is a changed definition**, even when the text is the same, so sent cards say so. *Forbids:* a number that moves without a mark.
+
 **A state gets no entity.** "As of", "source is down" and "definition changed" are computed and store nothing. **An overdue number says "Later than expected" beside its age**, and that is a variant of "as of", not a fourth state. *Forbids:* a state acquiring a list, a status, a queue or an assignee, which is exactly how this product would turn into an incident tool.
 
-**The source section and the send dialog inherit the state of the card they open from**, and closing returns to that card. *Forbids:* showing a value beside a card that has none.
+**The source section and the send dialog inherit the state of the card they open from**, and closing returns to that card. *Forbids:* showing a value beside a card that has none. One exception: the loading card, whose query may have finished by the time of the tap.
 
 ### The rules the detail layer runs on
 
@@ -141,13 +143,13 @@ Rules in `voice/docs/voice.md`, every string in `voice/docs/microcopy.md`. Say w
 
 ## Concept
 
-**The language is the tape: measuring tools, from the product name.** Attributes and the owner's taste are in `design/concept/docs/concept.md`, roles and origins in `DESIGN-artifacts.md`, values and component classes only in `design/kit/kit.css`. A new visual decision comes from an attribute or the owner's taste, never from a reference alone. *Forbids:* a value outside `:root`, an inline style on a product copy, a page held by type alone.
+**The language is the tape: measuring tools, from the product name.** Attributes and the owner's taste are in `design/concept/docs/concept.md`, roles and origins in `DESIGN.md`, values and component classes only in `design/kit/kit.css`. A new visual decision comes from an attribute or the owner's taste, never from a reference alone. *Forbids:* a value outside `:root`, an inline style on a product copy, a page held by type alone.
 
 **The tape measures age and never grades.** Under the card, yellow ground means the value is on the page and concrete means there is none, or none yet while the query runs. On every other page yellow is the brand band of the header and says nothing about a number. The string orange marks a changed definition only, with one exception the owner accepted: two drawings of the product page. The words always say the same. **Red deletes and does nothing else.** *Forbids:* using orange for errors or buttons, red for an error or a state, and a tape without its times in words.
 
-**Colour copies are generated.** `python3 design/_build.py` rebuilds them from `wireframes/` with the classes of the kit and must report no structural differences. `python3 design/_kit.py` rebuilds the showcase and must report no class without a rule. `python3 design/_hub.py` rebuilds `design/overview.html` and the registry of the panel, after a new screen. *Forbids:* editing `design/*.html` or `design/kit/*.html` by hand, and a rule that restyles a button through its container instead of a modifier.
+**Colour copies are generated.** `python3 design/_build.py` rebuilds them from `wireframes/` with the classes of the kit and must report no structural differences. `python3 design/_kit.py` rebuilds the showcase and must report no class without a rule. `python3 design/_hub.py` rebuilds `design/overview.html` and the registry of the panel, after a new screen. *Forbids:* editing `design/*.html` or `design/kit/*.html` by hand, and a rule that restyles any component through its container: a variant is a named modifier. Words the owner changed after the wireframes froze live in `edits()` of `_build.py`.
 
-**"Залишаємо" (we keep it), said about a visual edit, means:** update the variable with its origin comment, or the class, in `design/kit/kit.css`, sync `DESIGN.md` and `DESIGN-artifacts.md`, run `python3 design/_kit.py` and `python3 design/_stand.py`, sign the attribute in `concept.md` or change it and say so, then check in the browser that the coloured screens followed.
+**"Залишаємо" (we keep it), said about a visual edit, means:** update the variable with its origin comment, or the class, in `design/kit/kit.css`, sync `DESIGN.md`, run `python3 design/_kit.py` and `python3 design/_stand.py`, sign the attribute in `concept.md` or change it and say so, then check in the browser that the coloured screens followed.
 
 ## Tech stack hypothesis
 
@@ -155,7 +157,7 @@ Rules in `voice/docs/voice.md`, every string in `voice/docs/microcopy.md`. Say w
 
 **Styling: vanilla CSS, tokens plus cascade layers, no utility framework.** This line binds the design work, unlike the rest of this section. Stages 07 to 09 of this pipeline produce `kit.css`, two token levels and one file per component. A utility framework in the hypothesis would mean either rewriting the system at stage 08 or carrying two parallel styling languages.
 
-**Data:** Postgres for our own objects only (definitions, lineage, owners, definition change history). Customer rows are not stored. Queries go to the customer's source (Snowflake, BigQuery, Postgres) at read time through a query service. This follows from metadata only, so it is a requirement rather than a preference.
+**Data:** Postgres for our own objects only (definitions with their queries, owners, connection settings, the previous definition). Customer rows are not stored. Queries go to the customer's source (Snowflake, BigQuery, Postgres) at read time through a query service. This follows from metadata only, so it is a requirement rather than a preference.
 
 **Auth:** OIDC / SAML SSO through a provider (WorkOS or Auth0). US B2B asks about SSO in the first call, and hand-rolled auth costs more here than it looks.
 

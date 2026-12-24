@@ -50,7 +50,7 @@ window.NAV = [
       { label:'Concept',    page:'design/concept/concept.html',    done:true },
       { label:'Directions', page:'design/concept/directions.html', done:true },
   ]},
-  { label:'UI + Visual',         page:'design/overview.html', done:true, wip:true },
+  { label:'UI + Visual',         page:'design/overview.html', done:true },
   { label:'Tokens + Components', page:'design/kit/overview.html',    done:false },
   { label:'Design System',       page:'design/kit/why.html',    done:false },
   { label:'Responsive',          page:null, done:false },
@@ -176,4 +176,17 @@ window.NAV = [
     }, { rootMargin: '-15% 0px -75% 0px' });
     SECTIONS.forEach(function(sec){ var t = document.getElementById(sec.id); if (t) obs.observe(t); });
   }
+})();
+
+/* A table or a diagram that scrolls sideways can be reached and scrolled from the keyboard. */
+(function () {
+  function mark() {
+    document.querySelectorAll('main div, main pre, .wrap div, body > div div').forEach(function (e) {
+      if (e.hasAttribute('tabindex') || e.scrollWidth <= e.clientWidth) return;
+      if (!/auto|scroll/.test(getComputedStyle(e).overflowX) || e.querySelector('a[href], button, input')) return;
+      e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', 'Scrolls sideways');
+    });
+  }
+  window.addEventListener('load', function () { mark(); setTimeout(mark, 1500); });   // diagrams are drawn after load
+  window.addEventListener('resize', mark);
 })();

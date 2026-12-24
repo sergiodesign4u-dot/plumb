@@ -201,7 +201,7 @@ Order reasoned from 360, top to bottom.
 
 **The search field does not survive the reuse.** A US B2B company of 50 to 300 people has one to three warehouse connections, so search over 3.1 is dead weight, and a field that returns everything it is given teaches that search in this product is pointless. **This is agreement with node 0.1 rather than a deviation:** search was always a persistent affordance over the registry, and sources were never in its scope.
 
-**The three columns written above for 3.1 collapse into two.** "Reachability" and "last successful run" are the same fact in both directions once node 0.4 is applied: a connection with nothing wrong carries the time it last answered, not a badge, and a connection that is down reads "Source is down. Last successful run: 7:40 AM", which already carries a time. The line above was written by analogy with 4.1 and is corrected here.
+**The three columns written above for 3.1 collapse into two.** "Reachability" and "last successful run" are the same fact in both directions once node 0.4 is applied: a connection with nothing wrong carries the time of the latest successful run among its metrics, not a badge, and a connection that is down reads "Source is down. Last successful run: 7:40 AM", which already carries a time. The line above was written by analogy with 4.1 and is corrected here.
 
 | Block added | Traces to | Why it is taken |
 | --- | --- | --- |
@@ -233,7 +233,7 @@ Order reasoned from 360, top to bottom.
 
 **In D5, nobody ever writes what the metric means.** The whole creation flow is: choose a table or view, apply filters, choose a measure column, choose dimensions. Step by step, and there is no field anywhere in it for a sentence in words. The definition in that product is a **configuration**, and the closest thing to prose is the description whose absence dbt separately counts as a health problem.
 
-**That is the gap this product exists in, evidenced at the level of a form rather than argued.** Our 4.4 makes the definition in words the first field and the owner a required one, and the binding to a source comes after both.
+**That is the gap this product exists in, evidenced at the level of a form rather than argued.** Our 4.4 makes the definition in words the largest field and the owner a required one, and the binding to a source comes after both.
 
 ### The open question this type closed
 
@@ -272,7 +272,7 @@ Node 0.4 handed forward "what does expected hourly say when no cadence is known"
 
 **3.2, connect a source.** 1) Which warehouse, a short list. 2) What you will need, including the addresses to allowlist, beside the fields or above them at 360. 3) The credential fields in D5's order. 4) **Expected cadence**, ours rather than theirs. 5) Test connection, then save. 6) Delete, apart from both.
 
-**4.4, define a metric.** 1) Name. 2) **The definition in words**, the first and largest field. 3) The owner, required. 4) The binding to a source. 5) Run it, then save.
+**4.4, define a metric.** 1) Name. 2) **The definition in words**, the largest field. 3) The owner, required. 4) The binding to a source. 5) Run it, then save.
 
 **4.7, editing.** The same form, plus the previous version retained and visible, plus the consequence banner from R8 stating that cards already sent will change. Saving is what puts node 2.5 on those cards, and the person doing it should know that before they do it.
 

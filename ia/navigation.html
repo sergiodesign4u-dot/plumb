@@ -50,7 +50,7 @@
   <header class="masthead">
     <p class="kicker">Plumb &middot; Stage 03b &middot; Node 0.1 &middot; global</p>
     <h1>Global navigation, and the column that is empty on purpose</h1>
-    <p class="standfirst lede">The first structural node, and the one that sets the level of detail for the other thirty-six. Two destinations, no hamburger, no bottom tab bar, and nothing at all for the person this product is built around.</p>
+    <p class="standfirst lede">The first structural node, and the one that sets the level of detail for the other forty-one. Two destinations, no hamburger, no bottom tab bar, and nothing at all for the person this product is built around.</p>
     <div class="dateline">
       <span>Type: section</span>
       <span>Scope: MVP</span>
@@ -67,7 +67,7 @@
       <p>The reader has no global navigation. It follows from the evidence that points hardest against us, one practitioner's account of a destination entered once or twice a year, so what we build has to <strong>arrive with the number</strong> rather than wait to be visited. A header with a logo and a menu on the number card would turn the card into a page of a site the reader has no reason to be on.</p>
     </div>
 
-    <p><strong>So this component serves the secondary persona almost entirely.</strong> The analyst signs in and gets two destinations. A guest sees the card, the footer, and nothing else, including no invitation to sign in: offering an account to somebody who will never have one is noise, and the route to signing in lives on the public product page and in the footer.</p>
+    <p><strong>So this component serves the secondary persona almost entirely.</strong> The analyst signs in and gets two destinations. A guest sees the card, the footer, and nothing else, including no invitation to sign in: offering an account to somebody who will never have one is noise, and the route to signing in lives in the bar of the public pages.</p>
   </section>
 
   <!-- Research .......................................................... -->
@@ -149,18 +149,8 @@
       </div>
     </div>
 
-    <h3>Search open on the phone</h3>
+    <h3>Account menu open</h3>
     <div class="mocks">
-      <div class="frame">
-        <div class="frame-cap">Phone, 360, transient</div>
-        <div class="bw">
-          <div class="bar m">
-            <span class="ic">&larr;</span>
-            <span class="dest">Search</span>
-          </div>
-          <div class="body"><b>Suggestions</b>The field takes the whole bar and the two destinations are suppressed for the duration. Escape and the back gesture both close it.</div>
-        </div>
-      </div>
       <div class="frame">
         <div class="frame-cap">Account menu, both widths</div>
         <div class="bw">
@@ -182,7 +172,7 @@
           <tr><td>Wordmark</td><td><strong>Absent</strong></td><td><strong>Absent</strong></td><td>Present, links to 4.1</td><td>Present, links to 4.1</td></tr>
           <tr><td>Metrics (4.1)</td><td>Absent</td><td>Absent</td><td>Present</td><td>Present</td></tr>
           <tr><td>Sources (3.1)</td><td>Absent</td><td>Absent</td><td>Present</td><td>Present</td></tr>
-          <tr><td>Search</td><td>Absent</td><td>Absent</td><td>Icon, opens the field over the bar</td><td>Field, always visible</td></tr>
+          <tr><td>Search</td><td>Absent</td><td>Absent</td><td>Link to the search field of 4.1</td><td>Link to the search field of 4.1</td></tr>
           <tr><td>Account corner</td><td>Absent</td><td>Absent</td><td>Avatar, opens a menu</td><td>Avatar, opens a menu</td></tr>
           <tr><td>Sign in (1.1)</td><td>Absent</td><td>Absent</td><td>n/a</td><td>n/a</td></tr>
         </tbody>
@@ -194,7 +184,6 @@
         <caption>Transient states</caption>
         <thead><tr><th>State</th><th>What happens</th><th>Returns to</th></tr></thead>
         <tbody>
-          <tr><td>Search open, mobile</td><td>The field takes the whole bar, the destinations are suppressed for the duration</td><td>The bar as it was</td></tr>
           <tr><td>Account menu open</td><td>Workspace name, 5.1, 5.2, sign out</td><td>The bar as it was</td></tr>
           <tr><td>Scrolled</td><td>The bar stays and does not hide</td><td>n/a</td></tr>
           <tr><td>Offline or degraded</td><td>The bar renders, and search reports it cannot reach the registry rather than returning an empty result</td><td>0.3 Toast</td></tr>
@@ -231,7 +220,7 @@
       <li><strong>Internal linking:</strong> this is the main plane of it for the signed-in product, and it is a small plane, two links. The public surface links through the footer instead, which is why the footer is node 0.2 rather than an afterthought.</li>
       <li><strong>Semantics:</strong> one <code>nav</code> with an accessible name, <code>aria-current="page"</code> on the active destination, and the account menu as a button with <code>aria-expanded</code> rather than a link.</li>
       <li><strong>Targets:</strong> 44 by 44 CSS pixels.</li>
-      <li><strong>No breadcrumbs.</strong> The analyst's tree is two levels deep, and breadcrumbs on two levels are furniture.</li>
+      <li><strong>No breadcrumbs in the bar.</strong> The analyst's tree is two levels deep. The two forms, 3.2 and 4.4, carry their own trail above the title.</li>
     </ul>
 
     <h3>Open questions this node hands forward</h3>

@@ -187,7 +187,7 @@ What we never write. The first table is what stands on our own screens today. Th
 | **Explaining why we did it this way** (X1) | "Each step is named so that a failure points at the place its fix is." | Cut. The steps are visible |
 | **"No" that nobody asked about** (principle 4) | "There is no queue number and nothing to track." | "A person replies on working days." |
 | **A slogan instead of a fact** | "Not a zero" | "The query ran at 2:05 PM and returned nothing." |
-| **A guess presented as help** (X2) | "The link may have expired, or the metric may have been removed. We cannot tell which from here." | "Dana Reyes deleted this metric on August 3." When we do not know: "No metric was found at this link." |
+| **A guess presented as help** (X2) | "The link may have expired, or the metric may have been removed. We cannot tell which from here." | "Dana Reyes deleted this metric on August 11." When we do not know: "No metric was found at this link." |
 | **A gender guessed from a name** (X3) | "She can tell you the number." | "Dana Reyes owns this metric." Repeat the name or write "they", and do not promise an answer |
 | **A direction on the screen** (X2) | "Change somebody else's role in the row above" | "Make another person an admin first." |
 

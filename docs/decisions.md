@@ -286,3 +286,29 @@ The owner asked for a full audit before stage 06. It ran in several instruments 
 **The riskiest assumption has no screen, and that is written down instead of hidden.** No element catches the deciding sign of the first test, a reader who did not use a number because of the card. The nearest is "Send this number". The sign is collected by hand, signal 4 in block 8 of `research/docs/lean-ux-canvas.md`.
 
 **Waiting for stage 12:** the forms of BigQuery and Postgres, which show the fields of Snowflake today; the card of a changed definition as the analyst sees it, because a row of the registry promises it; a way to stop a running test or query. **Left as they are:** the previous definition below the owner on a phone, the scale of the tape, no help link in the footer of the analyst until 6.7 exists.
+
+### The full audit of stages 01 to 07, 2026-12-24
+
+The owner asked for one more audit of the whole project in several rounds and answered yes to the whole list ([report, in Russian](audit-2026-12-24-full.html)). Three auditors, Codex, a cold walk through the screens, an automatic accessibility check and Safari in the iPhone simulator. No defect of the look was found that blocks the stage. The product kept silent before several actions, and that is what changed.
+
+**A changed query is a changed definition.** The definition version holds the query too, and a sent card shows the change even when the text is the same. Otherwise a number could move without a mark. *Rejected:* a separate state for the query, because the reader asks one question, whether this is still the same thing.
+
+**An edited source goes on answering with its old connection** until the new details are tested and saved. *Rejected:* metrics going blank during a test, which the old text promised and Save never allowed.
+
+**The 404 goes on naming who deleted the metric, and the privacy policy now says that we keep it.** *Rejected:* taking the name off the page: a claim carries a name and a time.
+
+**Five sentences were added to the screens:** the number is queried again on opening; which definition counted the value; who can open the card, before Save; the change notice does not travel; what the expected update decides. They live in `microcopy.md` and in the colour copies through `edits()` of `design/_build.py`, because `wireframes/` stays frozen. The forwarding decision of node 2.8 stands.
+
+**The first test gets a second arm.** The card arrives with the number, before anybody doubts it, because the riskiest assumption is about that person. The first arm reached only people who had already asked. **Activation counts an open outside the author's session:** a second person cannot be told apart, and an open does not prove trust.
+
+**Taken off:** the declared cadence is a known open hole, not a contradiction; the preview image of the product page is not the one forbidden for a card; the loading card opens ordinary pages, because the query may have finished by then.
+
+**After the repairs the owner settled four more points.** Retention counts opens outside the author's session, like activation. A changed source under the same query is a changed definition too, and its words come with its screen at stage 12. When only the query changed, the banner of the editor promises no previous text. The first test fails the assumption if nobody in the second arm opened the card before using the number, or if nobody there set a number aside because of the card.
+
+### Stage 07 closed, 2026-12-24
+
+**The sample is nine screens, and these because of what they cover.** The card, its source section, the send dialog and the registry came from stage 06. Added: the product page (the public shell and the drawings), connecting a source (the first form, five states), defining a metric (the densest form, and deletion), the privacy policy (long text) and the 404 (a system page). Together they carry 41 of 43 components on all three levels. The other two, the comparison table and the settings shell, stand only on screens outside the MVP. Sign-in was dropped from the sample because it added no component. *Price named:* the pipeline asks for five to seven screens. The card, its source section and the send dialog are counted as three here and share one card.
+
+**No pictures were made.** No component of the kit needs a photo or an icon, and the drawings are CSS. `design/visuals/` does not exist on purpose.
+
+**The kit stays flat.** Token levels and a file per component are the work of stage 08, which also takes D7 to D9 of the technical audit: landmarks, fonts served from the project, eleven sizes without a name.

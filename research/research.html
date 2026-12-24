@@ -37,7 +37,7 @@
 
     <p><strong>Problem.</strong> The definition is already owned by producer tools: dbt, Looker's LookML, Atlan's metrics layer. What nobody owns is the last mile. The number arrives in front of the person who will act on it stripped of everything that would let them judge it.</p>
 
-    <p><strong>Approach.</strong> Seven levels, from the concrete to the synthesis. Playwright first for every page, documentation used where the product sits behind a login, and no accounts created anywhere.</p>
+    <p><strong>Approach.</strong> Six levels, from the concrete to the synthesis. Playwright first for every page, documentation used where the product sits behind a login, and no accounts created anywhere.</p>
 
     <h3>Five findings</h3>
 
@@ -55,7 +55,7 @@
 
     <p><strong>Narrowed, and this is the most useful outcome of opening the documentation.</strong> Two of the four gaps we thought we had are partly occupied. Doubt as a vocabulary already exists: dbt runs four health states. Ownership on the claim already exists as an exception: PowerMetrics names who removed a certification. Our version of both is <strong>placement</strong>, not invention.</p>
 
-    <p><strong>Changed.</strong> Mobile-first stopped being a preference and became the measured gap. Permissions reach into provenance, which touches the free-reader model directly. Column-level lineage sits behind Enterprise at dbt, which says what depth costs. And two decisions the brief could not have anticipated: our doubt is not an incident, and we build no trust score.</p>
+    <p><strong>Changed.</strong> Mobile-first stopped being a preference and became a positioning gap; how competitors behave at 360 is unknown. Permissions reach into provenance, which touches the free-reader model directly. Column-level lineage sits behind Enterprise at dbt, which says what depth costs. And two decisions the brief could not have anticipated: our doubt is not an incident, and we build no trust score.</p>
   </section>
 
   <!-- Canvas ........................................................... -->
@@ -113,7 +113,7 @@
         </div>
         <div class="cell wide">
           <h5>8. First test</h5>
-          <p>Three companies, five metrics each, static pages made by hand, no build. For two weeks the analyst answers every "why is this number different" with the link and nothing else. The signal that decides it is not the open rate: it is whether any reader stopped using a number because the card told them not to. If that never happens in two weeks, the assumption is not confirmed, whatever the open rate says.</p>
+          <p>Three companies, five metrics each, static pages made by hand, no build. Two arms run for two weeks. In the first, for people who already doubt, the analyst answers every "why is this number different" with the link and nothing else. In the second, for people who do not doubt yet, the card goes out together with the number, before anybody asks, and an interview after the meeting records whether it was opened before the number was used. The open rate does not decide. The assumption is not confirmed if nobody in the second arm opened the card before using the number, or if no reader in that arm stopped using a number because the card told them not to. The second arm was added 2026-12-24.</p>
         </div>
       </div>
     </div>
@@ -132,7 +132,7 @@
       <li><strong>Business consumer of the number.</strong> Primary user since stage 02. PM, marketer, finance. Unpaid, and the one the market underserves. Not our invention as a persona: Secoda names Data Consumers, Business Operations and Product Managers on its own site.</li>
       <li><strong>Head of data or COO.</strong> Buyer, not user. Kept off the product surface so three personas do not compete for 15 to 30 screens.</li>
     </ul>
-    <p class="note">All three descriptions come from the brief, not from observation. Ages, team sizes, interruption frequency and buyer behaviour are assumptions, and they stay unverified until stage 02 interviews people. They are here because the product was designed against them, not because they were checked.</p>
+    <p class="note">All three descriptions come from the brief, not from observation. Ages, team sizes, interruption frequency and buyer behaviour are assumptions, and they stay unverified until somebody is interviewed. They are here because the product was designed against them, not because they were checked.</p>
 
     <h3>Business model</h3>
     <p>Seat-based, analyst seats paid, readers free, no cap on metric count. Readers never pay: decided by the owner on 2026-12-24, where stage 01 still allowed a near-zero price. The reasoning is mechanical rather than generous: the value of Plumb grows with the number of people who see a number with its provenance, so charging per reader taxes our own growth mechanism, and charging per metric taxes filling the registry, which activation depends on.</p>
@@ -153,7 +153,7 @@
 
     <div class="pull">
       <span class="label">The activation node</span>
-      <p><strong>The first time a metric card is opened by somebody other than the person who wrote its definition.</strong> Connecting a source, writing a definition and naming an owner are setup, not activation. The activation event and the event predicted by the riskiest assumption are the same event, so the funnel cannot read green while the strategy is wrong.</p>
+      <p><strong>A metric card is opened at least once outside the author's signed-in session, within 7 days.</strong> Connecting a source, writing a definition and naming an owner are setup, not activation. Activation is necessary for the riskiest assumption and does not prove it: an open does not say whether the card was read before the number was used. A signed-out author counts too, because the counter is anonymous. Corrected 2026-12-24: this paragraph called activation and the riskiest assumption the same event.</p>
     </div>
 
     <div class="tw">
@@ -164,8 +164,8 @@
         </thead>
         <tbody>
           <tr><td>Acquisition</td><td>Analyst</td><td>Qualified workspaces per week</td><td class="num">5/wk</td><td>The public page renders the real card component, not a picture of it</td></tr>
-          <tr><td><strong>Activation</strong></td><td><strong>Reader</strong></td><td><strong>Workspaces where a second person opens a card within 7 days</strong></td><td class="num s5">50%</td><td><strong>A card is readable through its link with no account</strong></td></tr>
-          <tr><td>Retention</td><td>Reader</td><td>Metrics opened by a non-author in week 1 that are opened again in week 4</td><td class="num">to be reset</td><td>One permanent URL per metric, and it is what copy gives you</td></tr>
+          <tr><td><strong>Activation</strong></td><td><strong>Reader</strong></td><td><strong>Workspaces where a card is opened at least once outside the author's signed-in session within 7 days</strong></td><td class="num s5">50%</td><td><strong>A card is readable through its link with no account</strong></td></tr>
+          <tr><td>Retention</td><td>Reader</td><td>Metrics opened outside the author's signed-in session in week 1 that are opened again in week 4</td><td class="num">to be reset</td><td>One permanent URL per metric, and it is what copy gives you</td></tr>
           <tr><td>Revenue</td><td>Analyst</td><td>Activated workspaces buying a seat within 30 days</td><td class="num">20%</td><td>No metric limits and no reader seat; only analyst write access is billable</td></tr>
           <tr><td>Referral</td><td>Reader</td><td>Card opens per paid analyst seat, day 30</td><td class="num">to be reset</td><td>Anybody reading a card can send it on as a link in one action</td></tr>
         </tbody>
@@ -248,7 +248,7 @@
           <tr><td>Provenance is a destination, so it reaches only readers who already suspect</td><td>Shown in the five documented product surfaces, inferred for the other ten from positioning</td></tr>
           <tr><td>Doubt never reaches a business reader</td><td>Sifflet routes incidents to pipeline owners; dbt's four states live in a catalog</td></tr>
           <tr><td>Attribution on the claim is absent, always-on</td><td>Nobody above 3 of 5 in the benchmark; PowerMetrics names the person only on removal</td></tr>
-          <tr><td>Narrow width is unserved, and good trust design does not survive it by default</td><td>Yahoo Finance overflows at a measured 360 while scoring 5 on freshness</td></tr>
+          <tr><td>Nobody positions on reading at narrow width, and good trust design does not survive it by default</td><td>Yahoo Finance overflows at a measured 360 while scoring 5 on freshness</td></tr>
           <tr><td>Trust for a human reader is momentarily undefended</td><td>The observability leader moved to agent trust</td></tr>
           <tr><td>No reader-pricing norm exists to inherit</td><td>Unlimited viewers, $20 per viewer, separate Viewer license and metric caps, all in one market</td></tr>
         </tbody>
@@ -300,7 +300,7 @@
 
     <div class="pull">
       <span class="label">The pattern across all five</span>
-      <p>Nobody scores above 3 on attribution. Every one of these products tells you how old a value is, several tell you how uncertain it is, and not one tells you who is answerable for it. That is the same hole the competitor set has, reached from a completely different direction.</p>
+      <p>Nobody scores above 3 on attribution. Most of these products tell you how old a value is, several tell you how uncertain it is, and not one tells you who is answerable for it. That is the same hole the competitor set has, reached from a completely different direction.</p>
     </div>
 
     <h3>Top three mechanisms into the MVP</h3>
@@ -370,7 +370,7 @@
         <dl>
           <dt>If</dt><dd>a business reader meets freshness, source state and definition on the same line as the value</dd>
           <dt>Then</dt><dd>they will check before acting rather than after being contradicted</dd>
-          <dt>Because</dt><dd class="because">every existing route to provenance is a destination that requires prior suspicion, across all fifteen products</dd>
+          <dt>Because</dt><dd class="because">every existing route to provenance is a destination that requires prior suspicion, shown for five of the fifteen products and inferred for the other ten</dd>
         </dl>
       </div>
       <div class="card">
@@ -394,7 +394,7 @@
         <dl>
           <dt>If</dt><dd>the card is readable with no account at one permanent URL</dd>
           <dt>Then</dt><dd>card opens per paid analyst seat rise to the level the pricing depends on</dd>
-          <dt>Because</dt><dd class="because">there is no reader-pricing norm to violate, and the one competitor whose viewer experience is documented cuts it down</dd>
+          <dt>Because</dt><dd class="because">there is no reader-pricing norm to violate, and the two competitors whose viewer rights are documented, Secoda and Looker, restrict them</dd>
         </dl>
       </div>
       <div class="card">
@@ -424,11 +424,12 @@
           <tr><td class="num">1</td><td>Do readers pay? <strong>Closed 2026-12-24: no, never. Owner decision</strong></td><td>Me as product owner</td><td>The business model, whether a shared read-only link is in MVP, whether the reading surface must work with no account</td></tr>
           <tr><td class="num">2</td><td>Does charging by metric count actually punish filling the registry?</td><td>Analysts at three target companies</td><td>The pricing lever and the activation metric. If a cap does not hurt adoption, the seats-not-metrics argument loses its ground</td></tr>
           <tr><td class="num">3</td><td>Is an AI agent a second reader of our number?</td><td>A data lead, plus me for the scope call</td><td>Whether provenance needs a machine-readable surface. If yes, the MVP grows an API and the IA grows a branch</td></tr>
-          <tr><td class="num">4</td><td>Does the reader check before acting, or only after being contradicted?</td><td>Business consumers at three target companies</td><td>Everything. This is H1, and the first test exists to answer it</td></tr>
+          <tr><td class="num">4</td><td>Does the reader check before acting, or only after being contradicted?</td><td>Business consumers at three target companies</td><td>Everything. This is H1, and the second arm of the first test exists to answer it</td></tr>
           <tr><td class="num">5</td><td>Is the reader's need single-number or portfolio-shaped?</td><td>Business consumers at three target companies</td><td>The chosen pattern. Portfolio-shaped means the status board becomes the product and the card its detail view</td></tr>
           <tr><td class="num">6</td><td>Does an account-free card survive a US B2B security review?</td><td>Head of data or COO as buyer</td><td>Whether the no-account read stays in MVP, and how early SOC 2 Type II work has to start</td></tr>
           <tr><td class="num">7</td><td>What can a free reader be shown when the source's own permissions restrict it?</td><td>Me for the scope call, plus a data lead for the reality</td><td>How deep depth-on-request can go for an unpaid reader</td></tr>
           <tr><td class="num">8</td><td>How often does the reader's need actually arrive?</td><td>Business consumers at three target companies</td><td>The retention instrument. A monthly need makes a comparison of week 1 with week 4 noise rather than signal</td></tr>
+          <tr><td class="num">9</td><td>What does an analyst seat cost?</td><td>Analysts at three target companies, plus the head of data or COO who signs</td><td>The number on the pricing page and the revenue target</td></tr>
         </tbody>
       </table>
     </div>
@@ -474,7 +475,7 @@
     <p><strong>Result on the question: nothing, and the point stayed withdrawn.</strong> No public source was found in which a business reader reports their own feeling while waiting on an answer about a number. The As-Is map now carries no emotional intensity at any phase, and says so.</p>
 
     <h3>Result off the question, which is where the value landed</h3>
-    <p>Hacker News comment 28050270, dated 2021-08-03. The author identifies as <q>a CFO that has used spreadsheets my entire career (30+years)</q>. This is the only source in this research spoken in the first person by somebody holding our primary persona's role.</p>
+    <p>Hacker News comment 28050270, dated 2021-08-03. The author identifies as <q>a CFO that has used spreadsheets my entire career (30+years)</q>. This is the only source in this research spoken in the first person by somebody in finance, older and more senior than our primary persona.</p>
 
     <div class="pull">
       <span class="label">On waiting</span>
@@ -489,7 +490,7 @@
 
     <p><strong>What it changes.</strong> The second quote gives the "number travels on" phase its first evidenced barrier, which promotes a growth zone the CJM had rejected for having no parent. It is also the first outside support for benchmark criterion 8, no false calm, coming from a person rather than from a product page.</p>
 
-    <p><strong>What it does not change.</strong> The object is a spreadsheet, not a metric surface, so it is the right population and the wrong artefact. It says nothing about whether a reader returns to a number they saved. And a CFO working in spreadsheets is one data point about where finance people work, not an answer to what surface our reader reads a number in.</p>
+    <p><strong>What it does not change.</strong> The object is a spreadsheet, not a metric surface, so it is the wrong artefact, and the nearest population rather than an exact one: finance, but thirty years into a career and more senior than P1, who is 25 to 45. It says nothing about whether a reader returns to a number they saved. And a CFO working in spreadsheets is one data point about where finance people work, not an answer to what surface our reader reads a number in.</p>
 
     <p class="note"><strong>Method note worth keeping.</strong> The stage 02 round concluded that the Hacker News corpus was exhausted for this question. It was not. This source came up on roughly the thirteenth query phrasing, which is a fact about our queries rather than about the corpus.</p>
 
@@ -562,7 +563,7 @@
           <tr>
             <td>Conclusion without grounds</td>
             <td>"Provenance is a destination in all fifteen", where product-surface evidence exists for five</td>
-            <td>Shown for five, inferred for ten, said in both places it appears</td>
+            <td>Shown for five, inferred for ten, said in both places it appears. H1 kept the old wording until 2026-12-24</td>
             <td class="who who-claude">Claude</td><td>Fixed</td>
           </tr>
           <tr>

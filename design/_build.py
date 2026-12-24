@@ -18,7 +18,7 @@ APPFOOT = '<footer class="wf-footer wf-footer--app"><span>Plumb</span><span>2026
 def head(on, v='page'):   # a page inside a section marks the section, not itself
     m = lambda k: f' aria-current="{v}"' if on == k else ''
     return ('<header class="wf-header"><a href="metric-registry.html" class="wf-header__mark"' + (m('Metrics') if v == 'page' else '') + '>Plumb</a>'
-        '<nav class="wf-header__nav"><a href="metric-registry.html"' + m('Metrics') + '>Metrics</a><a href="sources.html"' + m('Sources') + '>Sources</a></nav>'
+        '<nav class="wf-header__nav" aria-label="Main"><a href="metric-registry.html"' + m('Metrics') + '>Metrics</a><a href="sources.html"' + m('Sources') + '>Sources</a></nav>'
         '<a href="metric-registry.html" class="wf-header__search-route"' + (m('Metrics') if v == 'page' else '') + '>Search</a>'
         '<details class="wf-header__account"><summary>Dana R.</summary><div class="wf-header__menu"><a href="sign-in.html">Sign out</a></div></details></header>')
 
@@ -44,7 +44,7 @@ def kit_class(c):
     raise SystemExit(f'no kit class for {c}')
 
 # the container of a button sets its size and ground, its wireframe rank sets the emphasis
-PLACE = {'sys': 'btn--large', 'wf-card': 'btn--wide', 'wf-def': 'btn--small', 'wf-src': 'btn--wide-phone', 'wf-layer': 'btn--inverse btn--small', 'wf-dialog': '', 'wf-listhead': 'btn--large', 'pp-strip': 'btn--large', 'pp-bar': 'btn--small',
+PLACE = {'sys': 'btn--large', 'wf-card': 'btn--wide', 'wf-def': 'btn--small', 'wf-src': 'btn--wide-phone', 'wf-layer': 'btn--inverse btn--small', 'wf-dialog': 'btn--snug-phone', 'wf-listhead': 'btn--large btn--fit-desktop', 'pp-strip': 'btn--large', 'pp-bar': 'btn--small',
          'wf-secret': 'btn--small', 'wf-form__actions': 'btn--compact-phone', 'wf-formacts': 'btn--compact-phone', 'wf-form': '', 'wf-screen': ''}
 VOID = {'input', 'br', 'img', 'hr', 'meta', 'link'}
 
@@ -85,20 +85,70 @@ for look in ('none', 'try', 'on', 'off'):   # the line from the source to Plumb:
 SAVED = ('<p class="toast" role="status">Metric saved</p>', '<p class="toast toast--strip" role="status">Weekly active accounts is saved. <a href="number-card-analyst.html">Open the card</a></p>')
 DECOR['lost'] = art('connection connection--plain connection--lost', '<b>plumb.app/m/8f2c41</b><i></i><b></b>', 'div').replace(' aria', ' data-line="off" aria')
 
-def sheet(m): return re.sub(r'(<main[^>]*>.*?<(?:div|p) class="banner)(?= |")', r'\1 banner--sheet', m, count=1, flags=re.S) if re.search(r'\n      <(?:div|p) class="banner', m) else m
+# Words and routes the owner changed after wireframes/ was frozen: the audit of 2026-12-24. The words live in voice/docs/microcopy.md.
+# They are applied to the wireframe text itself, so the check of differences below compares everything else.
+CHANGE_BANNER = ('<b>Cards already sent will show that this definition changed.</b> Anyone who opens a link made before this change will see both the new definition and the previous one.')
+CADENCE = 'Choose how often this source actually updates.'
+AGAIN = 'The number is queried again when the card is opened, so it can differ from this one.'
+def edits(name, t):
+    has = lambda a: a in t
+    def sub(a, b, n=1):
+        nonlocal t
+        assert t.count(a) == n, (name, a, t.count(a)); t = t.replace(a, b)
+    if name.startswith('send'):
+        if has('It does not show the value.'): sub('It does not show the value.', 'It does not show the value. ' + AGAIN)
+        if has('changed it on August 3'): t = re.sub(r'(<p class="wf-muted">The link preview shows.*?)</p>', r'\1 The recipient will not see this change notice.</p>', t)
+        if 'clipboard' in name: sub('href="send-copied.html">Share', 'href="send-clipboard-unavailable.html">Share')
+    if has('changed it on August 3</span>') and '18,432' in t: sub('changed it on August 3</span>', 'changed it on August 3</span>\n          <span>The number above uses the new definition.</span>')
+    if name in ('source-layer.html', 'source-layer-source-down.html'):   # the analyst keeps Edit metric when the section opens
+        t = edit_line(t)
+    if name == 'product-page-card-down.html': sub('href="number-card.html">Open an example card', 'href="number-card-source-down.html">Open an example card', 2)
+    if name == 'number-card-loading.html': sub('class="wf-skeleton" aria-label', 'class="wf-skeleton" role="img" aria-label')
+    if name.startswith('connect-source'):
+        sub(CADENCE, CADENCE + ' Cards say "Later than expected" when data is more than twice this old.')
+        sub('Choose a name your team will recognize.', 'Readers see this name in the source section. Choose one your team will recognize.')
+        sub('id="user" name="user"', 'id="user" name="user" autocomplete="off"')
+        if 'existing' in name:
+            if has('If you change these details'): sub('If you change these details, they show no value until the connection test passes.', 'They keep using the current details until you save new ones.')
+            t = re.sub(r'(\n\s*<p class="wf-(?:form__)?actions[^"]*">\s*<a[^>]*>Test the connection)', r'\n      <p class="wf-hint" id="save-note">Test the connection once to save this source.</p>\1', t, count=1)
+        t = t.replace('<p class="wf-hint">Test the connection once', '<p class="wf-hint" id="save-note">Test the connection once').replace('<p class="wf-muted">You can save the source after', '<p class="wf-muted" id="save-note">You can save the source after')
+        t = t.replace(' You can save the source after the test passes.</p>', ' <span id="save-note">You can save the source after the test passes.</span></p>') if 'id="save-note"' not in t else t
+    if name.startswith('define-metric'):
+        if name == 'define-metric-delete.html': sub('its name, its owner and the date you deleted it', 'its name, its owner, your name and the date you deleted it')
+        form = '<div class="wf-formacts">'
+        sub(form, '<p class="wf-hint">Anyone with the link can open the card. They do not need an account.</p>\n        ' + form)
+        t = re.sub(r'<p class="wf-hint">(Run the query once|You can save this metric)', r'<p class="wf-hint" id="save-note">\1', t)
+        note = '<p class="wf-hint">A new query counts as a new definition. If you change it, run it once before you save.</p>'
+        saved = name in ('define-metric-editing.html', 'define-metric-delete.html')
+        if saved: t = re.sub(r'(id="f-query".*?</textarea>)', r'\1\n          ' + note, t, count=1, flags=re.S)
+        elif name != 'define-metric.html':   # the consequence stays through a run started from an existing metric
+            t = re.sub(r'(<form class="wf-form")', '<p class="wf-banner wf-banner--info" data-wf-when="edit" hidden>\n        ' + CHANGE_BANNER + r'\n      </p>\n      \1', t, count=1)
+    if name.startswith(('connect-source', 'define-metric')) and 'id="save-note"' in t:
+        t = re.sub(r'type="submit" disabled>Save', 'type="submit" aria-describedby="save-note" disabled>Save', t)
+    if name == 'privacy.html':
+        sub('and the query behind each metric</li>', 'and the query behind each</li>')
+        sub('its name, owner and the date</li>', 'its name, its owner, who deleted it and the date</li>')
+    return t
+
+def edit_line(t):   # the same line as on the other cards, after the definition
+    a = '<p class="wf-actions" data-wf-when="analyst" hidden><a class="wf-btn wf-btn--quiet" href="define-metric-editing.html">Edit metric</a></p>'
+    n, k = re.subn(r'(<div class="wf-def">.*?)(\n\s*</div>)', lambda x: x[1] + '\n          ' + a + x[2], t, count=1, flags=re.S)
+    assert k == 1; return n
+
+def sheet(m):
+    m = m.replace('class="banner banner--info" data-wf-when="edit"', 'class="banner banner--sheet banner--info" data-wf-when="edit"')
+    return re.sub(r'(<main[^>]*>.*?<(?:div|p) class="banner)(?= |")', r'\1 banner--sheet', m, count=1, flags=re.S) if re.search(r'\n      <(?:div|p) class="banner', m) else m
 
 def define(name, m):   # the slot at the end of the line waits for the number the query returns; a saved metric runs nothing yet
     look = {'define-metric': 'none', 'define-metric-running': 'try', 'define-metric-ran': 'on', 'define-metric-error': 'off'}.get(name[:-5])
     if look: m = one(m, '</h1>', '</h1>' + DECOR[f'query {look}'])
     else: m = one(m, '<p>Distinct users with', '<p>Distinct <mark>users</mark> with')
-    m = m.replace('<p class="hint">Run the query once', '<p class="hint" id="save-note">Run the query once').replace('type="submit" disabled>Save', 'type="submit" aria-describedby="save-note" disabled>Save') if 'Run the query once' in m else m
     return sheet(one(m, '<main class="page">', '<main class="page page--wide page--form">').replace('<label for=', '<label class="label" for='))
 
 def connect(name, m):
     look = {'connect-source': 'none', 'connect-source-testing': 'try', 'connect-source-connected': 'on', 'connect-source-existing': 'on'}.get(name[:-5], 'off')
     m = one(m, '</h1>', '</h1>' + DECOR[f"line {look} {'BigQuery' if 'finance-prod' in m else 'Snowflake'}"])
     m = one(m, '<main class="page page--wide">', '<main class="page page--wide page--form">')
-    if 'Test the connection once' in m: m = m.replace('<p class="hint">Test the connection once', '<p class="hint" id="save-note">Test the connection once').replace('type="submit" disabled>Save', 'type="submit" aria-describedby="save-note" disabled>Save')
     if 'id="key-msg"' in m:   # the error belongs to the control, not to its frame
         m = one(m, '<div class="secret field--error" aria-describedby="key-msg">', '<div class="secret field--error">')
         m = one(m, 'type="button">Replace', 'type="button" aria-describedby="key-msg">Replace')
@@ -134,7 +184,7 @@ def build(name):
     src = open(f'{W}/{name}').read()
     m = re.sub(r'\n\s*<!--.*?-->', '', re.search(r'<main.*?</main>', src, re.S)[0], flags=re.S)
     m = re.sub(r'<!--.*?-->', '', m, flags=re.S)
-    m = re.sub(NOWHERE, '', m)
+    m = edits(name, re.sub(NOWHERE, '', m))
     if name.startswith('metric-registry'):
         m = one(m, '<div id="wf-header"></div>', head('Metrics'))
         m = re.sub(r'<div id="wf-footer"[^>]*></div>', APPFOOT, m)
@@ -215,10 +265,11 @@ def build(name):
 </html>
 ''')
 
-def skeleton(t, strip):
+def skeleton(t, strip, name=''):
     t = re.search(r'<main.*?</main>', t, re.S)[0]
     t = re.sub(r'<!--.*?-->', '', t, flags=re.S)
     t = re.sub(NOWHERE, '', t)
+    if not strip: t = edits(name, t)
     t = t.replace(SAVED[1], SAVED[0]).replace('transfer transfer--sheet', 'transfer')
     t = re.sub(r'<h3 class="wf-card__name">(.*?)</h3>', r'<h2>\1</h2>', t)
     for d in DECOR.values(): t = t.replace(d, '')
@@ -226,9 +277,24 @@ def skeleton(t, strip):
     if strip: t = re.sub(r'</?mark>', '', t)
     t = re.sub(r' role="(table|rowgroup|row|columnheader|cell)"', '', t)
     t = re.sub(r' data-(kind|run|now|initials|age)="[^"]*"| aria-current="step"', '', t).replace(f'../{W}/', '')
-    t = re.sub(r' role="status"| aria-describedby="[^"]*"| id="save-note"', '', t)   # announcements, tied here after the critique
+    t = re.sub(r' role="status"| aria-describedby="key-msg"', '', t)   # announcements, tied here after the critique
     return re.sub(r'\s+', '', html.unescape(re.sub(r' class="[^"]*"', '', t)))
 
 for f in files: build(f)
-bad = [f for f in files if skeleton(open(f'{W}/{f}').read(), 0) != skeleton(open(f'{D}/{f}').read(), 1)]
+for f in files:   # a disabled Save says why
+    t = open(f'{D}/{f}').read()
+    for s in re.findall(r'<button[^>]*type="submit"[^>]*disabled>Save', t): assert 'aria-describedby="save-note"' in s and t.count('id="save-note"') == 1, f
+open(f'{D}/index.html', 'w').write('''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plumb</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=product-page.html">
+</head>
+<body><p><a href="product-page.html">What Plumb is</a></p></body>
+</html>
+''')
+bad = [f for f in files if skeleton(open(f'{W}/{f}').read(), 0, f) != skeleton(open(f'{D}/{f}').read(), 1)]
 print(len(files), 'copies, structural differences from the wireframes:', bad or 'none')

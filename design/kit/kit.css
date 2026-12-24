@@ -17,15 +17,15 @@
   --shadow-plain:0 22px 44px -20px rgb(23 24 26/.4);  /* the same on concrete */
   --font-display:"Big Shoulders Display",sans-serif; /* matched to character: printed tape numerals */
   --font-text:"Work Sans",sans-serif;                /* matched to character: plain, wide, legible small */
-  --size-value:clamp(6.75rem,26vw,15rem);
-  --size-absent:clamp(2.5rem,9vw,4.5rem);
-  --size-title:clamp(1.75rem,5vw,2.5rem);
-  --size-def:clamp(1.25rem,3.2vw,1.625rem);
-  --size-body:1.0625rem;
-  --size-small:.875rem;
-  --space-card:clamp(20px,5vw,48px);
-  --space-tape:78px;
-  --radius-card:6px;
+  --size-value:clamp(6.75rem,26vw,15rem);  /* tape direction, enlarged for the card alone */
+  --size-absent:clamp(2.5rem,9vw,4.5rem);  /* technical: the words must fit a 360px card */
+  --size-title:clamp(1.75rem,5vw,2.5rem);  /* technical, stage 06 */
+  --size-def:clamp(1.25rem,3.2vw,1.625rem);  /* tape direction */
+  --size-body:1.0625rem;  /* tape direction */
+  --size-small:.875rem;  /* tape direction */
+  --space-card:clamp(20px,5vw,48px);  /* technical, stage 06 */
+  --space-tape:78px;  /* technical: two rows of marks and a time */
+  --radius-card:6px;  /* tape direction */
 }
 :root{
   /* Added at step 3 of stage 07, accepted by the owner 2026-12-24. Each one is needed by a component that had no colour yet
@@ -72,7 +72,7 @@ mark{background:var(--color-string);color:var(--color-ink);padding:0 .14em;box-d
 @keyframes wait{to{opacity:.45}}
 .state{padding:14px var(--space-card)}
 .state b{display:block;font-size:clamp(1.0625rem,3vw,1.1875rem);font-weight:600;line-height:1.3}
-.state span{font-size:var(--size-small)}
+.state span{display:block;font-size:var(--size-small)}
 
 /* the tape */
 .state[data-kind=time]{position:relative;padding-top:0;padding-bottom:calc(var(--space-tape) + 16px)}
@@ -118,8 +118,9 @@ button.btn{font-family:inherit;font-size:inherit;line-height:inherit;color:inher
 .btn--inverse{border-color:var(--color-paper)}.btn.btn--inverse:hover{background:var(--color-tape);color:var(--color-ink);border-color:var(--color-tape)}
 .btn--small{min-height:44px;padding:0 16px}.btn--large{min-height:56px}
 .btn--wide{width:100%;padding-inline:8px}
+@media(min-width:700px){.btn--fit-desktop{width:auto;padding-inline:22px}}
 .btn.btn:disabled,.btn.btn[aria-disabled=true],.btn.btn:disabled:hover{background:var(--color-concrete);border:2px dashed var(--color-soft);color:var(--color-soft);cursor:not-allowed}
-@media(max-width:519px){.btn--wide-phone{width:100%;padding-inline:8px}}
+@media(max-width:519px){.btn--wide-phone{width:100%;padding-inline:8px}.btn--snug-phone{padding-inline:8px}}
 @media(max-width:699px){.btn.btn--compact-phone{flex:1 1 auto;padding-inline:8px;font-size:var(--size-small)}}
 .definition .actions{padding:12px 0 0}
 .source-line{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:26px;padding:18px var(--space-card) 0;border-top:2px solid var(--color-ink)}
@@ -133,7 +134,7 @@ button.btn{font-family:inherit;font-size:inherit;line-height:inherit;color:inher
 .row{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--color-rule-ink)}
 .row dt{font-size:var(--size-small);color:var(--color-tape)}.row dd{overflow-wrap:anywhere}
 .source-section .btn{margin:10px 0 12px}
-.source-section :focus-visible{outline-color:var(--color-tape);box-shadow:none}
+.source-section :focus-visible,.toast--strip :focus-visible{outline-color:var(--color-tape);box-shadow:none}
 .source-section+.actions{padding-top:var(--space-card)}
 @media(min-width:620px){.row{grid-template-columns:12rem 1fr;gap:20px}.row dt{line-height:1.8}}
 
@@ -151,7 +152,6 @@ button.btn{font-family:inherit;font-size:inherit;line-height:inherit;color:inher
 .dialog>p:not([class]){margin-bottom:18px}
 .dialog .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0}
 .dialog .btn--wide{grid-column:1/-1}
-@media(max-width:519px){.dialog .actions .btn{padding-inline:8px}}
 @media(min-width:700px){.dialog{inset:50% auto auto 50%;translate:-50% -50%;width:520px;padding:34px;border-radius:var(--radius-card)}}
 
 /* the registry, the contrast screen */
@@ -180,7 +180,7 @@ button.btn{font-family:inherit;font-size:inherit;line-height:inherit;color:inher
 .list-count{padding:16px max(16px,calc(50% - 600px));font-size:var(--size-small)}
 .footer--app{flex-direction:row;padding:0 max(16px,calc(50% - 600px)) 32px}
 @media(min-width:700px){
-  .list-head{grid-template-columns:auto 1fr auto;align-items:center;gap:28px}.list-head .btn{width:auto;padding-inline:22px}
+  .list-head{grid-template-columns:auto 1fr auto;align-items:center;gap:28px}
   .list{width:min(1200px,calc(100% - 32px));margin:0 auto}.list__owner{white-space:nowrap}
 }
 @media(max-width:699px){

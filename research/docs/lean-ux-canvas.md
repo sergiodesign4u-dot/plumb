@@ -28,7 +28,7 @@ What has to become true for this to be a business, and how we would know. No bas
 | --- | --- | --- | --- | --- |
 | 1 | The registry gets filled | Metrics carrying both a definition and a named owner, per team, in the first 7 days | 10 metrics [hypothesis] | Baseline `[?]` |
 | 2 | Readers actually arrive | Card opens per paid analyst seat, day 30, the author's own signed-in opens left out | To be reset [hypothesis] | Baseline `[?]`. Replaced 2026-12-24, see below |
-| 3 | Reading becomes a habit, not a rescue | Share of metrics opened by a non-author in week 1 that are opened again in week 4 | To be reset [hypothesis] | Baseline `[?]`, instrument owned by `aarrr.md`. Replaced 2026-12-24, see below |
+| 3 | Reading becomes a habit, not a rescue | Share of metrics opened outside the author's signed-in session in week 1 that are opened again in week 4 | To be reset [hypothesis] | Baseline `[?]`, instrument owned by `aarrr.md`. Replaced 2026-12-24, see below |
 | 4 | The reconciliation tax drops | Self-reported "why is this number different" interruptions per analyst per week, asked before and after | Halved [hypothesis] | Baseline `[?]`, and self-report is a weak instrument, named as such |
 | 5 | It monetises the way the model says | Paying teams, seats billed to analysts only, readers free | First 10 paying teams [hypothesis] | Readers free is decided, by the owner on 2026-12-24. What analysts pay stays open |
 | 6 | The purchasing gate stays reachable | SOC 2 Type II named as a later goal with a trust surface present in the IA from the start (`CLAUDE.md`) | Not MVP, not forgotten | Deliberate |
@@ -51,7 +51,7 @@ This persona is not our invention: Secoda names Data Consumers, Business Operati
 
 **3. Head of data or COO. Buyer, not user.** Signs, asks about SOC 2 and SSO, never opens the product daily. Kept outside the product surface on purpose: three personas competing for 15 to 30 screens means none of them gets drawn properly (`CLAUDE.md`).
 
-All three descriptions are taken from the brief in `CLAUDE.md` rather than observed. Ages, team sizes, interruption frequency and buyer behaviour are assumptions, `[?]` until stage 02 interviews people.
+All three descriptions are taken from the brief in `CLAUDE.md` rather than observed. Ages, team sizes, interruption frequency and buyer behaviour are assumptions, `[?]` until somebody is interviewed.
 
 **Not a user, and it is a live question, not an omission.** An AI agent reading our numbers. The entire competitor set is moving that way in 2026 and we are staying human-facing for the MVP, which is a deliberate choice recorded as open question 3 in `competitors.md`, not an oversight.
 
@@ -89,7 +89,7 @@ The scope from `CLAUDE.md`, with the mechanisms the benchmark earned. This is th
 
 **Corrected at CJM step 11.** This line previously said the scope was "narrowed to three core jobs at stage 02", which contradicted `jtbd.md` and `CLAUDE.md`: the core is **two jobs plus a conditional third**, and `jtbd.md` refused the padding to three explicitly. Found by the second instrument during the To-Be critique.
 
-**This block is the rough scope and is deliberately not the current MVP list.** The current one lives in the backlog in `cjm-to-be.md`, refined by the CJM stage and summarised in `jtbd.md`. Three things happened to the eight items below that this block does not show, and they are recorded here rather than duplicated: the definition is **visible on the card** rather than behind the action in item 5, since design principle 3 makes it the main object; two capabilities were added that were missing here entirely, a definition snapshot at read time and sending a metric as a link; and the reader's depth stops at the source, with the lineage tree cut as an orphan.
+**This block is the rough scope and is deliberately not the current MVP list.** The current one lives in the backlog in `cjm-to-be.md`, refined by the CJM stage and summarised in `jtbd.md`. Three things happened to the eight items below that this block does not show, and they are recorded here rather than duplicated: the definition is **visible on the card** rather than behind the action in item 5, since design principle 3 makes it the main object; two capabilities were added that were missing here entirely, a definition snapshot carried in the link and sending a metric as a link; and the reader's depth stops at the source, with the lineage tree cut as an orphan.
 
 **In**
 
@@ -154,22 +154,26 @@ There is also a quieter reason to suspect this one is the risky one. Not a singl
 
 **Smallest thing that tests H1, and it builds nothing.**
 
-Take three target companies. In each, one analyst picks the five metrics they get asked about most. For each metric they write the definition, the owner and the source once. We render each as a static page by hand at its own URL: the value, "as of" in relative time with the expected cadence, the source in one line, the definition with the name and date of whoever declared it, and a named state if there is one that day. Values are refreshed manually by the analyst, daily. No connection, no registry, no login, no product.
+Take three target companies. In each, one analyst picks the five metrics they get asked about most. For each metric they write the definition, the owner and the source once. We render each as a static page by hand at its own URL: the value, "as of" in relative time with the expected cadence, the definition with the name and date of whoever declared it, the source on request, a named state if there is one that day, and the link that sends it. Values are refreshed manually by the analyst, daily. No connection, no registry, no login, no product.
 
-For two weeks, the analyst answers every "why is this number different" with that link and nothing else, no explanation in the thread. That single constraint is what makes the test a test.
+**Two arms, corrected 2026-12-24.** The test had only the first arm, which reaches people who have already doubted and asked, while H1 is about people who have not.
+
+- **Arm 1, for people who already doubt.** For two weeks, the analyst answers every "why is this number different" with that link and nothing else, no explanation in the thread. That single constraint is what makes this arm a test.
+- **Arm 2, for people who do not doubt yet.** In the same two weeks, the card goes out together with the number, before anybody asks, in the deck or the message that carries the number. In an interview after the meeting we record whether the card was opened before the number was used.
 
 **What is counted.**
 
-1. Does the asker open the link. This is compliance, and it is the weakest of the four.
-2. Does the same reader return to that URL in a week without being sent it. This is the real signal, because it is the only one that measures reading rather than obedience.
+1. Does the asker open the link. This is compliance, and it is the weakest of the five.
+2. Does the same reader return to that URL in a week without being sent it. In the first arm this is the real signal, because it is the only one there that measures reading rather than obedience.
 3. Do follow-up questions in the thread drop after the link is opened.
 4. At least one instance of a reader **not** using a number, or changing what they were about to send, because the card told them not to.
+5. In the second arm: was the card opened before the number was used. It comes from the interview after the meeting, so it is self-report, and it is the only signal that separates before from after.
 
-**Kill condition, written before the test rather than after.** If readers open the link but signal 4 never occurs in two weeks across three companies, H1 is not confirmed, whatever the open rate says. A card that gets looked at and changes nothing is a documentation page, and we would rather learn that for the price of two weeks of manual work than after building a registry.
+**Kill condition, written before the test rather than after.** H1 is not confirmed if, in two weeks across three companies, nobody in the second arm opened the card before using the number (signal 5), or signal 4 never occurs in that arm. This holds whatever the open rate says and whatever the first arm shows. A card that gets looked at and changes nothing is a documentation page, and we would rather learn that for the price of two weeks of manual work than after building a registry.
 
-**Cost and blocker.** Cost is analyst time plus manual page updates. The blocker is access: we do not currently have three analysts at target companies, and open question 2 in `competitors.md` cannot be answered until we do. Question 1 was closed by the owner on 2026-12-24. Recruiting is therefore the first task, not the test.
+**Cost and blocker.** Cost is analyst time, manual page updates and the interviews after the meetings. The blocker is access: we do not currently have three analysts at target companies, and open question 2 in `competitors.md` cannot be answered until we do. Question 1 was closed by the owner on 2026-12-24. Recruiting is therefore the first task, not the test.
 
-**One thing this test cannot answer.** Whether the mobile reading path works, which is the platform bet in `CLAUDE.md` and one of the two gaps nobody in the category serves. Static pages will be opened on whatever device the reader happens to hold, and that is a sample, not an instrument. The measured 360 px method from `benchmark.md` stays the instrument for the layout question, and it belongs to the wireframe and UI stages, not to this test.
+**One thing this test cannot answer.** Whether the mobile reading path works, which is the platform bet in `CLAUDE.md` and one of the two gaps nobody in the category positions itself on. Static pages will be opened on whatever device the reader happens to hold, and that is a sample, not an instrument. The measured 360 px method from `benchmark.md` stays the instrument for the layout question, and it belongs to the wireframe and UI stages, not to this test.
 
 ---
 

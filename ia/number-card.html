@@ -168,7 +168,7 @@
           <tr><td>2.3</td><td><strong>As of</strong>, the ordinary condition</td><td>Shown</td><td>Timestamp, relative age, expected cadence</td><td>Stays</td></tr>
           <tr><td>2.3</td><td><strong>As of, later than expected</strong></td><td>Shown</td><td>The words "Later than expected" beside the age, and since when the data has not been updated. A variant of 2.3, not a node of its own</td><td>Stays</td></tr>
           <tr><td>2.4</td><td><strong>Source is down</strong></td><td><strong>None at all</strong></td><td>Definition, owner, contact and last successful run stay. We hold no copy, so there is no stale value to fall back on</td><td>2.7. Stays, with somebody to ask</td></tr>
-          <tr><td>2.5</td><td><strong>Definition changed</strong></td><td>Current value shown</td><td>The change, the previous definition, who changed it and when</td><td>2.7</td></tr>
+          <tr><td>2.5</td><td><strong>Definition changed</strong></td><td>Current value shown</td><td>The change, the previous definition, who changed it and when. <strong>When a value is shown, the band adds "The number above uses the new definition."</strong></td><td>2.7</td></tr>
           <tr><td>2.6</td><td><strong>Empty</strong></td><td><strong>Never a zero</strong></td><td>The time it ran, and the reason in words</td><td>2.7</td></tr>
           <tr><td>2.9</td><td><strong>Not readable without an account</strong></td><td>None</td><td>What is missing and why. <strong>No login wall theatre</strong></td><td>2.10, or a dead end</td></tr>
           <tr><td>2.10</td><td><strong>The owner is named, the number is not</strong></td><td>None</td><td>The reason, name and date. <strong>ПОТІМ since 2026-12-24.</strong> The reason comes from the policy behind 2.9</td><td>End, a partial close</td></tr>
@@ -204,7 +204,7 @@
         <div class="tag">2.5 Definition changed</div>
         <div class="nm">Weekly active accounts</div>
         <div class="val">18,432</div>
-        <div class="stl"><b>The definition changed after this link was made</b><span>Dana Reyes changed it on August 3</span></div>
+        <div class="stl"><b>The definition changed after this link was made</b><span>Dana Reyes changed it on August 3. The number above uses the new definition.</span></div>
         <div class="def"><em>Previously</em>Distinct users with a session in the last 7 days</div>
       </div>
       <div class="st-spec">
@@ -240,7 +240,7 @@
 
     <div class="flag">
       <b>Two times on one card, and they are not the same time</b>
-      <p><strong>"Data as of" is when the source last ran. "Queried at" is when Plumb asked it.</strong> The card shows both, because "20 minutes ago" beside a footer saying the number is queried on opening read as a contradiction. The empty card shows only "Queried at".</p>
+      <p><strong>"Data as of" is this metric's last successful run. "Queried at" is when Plumb asked it.</strong> The card shows both, because "20 minutes ago" beside a footer saying the number is queried on opening read as a contradiction. The empty card shows only "Queried at".</p>
     </div>
 
     <div class="flag">
@@ -248,9 +248,11 @@
       <p>The base layer left a red node here: a reader who lands on a card they may not see has no home, no menu and no account. <strong>2.10 is the narrowing</strong>, because showing who owns the claim closes R1 in its reduced form and costs no screen. Whether we may show the owner to somebody with <strong>no access</strong> is <strong>open research</strong>. The contact on a readable card is not that question: it is there only when the owner chose to publish it, and the branch in flow 1 asks it rather than assuming it. dbt's soft access controls, collected for T2, are a live precedent on the yes side.</p>
     </div>
 
+    <p><strong>2.5 also fires when only the query changed, decided 2026-12-24.</strong> A changed query makes a new definition version even when the text is the same. The second line then reads "Dana Reyes changed the query on August 3. The text is the same." and no previous text is shown, because it would repeat the current one. <strong>This variant has no screen yet</strong>, it waits for stage 12.</p>
+
     <p><strong>Combination rules, from node 0.4.</strong> Source down and definition changed: both shown, source down first. Empty and definition changed: both, empty first. Source down and empty: impossible.</p>
 
-    <p><strong>The two actions keep the state.</strong> Opening the source section or the send dialog from a card in any state shows that same card, and closing returns to it. Rule set at nodes 2.7 and 2.8 on 2026-12-24.</p>
+    <p><strong>The two actions keep the state.</strong> Opening the source section or the send dialog from a card in any state shows that same card, and closing returns to it. Rule set at nodes 2.7 and 2.8 on 2026-12-24. <strong>The loading card is the one named exception</strong>, with its reason in both nodes.</p>
 
     <div class="flag">
       <b>The signed-in analyst, added when node 4.1 was written</b>

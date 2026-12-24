@@ -22,18 +22,23 @@ document.querySelectorAll('[name=warehouse]').forEach(function (r) {
   r.addEventListener('change', function () { document.querySelector('.connection b').textContent = r.parentNode.textContent.trim(); });
 });
 
+/* The page before this one, for the return of focus. A browser may refuse storage: then the referrer has to do. */
+var back = {
+  keep: function () { try { sessionStorage.setItem('plumb.back', location.pathname); } catch (e) {} },
+  take: function () { var p = ''; try { p = sessionStorage.getItem('plumb.back') || ''; sessionStorage.removeItem('plumb.back'); } catch (e) {} return p; }
+};
+
 /* Close returns to the state you came from. Same rule as wireframes/_nav.js. */
 document.addEventListener('click', function (e) {
   var a = e.target.closest ? e.target.closest('a[data-wf-back]') : null;
-  if (a && history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); sessionStorage.setItem('plumb.back', location.pathname); history.back(); }
+  if (a && history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); back.keep(); history.back(); }
 });
 
 /* The send dialog, node 2.8: focus stays inside, Escape closes, focus returns to the button that opened it. */
 (function () {
   var d = document.querySelector('.dialog');
   if (!d) {
-    var from = sessionStorage.getItem('plumb.back') || document.referrer, b;   /* after history.back() the referrer is an older page */
-    sessionStorage.removeItem('plumb.back');
+    var from = back.take() || document.referrer, b;   /* after history.back() the referrer is an older page */
     if (/\/send[^/]*$/.test(from)) b = document.querySelector('.card > .actions a');
     if (/\/source-layer[^/]*$/.test(from)) b = document.querySelector('.card .source-line a');
     if (/\/define-metric-delete[^/]*$/.test(from)) b = document.querySelector('.btn--danger');
@@ -56,7 +61,7 @@ document.addEventListener('click', function (e) {
 /* The source section opens under the card: the page moves until the section is on the screen, and its heading takes the focus. */
 (function () {
   var s = document.getElementById('source'), h = s && s.querySelector('h2');
-  if (!h || !/\/number-card[^/]*$/.test(document.referrer)) return;
+  if (!h || !/\/(number-card|product-page)[^/]*$/.test(document.referrer)) return;
   var show = function () {
     var q = s.getBoundingClientRect();
     window.scrollTo(0, scrollY + Math.max(0, Math.min(q.bottom - innerHeight + 12, q.top - 120)));

@@ -14,7 +14,7 @@
 </head>
 <body data-state="plain">
 <main class="page page--wide page--form">
-      <header class="header"><a href="metric-registry.html" class="header__mark">Plumb</a><nav class="header__nav"><a href="metric-registry.html" aria-current="true">Metrics</a><a href="../wireframes/sources.html">Sources</a></nav><a href="metric-registry.html" class="header__search-route">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="../wireframes/sign-in.html">Sign out</a></div></details></header>
+      <header class="header"><a href="metric-registry.html" class="header__mark">Plumb</a><nav class="header__nav" aria-label="Main"><a href="metric-registry.html" aria-current="true">Metrics</a><a href="../wireframes/sources.html">Sources</a></nav><a href="metric-registry.html" class="header__search-route">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="../wireframes/sign-in.html">Sign out</a></div></details></header>
 
       <nav class="crumb" aria-label="Breadcrumb" data-wf-when="new">
         <a href="metric-registry.html">Metrics</a> › Define a metric
@@ -25,10 +25,13 @@
       </nav>
       <h1><span data-wf-when="new">Define a metric</span><span data-wf-when="edit" hidden>Edit metric</span></h1><div class="connection" data-line="try" aria-hidden="true"><b>Snowflake</b><i></i><b class="connection__value"><span class="skeleton"></span></b></div>
 
-          <p class="banner banner--info" role="status" aria-live="polite">
+          <p class="banner banner--sheet banner--info" role="status" aria-live="polite">
             <b>Querying Snowflake, ANALYTICS.PROD</b>
             <span>Checking that the query returns one value.</span>
           </p>
+      <p class="banner banner--sheet banner--info" data-wf-when="edit" hidden>
+        <b>Cards already sent will show that this definition changed.</b> Anyone who opens a link made before this change will see both the new definition and the previous one.
+      </p>
       <form class="form">
         <div class="field-row">
           <label class="label" for="f-name"><b>Name</b></label>
@@ -65,6 +68,7 @@
         </div>
 
         <p class="hint" id="save-note">Run the query once to save this metric.</p>
+        <p class="hint">Anyone with the link can open the card. They do not need an account.</p>
         <div class="actions">
           <button class="btn btn--compact-phone" type="button" disabled>Running</button>
           <button class="btn btn--main btn--compact-phone" type="submit" aria-describedby="save-note" disabled>Save metric</button>

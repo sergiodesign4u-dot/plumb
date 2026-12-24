@@ -14,17 +14,19 @@ Objects first, screens second. Screens only show objects, and objects grow out o
 
 | # | Entity | What it is made of | The job that produces it |
 | --- | --- | --- | --- |
-| E1 | **Metric** | Name, a pointer to the current definition, a binding to a source, a permanent URL, an optional contact for questions | R5 produces it as an object, the main job reads it |
-| E2 | **Definition version** | The text in words, who declared it, when it was declared, a pointer to the previous one | R5 to write it once, R1 for the name and date on the claim, R3 for the correction travelling, R4 for having something to compare against |
-| E3 | **Source connection** | Warehouse type, reachability, time of the last successful run, expected cadence | The main job **as a precondition**: with no source a number has no age and no state. The wording is inherited from `jtbd.md`, which already calls this a precondition rather than a job of its own |
-| E4 | **Owner of the claim** | Name, role, a route for reaching them `[?]` | R1. **The `[?]` is load-bearing:** asking a specific person requires a route, the reader has no account, and whether we may show a contact at all is unknown |
+| E1 | **Metric** | Name, a pointer to the current definition, a binding to a source, a permanent URL, an optional contact for questions, the time of its last successful run | R5 produces it as an object, the main job reads it |
+| E2 | **Definition version** | The text in words, **the query and the source it runs against**, who declared it, when it was declared, a pointer to the previous one | R5 to write it once, R1 for the name and date on the claim, R3 for the correction travelling, R4 for having something to compare against |
+| E3 | **Source connection** | Warehouse type, reachability, expected cadence. **The time of the last successful run belongs to the metric, E1**, and the source row shows the latest one among its metrics | The main job **as a precondition**: with no source a number has no age and no state. The wording is inherited from `jtbd.md`, which already calls this a precondition rather than a job of its own |
+| E4 | **Owner of the claim** | Name, role | R1. Asking a specific person requires a route. **Decided 2026-12-24:** the route is the optional contact for questions, and it is held on the metric, E1 |
 | E5 | **Analyst account** | Name, email, SSO identity, workspace | R5 and R2: writing and owning definitions requires signing in |
 | E6 | **Reading**, resolved at step 4 | Not an object. The moment of reading travels **encoded in the link**, and nothing about the reader is stored | R4 |
-| E7 | **Tombstone of a removed metric**, added at 03b step 7 | Three fields only: the name it had, its owner, and the date it was removed. No definition, no value, no history | The main job at its failure point. Node 7.1 is the reader's first contact when a link dies, and without this object it can only shrug |
+| E7 | **Tombstone of a removed metric**, added at 03b step 7 | Four fields only: the name it had, its owner, who deleted it, and the date. No definition, no value, no history | The main job at its failure point. Node 7.1 is the reader's first contact when a link dies, and without this object it can only shrug |
 
-**E7 is small on purpose and is added rather than assumed.** Node 4.4's delete confirmation already promises the reader will be told that the metric may have been removed, and node 7.1 is where that promise is either kept or broken. **A tombstone is the difference between "this is gone" and "this was *Weekly active accounts*, Dana Reyes removed it on 3 August, and she is who to ask."** It stores nothing about the reader and nothing about the data, which is the only kind of object this product adds.
+**E7 is small on purpose and is added rather than assumed.** Node 4.4's delete confirmation already promises the reader will be told that the metric may have been removed, and node 7.1 is where that promise is either kept or broken. **A tombstone is the difference between "this is gone" and "this was *Weekly active accounts*, Dana Reyes deleted it on August 11, and its owner is who to ask."** The owner and the person who deleted it can be two people, which is why both are kept, set 2026-12-24. It stores nothing about the reader and nothing about the data, which is the only kind of object this product adds.
 
-**E6 deserved its own paragraph, because it was the first real fork in this IA, and step 4 settled it.** The backlog requires a definition snapshot at read time, without which the state "definition changed after this was saved" has nothing to compare against. But T1 gave us **one permanent URL per metric**, not per reading. So either the snapshot is encoded in the link itself and there is no entity, or a reading is a stored object, and then we are storing something about a reader who has no account.
+**E2 holds the query as well as the text, decided 2026-12-24.** A changed query makes a new version even when the text is the same, because the number is no longer counted the same way. So cards already sent show the changed state, node 2.5. **A changed source under the same query is the same case**, decided by the owner on the same day.
+
+**E6 deserved its own paragraph, because it was the first real fork in this IA, and step 4 settled it.** The backlog requires a definition snapshot, stamped when Send is pressed, without which the state "definition changed after this was saved" has nothing to compare against. But T1 gave us **one permanent URL per metric**, not per reading. So either the snapshot is encoded in the link itself and there is no entity, or a reading is a stored object, and then we are storing something about a reader who has no account.
 
 **Resolved in flow 3: the moment is carried in the link, and a reading is not an object.** The flow showed there is no third option. If the link does not carry the moment it was read, the state degrades to "the definition changed at some point", which asks the reader to remember when they took the number, and that is the very thing they came to us to avoid. Encoding it keeps the permanent URL per metric and adds no record about an accountless reader.
 
@@ -35,7 +37,7 @@ Objects first, screens second. Screens only show objects, and objects grow out o
 
 ### Deliberately not entities, each with its reason
 
-- **A state is not an entity, and this is the most important line in the inventory.** "As of", "source is down" and "definition changed after this was saved" are **computed** from E3 and E2 and store nothing. Design principle 2 forbids them becoming an object with a lifecycle: ours is an annotation on a number, with no assignee, no severity and nothing to close. The moment a state gets its own entity it gets a list, a status and a queue, and we have built an incident tool.
+- **A state is not an entity, and this is the most important line in the inventory.** "As of", "source is down" and "definition changed after this was saved" are **computed** from E1, E2 and E3 and store nothing. Design principle 2 forbids them becoming an object with a lifecycle: ours is an annotation on a number, with no assignee, no severity and nothing to close. The moment a state gets its own entity it gets a list, a status and a queue, and we have built an incident tool.
 - **The registry is not an entity**, it is a view over E1. There is one object there, the metric.
 - **The reader has no user object at all.** The primary persona has no account by decision, so nothing in the product represents them. This is a consequence rather than an omission, and it lands in step 2: **no "my profile", no "my saved", no "my settings" for the person the interface is built around.**
 
@@ -61,7 +63,7 @@ A metric has one current definition version and a pointer to the previous one; n
 
 | Node | Was | Is | Why |
 | --- | --- | --- | --- |
-| **6.1 Product page** | ПОТІМ | **MVP** | The minimal footer needs a destination for "what is this", and **node 7.1's route for a signed-out reader is 6.1**. Without it the reader's 404 is the dead end 7.1 exists to prevent. It is also the only indexed page in the map, so with it deferred the MVP carries no page at all for the structural SEO layer this stage produced |
+| **6.1 Product page** | ПОТІМ | **MVP** | The minimal footer needs a destination for "what is this", and **node 7.1's route for a signed-out reader is 6.1**. Without it the reader's 404 is the dead end 7.1 exists to prevent. It was also the only indexed page in the map at that step, where seven are indexed now and three of them are MVP, so with it deferred the MVP carried no page at all for the structural SEO layer this stage produced |
 | **6.5 Privacy policy** | ПОТІМ | **MVP** | A public page carrying a footer cannot ship without one, and for this product the page is an argument rather than boilerplate |
 | **6.6 Terms of service** | ПОТІМ | **MVP** | Node 1.1 states "you agree to the Terms of Service", and that has to lead somewhere |
 | **2.9 Not readable without an account** | MVP | **ПОТІМ** | It has no MVP trigger. Restriction is a workspace policy and cluster 5 is entirely ПОТІМ, so in MVP every card is readable and this state cannot fire. 2.10 stayed MVP at step 8 and moved on 2026-12-24, see its row |
@@ -262,7 +264,7 @@ The instruction is to name the price, not to defend the depth.
 
 ### Where activation sits
 
-Activation is the first time a metric card is opened by somebody other than the author of its definition (`aarrr.md`). In navigation terms that is **A1 at level 1, reached by link, at zero taps from arrival**. It is named as a node in the main flow at step 4 rather than left implied.
+Activation is reached when a card is opened at least once outside the author's signed-in session (`aarrr.md`). In navigation terms that is **A1 at level 1, reached by link, at zero taps from arrival**. It is named as a node in the main flow at step 4 rather than left implied.
 
 ---
 
@@ -305,7 +307,7 @@ Rows are the **functional** jobs from `jtbd.md`. Emotional and social jobs are n
 
 **Estimate: 7 screens MVP, 6 ПОТІМ, 13 in total.** This is the gate on the size of the product: 03b writes up the nodes, 04 draws the screens and 07 colours them, and all three start from the MVP subset rather than the whole map.
 
-**A narrower subset still, carried from the CJM backlog.** The first test of the riskiest assumption needs four capabilities, which touch **three screens: A1, A2 and B1**. The analyst's three MVP screens are what make those work with real data, not what the test needs. Recorded because it is the only place where the order of building is visible.
+**A narrower subset still, carried from the CJM backlog.** The first test of the riskiest assumption needs six capabilities: the card at a permanent URL, the value with its age and expected cadence, the named states, the visible definition with name and date, the source on request, and the link that sends it. No source connection, registry, search or snapshot. They touch **three screens: A1, A2 and B1**. The analyst's three MVP screens are what make those work with real data, not what the test needs. Recorded because it is the only place where the order of building is visible.
 
 ### Emotional and social jobs, and what actually supports them
 

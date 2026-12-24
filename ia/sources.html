@@ -95,7 +95,7 @@
 
     <h3>The third column, because the bank's three collapse into two</h3>
 
-    <p>The bank wrote 3.1's columns by analogy with 4.1: name, reachability, last successful run. <strong>Read against node 0.4, two of those are the same fact.</strong> 0.4 refuses "Healthy" by name, so a reachable connection is expressed as the time it last answered; and an unreachable one reads "Source is down. Last successful run: 7:40 AM", which already carries a time. <strong>Reachability and last run are one column in both directions</strong>, and the third is free.</p>
+    <p>The bank wrote 3.1's columns by analogy with 4.1: name, reachability, last successful run. <strong>Read against node 0.4, two of those are the same fact.</strong> 0.4 refuses "Healthy" by name, so a reachable connection is expressed as the time of the latest successful run among its metrics, because the timestamp belongs to the metric and the source keeps none of its own; and an unreachable one reads "Source is down. Last successful run: 7:40 AM", which already carries a time. <strong>Reachability and last run are one column in both directions</strong>, and the third is free.</p>
 
     <div class="tw">
       <table>
@@ -159,16 +159,16 @@
 
     <h3>Removing a connection, and the count we can name</h3>
 
-    <p><strong>A connection carrying metrics cannot be removed.</strong> The confirmation says how many and what to do: repoint them to another source or delete them first. <strong>Blocking is the decision</strong>, because the alternative is a class of orphaned metric whose connection no longer exists, and that would need a state of its own on the card, invented to cover a case we chose to allow.</p>
+    <p><strong>A connection carrying metrics cannot be removed.</strong> Delete on node 3.2 is disabled, and the reason beside it says how many and what to do: move them to another source or delete them first. <strong>A connection with no metrics is removed through a confirmation</strong>, and that is the way into 3.5. <strong>Blocking is the decision</strong>, because the alternative is a class of orphaned metric whose connection no longer exists, and that would need a state of its own on the card, invented to cover a case we chose to allow.</p>
 
     <div class="mocks">
       <div class="frame">
-        <div class="frame-cap">Phone, 360, removal refused with the number named</div>
+        <div class="frame-cap">Phone, 360, BigQuery on 3.2, Delete disabled with the number named</div>
         <div class="bw">
           <div class="dlg">
-            <b>BigQuery, finance-prod cannot be removed yet.</b>
-            8 metrics read from this connection. Point them at another source, or delete them, and this connection can then be removed.
-            <div class="acts"><span class="btn">See the 8 metrics</span><span class="btn ghost">Cancel</span></div>
+            <b>This source cannot be deleted.</b>
+            4 metrics read from it. Delete them or move them to another source first.
+            <div class="acts"><span class="btn ghost">Delete source</span></div>
           </div>
         </div>
       </div>

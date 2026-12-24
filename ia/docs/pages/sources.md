@@ -50,7 +50,7 @@
 
 The bank wrote 3.1's columns by analogy with 4.1: name, reachability, last successful run. **Read against node 0.4, two of those are the same fact.**
 
-- 0.4 refuses "Healthy" by name: a thing with nothing wrong carries its age, not a badge. So a reachable connection is expressed **as the time it last answered**.
+- 0.4 refuses "Healthy" by name: a thing with nothing wrong carries its age, not a badge. So a reachable connection is expressed **as the time of the latest successful run among its metrics**. The timestamp belongs to the metric (E1), and the source keeps none of its own.
 - And an unreachable one is expressed as "Source is down. Last successful run: 7:40 AM", which already carries a time.
 
 **So reachability and last successful run are one column in both directions**, and the third column is free. It is filled with the thing the analyst actually needs at the moment this page matters.
@@ -77,7 +77,7 @@ The connection is the analyst's object and the card is the reader's, and **they 
 | Count line | Under the list | |
 | Button | Primary: connect a source | |
 | Empty block | Structure retained | Shared with 4.2 |
-| Confirm dialog | Destructive, blocking. From node 2.8's canonical dialog | Focus trapped, Escape closes, focus returns |
+| Confirm dialog | Destructive, only for a connection with no metrics. From node 2.8's canonical dialog. No screen yet, stage 12 | Focus trapped, Escape closes, focus returns |
 
 ## States
 
@@ -103,7 +103,7 @@ The connection is the analyst's object and the card is the reader's, and **they 
 
 ### Removing a connection, and the count we can name
 
-**A connection carrying metrics cannot be removed.** The confirmation says how many and what to do: repoint them to another source or delete them first. **Blocking is the decision**, because the alternative is a class of orphaned metric with a connection that no longer exists, and that would need a state of its own on the card, invented to cover a case we chose to allow.
+**A connection carrying metrics cannot be removed.** Delete on node 3.2 is disabled, and the reason beside it says how many and what to do: move them to another source or delete them first. **A connection with no metrics is removed through a confirmation**, and that is the way into 3.5. **Blocking is the decision**, because the alternative is a class of orphaned metric with a connection that no longer exists, and that would need a state of its own on the card, invented to cover a case we chose to allow.
 
 **Here the number can be named, and the contrast with node 4.7 is exactly whose object it is.** Metrics are ours: definitions, owners and bindings live in our Postgres, so "8 metrics use this connection" is a fact we hold. Readings are not: nothing about who opened a card is stored, which is why 4.7 can only name the consequence and never a count. **The two pages behave differently because the architecture differs, not because one of them is less careful.**
 

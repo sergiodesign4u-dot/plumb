@@ -27,7 +27,7 @@ This repository holds the whole design pipeline for the product, not just the re
 - `AGENTS.md` - entry point for the external read-only auditor.
 - `_nav.js` - the single navigation registry of the project. Every page renders its sidebar from it.
 - `_nav.css` - the look of that sidebar, in one place.
-- `research/_page.css` - the shared look of the three research pages, extracted at stage 02 so that three pages do not carry three editions of the same stylesheet.
+- `research/_page.css` - the shared look of the five research pages, extracted at stage 02 so that they do not carry several editions of the same stylesheet.
 - `research/` - everything we know about the market and the people. Shared by stages 01, 02 and CJM.
 - `.nojekyll` - required. GitHub Pages runs Jekyll by default and Jekyll skips paths starting with an underscore, which is where the whole navigation lives.
 
@@ -69,7 +69,7 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Wireframes | Done. A grey clickable prototype of the whole product: 21 screens on 69 pages after the repair round of 2026-12-24, every state its own page, the card as the reference screen and flow 1 assembled end to end. Styles consolidated into one stylesheet with six collisions caught, critique in five instruments with 30 findings repaired, and every page measured at 360 |
 | Voice | Done. An own voice from scratch: four principles, tone by phase, one word per thing, microcopy rules. Text of all 21 screens on 53 pages rewritten, every string with its was and became, SEO strings synced back to the IA, critique in two instruments with a second pass, page published. Not tested on a real reader |
 | Concept | Done. The visual language is a measuring tape that shows the age of a number, proved on the card family and the registry: 27 pages in colour with no structural difference from the wireframes, critique in two instruments, page published. Not tested on a real reader |
-| UI + Visual | In progress. Kit of 43 components, the card family, the registry, the product page, connecting a source, defining a metric, the privacy policy and the 404 in colour. The sample is assembled and repaired after the critique, the technical audit is next |
+| UI + Visual | Done. Ready: the language, a kit of 43 components for the whole product, and a sample of 9 screens of 21 in colour, 48 pages with their states: the card, its source section, the send dialog, the registry, the product page, connecting a source, defining a metric, the privacy policy and the 404. The other 12 screens stay grey until Rollout. Not tested on a real reader or a real iPhone |
 | Tokens + Components | Not started |
 | Design System | Not started |
 | Responsive | Not started |
@@ -77,11 +77,11 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Rollout | Not started |
 | Handoff | Not started |
 
-**Where we are, 2026-12-24.** Six stages of thirteen are closed, 01 to 06. A full audit of the first five was read on 2026-12-24 ([report, in Russian](docs/audit-2026-12-24.html)) and its repairs are done. Concept closed the same day with the tape as the language. Next is 07 UI + Visual: the kit and a sample of five to seven screens in colour.
+**Where we are, 2026-12-24.** Seven stages of thirteen are closed, 01 to 07. A full audit of the first five was read on 2026-12-24 ([report, in Russian](docs/audit-2026-12-24.html)) and its repairs are done. Concept closed the same day with the tape as the language. Stage 07 closed the same day with the kit and nine screens in colour, after a second audit read the whole project, stages 01 to 07 ([report, in Russian](docs/audit-2026-12-24-full.html)). Next is 08 Tokens + Components.
 
-- **Waiting for the owner:** the repairs after the critique of stage 07 (`design/concept/critique.html`). Also what a free reader sees when the source's own permissions restrict the number (question 7 in `research/docs/research.md`).
-- **Open in the look:** whether readers see age in the tape and whether the orange reads as an error; not checked on a real iPhone.
-- **Open in the product:** nobody has read the words or tested the riskiest assumption (question 4); seven states have words and no screen; the privacy page says nothing about cookies; times in the source section name no time zone.
+- **Waiting for the owner:** what a free reader sees when the source's own permissions restrict the number (question 7 in `research/docs/research.md`).
+- **Open in the look:** whether readers see age in the tape and whether the orange reads as an error; seen in Safari of the iPhone simulator, not on a real iPhone.
+- **Open in the product:** nobody has read the words or tested the riskiest assumption (question 4); the states without a screen are listed in `wireframes/docs/screens.md` and `voice/docs/microcopy.md` and wait for stage 12; the privacy page says nothing about cookies; times in the source section name no time zone.
 - **Hypotheses to set again:** targets for Retention and Referral in `research/docs/aarrr.md`, which now count opens because readers are not identified; the threshold for "Later than expected", twice the expected interval.
 - **Recommended:** test the riskiest assumption with static cards before the look is expensive to change.
 
@@ -89,8 +89,8 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 
 The visual language. **Open [Concept](https://sergiodesign4u-dot.github.io/plumb/design/concept/concept.html).**
 
-- `design/kit/kit.css` is the only place where visual values and component classes live; `design/kit/kit.html` shows them all and is built by `python3 design/_kit.py`. `DESIGN-artifacts.md` records their roles and origins.
-- `design/*.html` are colour copies of the card, its source section, the send dialog and the registry. `python3 design/_build.py` builds them from `wireframes/`; do not edit them by hand.
+- `design/kit/kit.css` is the only place where visual values and component classes live; `design/kit/kit.html` shows them all and is built by `python3 design/_kit.py`. `DESIGN.md` records their roles and origins; `DESIGN-artifacts.md` is its draft from stage 06.
+- `design/*.html` are colour copies of nine screens with their states, listed in `design/overview.html`. `python3 design/_build.py` builds them from `wireframes/`; do not edit them by hand.
 - `design/concept/docs/` holds the attributes, the references and the critique. `python3 design/_stand.py` builds the Concept page.
 
 ## Licence

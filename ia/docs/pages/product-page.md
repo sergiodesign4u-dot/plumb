@@ -32,7 +32,7 @@ Composition from `ia/docs/blocks.md`, type T6. Order reasoned from 360.
 | 2 | **The live card**, the real component from node 2.1 rendering a real metric | T6, "do differently", **the row this type turns on** | Every competitor and every craft source puts a screenshot here. Ours runs |
 | 3 | **State-dependent strip**: one next step, different by who is looking | Required by the reference-page brief | See States below |
 | 4 | **The problem**, one block: two people, two numbers, half an hour | The goal statement in `CLAUDE.md` | The only place on this page where the reader's situation is described rather than shown |
-| 5 | **What the product is**: the definition, the states, the attribution, the link. Four things, one sentence each | MVP core in `CLAUDE.md` | Four, matching the four capabilities the first test needs. Not a feature grid |
+| 5 | **What the product is**: the definition, the states, the attribution, the link. Four things, one sentence each | MVP core in `CLAUDE.md` | Four sentences that cover the six capabilities the first test needs: the card at a permanent URL, the value with its age and expected cadence, the named states, the visible definition with name and date, the source on request, and the link that sends it. Not a feature grid |
 | 6 | **Trust**: metadata only, no copy of customer rows, with a route to node 6.2 | Geo and compliance in `CLAUDE.md`, T6 taken | Load-bearing for the buyer, who has no product surface |
 | 7 | **FAQ** | T6, taken from R17 and R18 | The one block here with a structural SEO payload |
 | 8 | **One call to action** | T6 | See below |
@@ -91,7 +91,7 @@ None. This is not a listing.
 
 ### A. Meta tags
 
-- **Title (48 characters):** `Plumb: every number with its source and owner`
+- **Title (45 characters):** `Plumb: every number with its source and owner`
 - **Description (123 characters):** `Plumb keeps one definition of every metric and shows, beside the number, where it came from, how old it is and who owns it.`
 - **Canonical:** absolute form of `/` on the production domain
 - **hreflang:** **none, deliberately.** One language, English, from the project boundary. A hreflang cluster of one is noise

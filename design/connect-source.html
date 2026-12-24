@@ -14,7 +14,7 @@
 </head>
 <body data-state="plain">
 <main class="page page--wide page--form">
-      <header class="header"><a href="metric-registry.html" class="header__mark">Plumb</a><nav class="header__nav"><a href="metric-registry.html">Metrics</a><a href="../wireframes/sources.html" aria-current="true">Sources</a></nav><a href="metric-registry.html" class="header__search-route">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="../wireframes/sign-in.html">Sign out</a></div></details></header>
+      <header class="header"><a href="metric-registry.html" class="header__mark">Plumb</a><nav class="header__nav" aria-label="Main"><a href="metric-registry.html">Metrics</a><a href="../wireframes/sources.html" aria-current="true">Sources</a></nav><a href="metric-registry.html" class="header__search-route">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="../wireframes/sign-in.html">Sign out</a></div></details></header>
       <p class="crumb"><a href="../wireframes/sources.html">Sources</a> › Connect a source</p>
       <h1>Connect a source</h1><div class="connection" data-line="none" aria-hidden="true"><b>Snowflake</b><i></i><b>Plumb</b></div>
 
@@ -39,7 +39,7 @@
         <div class="form__body">
           <div class="field-row">
             <label class="label" for="user">User name</label>
-            <input class="field" id="user" name="user" type="text" value="plumb_reader">
+            <input class="field" id="user" name="user" autocomplete="off" type="text" value="plumb_reader">
           </div>
 
           <div class="field-row">
@@ -61,7 +61,7 @@
           <div class="field-row">
             <label class="label" for="name">Name</label>
             <input class="field" id="name" name="name" type="text" value="">
-            <p class="hint">Choose a name your team will recognize.</p>
+            <p class="hint">Readers see this name in the source section. Choose one your team will recognize.</p>
           </div>
           <div class="field-row">
             <label class="label" for="cadence">Expected update</label>
@@ -71,7 +71,7 @@
               <option>Daily</option>
               <option>Weekly</option>
             </select>
-            <p class="hint">Readers see this beside the number. Choose how often this source actually updates.</p>
+            <p class="hint">Readers see this beside the number. Choose how often this source actually updates. Cards say "Later than expected" when data is more than twice this old.</p>
           </div>
         </div>
 

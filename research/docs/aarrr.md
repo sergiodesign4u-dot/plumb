@@ -49,11 +49,13 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 
 > ### The activation node
 >
-> **The first time a metric card is opened by somebody other than the person who wrote its definition.**
+> **A metric card is opened at least once outside the author's signed-in session, within 7 days.**
+>
+> Corrected 2026-12-24: this said "by somebody other than the person who wrote its definition", which an anonymous counter cannot tell. A signed-out author counts too.
 >
 > Read by stage 03a step 4: this is the node that must be visible in the flow of the main job. Everything before it (connecting a source, writing a definition, naming an owner) is setup, not activation.
 
-**Why not "source connected" or "first metric saved".** Both are the analyst congratulating themself. The product's promise is that a number stops being argued about, and no part of that has happened until a second person has read one. It also makes the funnel and the strategy fail at the same point: the activation event is precisely the event the riskiest assumption predicts (`lean-ux-canvas.md`, block 7). If the assumption is wrong, activation stalls, and we do not need a separate instrument to find out.
+**Why not "source connected" or "first metric saved".** Both are the analyst congratulating themself. The product's promise is that a number stops being argued about, and no part of that has happened until a second person has read one. That open is also necessary for the riskiest assumption (`lean-ux-canvas.md`, block 7), and does not prove it: it does not say whether the card was read before the number was used. The separate instrument for that is the first test in block 8.
 
 **Mechanics**
 
@@ -69,11 +71,11 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 
 **What is unknown**
 
-- Whether a reader opens the link **before** using the number or after being contradicted, `[?]`. This is the difference between a product and a post-mortem tool, and only the first test in `lean-ux-canvas.md` block 8 can tell us.
+- Whether a reader opens the link **before** using the number or after being contradicted, `[?]`. This is the difference between a product and a post-mortem tool, and only the second arm of the first test in `lean-ux-canvas.md` block 8 can tell us.
 - How many metrics an analyst must write before a reader's question is likely to hit one already in the registry, `[?]`.
 - Whether US B2B security review tolerates an account-free read at all, `[?]`, and it will be asked at the same time as SOC 2 (`CLAUDE.md`).
 
-**One metric:** share of new workspaces where a card is opened by a second person within 7 days.
+**One metric:** share of new workspaces where a card is opened at least once outside the author's signed-in session within 7 days. A signed-out author counts too.
 **Target:** 50% [hypothesis].
 
 **One product decision for the MVP:** **a metric card is readable through its link with no account.** The logged-out card carries the value, the freshness line, the source line, the definition and the attribution. It does not carry the lineage tree, the registry or any other metric, and in MVP the only way to stop a link is to delete the metric. Corrected 2026-12-24: this line promised a link the owner could revoke, and no node in the IA does that. The honest cost is named rather than discovered later: this is a security surface in a market where SOC 2 Type II is the purchasing gate, and it is the reason the trust surface has to exist in the IA from the start rather than after the first enterprise call.
@@ -89,7 +91,7 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 **Mechanics**
 
 - One permanent URL per metric. It survives being pasted into a deck, a Slack message and a document, and it is still the same address a month later.
-- The state does the returning, not us. A card reopened after its definition changed says "definition changed after this was saved", which turns a stale link into new information instead of a wrong number (`CLAUDE.md`, MVP scope).
+- The state does the returning, not us. A card reopened from a sent link after its definition changed says "definition changed after this was saved", which turns a stale link into new information instead of a wrong number (`CLAUDE.md`, MVP scope). The link carries the definition version, stamped when Send is pressed; on the bare permanent URL this state cannot fire.
 - Relative age plus expected cadence, so a reopened card tells you in one line whether it is behaving normally: "as of 14:05, 20 minutes ago, expected hourly" (`benchmark.md`, mechanism 3).
 
 **Hypotheses**
@@ -126,7 +128,7 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 **Hypotheses**
 
 1. Charging per reader kills the mechanism the product grows by, so we do not. There is no norm to inherit here, only a choice: Secoda gives unlimited viewers on all three tiers, Cube charges $20 per viewer per month, Looker makes Viewer a separate license type (`competitors.md`, difference 1).
-2. Charging by metric count penalises filling the registry, which activation depends on. It is not activation itself: that is the first opening by somebody other than the author. PowerMetrics caps at 50 and 200 metrics on its two public tiers (`powermetrics.app/pricing`). We take the opposite side of that trade deliberately.
+2. Charging by metric count penalises filling the registry, which activation depends on. It is not activation itself: that is the first opening outside the author's signed-in session. PowerMetrics caps at 50 and 200 metrics on its two public tiers (`powermetrics.app/pricing`). We take the opposite side of that trade deliberately.
 3. The price anchor in this market is wide and mostly hidden: dbt Starter is $100 per seat per month, PowerMetrics is $24 and $35 per month billed annually with extra users at $288 and $420 per year, and seven of the ten HARD and SOFT products publish no seat price (`competitors.md`). Our own number is `[?]` and will be set against a customer conversation, not against this range.
 
 **What is unknown**
@@ -175,17 +177,17 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 
 ## Where the stage unknowns live
 
-Every stage above carries a "what is unknown" block, and those nine items deliberately stay here rather than in the open questions table of `research.md`. The table takes only questions with an addressee, because stage 02 reads it as a list of people to ask, and a question addressed to nobody is dead weight there. These are addressed to instrumentation and to time: most of them answer themselves in the first cohort.
+Every stage above carries a "what is unknown" block, fifteen items in all, and most of them deliberately stay here rather than in the open questions table of `research.md`. The table takes only questions with an addressee, because stage 02 reads it as a list of people to ask, and a question addressed to nobody is dead weight there. The ones that stay are addressed to instrumentation and to time: most of them answer themselves in the first cohort.
 
-One of them does have an addressee and has been promoted: how often the reader's need actually arrives. It is question 8 in `research.md`, because it decides both the retention instrument and whether the chosen UX pattern or its alternative is right.
+Four do have an addressee and stand in that table: whether readers pay (question 1, closed), whether the link is opened before the number is used (question 4), whether a security review tolerates an account-free read (question 6), and how often the reader's need actually arrives. The last was promoted from here. It is question 8 in `research.md`, because it decides both the retention instrument and whether the chosen UX pattern or its alternative is right.
 
 ## Metric summary
 
 | Stage | Whose funnel | The one metric | Target [all hypotheses] | Baseline |
 | --- | --- | --- | --- | --- |
 | Acquisition | Analyst | Qualified workspaces created per week | 5 per week by month 3 | `[?]` |
-| **Activation** | **Reader** | **Workspaces where a second person opens a card within 7 days** | **50%** | `[?]` |
-| Retention | Reader | Metrics opened by a non-author in week 1 that are opened again in week 4 | To be reset | `[?]` |
+| **Activation** | **Reader** | **Workspaces where a card is opened at least once outside the author's signed-in session within 7 days** | **50%** | `[?]` |
+| Retention | Reader | Metrics opened outside the author's signed-in session in week 1 that are opened again in week 4 | To be reset | `[?]` |
 | Revenue | Analyst | Activated workspaces buying a seat within 30 days | 20% | `[?]` |
 | Referral | Reader | Card opens per paid analyst seat, day 30 | To be reset | `[?]` |
 
@@ -205,7 +207,7 @@ One of them does have an addressee and has been promoted: how often the reader's
 
 **1. The funnel has two bodies and one wallet, and averaging them would destroy it.** Readers move through Activation, Retention and Referral. Analysts move through Acquisition and Revenue. A single "active users" number would mix a person who pays and returns weekly with a person who is free and returns monthly, and it would look healthiest exactly when the readers stopped coming.
 
-**2. Activation is defined on the reader on purpose, and it doubles as the test of the riskiest assumption.** The activation event and the event predicted by `lean-ux-canvas.md` block 7 are the same event. That is deliberate instrument design: the funnel cannot show green while the strategy is wrong.
+**2. Activation is defined on the reader on purpose, and it does not prove the riskiest assumption.** It is necessary: a card nobody opens cannot have been read before the number was used. It is not enough, because an open says nothing about before or after, so activation can look healthy while the assumption in `lean-ux-canvas.md` block 7 is wrong. Block 8 is what tests it. Corrected 2026-12-24: this conclusion called the two the same event.
 
 **3. Retention is the weakest stage and the cut that made it weak was ours.** No notification routing means nothing reaches out, so the whole stage rests on a permanent URL and on a card that has something new to say when reopened. If retention fails in the first cohort, the first thing to reconsider is that scope cut, not the metric or the target.
 

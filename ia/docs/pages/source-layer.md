@@ -31,11 +31,13 @@
 
 **The section inherits the state of the card it opened from**, set 2026-12-24. The card above it stays in its state, the rows say what is true for it, and Close returns to that same card. Until then every card opened one shared drawing of the ordinary state, so a card with no value gained one on the way to its source.
 
+**One named exception: the loading card (2.2).** Its action opens the ordinary section on purpose: the query may have finished by the time of the tap, and then the value is there.
+
 ## Content blocks, mobile-first priority
 
 | # | Block | Content | Note |
 | --- | --- | --- | --- |
-| 1 | **The trigger line**, always visible on the card | Source system and last run, one line | This is block 6 of node 2.1, and it is the part that satisfies "explanation in place" |
+| 1 | **The trigger line**, always visible on the card | Source system, one line. The last run is on the state line and in the rows | This is block 6 of node 2.1, and it is the part that satisfies "explanation in place" |
 | 2 | **Heading**, one H2 | "Where this number came from" | Appears only when open |
 | 3 | **Label and value rows** | Six rows, listed below | Form taken from R2 in the block bank, which collapses to one column at 360 |
 | 4 | **Close**, returning to the card | | The URL returns with it |
@@ -50,7 +52,7 @@
 | **Table or view** | `FACT_SESSIONS` | The most specific thing a reader can quote back to an analyst. **See the permission note below** |
 | **Last successful run** | 2:05 PM today | The freshness of the data, as distinct from the freshness of our reading of it |
 | **Expected update** | Hourly | Configured on the connection at node 3.2, not discovered. Without it, "as of 2:05 PM" has nothing to be measured against |
-| **The definition this ran against** | The text, its version, who declared it and when | **The row that makes the state at 2.5 meaningful.** The card shows the current definition; this row shows the one this reading used |
+| **The definition this ran against** | The text, who declared it and when | **The row that makes the state at 2.5 meaningful.** The card shows the current definition; this row shows the one this reading used |
 | **Queried at** | When you opened this page, and what came back when that was not a value: "The query returned nothing", "The source did not answer" | **We hold no copy.** This row is the one place the product's central constraint becomes visible to the reader, and it is a claim we can actually make |
 
 **"Queried at" is not a technical detail.** Every competitor in this research either caches, imports or refreshes on a schedule. This row says the number in front of you was asked for a moment ago, and it is the difference between reading a number and reading a record of a number.

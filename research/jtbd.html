@@ -91,7 +91,7 @@
     <div class="job">
       <div class="job-head"><span class="id">R3</span><span>P2, the data lead</span><span class="who status hyp">brief for the behaviour</span></div>
       <blockquote>When I change what a number means, I want the people who already used it to find out, so that my correction reaches the decisions it affects.</blockquote>
-      <p>Half of this job is unserved by design: the card will say the definition changed when somebody opens it, and there is nothing to push, because notification routing is deliberately out of MVP. It is the same root that made retention the weakest stage of the funnel.</p>
+      <p>Half of this job is unserved by design: the card will say the definition changed when somebody opens it from a sent link, and there is nothing to push, because notification routing is deliberately out of MVP. It is the same root that made retention the weakest stage of the funnel.</p>
     </div>
 
     <div class="job hyp">
@@ -103,7 +103,7 @@
     <div class="job">
       <div class="job-head"><span class="id">R5</span><span>P2, the data lead</span><span class="who status ok">market for the shape</span></div>
       <blockquote>When I bring a new metric under control, I want to state once what it means and who owns it, so that the definition stops living in somebody's head.</blockquote>
-      <p>The metric as a first-class object is a real product shape and the whole category sells it. That vendors build it is evidence; that an analyst wants the definition out of their head is our inference. Activation depends on this job having been done and is not this job: activation is measured when a second person opens a card.</p>
+      <p>The metric as a first-class object is a real product shape and the whole category sells it. That vendors build it is evidence; that an analyst wants the definition out of their head is our inference. Activation depends on this job having been done and is not this job: activation is measured when a card is opened outside the author's signed-in session.</p>
     </div>
 
     <p class="note"><strong>The two pairs.</strong> Main and R2 are the same event from two sides, and so are R3 and R4: the analyst propagates a change, the reader meets it on re-reading. Both pairs are kept because the personas differ and the progress differs. Naming them here stops a later stage from treating one as a duplicate and deleting it.</p>
@@ -158,7 +158,7 @@
           <tr><td>R1</td><td>Attribution on the claim: who declared it and when</td><td><strong>Not closed.</strong> A name appears only when certification is removed</td></tr>
           <tr><td>R2</td><td>Registry with definition and owner, one permanent URL, readable with no account</td><td><strong>Partly.</strong> The write-once half is closed. The keeps-answering-to-a-reader half is not</td></tr>
           <tr><td>R3</td><td>The state "definition changed after this was saved"</td><td><strong>Partly.</strong> Health states exist; the semantics of changed-since-you-saved-it does not</td></tr>
-          <tr><td>R4</td><td>One permanent URL plus that same state met on re-reading</td><td><strong>Not closed.</strong> Nothing attaches to a saved reading</td></tr>
+          <tr><td>R4</td><td>A sent link to the permanent URL, plus that same state met on re-reading</td><td><strong>Not closed.</strong> Nothing attaches to a saved reading</td></tr>
           <tr><td>R5</td><td>Registry with definition and owner</td><td><strong>Closed by the market.</strong> This is exactly what Atlan, dbt and PowerMetrics sell</td></tr>
         </tbody>
       </table>
@@ -170,15 +170,15 @@
         <li><strong>The main job.</strong> Importance 3 for the primary persona, not closed by the market. The cell that justifies it: provenance is a destination, so telling whether a number can be trusted where it is read is served by nobody in this set.</li>
         <li><strong>R1, who is answerable.</strong> Importance 3 for the primary persona, not closed. The market proved the habit of showing age and did not prove the habit of showing who is accountable.</li>
       </ol>
-      <p><strong>A third, conditional: R4.</strong> It qualifies on both columns, but its own importance is unverified because the job itself is a hypothesis. If the first cohort shows that saved numbers are not revisited, R4 leaves the core and the retention mechanic leaves with it.</p>
+      <p><strong>A third, conditional: R4.</strong> It qualifies on both columns, but its own importance is unverified because the job itself is a hypothesis. If interviews or the unprompted return in the hand-run test show that saved numbers are not revisited, R4 leaves the core and the retention mechanic leaves with it. The product counter is only a proxy.</p>
       <p><strong>Padding to three was refused.</strong> R2 is discharged by the main job succeeding. R3 scores 2 for the primary and is the sending side of R4. <strong>R5 is outside the core for the opposite reason: the market already closes it.</strong> The product needs a registry, but the core is what we have to win on, not what we have to have.</p>
       <p><strong>Orphan features.</strong> Not one in the mandated inventory, which says the scope set at stage 01 was assembled around work people do. Two exist just outside it, both from the funnel: a reader inviting another reader (withdrawn 2026-12-24, because the Send dialog refuses invitations), and the public page rendering the real card. They serve business outcomes rather than anybody's job, and naming that is what will hold the priority when the IA starts handing out screens.</p>
     </div>
 
     <div class="pull">
       <span class="label">Refined at the CJM stage, and this is the current version of the core</span>
-      <p><strong>The two jobs did not change.</strong> What changed is the capability list underneath them. One item was <strong>cut as an orphan</strong>, the full lineage tree, which sat under a "later" label with "analyst depth" as its parent, and that is neither a barrier nor a job. Two capabilities were <strong>missing rather than vague</strong> and were added: a definition snapshot taken at read time, without which the state "definition changed after this was saved" has nothing to compare against, and sending a metric as a link in one action, without which the card never reaches anybody. The provenance split was <strong>corrected against the project's own principle</strong> that the definition is the main object: the definition is visible on the card, and what opens on request is the source.</p>
-      <p style="margin-top:10px"><strong>A build-order fact for the IA stage, not a scope change.</strong> The first test of the riskiest assumption needs four of the eleven capabilities: the card at a permanent URL, the named states, the visible definition with the source on request, and sending it as a link. Hand-made static pages have no live source and no second definition. Four capabilities carry the entire risk.</p>
+      <p><strong>The two jobs did not change.</strong> What changed is the capability list underneath them. One item was <strong>cut as an orphan</strong>, the full lineage tree, which sat under a "later" label with "analyst depth" as its parent, and that is neither a barrier nor a job. Two capabilities were <strong>missing rather than vague</strong> and were added: a definition snapshot, a definition version carried in the link and stamped when Send is pressed, without which the state "definition changed after this was saved" has nothing to compare against, and sending a metric as a link in one action, without which the card never reaches anybody. On the bare permanent URL that state cannot fire. A changed query also makes a new version, even when the text is the same. The provenance split was <strong>corrected against the project's own principle</strong> that the definition is the main object: the definition is visible on the card, and what opens on request is the source.</p>
+      <p style="margin-top:10px"><strong>A build-order fact for the IA stage, not a scope change.</strong> The first test of the riskiest assumption needs six of the eleven capabilities: the card at a permanent URL, the value with its age and expected cadence, the named states, the visible definition with name and date, the source on request, and the link that sends it. Corrected 2026-12-24 from four. Hand-made static pages have no live source and no second definition. Six capabilities carry the entire risk.</p>
       <p class="src" style="margin-top:10px">Full table with parents, labels and success signals: <a href="cjm-to-be.html">the To-Be backlog</a>.</p>
     </div>
   </section>

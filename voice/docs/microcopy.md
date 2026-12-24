@@ -190,6 +190,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Last successful run | unchanged | fixed field name, D6 | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
 | 14:05 today | 2:05 PM today | D18 time format | `source-layer`, `source-layer-bare-url` |
 | 14:05 yesterday | 2:05 PM yesterday | D18 time format | `source-layer-source-down` |
+| (nothing) | 9:05 AM today | D18 time format. Missing here until the technical audit of 2026-12-24 | `source-layer-overdue` |
 | Expected cadence | Expected update | vocabulary: nobody outside a data team says cadence | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
 | Hourly | unchanged | plain word | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
 | The definition it ran against | unchanged | says which definition produced the reading | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
@@ -207,7 +208,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | --- | --- | --- | --- |
 | Send this number | unchanged | D15 | `send`, `send-copied`, `send-clipboard-unavailable`, `send-source-down` |
 | plumb.app/m/8f2c41?v=7&t=2026-08-12T14:25 | unchanged | URL, machine format | `send`, `send-copied`, `send-clipboard-unavailable`, `send-source-down` |
-| They will see the metric name, the current definition and its state. The value is not in the preview. | The link preview shows the metric name and its definition. It does not show the value. | "They" had no antecedent; principle 4, the value promise is kept | `send`, `send-copied`, `send-clipboard-unavailable` |
+| They will see the metric name, the current definition and its state. The value is not in the preview. | The link preview shows the metric name and its definition. It does not show the value. The number is queried again when the card is opened, so it can differ from this one. | "They" had no antecedent; principle 4, the value promise is kept. Changed by the owner on 2026-12-24 after the full audit; the frozen wireframe keeps the old words | `send`, `send-copied`, `send-clipboard-unavailable` |
 | They will see the metric name, the current definition and its state. Right now that state is that the source is down, and it travels with the link. | The link preview shows the metric name and its definition. The source is down right now. The card shows its state at the moment it is opened. | plain words, D1, D5 | `send-source-down` |
 | Select the link above to copy it. | The button cannot copy here. Select the link above and copy it. | Disabled button: the reason stands beside it | `send-clipboard-unavailable` |
 | Copy | Copy link | D15, verb plus object | `send`, `send-copied`, `send-clipboard-unavailable`, `send-source-down` |
@@ -259,14 +260,14 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Where do I find this? | unchanged | D18, fixed | `connect-source`, `connect-source-testing`, `connect-source-error` |
 | Database | unchanged | fits voice.md | `connect-source`, `connect-source-testing`, `connect-source-error` |
 | Display name | Name | fixed field name | `connect-source`, `connect-source-testing`, `connect-source-error` |
-| Ours rather than theirs. The only field here that is about us. | Choose a name your team will recognize. | X1: hint says how to fill the field | `connect-source`, `connect-source-testing`, `connect-source-error` |
+| Ours rather than theirs. The only field here that is about us. | Readers see this name in the source section. Choose one your team will recognize. | X1: hint says how to fill the field. Changed by the owner on 2026-12-24 after the full audit; the frozen wireframe keeps the old words | `connect-source`, `connect-source-testing`, `connect-source-error` |
 | Expected cadence | Expected update | vocabulary: Expected update | `connect-source`, `connect-source-testing`, `connect-source-error` |
 | Hourly | unchanged | option | `connect-source`, `connect-source-testing`, `connect-source-error` |
 | Every 15 minutes | unchanged | option | `connect-source`, `connect-source-testing`, `connect-source-error` |
 | Daily | unchanged | option | `connect-source`, `connect-source-testing`, `connect-source-error` |
 | Weekly | unchanged | option | `connect-source`, `connect-source-testing`, `connect-source-error` |
-| This is what the reader sees beside the number. Set it to how often this source actually updates. | Readers see this beside the number. Choose how often this source actually updates. | hint; disabled Save has its reason nearby | `connect-source` |
-| This is what the reader sees beside the number. Set it to how often this source actually updates. | Readers see this beside the number. Choose how often this source actually updates. | same hint on all three pages | `connect-source-testing`, `connect-source-error` |
+| This is what the reader sees beside the number. Set it to how often this source actually updates. | Readers see this beside the number. Choose how often this source actually updates. Cards say "Later than expected" when data is more than twice this old. | hint; disabled Save has its reason nearby. Changed by the owner on 2026-12-24 after the full audit; the frozen wireframe keeps the old words | `connect-source` |
+| This is what the reader sees beside the number. Set it to how often this source actually updates. | Readers see this beside the number. Choose how often this source actually updates. Cards say "Later than expected" when data is more than twice this old. | same hint on all three pages. Changed by the owner on 2026-12-24 after the full audit; the frozen wireframe keeps the old words | `connect-source-testing`, `connect-source-error` |
 | Test the connection | unchanged | fixed button | `connect-source`, `connect-source-testing`, `connect-source-error` |
 | Save | Save source | fixed button, verb plus object | `connect-source`, `connect-source-testing`, `connect-source-error` |
 | Testing this connection | Testing the connection | same words as the button | `connect-source-testing` |
@@ -474,8 +475,8 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | What does Plumb store about the people who read a number? | What does Plumb keep about the people who read a number? | D16: keeps | `privacy` |
 | Nothing that identifies you. A card is opened at a permanent link with no account. We count how often a metric is opened, and that count names nobody. | Anyone with the link can open the card. They do not need an account, and nothing that identifies them is kept. We count how often a metric is opened, without who opened it. For people who sign in, we keep their name and work email. | fixed reader wording; full list includes name and work email | `privacy` |
 | What does Plumb hold, and what does it never hold? | What does Plumb keep, and what does it never keep? | D16: one verb, keeps | `privacy` |
-| Metric definitions, in words | Metric names and definitions, including the previous one, and the query behind each metric | brief: full list of what we keep, four items | `privacy`, `trust-security`, `trust-security-document` |
-| Owners, and the date on each claim | The owner and date of each definition, and a contact for questions if the owner gave one. For a deleted metric: its name, owner and the date | brief: full list of what we keep, four items | `privacy`, `trust-security`, `trust-security-document` |
+| Metric definitions, in words | Metric names and definitions, including the previous one, and the query behind each | brief: full list of what we keep, four items. Changed by the owner on 2026-12-24 after the full audit; the frozen wireframe keeps the old words | `privacy`, `trust-security`, `trust-security-document` |
+| Owners, and the date on each claim | The owner and date of each definition, and a contact for questions if the owner gave one. For a deleted metric: its name, its owner, who deleted it and the date | brief: full list of what we keep, four items. Changed by the owner on 2026-12-24 after the full audit; the frozen wireframe keeps the old words | `privacy`, `trust-security`, `trust-security-document` |
 | Connection settings, with secrets write-only | Connection settings, with secrets nobody can read back, and the time of the last successful run | brief: full list of what we keep, four items | `privacy`, `trust-security`, `trust-security-document` |
 | The link a card was sent as | The name and work email of people who sign in, and how often a metric is opened, without who opened it | brief: full list of what we keep, four items; old item was false | `privacy`, `trust-security`, `trust-security-document` |
 | We hold | We keep | D16 | `privacy`, `trust-security`, `trust-security-document` |
@@ -734,7 +735,7 @@ Strings added when the owner opened the wireframes for one round after the audit
 | (nothing) | Queried at 2:25 PM. Check the number, then save the metric. | principle 1 in a preview, then the next step | `define-metric-ran` |
 | (nothing) | Define a metric, the query returned a value - Plumb | title | `define-metric-ran` |
 | (nothing) | Delete Weekly active accounts? | dangerous action: the question names the object | `define-metric-delete` |
-| (nothing) | Every link to this metric will stop working. Readers will see its name, its owner and the date you deleted it. This cannot be undone. | the consequence, in the words of the 404. Written at step 8, drawn 2026-12-24 | `define-metric-delete` |
+| (nothing) | Every link to this metric will stop working. Readers will see its name, its owner, your name and the date you deleted it. This cannot be undone. | the consequence, in the words of the 404. Written at step 8, drawn 2026-12-24. Changed by the owner on 2026-12-24 after the full audit; the frozen wireframe keeps the old words | `define-metric-delete` |
 | (nothing) | Delete a metric - Plumb | title | `define-metric-delete` |
 | Metric saved | Weekly active accounts is saved. Open the card | toast: the fact with the name of the metric, then the next step, because the product starts when somebody else opens the card. Owner, 2026-12-24, after the critique of stage 07. The frozen wireframe keeps the first words | `metric-registry-saved` in `design/` |
 | (nothing) | Metrics, metric saved - Plumb | title | `metric-registry-saved` |
@@ -747,7 +748,7 @@ Strings added when the owner opened the wireframes for one round after the audit
 | (nothing) | Edit source - Plumb | title | `connect-source-existing` |
 | (nothing) | Edit source, source is down - Plumb | title | `connect-source-existing-down` |
 | (nothing) | 8 metrics read from this source. | the consequence, before the change. Metrics are ours to count, readers are not | `connect-source-existing` |
-| (nothing) | If you change these details, they show no value until the connection test passes. | the consequence | `connect-source-existing` |
+| (nothing) | They keep using the current details until you save new ones. | the consequence. Changed by the owner on 2026-12-24 after the full audit; the frozen wireframe keeps the old words | `connect-source-existing` |
 | (nothing) | Source is down. Last successful run: 7:40 AM. | the words of node 0.4 | `connect-source-existing-down` |
 | (nothing) | 4 metrics read from this source and show no value now. Test the connection to see what failed. | the consequence, then the step | `connect-source-existing-down` |
 | (nothing) | This source cannot be deleted. | the reason stands beside a disabled button | `connect-source-existing`, `connect-source-existing-down` |
@@ -759,6 +760,10 @@ Strings added when the owner opened the wireframes for one round after the audit
 | (nothing) | Service account key | BigQuery's own name | `connect-source-existing-down` |
 | (nothing) | Project ID | BigQuery's own name | `connect-source-existing-down` |
 | (nothing) | Dataset | BigQuery's own name | `connect-source-existing-down` |
+| (nothing) | The number above uses the new definition. | says which of the two definitions counted the value; only where there is a value. Owner, 2026-12-24, after the full audit. In `design/`, the frozen wireframe has no such line | `number-card-definition-changed`, `source-layer-definition-changed`, `send-definition-changed` |
+| (nothing) | The recipient will not see this change notice. | the link is stamped when it is made, so the notice stays with the sender. Owner, 2026-12-24, after the full audit. In `design/`, the frozen wireframe has no such line | `send-definition-changed`, `send-down-and-changed`, `send-empty-and-changed` |
+| (nothing) | Anyone with the link can open the card. They do not need an account. | the consequence, before Save. Owner, 2026-12-24, after the full audit. In `design/`, the frozen wireframe has no such line | `define-metric` and its states |
+| (nothing) | A new query counts as a new definition. If you change it, run it once before you save. | the rule, then what to do. Owner, 2026-12-24, after the full audit. In `design/`, the frozen wireframe has no such line | `define-metric-editing`, `define-metric-delete` |
 
 ### Drawings of the product page, stage 07
 
@@ -783,3 +788,5 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 | The identity provider did not answer, node 1.3 | Okta did not answer. Your email address is not the cause. Try again in a few minutes. | what happened, then the fix | not drawn |
 | The query returned more than one value, node 4.6 | The query returned more than one value. Change it to return one. | what happened, then the fix | not drawn |
 | The query returned nothing in the form, node 4.6 | The query ran and returned nothing. Check it before you save. | a warning, saving stays possible | not drawn |
+| (nothing), a changed query with the same text, node 2.5 | Dana Reyes changed the query on August 3. The text is the same. | the second line of the changed state; no previous text is shown | not drawn |
+| (nothing), editing a metric when only the query changed, node 4.7 | Cards already sent will show that the query changed. | the consequence, without a promise of a previous text. Owner, 2026-12-24 | not drawn |

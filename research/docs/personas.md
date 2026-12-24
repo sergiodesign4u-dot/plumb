@@ -54,7 +54,7 @@ The best-supported slice, because the evidence here is market fact rather than o
 - **The number arrives stripped.** Provenance is a lineage graph, a catalog page or an incident, and each is somewhere else (`competitors.md`).
 - **A state vocabulary exists and does not reach the reader.** dbt runs four health states, Healthy, Caution, Degraded and Unknown, inside a catalog a non-analyst has no reason to open (`docs.getdbt.com/docs/explore/explore-projects`).
 - **A name appears only in the exception case.** PowerMetrics shows who removed a certification and when, not who stands behind the definition every day (`support.powermetrics.app`).
-- **The free role sees the least.** In Looker, Viewer gets folders, boards, dashboards and Looks only (`competitors.md`).
+- **The viewer role sees less.** In Secoda, where viewers are unlimited, the lineage graph is restricted to what a viewer may access. In Looker, the Viewer licence gets folders, boards, dashboards and Looks only (`competitors.md`).
 - **Today's alternatives for a doubting reader are three:** ask the analyst in a channel, open the dashboard again, or use the number as it stands. Which of the three actually happens is `[?]`.
 
 ### What we do not know about people
@@ -72,7 +72,7 @@ The first five rows already have an addressee: they come from the open questions
 | 7 | Who does the reader ask today, and do they ask at all? | Both sides | New |
 | 8 | Does the reader know a definition exists at all? | Business consumers | New |
 | 9 | What does a wrong number cost in practice? We have no failure story from a real company | Both sides | New. The entire motivation model rests on our assumption about exposure |
-| 10 | Does the title "data lead" exist at 50 to 300 people, or is it a founder or an engineering manager? | Analysts at target companies | New. Hits the primary persona directly |
+| 10 | Does the title "data lead" exist at 50 to 300 people, or is it a founder or an engineering manager? | Analysts at target companies | New. Hits the secondary persona directly |
 | 11 | How often is the analyst actually interrupted? | Analysts at target companies | `CLAUDE.md`, `[?]` |
 | 12 | Is the analyst the buyer or the influencer? | Head of data | New |
 | 13 | Does a data lead expect an agent to read our numbers, and would they trust one that did? | A data lead in a target company | Human half of `research.md` OQ3, inherited during the step 5 critique |
@@ -108,7 +108,7 @@ Personas are named by behaviour rather than given invented human names. A name w
 - **R1.** When a number does not match what I expected, I want to find out who is answerable for it, so that I can ask a specific person rather than guess who to ask.
 - **R4.** When I come back to a number I saved earlier, I want to know whether anything about it changed since, so that an old figure does not travel as a current one. Marked a hypothesis in `jtbd.md`: nothing shows that anyone reopens a saved link.
 
-**Pains.** The number arrives stripped of everything that would let them judge it. Provenance is a destination that has to be chosen, and choosing it requires already suspecting something (`competitors.md`, shown for the five documented surfaces). The state vocabulary exists in the market and sits where they have no reason to go (`docs.getdbt.com/docs/explore/explore-projects`). Where access is given, the free role sees least: in Looker, Viewer gets folders, boards, dashboards and Looks only (`competitors.md`). *Answers: what the product removes, and how we will see that it did.*
+**Pains.** The number arrives stripped of everything that would let them judge it. Provenance is a destination that has to be chosen, and choosing it requires already suspecting something (`competitors.md`, shown for the five documented surfaces). The state vocabulary exists in the market and sits where they have no reason to go (`docs.getdbt.com/docs/explore/explore-projects`). Where access is given, the viewer role sees less: Secoda restricts the lineage graph to what a viewer may access, and Looker's Viewer licence gets folders, boards, dashboards and Looks only (`competitors.md`). *Answers: what the product removes, and how we will see that it did.*
 
 **Added by CJM step 4:** that provenance is what a non-technical reader is actually asking for now has a source outside vendor marketing. A practitioner reporting on interviews with clinicians: "when clinicians ask for more data, they're actually asking for more lineage or provenance metadata", and "If your dashboard can't attribute all of its data and all of the patients referenced to match the physician's definition of "theirs," you've lost" (`news.ycombinator.com/item?id=28331531`, dated 2021-08-27, screen `research/screens/cjm-hn-28331531-provenance-attribution.png`). Adjacent population, so it supports the shape of the pain rather than proving it for our reader.
 
@@ -134,7 +134,7 @@ That is evidence about the reader's behaviour, not their voice. Stage 05 still n
 
 **Pains.** Manual digging per question. Being a human API to their own data. A reputation that depends on their availability (`CLAUDE.md`, `[?]`). From the market: definition governance lives in producer tools, certification is a badge, and a name appears only when the badge is **removed** (`support.powermetrics.app`, article 37726220561559).
 
-**Choice triggers.** Whether the product can be evaluated without talking to sales: seven of the ten HARD and SOFT products cannot, and only PowerMetrics, Cube and dbt publish a seat price (`competitors.md`). Whether it demands access to rows, where metadata-only is our argument (`CLAUDE.md`). *Answers: what the public surface and the first run must prove before anyone talks to us.*
+**Choice triggers.** Whether the cost can be judged before a conversation: seven of the ten HARD and SOFT products publish no seat price, only PowerMetrics, Cube and dbt do (`competitors.md`). That proves cost cannot be compared without sales, not that the product cannot be evaluated at all. Whether it demands access to rows, where metadata-only is our argument (`CLAUDE.md`). *Answers: what the public surface and the first run must prove before anyone talks to us.*
 
 **Demographic facts, each with its consequence.** Team of 1 to 5 → we expect no rota, so every question lands on the same person → the product has to answer **in their absence**. The team size is from the brief; the absence of a rota is inference, `[?]`. Company of 50 to 300 → **whether a data steward role exists at that size is `[?]`**, and the earlier claim that it does not was invented. Ownership as one name rather than a workflow therefore stands as a design decision, not as a finding, and hole 10 is what would settle it.
 
@@ -171,7 +171,7 @@ Recorded as a **constraint rather than a persona**, and that is not a formality.
 
 | Assumption | How it gets closed |
 | --- | --- |
-| The reader arrives from exposure rather than curiosity | The first test in `lean-ux-canvas.md` block 8: whether the link is opened **before** the number is used |
+| The reader arrives from exposure rather than curiosity | The second arm of the first test in `lean-ux-canvas.md` block 8: whether the card is opened **before** the number is used, asked in the interview after the meeting |
 | The analyst is interrupted several times a week | Self-report from three analysts before and after, with the weakness of self-report stated at the same time |
 | The reader and the analyst are two groups rather than one | Whether the same people both write definitions and read other people's. If they are the same people, there is one persona and this file is wrong at the top |
 | The reader is the right primary | Step 5 critique first, then follow-up research aimed at breaking it, not at confirming it |

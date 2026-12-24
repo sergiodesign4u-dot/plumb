@@ -2,7 +2,7 @@
 
 **Type:** section &nbsp;&nbsp; **Group:** global &nbsp;&nbsp; **Scope:** MVP &nbsp;&nbsp; **Page:** `ia/navigation.html`
 
-The first structural node, and the one that sets the level of detail for the other 36. It is not decoration: it is a page-level node with a state matrix, inherited by every screen that has it, and **most screens in this product do not**.
+The first structural node, and the one that sets the level of detail for the other 41. It is not decoration: it is a page-level node with a state matrix, inherited by every screen that has it, and **most screens in this product do not**.
 
 ---
 
@@ -37,17 +37,16 @@ Rows are the zones of the component. Columns are who is looking and on what.
 | Wordmark | **Absent** | **Absent** | Present, links to 4.1 | Present, links to 4.1 |
 | Metrics (4.1) | Absent | Absent | Present | Present |
 | Sources (3.1) | Absent | Absent | Present | Present |
-| Search | Absent | Absent | Icon, opens the field over the bar | Field, always visible |
+| Search | Absent | Absent | Link to the search field of 4.1 | Link to the search field of 4.1 |
 | Account corner | Absent | Absent | Avatar, opens a menu | Avatar, opens a menu |
 | Sign in (1.1) | Absent | Absent | n/a | n/a |
 
-**The guest column is empty on purpose, and it is the most important thing in this table.** A guest in this product is a reader holding a link. They see the card, the footer and nothing else. There is no sign-in prompt in the navigation either: offering an account to somebody who will never have one is noise, and the route to signing in lives on the public product page and in the footer.
+**The guest column is empty on purpose, and it is the most important thing in this table.** A guest in this product is a reader holding a link. They see the card, the footer and nothing else. There is no sign-in prompt in the navigation either: offering an account to somebody who will never have one is noise, and the route to signing in lives in the bar of the public pages.
 
 ### Transient states
 
 | State | What happens | Where it returns to |
 | --- | --- | --- |
-| Search open, mobile | The field takes the whole bar, the two destinations are suppressed for the duration, escape and the back gesture both close it | The bar as it was |
 | Account menu open | Workspace name, 5.1, 5.2, sign out | The bar as it was |
 | Scrolled | The bar stays. It does not hide on scroll: two destinations do not justify the cost of a thing that disappears and has to be hunted | n/a |
 | Offline or degraded | The bar renders, and search reports that it cannot reach the registry rather than returning an empty result | 0.3 |
@@ -89,7 +88,7 @@ Rows are the zones of the component. Columns are who is looking and on what.
 - **Indexing.** Every screen carrying this component is behind authentication and is `noindex`. The component therefore never appears on an indexed page, and it declares no schema.
 - **Semantics.** One `nav` element with an accessible name; `aria-current="page"` on the active destination; the account menu is a button with `aria-expanded`, not a link.
 - **Targets are 44 by 44 CSS pixels**, the AAA figure from SC 2.5.5, rather than the AA minimum of 24.
-- **No breadcrumbs.** The tree is two levels deep for the analyst, and breadcrumbs on a two-level tree are furniture.
+- **No breadcrumbs in the bar.** The tree is two levels deep for the analyst. The two forms, 3.2 and 4.4, carry their own trail above the title.
 
 ---
 

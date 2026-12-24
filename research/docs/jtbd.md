@@ -14,7 +14,7 @@ Support is marked on every job, because most of what we know about these people 
 
 **Persona:** P1, the reader. **Support:** the market evidences the **gap**, not the hiring. Corrected during the step 5 critique, because the earlier label read as though the market proved a person hires this job. It does not: that a reader will do this is the riskiest assumption in `lean-ux-canvas.md` block 7, and it is what the first test exists to settle.
 
-**Where it comes from.** The gap that provenance is a destination which has to be chosen, and choosing it requires already suspecting something (`competitors.md`, shown for the five documented product surfaces). Benchmark criteria 5 and 8, where no product of five scores above 3 on attribution and the strongest failure is a stale value that looks exactly like a fresh one (`benchmark.md`). The riskiest assumption in `lean-ux-canvas.md` block 7 is this job failing to be hired.
+**Where it comes from.** The gap that provenance is a destination which has to be chosen, and choosing it requires already suspecting something (`competitors.md`, shown for the five documented product surfaces). Benchmark criterion 5, where no product of five scores above 3 on attribution, and criterion 8, which names the failure of a stale value that looks exactly like a fresh one (`benchmark.md`). The riskiest assumption in `lean-ux-canvas.md` block 7 is this job failing to be hired.
 
 **Solution-agnostic check.** No mechanism is named. A certification badge, a status board, a conversation with the analyst, a mail digest or our card could each be hired for it. Our card is an answer to the job, not part of its statement.
 
@@ -74,7 +74,7 @@ The earlier wording ended "instead of putting doubt into a channel", which asser
 
 **Persona:** P2. **Support:** market for the **product shape**, `[?]` for the motivation. The metric as a first-class object with defined and certified metrics is a real product shape (`competitors.md`, PowerMetrics), and Atlan sells the metrics layer as "a single source of truth for all KPI definitions". That vendors build this is evidence; that an analyst wants the definition out of their head is our inference, corrected during the step 5 critique.
 
-**Solution-agnostic check.** A spreadsheet, a Notion page, dbt model documentation or a registry could all be hired. Activation **depends on this job having been done**, and is not this job: activation is measured when a second person opens a card, and writing a definition is setup. The pricing refuses to tax this job for exactly that reason, since taxing setup suppresses the thing activation waits on.
+**Solution-agnostic check.** A spreadsheet, a Notion page, dbt model documentation or a registry could all be hired. Activation **depends on this job having been done**, and is not this job: activation is measured when a card is opened outside the author's signed-in session, and writing a definition is setup. The pricing refuses to tax this job for exactly that reason, since taxing setup suppresses the thing activation waits on.
 
 ### The two pairs
 
@@ -101,7 +101,7 @@ These two are visible rather than hidden, and each names how it gets closed. A j
 
 | Job | Why it is a hypothesis | How it gets closed |
 | --- | --- | --- |
-| **R4**, the old number does not travel as new | There is no evidence that anyone ever reopens a saved link. `aarrr.md` names this as unknown in as many words | Instrumented in the first cohort: does a reader open the same URL in a week they were not sent it. Question 3 in the personas holes table asks the same thing from the other side |
+| **R4**, the old number does not travel as new | There is no evidence that anyone ever reopens a saved link. `aarrr.md` names this as unknown in as many words | Interviews, or the unprompted return in the hand-run test (`lean-ux-canvas.md` block 8, signal 2). The product counter is only a proxy, since it cannot tell one reader from another. Corrected 2026-12-24. Question 3 in the personas holes table asks the same thing from the other side |
 | **Social job of the reader**, being seen as somebody who checks | There is no evidence that checking is socially visible at all. If nobody sees the check, the job does not exist and the motivation for it is ours, not theirs | Follow-up research at step 6: public forum and review mining for how people talk about being wrong with a number in front of others |
 
 ---
@@ -127,10 +127,10 @@ Emotional and social jobs are not scored here. Their importance would be a guess
 | R1 | Attribution on the claim: who declared it and when | **Not closed.** PowerMetrics names a person only when certification is removed |
 | R2 | Registry with definition and owner, one permanent URL, readable with no account | **Partly.** The write-once half is closed by dbt, Atlan and Secoda. The keeps-answering-to-a-reader half is not |
 | R3 | The state "definition changed after this was saved" | **Partly** `[?]`. dbt has health states, but nothing in the set carries the semantics of "changed since you saved it" |
-| R4 | One permanent URL plus that same state met on re-reading | **Not closed.** Nothing in the set attaches to a saved reading |
+| R4 | A sent link to the permanent URL, plus that same state met on re-reading | **Not closed.** Nothing in the set attaches to a saved reading |
 | R5 | Registry with definition and owner | **Closed by the market.** This is exactly what Atlan, dbt and PowerMetrics sell |
 
-**One hole visible only from this table.** R3's function exists in the pull direction only: the card will say the definition changed when somebody opens it. There is nothing to push, because notification routing is deliberately out of MVP (`CLAUDE.md`). Half of that job is therefore unserved by design, and it is the same root that made retention the weakest stage in the funnel.
+**One hole visible only from this table.** R3's function exists in the pull direction only: the card will say the definition changed when somebody opens it from a sent link. There is nothing to push, because notification routing is deliberately out of MVP (`CLAUDE.md`). Half of that job is therefore unserved by design, and it is the same root that made retention the weakest stage in the funnel.
 
 ---
 
@@ -141,18 +141,18 @@ Emotional and social jobs are not scored here. Their importance would be a guess
 1. **The main job.** P1 importance 3, not closed by the market. The cell that justifies it: provenance is a destination, shown for the five products whose surfaces we could see and inferred for the other ten, so the need to tell whether a number can be trusted **where it is read** is served by nobody in this set.
 2. **R1, who is answerable.** P1 importance 3, not closed by the market. The cell that justifies it: attribution scores 3 or below across all five benchmark products while several score 5 on freshness, so the market has proved the habit of showing age and has not proved the habit of showing who is accountable.
 
-**A third, conditional: R4.** It qualifies on both columns, but its own importance is `[?]` because the job itself is a hypothesis: there is no evidence that anyone reopens a saved link. It is recorded as conditional, and the condition is explicit. If follow-up research or the first cohort shows that saved numbers are not revisited, R4 leaves the core and the retention mechanic leaves with it.
+**A third, conditional: R4.** It qualifies on both columns, but its own importance is `[?]` because the job itself is a hypothesis: there is no evidence that anyone reopens a saved link. It is recorded as conditional, and the condition is explicit. If interviews or the unprompted return in the hand-run test show that saved numbers are not revisited, R4 leaves the core and the retention mechanic leaves with it.
 
 ### Refined at the CJM stage, and this is the current version of the core
 
 **The two jobs did not change. What changed is the capability list underneath them**, and the CJM backlog in `cjm-to-be.md` is where the full table with parents and success signals lives. Four changes came back here, because this file is where later stages read the core from.
 
 1. **One item was cut as an orphan: the full lineage tree.** It sat under a "later" label with its parent given as "analyst depth", which is neither a barrier nor a job.
-2. **Two capabilities were missing rather than vague, and were added.** A **definition snapshot taken at read time**, without which the state "definition changed after this was saved" has nothing to compare against and cannot be computed at all. And **sending a metric as a link in one action**, without which the card at a permanent URL never reaches anybody and the whole path starts at a step nobody can reach.
+2. **Two capabilities were missing rather than vague, and were added.** A **definition snapshot**, a definition version carried in the link and stamped when Send is pressed, without which the state "definition changed after this was saved" has nothing to compare against and cannot be computed at all. On the bare permanent URL that state cannot fire. A changed query also makes a new version, even when the text is the same. And **sending a metric as a link in one action**, without which the card at a permanent URL never reaches anybody and the whole path starts at a step nobody can reach.
 3. **The provenance split was corrected against design principle 3.** The definition is **visible on the card**; what opens on request is the source and its last run. The first CJM draft had the definition behind an action, which the principle names as forbidden.
 4. **The MVP label was split, because one rule was being applied and then broken.** **MVP-path** means the reader's To-Be path breaks without it. **MVP-core** means it is inherited here and survives, while the path would still run without it. Attribution, relative age with expectation, the definition snapshot, mobile legibility and search are core rather than path.
 
-**A build-order fact, not a scope change.** The first test in `lean-ux-canvas.md` block 8 needs only four of the eleven capabilities: the card at a permanent URL, the named states, the visible definition with the source on request, and sending it as a link. Hand-made static pages have no live source and no second definition. **Four capabilities carry the entire risk**, and 03a should know that before it orders screens.
+**A build-order fact, not a scope change.** The first test in `lean-ux-canvas.md` block 8 needs only six of the eleven capabilities: the card at a permanent URL, the value with its age and expected cadence, the named states, the visible definition with name and date, the source on request, and the link that sends it. Corrected 2026-12-24 from four. Hand-made static pages have no live source and no second definition. **Six capabilities carry the entire risk**, and 03a should know that before it orders screens.
 
 **Why the rest are outside the core.**
 
@@ -260,7 +260,7 @@ All 16 findings were repaired in place, each one re-read in the file before it w
 | --- | --- | --- | --- |
 | 1 | **What surface do these people read numbers in today, and does a business reader arrive at a number through a link somebody sent, or by opening a dashboard themselves?** | It is the footing of B1, of the first-screen decision and of the whole pattern choice. If they open dashboards themselves, the destination problem is smaller than we claimed and the catalog pattern comes back into play | Practitioner forums where stacks are described in passing (r/dataengineering, r/analytics, r/BusinessIntelligence), public dbt community discussion, and review sites where reviewers describe how business users consume numbers (G2 and Capterra entries for Looker, Metabase and PowerMetrics) |
 | 2 | **How do people talk about being wrong with a number in front of others: does the check happen before or after being contradicted, and is checking visible to anyone else?** | It closes the riskiest assumption from the reader's side, plus the social job that is currently a hypothesis and the entire convincing and repelling list | Review mining on G2 for the observability products, where reviewers describe real incidents, plus forum threads about wrong numbers in board decks and reporting |
-| 3 | **Who owns a metric definition at a company of 50 to 300, and does the title "data lead" exist there at all?** | It decides whether ownership is one name or a workflow, and it hits the primary persona directly: if there is no such role, P2 is a different person than we drew | Public job postings from companies of that size, which name titles and duties in the open, and vendor persona pages that already name the roles they sell to (Secoda names Data Leads) |
+| 3 | **Who owns a metric definition at a company of 50 to 300, and does the title "data lead" exist there at all?** | It decides whether ownership is one name or a workflow, and it hits the secondary persona directly: if there is no such role, P2 is a different person than we drew | Public job postings from companies of that size, which name titles and duties in the open, and vendor persona pages that already name the roles they sell to (Secoda names Data Leads) |
 
 ---
 

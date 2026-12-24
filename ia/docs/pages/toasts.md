@@ -33,7 +33,7 @@ Design principle 2 in `CLAUDE.md` says doubt is a state and not an incident, and
 | --- | --- |
 | Message | One line, plain, past tense for confirmations |
 | Action | Optional and single. "Undo" where an undo exists, otherwise nothing |
-| Dismiss | Always present as a target of 44 by 44 CSS pixels |
+| Dismiss | Optional on a message that goes away by itself. Always present on one that stays, as a target of 44 by 44 CSS pixels |
 
 **Position.** Bottom on the phone, within thumb reach and clear of the top bar. Bottom right on the desktop. **Never over the number itself**, on any width: covering the value with a notification about an action is the one placement this product cannot afford.
 

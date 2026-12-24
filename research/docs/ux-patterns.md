@@ -42,7 +42,7 @@ One merge is declared rather than hidden. Pattern 4 covers two forms, the incide
 
 ### Pattern 1. Evidence on the claim
 
-**How it works.** The trust information is attached to the object being read and travels with it. The value carries its age, its source and its definition in the same visual unit. One line of provenance is visible immediately; the full structure opens on request and only on request.
+**How it works.** The trust information is attached to the object being read and travels with it. The value carries its age, its source and its definition in the same visual unit. One line of provenance is visible immediately; the source of the number opens on request and only on request, one hop.
 
 **Where it is used.** Wikipedia, where a superscript marker next to a sentence opens its source without moving you off the page, and where missing evidence is stated in place as `[citation needed]` (`bench-wikipedia-citations.png`). Yahoo Finance, where the quote reads "313.33 +0.92 (+0.29%) At close: August 7 at 4:00:01 PM EDT" and after hours gets its own value with its own timestamp (`bench-yahoo-finance-quote.png`). FlightAware, which prints "Landed 13 minutes ago" and puts scheduled against actual side by side (`bench-flightaware-live.png`). Inside our own category the nearest thing is the PowerMetrics metric banner, which carries the connected service, the days of stored history and the last refresh time (`support.powermetrics.app`, article 37726220561559).
 
@@ -84,7 +84,7 @@ One merge is declared rather than hidden. Pattern 4 covers two forms, the incide
 
 **How it works.** The reader asks in natural language whether the number is right, and a system answers. Provenance is something the answer mentions, if it mentions it.
 
-**Where it is used.** Everywhere in this market in 2026. Secoda sells "a 24/7 AI data analyst", Looker sells Conversational Analytics Agents on a semantic model that eliminates "agent hallucinations", Cube sells "AI answers your team and your customers can trust", Omni turns data into "a source of truth for AI", Hex frames trust as grounding in a context engine (`competitors.md`). Fourteen of the fifteen pages opened put AI or agents in the headline or subheading.
+**Where it is used.** Everywhere in this market in 2026. Secoda sells "a 24/7 AI data analyst", Looker sells Conversational Analytics Agents on a semantic model that eliminates "agent hallucinations", Cube sells "AI answers your team - and your customers - can trust", Omni turns data into "a source of truth for AI", Hex frames trust as grounding in a context engine (`competitors.md`). Fourteen of the fifteen pages opened put AI or agents in the headline or subheading.
 
 **When it fits.** When the question space is open and unpredictable, and when the asker can evaluate the answer they get. Exploratory analysis by a competent analyst is the honest home of this pattern.
 

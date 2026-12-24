@@ -54,7 +54,7 @@ A node is not done until it is **specified, rendered and reachable**. For a page
 
 ## Deviations this project takes, recorded once here
 
-**There is no node 0.0 and there is no Home.** The pipeline's reference page is normally the Home. This product deliberately has none: `CLAUDE.md` records that global navigation belongs to the analyst and that the reader has no header, no menu and no home. The reference node is therefore **6.1, the product page**, which is the acquisition front door and the only indexed page in the whole map. Inventing a 0.0 to match the template would contradict a decision the IA has already made and defended.
+**There is no node 0.0 and there is no Home.** The pipeline's reference page is normally the Home. This product deliberately has none: `CLAUDE.md` records that global navigation belongs to the analyst and that the reader has no header, no menu and no home. The reference node is therefore **6.1, the product page**, which is the acquisition front door and one of the seven indexed pages in the map, three of them MVP. Inventing a 0.0 to match the template would contradict a decision the IA has already made and defended.
 
 **The four global nodes predate this template and keep their own shape.** Nodes 0.1 to 0.4 were written at steps 2 and 3, before this file existed at step 5. They are sections rather than pages: they have no URL, no primary call to action and no responsive stack of their own, because they appear inside other pages. **What they must carry instead is fixed:** the decision the node records, a state matrix, transitions, and an indexation and accessibility note. All four do. Retrofitting them into a page shape would produce eight sections reading "not applicable".
 

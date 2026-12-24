@@ -28,7 +28,21 @@ sid = lambda g: re.sub(r'[^a-z]+', '-', g.lower()).strip('-')
 def group(g):
     n = sum(s['done'] for s in g['screens'])
     return f'<section id="{sid(g["group"])}"><div class="sec-head"><h2>{e(g["group"])}</h2><span class="sec-num">{n} of {len(g["screens"])}</span></div><ul class="o-cards">{"".join(map(card, g["screens"]))}</ul></section>'
-sections = json.dumps([dict(id=sid(g['group']), label=g['group']) for g in reg] + [dict(id='kit', label='Kit and tokens')])
+CLASSES = []   # the table by class lives in the log and is only shown here
+for l in open('design/kit/docs/critique.md').read().split('### Defects by class')[1].split('###')[0].splitlines():
+    if l.startswith('| ') and '---' not in l: CLASSES.append([x.strip().replace('**', '') for x in l.strip().strip('|').split('|')])
+PAIRS = [('focus', 'Breaks at 360: the cursor is in Database', 'The sticky buttons covered the field. Now the page moves the field above them.'),
+         ('source', 'After "Where this number came from"', 'The section opened at the lower edge. Now the page goes to it.'),
+         ('loading', 'While the number is queried', 'Yellow promised a value that was not there. Now yellow arrives with the number.'),
+         ('changed', 'The definition changed', 'Nothing said which definition the number used. The owner line was 14px.'),
+         ('saved', 'After a metric is saved', 'The message did not name the metric or offer the next step.')]
+def became():
+    th, *rows = CLASSES
+    tab = '<table><thead><tr>' + ''.join(f'<th>{e(x)}</th>' for x in th) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{e(x)}</td>' for x in r) + '</tr>' for r in rows) + '</tbody></table>'
+    fig = ''.join(f'<div class="o-pair{" is-wide" if k == "saved" else ""}"><h3>{e(h)}</h3><p>{e(d)}</p><div><figure><img src="screens/{k}-was.jpg" alt="{e(h)}, before" loading="lazy"><figcaption>Was</figcaption></figure><figure><img src="screens/{k}-now.jpg" alt="{e(h)}, now" loading="lazy"><figcaption>Is now</figcaption></figure></div></div>' for k, h, d in PAIRS)
+    return ('<section id="became"><div class="sec-head"><h2>Was and is now</h2></div><p>What the critique and the technical audit of the stage found, by class. The rows are on <a href="concept/critique.html">the page of the critique</a>.</p>'
+            f'<div class="o-scroll">{tab}</div><p>Every repair went into the kit, the generator or the documents. None was made on a screen by hand.</p><div class="o-pairs">{fig}</div></section>')
+sections = json.dumps([dict(id=sid(g['group']), label=g['group']) for g in reg] + [dict(id='kit', label='Kit and tokens'), dict(id='became', label='Was and is now')])
 page = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -51,6 +65,11 @@ page = f'''<!doctype html>
 .o-chips{{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}}
 .o-chip{{padding:4px 10px;border:1px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);font-size:12.5px;line-height:1.4;text-decoration:none}}.o-chip:hover{{background:var(--ink);color:#fff}}
 .o-chip.is-grey{{border:1px dashed var(--muted);background:none;color:var(--muted)}}.is-colour .o-chip.is-grey{{border-color:var(--ink);color:var(--ink)}}.o-chip.is-grey:hover{{background:#fff;color:var(--ink)}}
+.o-scroll{{overflow-x:auto}}.o-scroll table{{min-width:760px}}
+.o-pairs{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 24px;margin-top:28px}}
+.o-pair{{display:flex;flex-direction:column}}.o-pair h3{{margin:0;font-size:18px;line-height:1.25}}.o-pair p{{margin:4px 0 12px;font-size:15px}}.o-pair>div{{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}}
+.o-pair figure{{margin:0}}.o-pair img{{display:block;width:100%;height:auto;border:1px solid var(--ink)}}.o-pair figcaption{{margin-top:4px;font-size:13px}}
+@media(min-width:900px){{.o-pair.is-wide{{grid-column:1/-1}}}}
 </style>
 </head>
 <body>
@@ -58,10 +77,11 @@ page = f'''<!doctype html>
   <details class="nav-shell" id="navshell" open><summary>Contents</summary><aside id="sidebar"></aside></details>
   <main class="main">
   <header class="masthead"><p class="kicker">Plumb &middot; Stage 07 &middot; UI + Visual</p><h1>All screens</h1>
-  <p class="standfirst lede">A yellow card is ready and opens the product in colour, with the list of screens beside it. A dashed one is still grey and opens its wireframe.</p>
-  <div class="dateline"><span>{len(col)} of {len(every)} screens ready</span><span>{pages} pages with their states</span><span>In progress</span></div></header>
+  <p class="standfirst lede">A yellow card is ready and opens the product in colour, with the list of screens beside it. A dashed one is still grey, opens its wireframe and waits for stage 12, Rollout.</p>
+  <div class="dateline"><span>{len(col)} of {len(every)} screens ready</span><span>{pages} pages with their states</span><span>Stage closed December 24, 2026</span></div></header>
 {chr(10).join(map(group, reg))}
 <section id="kit"><div class="sec-head"><h2>Kit and tokens</h2></div><ul class="o-cards"><li class="o-card is-colour"><p class="o-top"><span>Kit</span><span>Ready</span></p><h3><a href="kit/kit.html">Kit of components</a></h3><p class="o-meta">43 components with their states, four blocks of the product page, every colour, size and space</p></li></ul></section>
+{became()}
   </main>
 </div>
 <script>

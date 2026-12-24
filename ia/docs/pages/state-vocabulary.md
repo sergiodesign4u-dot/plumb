@@ -34,10 +34,12 @@ Three states, and **there is no fourth**. "Healthy" is not a state in this produ
 | **As of** | "Data as of 2:05 PM, 20 minutes ago. Expected hourly. Queried at 2:25 PM" | The query ran and returned a value | Everything | 2.3 |
 | **As of**, overdue | The same line, plus "Later than expected. The source answered, but its data has not been updated since 9:05 AM" | The query returned a value whose age is more than twice the expected interval | Everything, the value included | 2.3 |
 | **Source is down** | "Source is down. Last successful run: 2:05 PM yesterday" | The source could not be reached at read time | Definition, owner, last successful run. **No value at all**, because we store no copy | 2.4 |
-| **Definition changed** | "The definition changed after this link was made, Dana Reyes changed it on August 3" | The current definition differs from the one carried in the link | The current value, the current definition, and the previous definition | 2.5 |
+| **Definition changed** | "The definition changed after this link was made, Dana Reyes changed it on August 3" | The current definition, its text or its query, differs from the one carried in the link | The current value, the current definition, and the previous definition. With a value the band adds "The number above uses the new definition." | 2.5 |
 | **Empty** | "The query ran and returned nothing" | The query succeeded with no rows | Definition, owner, the time it ran. **Never a zero** | 2.6 |
 
 **Five rows and three states, and the difference is deliberate.** The overdue row is "as of" with one more true sentence, so it gets no node, no list and no name in the registry beyond those three words. "As of" is the ordinary condition and is always present, including underneath the other three. The other three are conditions that can be true on top of it, and more than one can be true at once.
+
+**When only the query changed, decided 2026-12-24.** A changed query makes a new version even when the text is the same, so "Definition changed" applies. Its second line reads "Dana Reyes changed the query on August 3. The text is the same." and no previous text is shown. It is a variant of the same state and not a new one, and it has no screen until stage 12.
 
 ### Combination rules, because they will happen
 
@@ -65,7 +67,7 @@ Three states, and **there is no fourth**. "Healthy" is not a state in this produ
 
 | Surface | How it appears |
 | --- | --- |
-| The card (2.1) | In full, in words, beside the value. The primary place. **"Data as of" is when the source last ran, "Queried at" is when Plumb asked it** |
+| The card (2.1) | In full, in words, beside the value. The primary place. **"Data as of" is this metric's last successful run, "Queried at" is when Plumb asked it** |
 | Registry rows (4.1) | Compact: the state name and the age, no explanation. **The age is always there:** "Definition changed" and "Later than expected" are added after it and never replace it. The row links to the card, where the full form lives |
 | Definition editor (4.7) | As a consequence: "changing this will put the changed state on cards already sent" |
 | Search results (4.3) | Same compact form as the registry |
@@ -79,7 +81,7 @@ Three states, and **there is no fourth**. "Healthy" is not a state in this produ
 - **No H1**, no schema. This node is a list of rules, not a page a person visits.
 - **Never colour alone**: text carries the state, and colour, when the visual stage adds it, is redundant reinforcement.
 - **Live regions do not apply here.** A state is present on load rather than announced as an event, which is the same distinction node 0.3 draws between a state and a toast.
-- **Screen readers get the state before the value** in the reading order on the card, because a value read without its state is exactly the bare number this product exists to prevent.
+- **Screen readers follow the DOM order of node 2.1: name, value, state.** Corrected 2026-12-24: this line used to put the state before the value, against the block order of the card. The state line follows the value immediately, with nothing between them, so the value is never read bare.
 
 ---
 

@@ -8,7 +8,7 @@ Stage 04, step 1. Built from `ia/docs/sitemap.md`, `ia/docs/flows.md`, `ia/docs/
 
 ## The main flow, and why these three screens
 
-**Flow 1 in `ia/docs/flows.md` is the reader's path to the main job**, and it is the only flow whose closing node is the job this product exists for. It walks node 2.1 and node 2.7. Node 2.8 joins them because `CLAUDE.md` already fixes the build order: **the first test of the riskiest assumption needs four capabilities and touches exactly three screens, the card, its source layer and sending it as a link.** That decision was taken at the CJM and repeated in the IA, so this stage inherits it instead of picking a starting point of its own.
+**Flow 1 in `ia/docs/flows.md` is the reader's path to the main job**, and it is the only flow whose closing node is the job this product exists for. It walks node 2.1 and node 2.7. Node 2.8 joins them because `CLAUDE.md` already fixes the build order: **the first test of the riskiest assumption needs six capabilities and touches exactly three screens, the card, its source layer and sending it as a link.** The six are the card at a permanent URL, the value with its age and expected cadence, the named states, the visible definition with name and date, the source on request, and the link that sends it. No source connection, registry, search or snapshot. That decision was taken at the CJM and repeated in the IA, so this stage inherits it instead of picking a starting point of its own.
 
 The analyst's three screens (3.1, 3.2, 4.1, 4.4 and their states) are what make these work against real data. They are not in this round, and they are not forgotten: they are the estimate at step 8.
 
@@ -80,10 +80,9 @@ Base file is the ordinary condition; every other state is its own page so the pr
 | `send-copied.html` | The success message from node 0.3, auto-dismissing | Back to the card |
 | `send-clipboard-unavailable.html` | **No error toast.** The link stays on screen and selectable | Back to the card |
 | `send-source-down.html` | Sending a card that is in the source-down state. Allowed, and the recipient gets the same honest state | Back to the card |
-
 | `send-overdue.html`, `-definition-changed`, `-empty`, `-down-and-changed`, `-empty-and-changed` | The dialog over a card in that state. "Link copied" appears in place | Back to that same card |
 
-**Fifteen pages in this round.** Nine for the card, three for the source layer, four for the send dialog, minus the two deferred below.
+**Twenty-six pages for these three screens, counted 2026-12-24.** Nine for the card, eight for the source layer, nine for the send dialog. The deferred ones below are not in the count.
 
 ---
 
@@ -94,6 +93,20 @@ Base file is the ordinary condition; every other state is its own page so the pr
 | `number-card-restricted.html` | 2.9 | ПОТІМ at the IA audit. Restriction is a workspace policy, cluster 5 is entirely deferred, so in MVP every card is readable and this state cannot fire |
 | `number-card-owner-only.html` | 2.10 | ПОТІМ since 2026-12-24, by the owner's decision. It was drawn, and it told the event of 2.4 with less. The page is removed and git keeps it |
 | `source-layer-restricted.html` | 2.7, fourth state | **A scope discrepancy, named rather than fixed quietly.** The state is listed in the specification of 2.7 with no scope label of its own, and its trigger is the same workspace policy that sent 2.9 to ПОТІМ. It cannot fire in MVP for the same reason. **The IA is where this is repaired**, and it is a label, not a structure, so it does not block this stage |
+
+## States without a screen yet, for stage 12
+
+Listed 2026-12-24 after the full audit. The product needs them and no page carries them. The states whose words are already written are in `voice/docs/microcopy.md`, "States with no screen yet".
+
+| State | Node | What it has to show |
+| --- | --- | --- |
+| **The definition changed, only the query** | 2.5 | "Dana Reyes changed the query on August 3. The text is the same." No previous text |
+| **Editing a metric, only the query or the source changed** | 4.7 | "Cards already sent will show that the query changed." A changed source needs its own words, here and on the card |
+| **The registry cannot be reached** | 4.1, from 0.1 | The page renders and search says it cannot reach the registry, never an empty result |
+| **The registry after a metric was deleted** | 4.1, after 4.4 | The list without the metric, and a message that it was deleted |
+| **Confirming the deletion of a source with no metrics** | 3.2, then 3.5 or 3.1 | The confirmation dialog. A source with metrics has no dialog: Delete is disabled with the reason beside it |
+| **Testing a BigQuery source** | 3.3 and 3.4 | The same steps and failures in BigQuery's own field names. The drawn pages are Snowflake only |
+| **From a card whose source is down to that source** | 2.4, then 3.2 | A route for a signed-in analyst only. The reader's card does not change |
 
 ---
 
@@ -109,7 +122,7 @@ Base file is the ordinary condition; every other state is its own page so the pr
 
 ## The rest of the product, added at step 8
 
-Step 1 filled this file for the main flow only, and from here it is read as the complete list of the product: stage 05 step 4 takes the tone of every state from it, stage 07 step 2 reads the component inventory out of it, and stage 12 takes the structure of everything still to be built. **Sixteen screen rows were added below**, with their states taken from the States section of each node and their scope labels carried over from `ia/docs/sitemap.md` rather than re-derived.
+Step 1 filled this file for the main flow only, and from here it is read as the complete list of the product: stage 05 step 4 takes the tone of every state from it, stage 07 step 2 reads the component inventory out of it, and stage 12 takes the structure of everything still to be built. **Eighteen screen rows were added below**, with their states taken from the States section of each node and their scope labels carried over from `ia/docs/sitemap.md` rather than re-derived.
 
 ### The analyst, flow 4
 
@@ -137,7 +150,7 @@ Step 1 filled this file for the main flow only, and from here it is read as the 
 
 | Screen | Node | Job | Scope | States, one page each | Pages |
 | --- | --- | --- | --- | --- | --- |
-| **404** | 7.1 | **The reader most of all:** a dead link is their first contact with us | MVP | None, but it routes by role and carries the tombstone of a removed metric | 1 |
+| **404** | 7.1 | **The reader most of all:** a dead link is their first contact with us | MVP | None, but it routes by role, one page for the reader and one for the analyst, and carries the tombstone of a removed metric | 2 |
 | **500** | 7.2 | Both | MVP | None | 1 |
 | Maintenance | 7.3 | Both | ПОТІМ | None | 1 |
 | Cookie notice | 7.4 | Legal | ПОТІМ | None | 1 |

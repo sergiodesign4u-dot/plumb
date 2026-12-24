@@ -106,7 +106,7 @@
       <div class="spec">
         <div class="num">18,432</div>
         <div class="nm">Weekly active accounts</div>
-        <div class="st"><b>The definition changed after this link was made</b><span>Dana Reyes changed it on August 3. The previous wording is below</span></div>
+        <div class="st"><b>The definition changed after this link was made</b><span>Dana Reyes changed it on August 3. The number above uses the new definition. The previous wording is below</span></div>
       </div>
       <div class="spec">
         <div class="nm">Weekly active accounts</div>
@@ -123,13 +123,15 @@
           <tr><td><strong>As of</strong></td><td>The query ran and returned a value</td><td>Everything</td><td>2.3</td></tr>
           <tr><td><strong>As of</strong>, overdue</td><td>The query returned a value whose age is more than twice the expected interval</td><td>Everything, the value included, plus "Later than expected"</td><td>2.3</td></tr>
           <tr><td><strong>Source is down</strong></td><td>The source could not be reached at read time</td><td>Definition, owner, last successful run. <strong>No value at all</strong>, because we store no copy</td><td>2.4</td></tr>
-          <tr><td><strong>Definition changed</strong></td><td>The current definition differs from the one carried in the link</td><td>Current value, current definition, and the previous definition</td><td>2.5</td></tr>
+          <tr><td><strong>Definition changed</strong></td><td>The current definition, its text or its query, differs from the one carried in the link</td><td>Current value, current definition, and the previous definition. With a value the band adds "The number above uses the new definition."</td><td>2.5</td></tr>
           <tr><td><strong>Empty</strong></td><td>The query succeeded with no rows</td><td>Definition, owner, the time it ran. <strong>Never a zero</strong></td><td>2.6</td></tr>
         </tbody>
       </table>
     </div>
 
     <p><strong>"As of" is the ordinary condition and is always present</strong>, including underneath the other three. The others are conditions that can be true on top of it, and more than one can be true at once.</p>
+
+    <p><strong>When only the query changed, decided 2026-12-24.</strong> A changed query makes a new version even when the text is the same, so "Definition changed" applies. Its second line reads "Dana Reyes changed the query on August 3. The text is the same." and no previous text is shown. It is a variant of the same state and not a new one, and it has no screen until stage 12.</p>
 
     <div class="tw">
       <table>
@@ -165,7 +167,7 @@
       <table>
         <thead><tr><th>Surface</th><th>How it appears</th></tr></thead>
         <tbody>
-          <tr><td>The card (2.1)</td><td>In full, in words, beside the value. The primary place</td></tr>
+          <tr><td>The card (2.1)</td><td>In full, in words, beside the value. The primary place. <strong>"Data as of" is this metric's last successful run, "Queried at" is when Plumb asked it</strong></td></tr>
           <tr><td>Registry rows (4.1)</td><td>Compact: the state name and the age, no explanation. <strong>The age is always there:</strong> "Definition changed" and "Later than expected" are added after it. The row links to the card, where the full form lives</td></tr>
           <tr><td>Definition editor (4.7)</td><td>As a consequence: "changing this will put the changed state on cards already sent"</td></tr>
           <tr><td>Search results (4.3)</td><td>The same compact form as the registry</td></tr>
@@ -179,7 +181,7 @@
     <ul>
       <li><strong>Never colour alone:</strong> text carries the state, and colour, when the visual stage adds it, is redundant reinforcement.</li>
       <li><strong>Live regions do not apply.</strong> A state is present on load rather than announced as an event, which is the same distinction the feedback node draws between a state and a toast.</li>
-      <li><strong>Screen readers get the state before the value</strong> in the reading order on the card, because a value read without its state is exactly the bare number this product exists to prevent.</li>
+      <li><strong>Screen readers follow the DOM order of node 2.1: name, value, state.</strong> Corrected 2026-12-24: this line used to put the state before the value, against the block order of the card. The state line follows the value immediately, with nothing between them, so the value is never read bare.</li>
     </ul>
 
     <div class="flag warn">

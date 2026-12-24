@@ -65,7 +65,7 @@
     <div class="flag">
       <b>The decision that stops the recovery block being a shrug, and it adds an object</b>
       <p>"Ask whoever sent it" is only useful if we can say who that might be. For a link that never existed we know nothing. For a metric that existed and was removed, we could know, and until now we would have thrown it away.</p>
-      <p style="margin-top:8px"><strong>So a deleted metric leaves a tombstone: its name, its owner, and the date it was removed. Nothing else.</strong> No definition, no value, no history. Three fields, storing nothing about the reader and nothing about the data, and it is the difference between "this is gone" and "this was Weekly active accounts, Dana Reyes removed it on 3 August, and she is who to ask". <strong>Recorded as a new decision at step 7</strong> and added to the entity inventory in the map.</p>
+      <p style="margin-top:8px"><strong>So a deleted metric leaves a tombstone: its name, its owner, who deleted it, and the date. Nothing else.</strong> No definition, no value, no history. Four fields, since 2026-12-24, because the owner and the person who deleted it can be two people. It stores nothing about the reader and nothing about the data, and it is the difference between "this is gone" and "this was Weekly active accounts, Dana Reyes deleted it on August 11, and its owner is who to ask". <strong>Recorded as a new decision at step 7</strong> and added to the entity inventory in the map.</p>
     </div>
 
     <div class="mocks">
@@ -74,9 +74,9 @@
         <div class="bw">
           <div class="h">There is no number at this link</div>
           <div class="p">A number card was expected here.</div>
-          <div class="two"><strong>What happened.</strong><br>Dana Reyes deleted this metric on August 3.</div>
+          <div class="two"><strong>What happened.</strong><br>Dana Reyes deleted this metric on August 11.</div>
           <div class="p"><strong>Weekly active accounts</strong> was here. Owner: Dana Reyes, Analytics.</div>
-          <div class="foot">Plumb &middot; Trust and security &middot; Privacy &middot; Terms</div>
+          <div class="foot">Plumb &middot; What this is &middot; Privacy &middot; Terms</div>
         </div>
       </div>
 
@@ -85,7 +85,7 @@
         <div class="bw wide">
           <div class="bar"><span class="on">Metrics</span><span>Sources</span><span class="sp"></span><span>DR</span></div>
           <div class="h">There is no metric at this address</div>
-          <div class="p">Dana Reyes deleted this metric on August 3.</div>
+          <div class="p">Dana Reyes deleted this metric on August 11.</div>
           <span class="act">Back to metrics</span>
         </div>
       </div>
@@ -125,7 +125,7 @@
           <div class="p">This is Plumb failing, not your data.</div>
           <div class="two"><strong>Nothing was shown to you.</strong><br>We did not reach your source, so there is no number on this page to doubt. Plumb keeps no copy, so there is no old value behind this either.</div>
           <span class="act">Try this link again</span>
-          <div class="foot">Plumb &middot; Trust and security</div>
+          <div class="foot">Plumb &middot; What this is &middot; Privacy &middot; Terms</div>
         </div>
       </div>
 
@@ -177,7 +177,7 @@
       <table>
         <tbody>
           <tr><th>Nothing that identifies a reader is stored</th><td>No cookie, no device identifier, no per-reader log, no name, no address. Unchanged, and it is what the trust page sells</td></tr>
-          <tr><th>An anonymous counter on the metric is allowed</th><td>Server side, holding no identity. <strong>It is what makes the activation metric measurable at all:</strong> activation is defined as the first time a card is opened by somebody other than the author, and a product that counted nothing could not observe its own activation</td></tr>
+          <tr><th>An anonymous counter on the metric is allowed</th><td>Server side, holding no identity. <strong>It is what makes the activation metric measurable at all:</strong> activation is defined as a card opened at least once outside the author's signed-in session, and a product that counted nothing could not observe its own activation</td></tr>
           <tr><th>No count is ever shown in the product</th><td>Node 4.7's banner still names no number, <strong>for a better reason than "we cannot":</strong> a count of links minted is not a count of people who will see the change, and putting it in front of the analyst invites them to read it as people</td></tr>
         </tbody>
       </table>
@@ -187,7 +187,7 @@
 
     <div class="flag">
       <b>One mechanism lands here, and this is the only system page where that is true</b>
-      <p><strong>P1, emotional.</strong> Stop feeling exposed when presenting a number I did not compute myself → <strong>trouble named in words rather than raised as an alarm</strong> → 7.1 block 2 and 7.2 block 2. A reader who followed a dead link did not break anything, and naming two possible causes without blaming them is the same discipline node 0.4 applies to a number's states.</p>
+      <p><strong>P1, emotional.</strong> Stop feeling exposed when presenting a number I did not compute myself → <strong>trouble named in words rather than raised as an alarm</strong> → 7.1 block 2 and 7.2 block 2. A reader who followed a dead link did not break anything, and saying what happened without blaming them is the same discipline node 0.4 applies to a number's states.</p>
     </div>
 
     <p><strong>Search is closed here rather than left implied.</strong> It is an affordance and not a node: it lives in node 0.1 as a persistent control over the registry, node 4.3 holds its result state including no-match, and node 3.1 records why the same control is not on the sources list. <strong>No screen was invented to fill a row</strong>, and this line exists so the absence reads as a decision.</p>

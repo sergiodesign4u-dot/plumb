@@ -52,7 +52,7 @@ Composition from `ia/docs/blocks.md`, type T4.
 | **Password field** | The tech hypothesis commits to OIDC and SAML through a provider. A password field we do not use is an attack surface, a support queue and a reset flow |
 | **Reset password** | Falls with the field. **This is the clearest saving in the type:** no password means no reset, no expiry, no rotation, and three fewer nodes than a conventional gate |
 | **GitHub and Google buttons** | A personal account signing into a company workspace is the thing SSO exists to prevent |
-| **Create an account** | Self-serve sign-up is acquisition, and cluster 6 is entirely ПОТІМ. Recorded rather than dropped: when it arrives, it arrives here |
+| **Create an account** | Self-serve sign-up is acquisition, and it is outside the MVP. Recorded rather than dropped: when it arrives, it arrives here |
 | **Language selector** | One language. The project boundary settles it |
 | **A disabled primary action** | A disabled button with no stated reason is a dead end that looks like a bug. Ours stays enabled and answers on submit, **which is also what makes 1.3 reachable** |
 

@@ -10,7 +10,7 @@ def il(t):
 def cap(t): return t[:1].upper()+t[1:]
 def table(ls,cls=''):
     R=[re.split(r'(?<!\\)\|',l.strip()[1:-1]) for l in ls]; H=[c.strip() for c in R[0]]
-    o=['<div class="tw"><table'+(f' class="{cls}"' if cls else '')+'><thead><tr>'+''.join(f'<th>{il(h)}</th>' for h in H)+'</tr></thead><tbody>']
+    o=['<div class="tw" role="region" aria-label="Table" tabindex="0"><table'+(f' class="{cls}"' if cls else '')+'><thead><tr>'+''.join(f'<th>{il(h)}</th>' for h in H)+'</tr></thead><tbody>']
     neg={i for i,h in enumerate(H) if h in('We do not write','Not this','As it was','Not allowed','Was')}
     pos={i for i,h in enumerate(H) if h in('We write','Example','This','As it should be','How it sounds','Became')}
     for r in R[2:]:

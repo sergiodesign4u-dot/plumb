@@ -38,7 +38,7 @@ Composition from `ia/docs/blocks.md`, type T3. Single centred column, every fiel
 | 1 | **Which warehouse** | A short list, not a page. See below |
 | 2 | **What you will need**, including the addresses to allowlist | **Above the fields at 360**, beside them at width |
 | 3 | **The credential fields** | Per warehouse type, in the order the warehouse's own documentation uses |
-| 4 | **Expected cadence** | Ours rather than theirs, and the only field here the reader ever sees |
+| 4 | **Expected cadence** | Ours rather than theirs, and one of the two fields here the reader sees. The other is the display name, last in block 3 |
 | 5 | **Test the connection**, then **Save** | Testing before saving, the best block in this type |
 | 6 | **Delete**, apart from both | Only when the connection exists |
 
@@ -51,14 +51,14 @@ PowerMetrics puts a "Where is your data?" page in front of the form, with tiles,
 Snowflake, BigQuery and Postgres do not share a credential shape, so **there is no generic connection form** and pretending otherwise produces a form that cannot connect. The pattern is fixed and the fields are not:
 
 - **The order comes from the warehouse's own documentation**, not from us, because that is the order the person is copying from.
-- **The display name is last in every variant.** It is the only field on this form that is about us rather than about them.
+- **The display name is last in every variant.** It is the only field on this form that is about us rather than about them. **The reader sees it too**, in the source row of node 2.7, so its hint says: "Readers see this name in the source section. Choose one your team will recognize."
 - **Key and value pairs for extra options are refused in MVP.** An open-ended options grid is for a product supporting many drivers.
 
 ### Block 4, and the one field here that reaches the reader
 
 **We hold no cache, so there is nothing to expire.** PowerMetrics gets freshness from a webhook the customer calls or from a cache TTL they pick. What we need from the same place is the **expected cadence**, so that "as of 2:05 PM" has something to be measured against. Node 0.4 handed this question forward and the domain answered it: **cadence is configured, not discovered.**
 
-**So the expected cadence is a claim, not a measurement**, and it is the only value typed on this page that the reader sees. It appears in the state line on the card and as a row in node 2.7. That makes it the field on this form with the largest consequence per keystroke, and the helper content beside it has to say so.
+**So the expected cadence is a claim, not a measurement**, and it is one of the two values set on this page that the reader sees, with the display name. It appears in the state line on the card and as a row in node 2.7. That makes it the field on this form with the largest consequence per keystroke, and the helper content beside it has to say so. **The hint names the consequence:** Cards say "Later than expected" when data is more than twice this old.
 
 **The open question this creates, named rather than hidden.** **Nothing checks the declared cadence against what the source actually does.** Verifying it would need a history of run times, and we keep one overwritten timestamp rather than a history, which is the same architectural choice that keeps deep version history out of scope. So a connection can declare hourly and answer daily, and the card will say "expected hourly" in good faith. This is a real hole in the main job's promise and it is carried as an open question, not repaired by inventing storage this stage has no authority to add.
 
@@ -116,11 +116,11 @@ The node map describes 3.4 as "which half failed, credentials or reachability". 
 
 ### Editing a connection, and the count we can name
 
-Changing credentials means **every metric on this connection stops answering until the test passes again**. R8's banner shape carries it: *"changing these details will require a reconnect"* becomes *"8 metrics read from this connection and will stop answering until this connects again"*.
+**The old connection keeps answering until the new details are tested and saved**, decided 2026-12-24, so metrics do not go blank while somebody edits. R8's banner shape carries it: *"changing these details will require a reconnect"* becomes *"8 metrics read from this source. They keep using the current details until you save new ones."* A test that fails changes nothing for the reader.
 
 **The number is nameable here, exactly as at 3.1 and unlike 4.7.** Metrics are our objects, readings are not.
 
-**Delete follows the rule set at 3.1:** a connection carrying metrics cannot be removed, and the confirmation says how many and what to do about them.
+**Delete follows the rule set at 3.1:** a connection carrying metrics cannot be removed. Delete is disabled, and the reason beside it says how many metrics read from it and what to do about them. A connection with no metrics is removed through a confirmation.
 
 ## Filters and facets
 

@@ -29,7 +29,7 @@
 | --- | --- |
 | **Title** | One H1, the document's name |
 | **Last updated** | **Directly under the title.** Not in a footer, not at the end |
-| **The rail** | Siblings: privacy, terms, and the cookie document when it exists. At 360 it stacks above the text |
+| **The rail** | Siblings: documentation, privacy, terms, support and the cookie notice, plus a route to what Plumb is. It renders only what the current scope has. At 360 it stacks above the text |
 | **One column of prose** | Capped for reading, left aligned |
 | **Footer** | Node 0.2 |
 
@@ -82,7 +82,7 @@ The live privacy notice writes its sections as questions: "What personal data do
 | Component | Variant | Note |
 | --- | --- | --- |
 | **Document shell** | Title, date, rail, column | **Canonical, defined here**, used by 6.4, 6.5, 6.6 |
-| Rail | Sibling documents | Not navigation: it is a set of three |
+| Rail | Sibling documents | Not navigation: it is the set of documents, five of them and one route out |
 | Prose column | Capped | |
 | Contact block | 6.7 only | |
 | Footer | Node 0.2 | |
@@ -110,7 +110,7 @@ None.
 
 ## Responsive
 
-**360:** title, date, the rail as three stacked links, then the prose. **Wide:** the rail beside the column, as in the craft source.
+**360:** title, date, the rail as stacked links, then the prose. **Wide:** the rail beside the column, as in the craft source.
 
 ---
 

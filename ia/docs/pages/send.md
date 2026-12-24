@@ -2,7 +2,7 @@
 
 **Page:** Send this number · **Type:** dialog · **Node:** 2.8 · **Scope:** MVP · **Group:** pages
 
-**Delivery, not recruitment.** This is the node where a number leaves one person and reaches another, and it is the third of the four capabilities the first test of the riskiest assumption needs. Without it the card never reaches anybody, and the whole product is a page nobody has a reason to open.
+**Delivery, not recruitment.** This is the node where a number leaves one person and reaches another, and it is the last of the six capabilities the first test of the riskiest assumption needs. Without it the card never reaches anybody, and the whole product is a page nobody has a reason to open.
 
 ---
 
@@ -31,7 +31,7 @@
 - **A dialog on node 2.1**, opened from block 7 of the card
 - **No URL of its own, and the contrast with node 2.7 is deliberate.** 2.7 is addressable because it is content somebody would want to link to. This is a transient action with nothing to return to. **The rule is not that everything gets a URL; it is that anything worth linking to gets one**
 - Returns focus to the trigger on close
-- **Inherits the state of the card behind it**, set 2026-12-24. After copying, the dialog and the card stay as they were, and Close returns to that same card
+- **Inherits the state of the card behind it**, set 2026-12-24. After copying, the dialog and the card stay as they were, and Close returns to that same card. **One named exception: the loading card (2.2).** Its action opens the ordinary dialog on purpose: the query may have finished by the time of the tap, and then the value is there.
 
 ## Why a dialog and not just a button
 
@@ -47,6 +47,7 @@ A copy-link button with a toast would be smaller, and it was the obvious first a
 | 1 | **Heading** | What this does, one line |
 | 2 | **The link**, visible and selectable | The full URL, including the parameters that carry the moment of reading |
 | 3 | **What the recipient will see**, one line | The metric name and its definition. **Not the value, and not the state**: a preview freezes in a chat, so the state is read on the card. On a card with no value the line says what is true right now and that the card shows its state when opened. **This is the unfurl promise made honest** |
+| 3a | **What can differ**, set 2026-12-24 | On every variant with a value: "The number is queried again when the card is opened, so it can differ from this one." When the card behind the dialog carries the changed state: "The recipient will not see this change notice." |
 | 4 | **Copy**, the primary action | |
 | 5 | **Share**, on devices that have a native share sheet | Secondary, and absent where there is none |
 | 6 | **Close** | |
@@ -65,7 +66,7 @@ A reader who received a link and presses Send is not passing the link along unto
 
 The alternative is to propagate the original stamp down the chain, and it fails on its own terms. State 2.5 answers **"has the definition changed since you read this"**, and "you" has to mean the person who sent it, not a stranger three hops back. **A chain carrying the first stamp forever would tell the fifth recipient about a change that happened before four other people had already looked and been satisfied.**
 
-**The honest cost, stated rather than hidden:** if the sender saw the "definition changed" state and forwards anyway, that state does not travel. The recipient gets a clean card stamped now. **The changed state is a fact about a reading, not a property of the number**, and it belongs to whoever did the reading. If it matters, it is theirs to say.
+**The honest cost, stated rather than hidden:** if the sender saw the "definition changed" state and forwards anyway, that state does not travel. The recipient gets a clean card stamped now. **The changed state is a fact about a reading, not a property of the number**, and it belongs to whoever did the reading. If it matters, it is theirs to say. **The dialog tells them so**, block 3a: "The recipient will not see this change notice."
 
 **What we do not control:** somebody pasting a URL by hand. That is copy and paste, not this node, and pretending otherwise would be designing for an act we cannot observe.
 
@@ -119,7 +120,7 @@ None.
 
 ## Responsive
 
-**360:** the dialog is a sheet from the bottom, not a centred box. The link wraps to two or three lines and stays fully visible. Copy is full width and within thumb reach. **Nothing scrolls inside the dialog**, which is the constraint that keeps block 3 to one line.
+**360:** the dialog is a sheet from the bottom, not a centred box. The link wraps to two or three lines and stays fully visible. Copy is full width and within thumb reach. **Nothing scrolls inside the dialog**, which is the constraint that keeps block 3 to one line and block 3a to one sentence for each case.
 
 **Wide:** a centred dialog over the card, the card dimmed behind it but still legible, because the person is about to send that number and may want to check it while the dialog is open.
 

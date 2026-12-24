@@ -136,7 +136,7 @@
       <span class="tid">T5</span>
       <h3>A change after the fact catches up with the number</h3>
       <dl>
-        <dt>In the product</dt><dd>When the definition changes after a number was taken, the card that number came from says so, in its own state, wherever it is opened.</dd>
+        <dt>In the product</dt><dd>When the definition changes after a number was sent, the card opened from that link says so, in its own state.</dd>
         <dt>Closes</dt><dd>The phase G barrier, which the follow-up research produced: a value that stopped being computed keeps looking identical and cannot practically be found again. Growth zone Z3.</dd>
         <dt>Chosen capability, with what was rejected</dt>
         <dd>
@@ -146,6 +146,7 @@
             <li>Rejected, a diff view of the two definitions: version history deeper than the previous definition, also out of scope, and it answers a question the reader did not ask.</li>
           </ul>
         </dd>
+        <dt>Corrected 2026-12-24</dt><dd>The link carries a definition version, stamped when Send is pressed. On the bare permanent URL there is nothing to compare with, so this state cannot fire there. A changed query also makes a new definition version, even when the text is the same.</dd>
         <dt>Added 2026-12-24</dt><dd>"Definition changed" answers only half of this barrier: the definition may be the same and the number simply late. A number whose age is past its expected update now carries the words <strong>"Later than expected"</strong> beside the age. It is a variant of the "as of" state, not a new state entity: nothing is stored, listed or assigned. It speaks only on the card, and only for a metric that has an expected update to compare with.</dd>
         <dt>Standing</dt><dd>Its reader half stands on a job marked a hypothesis: nothing shows that anybody reopens a saved link. If that falls, the step keeps its analyst half and loses its reader half.</dd>
       </dl>
@@ -189,13 +190,13 @@
         <caption>Eleven capabilities, each with a parent, a ground for its label and a success signal</caption>
         <thead><tr><th>#</th><th>Capability</th><th>Parent</th><th>Label</th><th>Success signal</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>The number card at one permanent URL, readable with no account</td><td>T1, phase B barrier, Z2, main job</td><td><span class="tag2 path">path</span></td><td>Activation: share of new workspaces where a card is opened by a second person within 7 days</td></tr>
+          <tr><td>1</td><td>The number card at one permanent URL, readable with no account</td><td>T1, phase B barrier, Z2, main job</td><td><span class="tag2 path">path</span></td><td>Activation: share of new workspaces where a card is opened at least once outside the author's signed-in session within 7 days</td></tr>
           <tr><td>2</td><td>The card is legible on a phone, and that is the layout it is designed in first</td><td>T6, main job outcome half</td><td><span class="tag2 core">core</span></td><td><strong>Not measurable in product.</strong> The card runs no analytics. In a five-person test on a phone: does the person reach the provenance line without being pointed to it</td></tr>
           <tr><td>3</td><td>Named states beside the value: as of, source is down, definition changed</td><td>T2, phase C barrier, Z1, main job</td><td><span class="tag2 path">path</span></td><td>Cards in a non-fresh state are opened at the same rate as fresh ones, rather than abandoned</td></tr>
           <tr><td>4</td><td>Age in relative time with the expectation beside it</td><td>T2, main job, and T5, phase G barrier, for "Later than expected" beside an overdue age. The mechanism comes from the benchmark, which is its source and not its parent</td><td><span class="tag2 core">core</span></td><td>Readers can say whether a number is late without asking what "expected hourly" means</td></tr>
           <tr><td>5</td><td>The definition visible on the card, the source opening on one action</td><td>T2 and T3, both halves of the phase B barrier</td><td><span class="tag2 path">path</span></td><td>Share of card opens that open the source layer. Too low and the visible line works alone; near total and it is not carrying its weight</td></tr>
           <tr><td>6</td><td>Attribution on the claim: who declared the definition and when</td><td>T4, the job "who is answerable"</td><td><span class="tag2 core">core</span></td><td><strong>Not measurable in product.</strong> It happens outside our surface, to a reader with no account. A test proxy stands in, and the real signal is on the analyst's map</td></tr>
-          <tr><td>7</td><td>A definition snapshot at read time, so the card can tell the definition changed after this number was used</td><td>T5, phase G barrier, Z3, a conditional job</td><td><span class="tag2 core">core</span></td><td>Metrics opened by a non-author in week 1 that are opened again in week 4. This is what the retention mechanic stands on, and it falls with the job</td></tr>
+          <tr><td>7</td><td>A definition snapshot: a definition version carried in the link and stamped when Send is pressed, so the card can tell the definition changed after the link was made</td><td>T5, phase G barrier, Z3, a conditional job</td><td><span class="tag2 core">core</span></td><td>Metrics opened outside the author's signed-in session in week 1 that are opened again in week 4, as a proxy only. This is what the retention mechanic stands on, and it falls with the job</td></tr>
           <tr><td>8</td><td>Sending a metric as a link, in one action</td><td>Precondition of item 1: without a way to send it, the path never starts</td><td><span class="tag2 path">path</span></td><td>The same count as item 1. Where a link goes after it is copied is not visible to us</td></tr>
           <tr><td>9</td><td>One data source connection</td><td>Precondition of everything: with no live source there is no age and no state</td><td><span class="tag2 path">path</span></td><td>A workspace reaches its first card with real data without our help</td></tr>
           <tr><td>10</td><td>Metric registry: canonical definition and a named owner</td><td>Two analyst jobs, and a precondition of items 1, 5, 6 and 7</td><td><span class="tag2 path">path</span></td><td>Metrics defined per workspace in the first 30 days</td></tr>
@@ -216,7 +217,7 @@
 
     <div class="pull">
       <span class="label">What the first test actually needs, which is much less than MVP</span>
-      <p>The first test of the riskiest assumption is three companies times five metrics on hand-made static pages. <strong>It needs items 1, 3, 5 and 8 only.</strong> No source connection, no registry, no search, no attribution, no snapshot: hand-made pages have no live source and no second definition to compare against. Four capabilities carry the entire risk, and the rest is the product that follows if the risk clears.</p>
+      <p>The first test of the riskiest assumption is three companies times five metrics on hand-made static pages. <strong>It needs items 1, 3, 4, 5, 6 and 8:</strong> the card at a permanent URL, the value with its age and expected cadence, the named states, the visible definition with name and date, the source on request, and the link that sends it. No source connection, no registry, no search, no snapshot: hand-made pages have no live source and no second definition to compare against. Corrected 2026-12-24: this said items 1, 3, 5 and 8. Six capabilities carry the entire risk, and the rest is the product that follows if the risk clears.</p>
     </div>
   </section>
 
@@ -240,7 +241,7 @@
           <tr><td>The canvas hypothesis promises the definition on the same line as the value; the To-Be put it one action away</td><td>Repaired in the To-Be, which was the file that was wrong</td><td>Codex</td></tr>
           <tr><td>The full lineage tree sat under a "later" label</td><td>Cut as an orphan, with its possible parent placed on the other map</td><td>Claude</td></tr>
           <tr><td>Four MVP rows did not break the path, while MVP was defined as exactly that</td><td>The label split into path and core, rather than rows being moved quietly</td><td>Claude</td></tr>
-          <tr><td>MVP as labelled looked like the smallest testable thing</td><td>Named: the first test needs four of the eleven items, and that is a build-order fact for the IA stage</td><td>Claude</td></tr>
+          <tr><td>MVP as labelled looked like the smallest testable thing</td><td>Named: the first test needs four of the eleven items, and that is a build-order fact for the IA stage. Corrected to six on 2026-12-24</td><td>Claude</td></tr>
           <tr><td>"Sharing a link" and "a reader inviting a reader" were indistinguishable</td><td>Delivery separated from recruitment in writing</td><td>Codex</td></tr>
           <tr><td>An item's parent was given as a benchmark mechanism</td><td>The job is named; the mechanism is labelled as the source of the solution, not its parent</td><td>Claude</td></tr>
           <tr><td>Attribution carried a success signal that cannot be measured</td><td>Admitted, with a test proxy and the analyst-side signal that would really settle it</td><td>Claude</td></tr>
@@ -248,7 +249,7 @@
       </table>
     </div>
 
-    <p class="note"><strong>Two findings were deferred rather than repaired here</strong>, and the reason is that repairing them in this file would create the second version of the core that the next step exists to prevent: the canvas says "three core jobs" where the jobs file and the project rules say two plus a conditional third, and the two files list different MVP compositions right now.</p>
+    <p class="note"><strong>Two findings were deferred rather than repaired here</strong>, and the reason is that repairing them in this file would create the second version of the core that the next step exists to prevent: the canvas said "three core jobs" where the jobs file and the project rules say two plus a conditional third, and the two files listed different MVP compositions. Both were resolved at step 11.</p>
 
     <h3>The three most dangerous questions, by danger</h3>
     <ol>

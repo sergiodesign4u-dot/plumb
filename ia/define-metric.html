@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>4.4 Define a metric - Plumb</title>
-<meta name="description" content="Node 4.4 with states 4.5, 4.6 and 4.7: where the reader's product is made, and the one form in this market whose first field asks what the metric means.">
+<meta name="description" content="Node 4.4 with states 4.5, 4.6 and 4.7: where the reader's product is made, and the one form in this market whose largest field asks what the metric means.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fcfcfa'/%3E%3Cpath d='M9 7h6a5 5 0 0 1 0 10H9V7zm0 12h14' stroke='%231f5c4e' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../_nav.css">
 <link rel="stylesheet" href="../research/_page.css">
@@ -59,7 +59,7 @@
 
   <header class="masthead">
     <p class="kicker">Plumb &middot; Stage 03b &middot; Node 4.4 with 4.5, 4.6, 4.7 &middot; pages</p>
-    <h1>The one form in this market whose first field asks what the metric means</h1>
+    <h1>The one form in this market whose largest field asks what the metric means</h1>
     <p class="standfirst lede">This is where the reader's product is made. Everything the card shows was typed here by somebody else, which is why a form that loses a definition or hides a consequence costs more than it looks: the cost lands on a person who is not in the room.</p>
     <div class="dateline">
       <span>Type: page</span>
@@ -78,12 +78,12 @@
         <thead><tr><th>#</th><th>Block</th><th>Required</th><th>Note</th></tr></thead>
         <tbody>
           <tr><td>1</td><td>Name</td><td>Yes</td><td>What the reader will see as the H1 of the card</td></tr>
-          <tr><td>2</td><td><strong>The definition, in words</strong></td><td>Yes</td><td><strong>The first and largest field</strong></td></tr>
+          <tr><td>2</td><td><strong>The definition, in words</strong></td><td>Yes</td><td><strong>The largest field</strong></td></tr>
           <tr><td>3</td><td>Owner</td><td>Yes</td><td>Defaults to the person writing, and can be somebody else</td></tr>
           <tr><td>3a</td><td><strong>Contact for questions</strong></td><td>No</td><td>Decided by the owner on 2026-12-24. Shown beside the owner on every card, and the hint says that anyone who opens the card sees it. Empty means no line on the card</td></tr>
           <tr><td>4</td><td>Source</td><td>Yes</td><td>Which connection, from node 3.1</td></tr>
-          <tr><td>5</td><td>The query</td><td>Yes</td><td>One field. See below</td></tr>
-          <tr><td>6</td><td>Run it, then Save</td><td></td><td>Testing before saving, taken from Retool in the bank</td></tr>
+          <tr><td>5</td><td>The query</td><td>Yes</td><td>One field. See below. While editing, the hint under it says: "A new query counts as a new definition. If you change it, run it once before you save."</td></tr>
+          <tr><td>6</td><td>Run it, then Save</td><td></td><td>Testing before saving, taken from Retool in the bank. <strong>Before Save, one line says who will be able to read the card:</strong> "Anyone with the link can open the card. They do not need an account."</td></tr>
           <tr><td>7</td><td>Delete, apart from both</td><td>Edit only</td><td>Destructive and primary actions at opposite ends</td></tr>
         </tbody>
       </table>
@@ -92,7 +92,7 @@
     <div class="flag">
       <b>Block 2 is the row this whole type turns on</b>
       <p><strong>In PowerMetrics, documented step by step, nobody ever writes what the metric means.</strong> The flow is table, filters, measure, dimensions, and there is no field anywhere in it for a sentence. The nearest thing is a description, whose absence dbt separately counts as a health problem.</p>
-      <p style="margin-top:8px"><strong>Here the definition in words is first and required.</strong> Not a description, not a note, not an optional annotation. It is the object the reader is shown, and everything else on this page exists to attach a number to it.</p>
+      <p style="margin-top:8px"><strong>Here the definition in words is the largest field and it is required.</strong> Not a description, not a note, not an optional annotation. It is the object the reader is shown, and everything else on this page exists to attach a number to it.</p>
     </div>
 
     <h3>Block 5, and the line this product walks</h3>
@@ -127,6 +127,7 @@
           <div class="fld"><label><b>Owner</b></label><div class="inp sel"><span>Dana Reyes</span><span>v</span></div><div class="hint">Their name and the date appear on every card for this metric.</div></div>
           <div class="fld"><label><b>Source</b></label><div class="inp sel"><span>Snowflake, ANALYTICS.PROD</span><span>v</span></div></div>
           <div class="fld"><label><b>Query</b> <span>returns one value</span></label><div class="inp code">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</div><div class="hint">Where can I find this?</div></div>
+          <div class="hint">Anyone with the link can open the card. They do not need an account.</div>
           <div class="acts"><span class="btn ghost">Run it</span><span class="btn">Save</span><span class="sp"></span></div>
         </div>
       </div>
@@ -156,7 +157,7 @@
         <tbody>
           <tr><td><strong>4.5</strong></td><td>The definition runs against the source</td><td><strong>Progress in place, naming what is being tried.</strong> Not a modal, and not a progress bar over a one-step form. The form stays filled and visible. <strong>When it returns a value, the form shows it with the time it was queried, and only then can the metric be saved.</strong> The value is not stored</td></tr>
           <tr><td><strong>4.6</strong></td><td>The definition does not run</td><td>A banner at the top saying the attempt failed, <strong>an inline message on the field that caused it</strong>, and <strong>the form still filled in</strong>. Both, and they are not alternatives</td></tr>
-          <tr><td><strong>4.7</strong></td><td>Editing, previous version retained</td><td>The same form, plus the previous version visible, plus the consequence banner</td></tr>
+          <tr><td><strong>4.7</strong></td><td>Editing, previous version retained</td><td>The same form, plus the previous version visible, plus the consequence banner. <strong>The banner stays through running, ran and error. When the query changed, Save waits for a run</strong></td></tr>
           <tr><td></td><td>Saved</td><td>Returns to node 4.1 with a toast. The analyst's toast, not the reader's</td></tr>
         </tbody>
       </table>
@@ -183,6 +184,11 @@
 
     <p><strong>Editing a definition puts state 2.5 on cards that were already sent.</strong> That has to be visible <strong>before</strong> saving, which is the shape of the info banner taken from Fingerprint in the block bank: their "changing these details will require a reconnect" becomes ours, "cards already sent will show that this definition changed".</p>
 
+    <p><strong>A changed query is a changed definition, decided 2026-12-24.</strong> It makes a new version even when the text is the same, so cards already sent show state 2.5. The hint under Query says so: "A new query counts as a new definition. If you change it, run it once before you save." <strong>When the query changed, Save waits for a run</strong>, for the same reason as on a new metric: the analyst sees the number before their name goes on it.</p>
+    <p>A changed source under the same query is treated the same way: a new version, and Save waits for a run. When the text did not change, the banner reads "Cards already sent will show that the query changed." and promises no previous text. The words for a changed source are written with its screen, at stage 12.</p>
+
+    <p><strong>The consequence banner stays through running, ran and error while editing.</strong> The consequence is true until the metric is saved, so the banner does not leave with the first press of Run.</p>
+
     <div class="flag warn">
       <b>The banner names the consequence and never a number</b>
       <p><strong>Corrected at step 7, and the correction makes the rule stronger rather than weaker.</strong> This node first said we <em>cannot</em> count, which was stated too broadly: nothing that identifies a reader is stored, but an anonymous server-side counter on the metric holds no identity and is what makes the activation metric measurable at all.</p>
@@ -199,6 +205,8 @@
             <div class="prev"><em>Previous, defined by Dana Reyes on August 3</em>Distinct users with at least one session in the last 7 days.</div>
           </div>
           <div class="fld"><label><b>Owner</b></label><div class="inp sel"><span>Dana Reyes</span><span>v</span></div></div>
+          <div class="fld"><label><b>Query</b></label><div class="inp code">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</div><div class="hint">A new query counts as a new definition. If you change it, run it once before you save.</div></div>
+          <div class="hint">Anyone with the link can open the card. They do not need an account.</div>
           <div class="acts"><span class="btn ghost">Run it</span><span class="btn">Save</span><span class="sp"></span><span class="btn ghost">Delete metric</span></div>
         </div>
       </div>
@@ -222,7 +230,7 @@
       <p style="margin-top:8px"><strong>What is decided:</strong> the owner may be somebody other than the person writing, because the person who knows the definition and the person who is answerable for it are not always the same.</p>
     </div>
 
-    <p><strong>Delete, and what it does to a link.</strong> A deleted metric makes every link to it dead, and the reader who follows one gets node 7.1, which names who deleted the metric and when. <strong>So the confirmation here says what the reader will get, in those words.</strong> A destructive action whose consequence is described in the same vocabulary the consequence uses is the cheapest honesty available.</p>
+    <p><strong>Delete, and what it does to a link.</strong> A deleted metric makes every link to it dead, and the reader who follows one gets node 7.1, which names who deleted the metric and when. <strong>So the confirmation here says what the reader will get, in those words:</strong> "Readers will see its name, its owner, your name and the date you deleted it." A destructive action whose consequence is described in the same vocabulary the consequence uses is the cheapest honesty available.</p>
   </section>
 
   <!-- Rest .............................................................. -->

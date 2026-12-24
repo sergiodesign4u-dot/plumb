@@ -127,10 +127,10 @@ Measured contrast: ink on tape 11.5, on paper 17.8, on concrete 14.0, on string 
 | Absent value | `--size-absent` | 40px / 900 | 72px / 900 | The words in place of a number |
 | Section title | `--size-title` | 28px / 900 | 40px / 900 | Source section, send dialog |
 | Definition | `--size-def` | 20px / 500 | 26px / 500 | The current definition |
-| Body | `--size-body` | 17px / 400 | 17px / 400 | Everything read; buttons at 600 |
-| Small | `--size-small` | 14px / 400 | 14px / 400 | Captions, attribution, footer |
+| Body | `--size-body` | 17px / 400 | 17px / 400 | Everything read, the owner line included; buttons at 600 |
+| Small | `--size-small` | 14px / 400 | 14px / 400 | Captions, hints, the second line of a state, footer |
 
-Sizes set in rules and not yet named: registry heading 56 to 96px, wordmark 32px, metric name in a row 28px, marks on the tape 26px, initials 22 and 16px, card name 20px, state line 17 to 19px.
+Three more have names: `--size-head` (page heading, 56 to 96px), `--size-name` (metric name in a row, 28px), `--size-lede` (lede and card name). Sizes set in rules and not yet named, for stage 08: wordmark 32px, marks on the tape 26px, initials 52, 22 and 16px, state line 17 to 19px, text of a tile 18px.
 
 ## Layout
 
@@ -138,7 +138,7 @@ The card is one column, at most 760px, with 12px of ground around it on a phone.
 
 The registry is wide: a header band across the window, then a table of at most 1200px. Below 700px each row becomes a stacked block and keeps its table roles.
 
-Breakpoints in the code: 520, 620 and 700px. Stage 10 decides whether all three stay.
+Breakpoints in the code. Window: 520, 620, 700 and 900px. Container: 340, 480, 520, 700, 760, 900 and 1200px. Stage 10 decides which stay.
 
 ## Elevation & Depth
 
@@ -149,7 +149,7 @@ Flat inside, one lift outside. The card lies on the ground, and nothing inside i
 
 ## Shapes
 
-One radius, 6px (`--radius-card`), for the card, buttons, fields and inset panels. Two exceptions in the code: the send dialog on a phone is a bottom sheet with 12px upper corners, and the owner's mark is a circle. Borders and dividers are 2px ink; hairlines are 1px.
+One radius, 6px (`--radius-card`), for the card, buttons, fields and inset panels. Four exceptions in the code: the send dialog on a phone is a bottom sheet with 12px upper corners, the owner's mark and the radio button are circles, and in the drawings of the product page a state is a 4px slip and the link is a pill. Borders and dividers are 2px ink; hairlines are 1px.
 
 ## Components
 
@@ -157,8 +157,8 @@ One radius, 6px (`--radius-card`), for the card, buttons, fields and inset panel
 
 - **Outline:** 2px ink border, transparent, 600 weight, 52px high. 44px inside the definition block and the source section.
 - **Solid:** ink ground, paper text. The one main action of a zone: "Define a metric" in the registry at 56px, the full-width action of the send dialog at 52px.
-- **Hover:** outline fills with ink and its text turns yellow. The solid button turns to paper in the registry and to yellow in the dialog.
-- **Focus:** 3px ink outline, 3px offset, a paper ring inside it. On ink the outline is yellow.
+- **Hover:** outline fills with ink and its text turns yellow. The solid button turns yellow.
+- **Focus:** 3px ink outline, 3px offset, a paper ring inside it. On ink the outline is yellow, the strip of a saved message included.
 
 ### The tape
 
@@ -209,11 +209,11 @@ Wordmark, two items, search and the account. The current item carries a 4px ink 
 - **Don't** use orange for errors or buttons.
 - **Don't** use red for anything except deleting: an outline opens the question, a filled button answers it.
 - **Don't** set a page in type alone. The owner refused it.
-- **Don't** use monospace.
+- **Don't** use monospace, except for a query and for an address the analyst copies: there every character counts. Nowhere else.
 
 ## Open
 
-**Tokens with no recorded origin**, to be checked before stage 08: `--size-value`, `--size-absent`, `--size-title`, `--size-def`, `--size-body`, `--size-small`, `--space-card`, `--space-tape`, `--radius-card`.
+**Origins traced on 2026-12-24.** From the approved tape direction (`design/concept/directions/tape.css`): `--size-value` (enlarged when the card stood alone on its ground), `--size-def`, `--size-body`, `--size-small`, `--radius-card`. Technical decisions of stage 06, made when the card and the registry were built, with no reference behind them: `--size-absent` (the words must fit a 360px card), `--size-title`, `--space-card`, `--space-tape` (two rows of marks and a time).
 
 **Accepted by the owner on 2026-12-24:** `--color-danger`, `--size-head`, `--size-name`, `--size-lede`, `--space-1` to `--space-4`. **Accepted by the owner on 2026-12-24 with the product page:** `--size-figure`, `--space-band`, and orange in two drawings of that page (the string of the plumb bob, the second slip). It is an exception for that page only: everywhere else orange marks a changed definition. **Accepted by the owner on 2026-12-24 with connecting a source:** the drawing of the connection on the yellow band, and the dashed edge of a disabled button. No new variable. Red for deleting was accepted for good with the form of a metric; it measures 7.1:1 on paper, 5.6:1 on concrete, 4.6:1 on yellow.
 

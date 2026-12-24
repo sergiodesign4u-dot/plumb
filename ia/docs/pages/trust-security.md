@@ -55,14 +55,14 @@ Linear's security page leads with a claim and puts certifications underneath. Mu
 
 ### Block 4, and the sentence most companies would not write
 
-**The page says what we do not have yet, and when we expect it.** A trust page that lists two certifications and stays silent about the third is answering the reviewer's question by omission, and a reviewer who finds that out later has learned something worse than the absence.
+**The page says what we do not have yet.** A trust page that lists two certifications and stays silent about the third is answering the reviewer's question by omission, and a reviewer who finds that out later has learned something worse than the absence.
 
 ### Block 2 is where the product and the compliance story are the same sentence
 
 | We hold | We do not hold |
 | --- | --- |
 | Metric definitions, in words | **Any copy of a customer's data rows** |
-| Owners, and the date on each claim | Values as history. There is one last-run timestamp per metric, overwritten |
+| Owners, and the date on each claim. For a deleted metric: its name, its owner, who deleted it and the date | Values as history. There is one last-run timestamp per metric, overwritten |
 | Connection settings, with secrets write-only | Any credential in readable form, including on our own screens |
 | The name and work email of people who sign in, and how often a metric is opened, without who opened it | **Anything that identifies who opened it.** No cookie, no device identifier, no per-reader log. **One anonymous counter on the metric, naming nobody**, and it is never shown in the product |
 

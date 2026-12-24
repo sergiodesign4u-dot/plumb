@@ -57,7 +57,7 @@ The best of the five at stating uncertainty in the value's own terms, inline wit
 
 ## The pattern across all five
 
-Nobody scores above 3 on criterion 5, attribution on the claim. Every one of these products tells you *how old* a value is, several tell you *how uncertain* it is, and not one tells you *who is answerable for it*. That is the same hole found in the competitor set from a completely different direction, which makes it the most defensible thing for Plumb to own.
+Nobody scores above 3 on criterion 5, attribution on the claim. Most of these products tell you *how old* a value is, several tell you *how uncertain* it is, and not one tells you *who is answerable for it*. That is the same hole found in the competitor set from a completely different direction, which makes it the most defensible thing for Plumb to own.
 
 ## Top three mechanisms to take into the MVP
 

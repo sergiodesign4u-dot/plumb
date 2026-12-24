@@ -97,7 +97,7 @@ Rank is read from the markup and position. Emphasis (filled, outline, on ink) is
 | Destructive, confirms | 1 | dialog |
 
 - **Content:** a label, always. No icon in front, no arrow behind, no icon alone.
-- **Size:** set by the container. Small (44px) in a row, in the public bar, beside a secret and in the source section; medium (52px) in a card, a form and a dialog; large (56px) in a list head, a hero, on a system page, on sign-in and beside a field in a one-line form. Taken from the coloured screens on 2026-12-24; sign-in and the one-line form are not coloured yet.
+- **Size:** set by the container. Small (44px) in a row, in the public bar, beside a secret, in the definition block and in the source section; medium (52px) in a card, a form and a dialog; large (56px) in a list head, a hero, on a system page, on sign-in and beside a field in a one-line form. Taken from the coloured screens on 2026-12-24; sign-in and the one-line form are not coloured yet.
 - **Folded together:** links and `button` elements that look alike, and full width against own width, which is layout.
 
 ### One job, several forms
@@ -127,7 +127,7 @@ Rank is read from the markup and position. Emphasis (filled, outline, on ink) is
 
 ### Variants of place, named on 2026-12-24
 
-The critique found rules that changed a component because of where it stood. Each is a modifier now, with the same look: `value--figure`, `source-line--last`, `definition--before` on the card, `toast--strip`, `disclosure--column`, `connection--plain`, `banner--large`, `banner--sheet`, `panel--large`, `transfer--sheet`. `btn--compact-phone` is the button in the sticky row of a form. The shadow of the card follows the state of the page and stays a state.
+The critique found rules that changed a component because of where it stood. Each is a modifier now, with the same look: `value--figure`, `source-line--last`, `definition--before` on the card, `toast--strip`, `disclosure--column`, `connection--plain`, `banner--large`, `banner--sheet`, `panel--large`, `transfer--sheet`. `btn--snug-phone` is the button of a dialog on a phone, `btn--fit-desktop` the button of a list head from 700px, `btn--compact-phone` the button in the sticky row of a form. The shadow of the card follows the state of the page and stays a state.
 
 ## One-off
 

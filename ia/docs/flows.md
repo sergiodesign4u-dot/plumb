@@ -46,11 +46,11 @@ flowchart TD
     linkStyle 0,1,6,7,10,13,14,15,20 stroke:#1f5c4e,stroke-width:2px;
 ```
 
-**Activation node: `A1`.** Activation is the first time a metric card is opened by somebody other than the author of its definition (`aarrr.md`). It is the **first node after the start and sits at zero taps from arrival**, which is what the research asked for: the product does not defer its first value behind anything.
+**Activation node: `A1`.** Activation is reached when a card is opened at least once outside the author's signed-in session (`aarrr.md`). It is the **first node after the start and sits at zero taps from arrival**, which is what the research asked for: the product does not defer its first value behind anything.
 
 **Decisions.** Whether the card is readable without an account. Whether the source answers. Whether the definition changed after the link was made. Whether what is shown is enough to stand behind.
 
-**States.** Loading while the value is queried, because we store no rows and the number is pulled at read time. "Source is down", which still shows the definition, the owner and the last successful run. **"Empty", added at the critique: the query ran and returned nothing.** That is a different event from a source being down and it must never be rendered as a zero, which would be a bare figure of the worst kind. "Definition changed after this was saved", carrying the previous definition as a line.
+**States.** Loading while the value is queried, because we store no rows and the number is pulled at read time. "Source is down", which still shows the definition, the owner and the last successful run. **"Empty", added at the critique: the query ran and returned nothing.** That is a different event from a source being down and it must never be rendered as a zero, which would be a bare figure of the worst kind. "Definition changed after this was saved", carrying the previous definition as a line. **A changed query counts as a changed definition even when the text is the same**, decided 2026-12-24. Then the state says so and shows no previous text.
 
 **The dead end was narrowed at the first critique and corrected again at the second.** A reader who lands on a card they may not see still has nowhere to go, but naming a price is not the same as paying the smallest one. The route now asks a question first: **may the owner be shown on a card this reader cannot open?** If yes, the reader gets a name to ask. **That end is deliberately not the green one:** knowing who owns a card you cannot open is not knowing how far a number can be trusted, and the first repair routed it into the closed-job node, which overclaimed. It now ends at a partial close, somebody to ask and no number to use. If no, the dead end stands, red, and it is the direct price of flattening the reader's navigation to nothing. The question itself is open research, `research.md` OQ7, what a data lead considers safe to show.
 
@@ -71,7 +71,7 @@ flowchart TD
     Has -->|no| NoOwn["Dead end for this job: an unowned number, the As-Is condition we claim to fix"]
     Has -->|yes| Route{"A route to reach them?"}
     Route -->|"yes, a route is shown"| Ask["Leaves our product to ask that specific person"]
-    Route -->|"unknown at IA time, name only"| Name["The name alone: I know who, not how"]
+    Route -->|"no contact was given"| Name["The name alone: I know who, not how"]
     Ask --> W2(["Job closed: a specific person instead of a guess"])
     Name --> W2
 
@@ -84,7 +84,7 @@ flowchart TD
     linkStyle 0,1,3,4,6 stroke:#1f5c4e,stroke-width:2px;
 ```
 
-**Decisions.** Two after the critique. Whether an owner is recorded on this definition at all, and whether we may show a route to reach them. The second answer is unknown: `personas.md` records that the reader has no account and that what a data lead considers safe to show is an open question.
+**Decisions.** Two after the critique. Whether an owner is recorded on this definition at all, and whether we may show a route to reach them. The second was settled on 2026-12-24: the analyst may add a contact for questions to a metric. With no contact the card shows the name alone.
 
 **The unowned number is a real dead end and it is drawn red.** Note that flow 1 asks whether the owner may be *shown* and does not ask whether one exists; a second diamond there would double the depth of an already long diagram, and in practice a definition cannot be saved without an owner. The case the two flows really disagree about is an owner who has left the company, which nothing prevents. A definition with no owner leaves this job unclosed and puts the reader back in the As-Is condition we claim to fix. It is prevented structurally at C2, which cannot save a definition without an owner, and it stays in the diagram because **an owner who leaves the company is prevented by nothing**: we do not track employment, and MVP has no import path that could bring in ownerless definitions.
 
@@ -121,9 +121,9 @@ flowchart TD
 
 **Corrected at the critique: the rejected alternative is no longer drawn as a route.** The first version of this diagram kept a red node for a link that carries no moment. That asserted a dead end the product does not have, since the decision had already been taken, and a dead end drawn where none exists is as misleading as one hidden. The rejected option lives in this paragraph, which is where a decision belongs.
 
-**Decisions.** One: whether the definition changed since the moment the link carries.
+**Decisions.** One: whether the definition, its text or its query, changed since the moment the link carries.
 
-**States.** Loading, "definition changed after this was saved" with the previous definition, and the ordinary "as of".
+**States.** Loading, "definition changed after this was saved" with the previous definition, or with none when only the query changed, and the ordinary "as of".
 
 ---
 
@@ -170,7 +170,7 @@ flowchart TD
 
 **This flow is the definition job on both branches.** A returning analyst inside it is defining another metric, not running a general session: somebody who only wants to send an existing number is in flow 1 and on the send screen. Added at the second critique, because the first-run branch made the diagram readable as a whole session.
 
-**The end of this flow is not activation, and the label says so.** Connecting a source and writing a definition are setup (`aarrr.md`). Activation happens in flow 1, when a second person opens the card. Naming it here stops a later stage from treating a completed analyst setup as the moment of value.
+**The end of this flow is not activation, and the label says so.** Connecting a source and writing a definition are setup (`aarrr.md`). Activation happens in flow 1, when a card is opened at least once outside the author's signed-in session. Naming it here stops a later stage from treating a completed analyst setup as the moment of value.
 
 **Decisions.** Whether authentication succeeded. Whether this is the first run for the workspace. Whether the source answers. Whether the definition returns a value.
 

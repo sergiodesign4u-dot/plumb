@@ -16,7 +16,7 @@
 
 - **URL:** `/pricing`
 - **Breadcrumbs:** none. A top-level public page
-- **Indexation:** `index, follow`. One of the four indexed pages in the whole map
+- **Indexation:** `index, follow`. One of the seven indexed pages in the map, three of them MVP
 
 ## Content blocks, mobile-first priority
 
@@ -50,7 +50,7 @@ Secoda's comparison runs six feature groups and dozens of rows across three tier
 
 | Open | Why it stays open |
 | --- | --- |
-| **The number on the card** | Question 1 in `research.md`. The market gives no reader-pricing norm to inherit: Secoda gives unlimited viewers on every tier, Cube charges $20 per viewer per month, Looker makes Viewer a separate licence, PowerMetrics caps metrics at 50 and 200 |
+| **The number on the card** | The seat-price question in `research.md`. The market gives no reader-pricing norm to inherit: Secoda gives unlimited viewers on every tier, Cube charges $20 per viewer per month, Looker makes Viewer a separate licence, PowerMetrics caps metrics at 50 and 200 |
 | **Whether seats are the unit at all** | **A live risk, found on the live page.** dbt meters "5,000 queried metrics per month" and "20,000 queried metrics per month". **A queried metric per month is a billable unit in this market**, and it is the unit we intend to leave free. If our hypothesis falls, it falls here |
 
 **Neither is invented to make the page look finished.** A pricing page written before the pricing decision would become the place the decision was accidentally made.
@@ -92,8 +92,8 @@ None.
 
 ### A. Meta tags, with finished copy
 
-- **title** (52): `Plumb pricing: analysts pay, readers never do`
-- **description** (149): `Seats for the people who write metric definitions. Reading a number with its source, its age and its owner is free, and the metric count is not capped.`
+- **title** (45): `Plumb pricing: analysts pay, readers never do`
+- **description** (151): `Seats for the people who write metric definitions. Reading a number with its source, its age and its owner is free, and the metric count is not capped.`
 - **canonical:** absolute form of `/pricing` on the production domain
 - **hreflang:** none, deliberately. One language, English
 - **robots:** `index, follow`

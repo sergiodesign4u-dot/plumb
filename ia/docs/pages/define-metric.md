@@ -35,19 +35,19 @@ Composition from `ia/docs/blocks.md`, type T3. Single centred column, every fiel
 | # | Block | Required | Note |
 | --- | --- | --- | --- |
 | 1 | **Name** | Yes | What the reader will see as the H1 of the card |
-| 2 | **The definition, in words** | Yes | **The first and largest field.** See below |
+| 2 | **The definition, in words** | Yes | **The largest field.** See below |
 | 3 | **Owner** | Yes | Defaults to the person writing, and can be somebody else |
 | 3a | **Contact for questions** | No | **Decided by the owner on 2026-12-24.** Shown beside the owner on every card. The card has no account in front of it, so the hint says that anyone who opens it sees this, and suggests a shared address. Empty means no line on the card, never a placeholder |
 | 4 | **Source** | Yes | Which connection, from node 3.1 |
-| 5 | **The query** | Yes | One field. See the decision below |
-| 6 | **Run it**, then **Save** | | Testing before saving, taken from R7 in the bank |
+| 5 | **The query** | Yes | One field. See the decision below. While editing, the hint under it says: "A new query counts as a new definition. If you change it, run it once before you save." |
+| 6 | **Run it**, then **Save** | | Testing before saving, taken from R7 in the bank. **Before Save, one line says who will be able to read the card:** "Anyone with the link can open the card. They do not need an account." |
 | 7 | **Delete**, apart from both | Only in edit | Destructive and primary actions at opposite ends |
 
 ### Block 2 is the row this whole type turns on
 
 **In PowerMetrics, documented step by step, nobody ever writes what the metric means.** The flow is: choose a table or view, apply filters, choose a measure column, choose dimensions. There is no field anywhere in it for a sentence. The nearest thing is a description, whose absence dbt separately counts as a health problem.
 
-**Here the definition in words is the first field and it is required.** Not a description, not a note, not an optional annotation. It is the object the reader is being shown, and everything else on this page exists to attach a number to it.
+**Here the definition in words is the largest field and it is required.** Not a description, not a note, not an optional annotation. It is the object the reader is being shown, and everything else on this page exists to attach a number to it.
 
 ### Block 5, and the line this product walks
 
@@ -92,7 +92,7 @@ A definition in words does not compute anything. Something has to make the metri
 | --- | --- | --- |
 | **4.5** | **The definition runs against the source** | **Progress in place, naming what is being tried**, not a modal and not a progress bar over a one-step form. The form stays filled and visible behind it. **When it returns a value, the form shows the value and the time it was queried, and only then can the metric be saved**: the analyst sees the number before their name goes on it. The value is not stored |
 | **4.6** | **The definition does not run** | Banner at the top saying the attempt failed, **inline message on the field that caused it**, and **the form still filled in**. Both, and they are not alternatives |
-| **4.7** | **Editing, previous version retained** | The same form, plus the previous version visible, plus the consequence banner. See below |
+| **4.7** | **Editing, previous version retained** | The same form, plus the previous version visible, plus the consequence banner. **The banner stays through running, ran and error. When the query changed, Save waits for a run.** See below |
 | | Saved | Returns to node 4.1 with a toast. The analyst's toast, not the reader's |
 
 ### 4.6, and the failure modes are named rather than left generic
@@ -109,6 +109,12 @@ A definition in words does not compute anything. Something has to make the metri
 
 **Editing a definition puts state 2.5 on cards that were already sent.** That has to be visible **before** saving, which is exactly the shape of the info banner taken from R8 in the bank: *"changing these details will require a reconnect"* becomes *"cards already sent will show that this definition changed"*.
 
+**A changed query is a changed definition, decided 2026-12-24.** It makes a new version even when the text is the same, so cards already sent show state 2.5. The hint under Query says so: "A new query counts as a new definition. If you change it, run it once before you save." **When the query changed, Save waits for a run**, for the same reason as on a new metric: the analyst sees the number before their name goes on it.
+
+A changed source under the same query is treated the same way: a new version, and Save waits for a run. When the text did not change, the banner reads "Cards already sent will show that the query changed." and promises no previous text. The words for a changed source are written with its screen, at stage 12.
+
+**The consequence banner stays through running, ran and error while editing.** The consequence is true until the metric is saved, so the banner does not leave with the first press of Run.
+
 **The banner names the consequence and never a number.**
 
 **Corrected at step 7, and the correction makes the rule stronger rather than weaker.** This node first said we *cannot* count, which was stated too broadly: nothing that identifies a reader is stored, but an anonymous server-side counter on the metric holds no identity and is what makes the activation metric in `aarrr.md` measurable at all. **The reason no number appears here is better than "we cannot": a count of links minted is not a count of people who will see the change**, and putting it in front of the analyst invites them to read it as people. Node 7.1's settlement of the cookie question owns this correction.
@@ -123,7 +129,7 @@ A definition in words does not compute anything. Something has to make the metri
 
 ### Delete, and what it does to a link
 
-A deleted metric makes every link to it dead. **The reader who follows one gets node 7.1**, which names who deleted the metric and when. So the confirmation here says what the reader will get, in those words. The confirmation is the dialog of node 2.8. **A destructive action whose consequence is described in the same vocabulary the consequence uses is the cheapest kind of honesty available.**
+A deleted metric makes every link to it dead. **The reader who follows one gets node 7.1**, which names who deleted the metric and when. So the confirmation here says what the reader will get, in those words. The confirmation is the dialog of node 2.8, and it says: "Readers will see its name, its owner, your name and the date you deleted it." **A destructive action whose consequence is described in the same vocabulary the consequence uses is the cheapest kind of honesty available.**
 
 ## Filters and facets
 
@@ -131,7 +137,7 @@ None. This is a form.
 
 ## Primary call to action
 
-**Save**, and it is enabled only after the definition has run at least once. **Run then save is the order**, taken from R7 in the bank: finding out that something is wrong while the form is open beats discovering it after a broken metric is in a list.
+**Save**, and it is enabled only after the definition has run at least once. While editing, it waits for a run only when the query changed. **Run then save is the order**, taken from R7 in the bank: finding out that something is wrong while the form is open beats discovering it after a broken metric is in a list.
 
 ## Emotional support
 

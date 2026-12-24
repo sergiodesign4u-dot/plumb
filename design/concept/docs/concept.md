@@ -27,7 +27,7 @@ The owner's own words are the data. No products were named, and none is invented
 
 ## Layout
 
-**A sheet on a coloured ground.** One column, the value first and largest, then the tape edge to edge, then the definition. Under the card the ground carries the first answer: yellow means the value is on the page, concrete means there is none. On every other page yellow is the brand band of the header (owner, 2026-12-24). The words always say it too.
+**A sheet on a coloured ground.** One column, the value first and largest, then the tape edge to edge, then the definition. Under the card the ground carries the first answer: yellow means the value is on the page, concrete means there is none, or none yet while the query runs. On every other page yellow is the brand band of the header (owner, 2026-12-24). The words always say it too.
 
 The registry is the wide layout: a header band across the window and dense rows, each with its own small tape. Added at stage 07 from the code; the card alone was described here.
 
@@ -37,4 +37,4 @@ Refused: the slip, the record, the line (`design/concept/directions/`).
 
 - No reader has seen the look. That the tape reads as age is an assumption.
 - The string orange `#f4502a` is close to red. It marks a changed definition only, always with words. Whether readers take it for an error is untested.
-- The language is proved on the card family and the registry. Forms and long text pages are not covered yet.
+- The language is carried by nine screens of 21: the card family, the registry, two forms, the product page, a long text and the 404. The twelve others are grey until stage 12.

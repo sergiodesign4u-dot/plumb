@@ -107,14 +107,14 @@ flowchart TD
 
     <div class="flag">
       <b>Activation node: A1</b>
-      <p>Activation is the first time a metric card is opened by somebody other than the author of its definition. It is the first node after the start and sits at <strong>zero taps from arrival</strong>, which is what the funnel asked for: the product does not defer its first value behind anything.</p>
+      <p>Activation is reached when a card is opened at least once outside the author's signed-in session. It is the first node after the start and sits at <strong>zero taps from arrival</strong>, which is what the funnel asked for: the product does not defer its first value behind anything.</p>
     </div>
 
     <dl class="after">
       <dt>Decisions</dt>
       <dd>Whether the card is readable without an account. Whether the source answers. Whether the definition changed after the link was made. Whether what is shown is enough to stand behind.</dd>
       <dt>States</dt>
-      <dd>Loading while the value is queried, because we store no rows and the number is pulled at read time. "Source is down", which still shows the definition, the owner and the last successful run. <strong>"Empty", added at the critique: the query ran and returned nothing.</strong> That is a different event from a source being down, and it must never be rendered as a zero, which would be a bare figure of the worst kind. "Definition changed after this was saved", carrying the previous definition as a line.</dd>
+      <dd>Loading while the value is queried, because we store no rows and the number is pulled at read time. "Source is down", which still shows the definition, the owner and the last successful run. <strong>"Empty", added at the critique: the query ran and returned nothing.</strong> That is a different event from a source being down, and it must never be rendered as a zero, which would be a bare figure of the worst kind. "Definition changed after this was saved", carrying the previous definition as a line. <strong>A changed query counts as a changed definition even when the text is the same</strong>, decided 2026-12-24. Then the state says so and shows no previous text.</dd>
     </dl>
 
     <div class="flag warn">
@@ -141,7 +141,7 @@ flowchart TD
     Has -->|no| NoOwn["Dead end for this job: an unowned number, the As-Is condition we claim to fix"]
     Has -->|yes| Route{"A route to reach them?"}
     Route -->|"yes, a route is shown"| Ask["Leaves our product to ask that specific person"]
-    Route -->|"unknown at IA time, name only"| Name["The name alone: I know who, not how"]
+    Route -->|"no contact was given"| Name["The name alone: I know who, not how"]
     Ask --> W2(["Job closed: a specific person instead of a guess"])
     Name --> W2
 
@@ -157,7 +157,7 @@ flowchart TD
 
     <dl class="after">
       <dt>Decisions</dt>
-      <dd>Two after the critique. Whether an owner is recorded on this definition at all, and whether we may show a route to reach them. The second answer is unknown: the reader has no account, and what a data lead considers safe to show is an open question.</dd>
+      <dd>Two after the critique. Whether an owner is recorded on this definition at all, and whether we may show a route to reach them. The second was settled on 2026-12-24: the analyst may add a contact for questions to a metric. With no contact the card shows the name alone.</dd>
       <dt>The unowned number is a real dead end</dt>
       <dd>A definition with no owner leaves this job unclosed and puts the reader back in the condition we claim to fix. It is prevented structurally when a metric is defined, since a definition cannot be saved without an owner, and it stays in the diagram because <strong>an owner who leaves the company is prevented by nothing</strong>: we do not track employment.</dd>
       <dt>Why both branches close the job</dt>
@@ -200,8 +200,8 @@ flowchart TD
     </div>
 
     <dl class="after">
-      <dt>Decisions</dt><dd>One: whether the definition changed since the moment the link carries.</dd>
-      <dt>States</dt><dd>Loading, "definition changed after this was saved" with the previous definition, and the ordinary "as of".</dd>
+      <dt>Decisions</dt><dd>One: whether the definition, its text or its query, changed since the moment the link carries.</dd>
+      <dt>States</dt><dd>Loading, "definition changed after this was saved" with the previous definition, or with none when only the query changed, and the ordinary "as of".</dd>
     </dl>
   </section>
 
@@ -254,7 +254,7 @@ flowchart TD
       <dt>This flow is the definition job on both branches</dt>
       <dd>A returning analyst inside it is defining another metric, not running a general session: somebody who only wants to send an existing number is in the first flow and on the send screen. Added at the second critique, because the first-run branch made the diagram readable as a whole session.</dd>
       <dt>The end of this flow is not activation, and the label says so</dt>
-      <dd>Connecting a source and writing a definition are setup. Activation happens in the first flow, when a second person opens the card. Naming it here stops a later stage from treating a completed analyst setup as the moment of value.</dd>
+      <dd>Connecting a source and writing a definition are setup. Activation happens in the first flow, when a card is opened at least once outside the author's signed-in session. Naming it here stops a later stage from treating a completed analyst setup as the moment of value.</dd>
       <dt>Decisions and states</dt>
       <dd>Whether authentication succeeded, whether this is the first run for the workspace, whether the source answers, and whether the definition returns a value. Three loadings, an empty registry on the first run and a populated one afterwards, and three recoverable errors.</dd>
     </dl>

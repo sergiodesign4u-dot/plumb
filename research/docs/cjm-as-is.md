@@ -24,7 +24,7 @@ Persona and job are carried from `personas.md` and `jtbd.md` with their markers 
 | Three alternatives exist at the moment of doubt: ask the analyst in a channel, open the dashboard again, or use the number as it stands | `personas.md`. **Which of the three actually happens is `[?]`** |
 | Checking is a destination that has to be chosen, and choosing it requires already suspecting something | `competitors.md`, shown for the five documented product surfaces, inferred for the other ten |
 | A state vocabulary exists and sits where this person has no reason to go | `docs.getdbt.com/docs/explore/explore-projects`, four health states |
-| The free role sees least: in Looker, Viewer gets folders, boards, dashboards and Looks only | `competitors.md` |
+| The viewer role sees less: Secoda restricts the lineage graph to what a viewer may access, and Looker's Viewer licence gets folders, boards, dashboards and Looks only | `competitors.md` |
 | No name stands on the claim anywhere: attribution scores 3 or below across all five benchmark products | `benchmark.md` |
 | The category's existing trust signal is a badge, a blue check mark on a certified metric | `support.powermetrics.app`, article 37726220561559 |
 | Business readers do not have time to dig, stated by a practitioner rather than by us | dbt Community Forum, thread dated 2019 |
@@ -109,7 +109,7 @@ Each phase carries its source. Where the path is not covered by data the row say
 ### F. The number is challenged, or it is not
 
 - **Goal of the phase.** Hold the position and work out whose figure is right. R1 fires hardest here.
-- **Actions.** **Unknown.** Who fixes it, how long it takes, what it costs, whether it happens at all: holes 4 and 9, and we have no failure story from a real company.
+- **Actions.** **Unknown.** Who fixes it, how long it takes, what it costs, whether it happens at all: unknown 4 and hole 9, and we have no failure story from a real company.
 - **Touchpoints.** `[?]`.
 - **Source.** None. The entire motivation model of the product rests on this phase being expensive, and the evidence that it is amounts to nothing.
 
@@ -146,7 +146,7 @@ Eight sources came out of the Deep pass and a ninth out of the step 6 follow-up.
 | S6 | `news.ycombinator.com/item?id=41926383`, 2024-10-23 | Ask HN on delivering dashboards | The people building the dashboard often do not know what the data means or how it is measured |
 | S7 | `news.ycombinator.com/item?id=41918670`, 2024-10-22 | Ask HN on delivering dashboards | While a data request is being worked on, the consumer may lose interest or become frustrated and move on |
 | S8 | `discourse.getdbt.com/t/712`, thread dated 2019-11, already cited in `research.md` | dbt Community Forum | The same question reaches the analyst repeatedly, and business readers do not have the time to dig |
-| S9 | `news.ycombinator.com/item?id=28050270`, 2021-08-03, screen `research/screens/cjm-hn-28050270-cfo-spreadsheets.png` | HN thread on spreadsheets | A CFO of thirty years, in the first person, on waiting in an IT queue, on hard-coded values that once were formulas, and on versions nobody tracks. **The only source in this research from a person holding our primary persona's role** |
+| S9 | `news.ycombinator.com/item?id=28050270`, 2021-08-03, screen `research/screens/cjm-hn-28050270-cfo-spreadsheets.png` | HN thread on spreadsheets | A CFO of thirty years, in the first person, on waiting in an IT queue, on hard-coded values that once were formulas, and on versions nobody tracks. **The only source in this research from a person in finance speaking about their own work**, older and more senior than P1 |
 
 **The S1 passage this file leans on, quoted because paraphrase would change its weight:**
 
@@ -187,7 +187,7 @@ Eight sources came out of the Deep pass and a ninth out of the step 6 follow-up.
 - **Emotion.** Sign `[?]`, intensity `[?]`. Two sources describe waiting, and **neither reports our reader's feeling while waiting for an answer about a number**. S7 is an analyst observing that a consumer may lose interest while a requested dashboard is being built. S9 is a CFO reporting a two-year IT queue and explicitly declining to make it a complaint. Nothing in either supports a sign, and nothing at all supports a scale value.
 - **Strength.** No emotion is claimed, so no strength is claimed. The earlier "signal reinforced by a second venue" counted S7 and S8 as mutual confirmation when they state different things: S8 is about a question recurring and about readers lacking time to dig, not about how waiting feels.
 - **Barrier, narrowed to what the sources actually establish.** The answer is produced by somebody else and therefore arrives on their schedule (S7, S9), and the same question is known to reach the analyst repeatedly (S8). The earlier wording added simultaneity and a single addressee, and neither is in any source. That every question lands on the same person is an inference from a data team of one to five with no rota, already marked `[?]` in `personas.md`.
-- **Quotes, both scoped at the point of use.** "the consumer may have lost interest or become frustrated and moved on" (S7), which is about waiting for a requested dashboard rather than for a doubt to be resolved. And from S9, a CFO of thirty years: "To get a SQL/Python (or other programming language) solution requires submitting a request to IT and then waiting two years to work up the priority queue. This is not a complaint against IT and the priority process." That second one is the only first-person voice in this research from a person in our persona's role, and **it declines to express the frustration we expected to find**.
+- **Quotes, both scoped at the point of use.** "the consumer may have lost interest or become frustrated and moved on" (S7), which is about waiting for a requested dashboard rather than for a doubt to be resolved. And from S9, a CFO of thirty years: "To get a SQL/Python (or other programming language) solution requires submitting a request to IT and then waiting two years to work up the priority queue. This is not a complaint against IT and the priority process." That second one is the only first-person voice in this research from a person in finance, older and more senior than P1, and **it declines to express the frustration we expected to find**.
 
 ### Phase E. The number is presented
 
@@ -206,7 +206,7 @@ Eight sources came out of the Deep pass and a ninth out of the step 6 follow-up.
 - **Thoughts and questions.** `[?]`
 - **Emotion.** `[?]`. S9 reports a condition, not a feeling about it.
 - **Barrier, and this phase now has one.** A figure that was once computed stops being computed and keeps looking exactly as it did, in the surface a finance reader actually works in, and it cannot practically be found again. From S9: "you get the scenario the author describes of hard-coded values in cells that once contained formulas. These are almost impossible to find in worksheets with large numbers of tabs and thousands of formulas." The same source adds that versions are not tracked: "people really do not track properly what each version contains and what are the true differences".
-- **Strength.** A single source, so a signal rather than a pattern. It is the strongest single source in this file on population, being a CFO speaking in the first person about their own work, and the weakest on object, being about spreadsheets rather than about a number read from a metric surface.
+- **Strength.** A single source, so a signal rather than a pattern. It is the strongest single source in this file on population, being a CFO speaking in the first person about their own work, though older and more senior than P1, who is 25 to 45, and the weakest on object, being about spreadsheets rather than about a number read from a metric surface.
 - **What it does not do.** It does not evidence R4, which is about a reader returning to a number they saved. Nobody in this source returns to anything. The barrier is that the stale figure is undetectable, not that somebody came back and checked.
 
 ### What this pass means for the curve at step 5
@@ -252,7 +252,7 @@ Built at step 5 and corrected at step 6, as the input for the chart on `cjm-as-i
 | D. Trying to resolve the doubt | `[?]` | `[?]` | Barrier, narrowed at step 6 to what the sources establish | Barrier only |
 | E. The number is presented | `[?]` | `[?]` | nothing | Undefined |
 | F. The number is challenged | `[?]` | `[?]` | nothing | Undefined |
-| G. The number travels on | `[?]` | `[?]` | Barrier, single source, right population and wrong object | Barrier only |
+| G. The number travels on | `[?]` | `[?]` | Barrier, single source, nearest population and wrong object | Barrier only |
 
 **There is no floor and no peak, and neither is available to be named.** Calling D the floor, as this section did before step 6, was a comparison against six undefined phases, which is interpolation wearing a different word.
 
@@ -283,8 +283,8 @@ Z1 comes first because it decides whether the other three matter. Z2 to Z4 are o
 ### Z3. A stale figure is indistinguishable from a live one
 
 - **Barrier it sits on.** Phase G, which had no barrier until step 6: a figure that stopped being computed keeps looking exactly as it did and cannot practically be found again (S9), and versions are not tracked well enough to say what changed between them.
-- **Market gap.** Benchmark criterion 8 records the category's strongest failure as a stale value that looks exactly like a fresh one (`benchmark.md`).
-- **Strength.** A single source, so a signal. It is the only source in this research from somebody in our persona's role, and its object is a spreadsheet rather than a metric surface. **This zone was rejected at step 5 for having no parent barrier and qualifies now because the follow-up research gave it one.**
+- **Market gap.** None evidenced. Benchmark criterion 8 only names this failure, a stale value that looks exactly like a fresh one, as its lowest score. No product of the five scored below 3, and all five come from other categories (`benchmark.md`). Corrected 2026-12-24.
+- **Strength.** A single source, so a signal. It is the only source in this research from somebody in finance speaking about their own work, older and more senior than P1, and its object is a spreadsheet rather than a metric surface. **This zone was rejected at step 5 for having no parent barrier and qualifies now because the follow-up research gave it one.**
 
 ### Z4. The answer is produced by somebody else
 
@@ -356,6 +356,6 @@ Codex ran first and blind, read-only, without seeing our table. Our own pass ran
 
 **Result off the target, which is where the value landed.** S9 is the only source in this research spoken in the first person by somebody holding our primary persona's role, a CFO of thirty years, and it gives **phase G its first barrier**: a value that once was a formula stops being one, keeps looking identical, and cannot practically be found again. That promotes the staleness zone, which step 5 had rejected for having no parent, into Z3 with a parent.
 
-**Caveat carried with it.** The object is a spreadsheet, not a metric surface. It is the right population and the wrong artefact, which is the mirror image of most of what this file rests on.
+**Caveat carried with it.** The object is a spreadsheet, not a metric surface. It is the right population and the wrong artefact, which is the mirror image of most of what this file rests on. Corrected 2026-12-24: the nearest population, since a CFO of thirty years is older and more senior than P1.
 
 **What this changes upstream.** `research.md` gains a subsection recording S9, since it is new outside evidence about the primary persona rather than a CJM-internal detail, and `research.html` is rebuilt in the same step so the published page does not diverge from it.

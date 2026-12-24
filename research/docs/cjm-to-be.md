@@ -62,10 +62,11 @@ Six steps. Each one names what it closes, and the reference is the trace: **barr
 
 ### T5. A change after the fact catches up with the number
 
-- **Step in the product.** When the definition changes after a number was taken, the card that number came from says so, in its own state, wherever it is opened.
+- **Step in the product.** When the definition changes after a number was sent, the card opened from that link says so, in its own state.
 - **Goal.** **R4** for the reader, an old figure not travelling as a current one, and **R3** for the analyst, whose correction reaches the decisions it affected.
 - **Closes.** The phase G barrier, which the step 6 follow-up gave us: a value that stopped being computed keeps looking exactly as it did and cannot practically be found again, and versions are not tracked well enough to say what changed (S9, a CFO in the first person). Growth zone **Z3**.
 - **Capability, with the alternatives named.** Candidates: **(a)** a state on the card itself, "definition changed after this was saved"; **(b)** an email or a message to everyone who opened it; **(c)** a diff view of the two definitions. **Chosen: (a).** (b) is notification routing, which `CLAUDE.md` puts out of scope, and it also assumes we know who used the number, which for a reader with no account we do not. (c) is version history deeper than the previous definition, also out of scope, and it answers a question the reader did not ask.
+- **Corrected 2026-12-24: what the state compares against.** The link carries a definition version, stamped when Send is pressed. On the bare permanent URL there is nothing to compare with, so this state cannot fire there. A changed query also makes a new definition version, even when the text is the same.
 - **Added 2026-12-24, because the state above answers only half of this barrier.** Phase G is first of all a value that stopped updating and looks as it did before. "Definition changed" says nothing about that: the definition may be the same and the number simply late. So a number whose age is past its expected update carries the words **"Later than expected"** beside the age. It is a variant of the "as of" state, node 2.3, and not a new state entity: nothing is stored, listed or assigned. Its limit is that it speaks only on the card, and only for a metric that has an expected update to compare with.
 - **Target emotion.** A stale number stops being able to pass for a fresh one. Design intent.
 - **Standing.** R4 is marked a hypothesis in `jtbd.md`: nothing shows that anybody reopens a saved link. If that falls, this step keeps its analyst half, R3, and loses its reader half.
@@ -124,14 +125,14 @@ Written at step 8 from the capability lines above. **This is not a second list.*
 
 | # | Capability | Parent | Priority | Success signal |
 | --- | --- | --- | --- | --- |
-| 1 | The number card at one permanent URL per metric, readable with no account | T1, phase B barrier, Z2, main job | **MVP-path** | Activation as defined in `aarrr.md`: the share of new workspaces where a card is opened by a second person within 7 days |
+| 1 | The number card at one permanent URL per metric, readable with no account | T1, phase B barrier, Z2, main job | **MVP-path** | Activation as defined in `aarrr.md`: the share of new workspaces where a card is opened at least once outside the author's signed-in session within 7 days |
 | 2 | The card is legible on a phone, and that is the layout it is designed in first | T6, main job outcome half | **MVP-core**, inherited as the platform decision in `CLAUDE.md`. The path runs on a laptop, so this is not path-breaking and no longer claims to be | **Not measurable in product.** The card runs no analytics, so nobody can see how far a reader got. In a five-person test on a phone: does the person reach the provenance line without being pointed to it |
 | 3 | Named states beside the value: "as of", "source is down", "definition changed after this was saved" | T2, phase C barrier, Z1, main job | **MVP-path** | Cards opened while in a non-fresh state are opened at the same rate as fresh ones, rather than abandoned. If a named trouble drives readers away, the ambiguity-aversion mechanism taken from GitHub Status did not transfer |
 | 4 | Age in relative time with the expectation beside it: "as of 14:05, 20 minutes ago, expected hourly" | T2, main job, and T5, phase G barrier, for "Later than expected" beside an overdue age. The mechanism comes from `benchmark.md` mechanism 3, which is its source and not its parent | **MVP-core**. Age alone degrades the step rather than breaking it | Readers can say out loud whether a number is late, in a five-person test, without asking what "expected hourly" means |
 | 5 | The definition in words, visible on the card, and the source opening on one action | T2 and T3, phase B barrier both halves, main job. Design principles 3 and 4 constrain the split | **MVP-path** | Share of card opens that open the source layer. Too low and the visible line is doing the work alone; near total and the visible line is not carrying its weight |
 | 6 | Attribution on the claim: who declared the definition and when it last changed | T4, R1 | **MVP-core**, since R1 is in the MVP core in `jtbd.md`. The main-job path does not break without it | **Not measurable in product.** Whether a reader contacts the named person happens entirely outside our surface, and the reader has no account. What can be measured is a proxy in the reader test: shown a card, can the person say who to ask. The real signal needs the analyst side reporting fewer unattributed questions, which is P2's map |
-| 7 | A definition snapshot taken at read time, so the card can tell that the definition changed **after** this number was used | T5, phase G barrier, Z3, R4 for the reader and R3 for the analyst. **`jtbd.md` keeps R4 conditional and leaves R3 out of the core** | **MVP-core**, and the weakest row in this table | Retention in `aarrr.md`: metrics opened by a non-author in week 1 that are opened again in week 4. This is the capability the retention mechanic stands on, and it falls with R4 |
-| 8 | Sending a metric as a link, in one action, by whoever is handing the number on | **Precondition** of item 1: T1's chosen capability is that the number travels as a link, and without a way to send it the path never starts. Parent by dependency, main job | **MVP-path** | The same count as item 1, a card opened by somebody other than the author within 7 days. Where a link goes after it is copied is not visible to us |
+| 7 | A definition snapshot: a definition version carried in the link and stamped when Send is pressed, so the card can tell that the definition changed **after** the link was made | T5, phase G barrier, Z3, R4 for the reader and R3 for the analyst. **`jtbd.md` keeps R4 conditional and leaves R3 out of the core** | **MVP-core**, and the weakest row in this table | Retention in `aarrr.md`: metrics opened outside the author's signed-in session in week 1 that are opened again in week 4, as a proxy only. This is the capability the retention mechanic stands on, and it falls with R4 |
+| 8 | Sending a metric as a link, in one action, by whoever is handing the number on | **Precondition** of item 1: T1's chosen capability is that the number travels as a link, and without a way to send it the path never starts. Parent by dependency, main job | **MVP-path** | The same count as item 1. Where a link goes after it is copied is not visible to us |
 | 9 | One data source connection | **Precondition** of everything above: with no live source there is no age and no state | **MVP-path** | A workspace reaches its first card with real data without our help |
 | 10 | Metric registry: canonical definition and a named owner per metric | R5 and R2, and a **precondition** of items 1, 5, 6 and 7 | **MVP-path** | Metrics defined per workspace in the first 30 days |
 | 11 | Search and jump to a metric by name | R2 and R5, on **P2's path**, which this map does not cover | **MVP-core**, and see the note below | Analyst time to reach a known metric |
@@ -148,9 +149,9 @@ Written at step 8 from the capability lines above. **This is not a second list.*
 
 **Marked at step 9, because the difference was invisible and it decides build order.** The first test in `lean-ux-canvas.md` block 8 is three companies times five metrics on hand-made static pages, aimed at the riskiest assumption: whether a business reader opens the number in Plumb before using it.
 
-**That test needs items 1, 3, 5 and 8 only.** It does not need the source connection, the registry, search, attribution or the definition snapshot, because hand-made pages have no live source and no second definition to compare against.
+**That test needs items 1, 3, 4, 5, 6 and 8:** the card at a permanent URL, the value with its age and expected cadence, the named states, the visible definition with name and date, the source on request, and the link that sends it. It does not need the source connection, the registry, search or the definition snapshot, because hand-made pages have no live source and no second definition to compare against. Corrected 2026-12-24: this said items 1, 3, 5 and 8, while the page described in block 8 already carried the age, the name and the date.
 
-**Which means the MVP as labelled is considerably wider than the smallest thing that would tell us whether any of it is worth building.** That is not a contradiction to resolve here, it is a build-order fact to hand to 03a: four capabilities carry the entire risk, and the rest is the product that follows if the risk clears.
+**Which means the MVP as labelled is considerably wider than the smallest thing that would tell us whether any of it is worth building.** That is not a contradiction to resolve here, it is a build-order fact to hand to 03a: six capabilities carry the entire risk, and the rest is the product that follows if the risk clears.
 
 ---
 
@@ -163,12 +164,12 @@ One list on the repository, not two. Here is what the To-Be map did to the one t
 **Sharpened, and each sharpening is a real narrowing rather than a rewording.**
 
 - **"Provenance in one action" is narrowed to one hop, in words, and the split was corrected at step 9.** The definition is visible on the card, not behind the action, because design principle 3 makes it the main object and forbids a surface that opens with it collapsed. What opens on the action is the source and its last run. The lineage tree is not the reader's depth at all and was cut from the backlog as an orphan.
-- **The "definition changed" state is narrowed to require a snapshot at read time.** The old core named the state; it never named what the state has to compare against. Without a record of which definition was live when the number was taken, the state cannot be computed at all.
+- **The "definition changed" state is narrowed to require a snapshot, a definition version carried in the link.** The old core named the state; it never named what the state has to compare against. Without a record of which definition was live when the link was sent, the state cannot be computed at all.
 - **Freshness is narrowed to age plus expectation.** Age alone is not interpretable, which is what `benchmark.md` mechanism 3 was taken for.
 
 **Gaps the To-Be closed, both of which were missing rather than vague.**
 
-- **Item 7, the definition snapshot at read time.** Named above.
+- **Item 7, the definition snapshot carried in the link.** Named above.
 - **Item 8, sharing a metric as a link.** T1's chosen capability is that the number travels as a link, and nothing in the old core made that link get sent. The path started at a step nobody could reach.
 
 **Orphans.** None inside P1's path: every backlog row above names a parent. **Item 11, search by name, has no step in this map**, and it is reported rather than cut because its parent is real and lives in P2's unbuilt map. Repeating the stage 02 result: the inventory contains no invented features, which says the scope was assembled around work people do.
@@ -195,7 +196,7 @@ Step 9, in two instruments. Codex ran first and blind, read-only, without seeing
 | 2 | `lean-ux-canvas.md` H1 against T2 and T3 | H1 promises "definition on the same line as the value"; the To-Be put it one action away | Codex | Repaired in this file, and the canvas needs no change since the To-Be was the file that was wrong |
 | 3 | Backlog item 12 | Orphan under a ПОТІМ label | Claude | Cut, with its possible parent placed on P2's map |
 | 4 | Backlog labels | Four MVP rows do not break the To-Be path if removed, while MVP was defined as exactly that | Claude | Repaired by splitting the label into MVP-path and MVP-core rather than by moving rows quietly |
-| 5 | Backlog against `lean-ux-canvas.md` block 8 | MVP as labelled is far wider than what the first test of the riskiest assumption needs | Claude | Repaired by naming the four capabilities the test needs, as a build-order fact for 03a |
+| 5 | Backlog against `lean-ux-canvas.md` block 8 | MVP as labelled is far wider than what the first test of the riskiest assumption needs | Claude | Repaired by naming the four capabilities the test needs, as a build-order fact for 03a. Corrected to six on 2026-12-24 |
 
 ### Medium
 
@@ -217,4 +218,4 @@ Step 9, in two instruments. Codex ran first and blind, read-only, without seeing
 
 ### Nothing was withdrawn at verification
 
-All twelve findings were checked in the file before repair, and all twelve held. Two are deferred to step 11 rather than repaired here, and the reason is that repairing them in this file would create the second version of the core that step 11 exists to prevent.
+All twelve findings were checked in the file before repair, and all twelve held. Two are deferred to step 11 rather than repaired here, and the reason is that repairing them in this file would create the second version of the core that step 11 exists to prevent. Both were resolved there.
