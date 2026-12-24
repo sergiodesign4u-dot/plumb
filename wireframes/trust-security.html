@@ -41,6 +41,9 @@
   <div class="wf-main">
     <main class="wf-screen">
 
+      <!-- The public bar, node 6.1, shared by every page of the public surface -->
+      <div id="wf-publicbar"></div>
+
       <!-- No analyst header: this is a public page and the reader of it is the buyer,
            who has no account and no navigation. No primary call to action either, by
            the node's decision: the act on this page is reading. -->
@@ -68,7 +71,7 @@
               <td><span class="tp-lab">We do not keep</span><strong>Any copy of your data rows</strong></td>
             </tr>
             <tr>
-              <td><span class="tp-lab">We keep</span>The owner and date of each definition. For a deleted metric: its name, owner and the date</td>
+              <td><span class="tp-lab">We keep</span>The owner and date of each definition, and a contact for questions if the owner gave one. For a deleted metric: its name, owner and the date</td>
               <td><span class="tp-lab">We do not keep</span>Past values. We keep only the time of the last successful run for each metric, and the next one replaces it</td>
             </tr>
             <tr>

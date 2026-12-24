@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Define a metric, the query returned a value - Plumb</title>
+<!-- SEO layer 2, validation only. Node 4.4: noindex, no schema and no SEO text, because
+     this page is private and transactional and nothing on it is ours to publish.
+     nofollow because every link leaving it goes to another screen behind sign-in.
+     No og tags: a private form has no unfurl. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="_wf.css"></head>
+<body>
+<div class="wf-shell">
+
+  <details class="wf-nav" id="wf-navshell" open>
+    <summary>Screens</summary>
+    <div id="wf-sidebar"></div>
+  </details>
+
+  <div class="wf-main">
+    <main class="wf-screen">
+      <!-- Node 0.1, the analyst's header. Rendered by the global component -->
+      <div id="wf-header"></div>
+
+      <nav class="wf-crumb" aria-label="Breadcrumb" data-wf-when="new">
+        <a href="metric-registry.html">Metrics</a> › Define a metric
+      </nav>
+      <nav class="wf-crumb" aria-label="Breadcrumb" data-wf-when="edit" hidden>
+        <a href="metric-registry.html">Metrics</a> ›
+        <a href="number-card-analyst.html">Weekly active accounts</a> › Edit metric
+      </nav>
+      <h1><span data-wf-when="new">Define a metric</span><span data-wf-when="edit" hidden>Edit metric</span></h1>
+
+      <!-- 4.5 resolved. The value is shown once, before a name goes on it, and it is shown
+           with the moment it was queried: a preview is not exempt from principle 1 -->
+      <p class="wf-banner wf-banner--info" role="status">
+        <b>The query returned 18,432.</b> Queried at 2:25 PM. Check the number, then save the metric.
+      </p>
+
+      <!-- The form stays filled and visible. Nothing is disabled that does not have
+           to be, nothing is covered, and there is no modal over a one step form -->
+      <form class="wf-form" action="metric-registry-saved.html" method="get">
+        <div class="wf-fld">
+          <label for="f-name"><b>Name</b></label>
+          <input class="wf-field" id="f-name" name="name" type="text" value="Weekly active accounts">
+        </div>
+
+        <div class="wf-fld">
+          <label for="f-def"><b>Definition</b></label>
+          <textarea class="wf-field wf-field--big" id="f-def" name="definition" rows="4" required>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</textarea>
+          <p class="wf-hint">This is what the reader sees. Write it for somebody who did not build it.</p>
+        </div>
+
+        <div class="wf-fld">
+          <label for="f-owner"><b>Owner</b></label>
+          <input class="wf-field" id="f-owner" name="owner" type="text" value="Dana Reyes">
+          <p class="wf-hint">Their name and the date appear on every card for this metric. It can be somebody other than you.</p>
+        </div>
+
+        <!-- 3. The contact, second half of the owner block. Optional, chosen by the analyst:
+             the card has no account in front of it, so what is typed here is public to
+             anyone who holds the link, and the hint says so -->
+        <div class="wf-fld">
+          <label for="f-ask"><b>Contact for questions</b> <span>optional</span></label>
+          <input class="wf-field" id="f-ask" name="contact" type="text" value="analytics@northwind.com">
+          <p class="wf-hint">Anyone who opens the card sees this. Use an address your team shares.</p>
+        </div>
+
+        <div class="wf-fld">
+          <label for="f-source"><b>Source</b></label>
+          <select class="wf-field" id="f-source" name="source">
+            <option selected>Snowflake, ANALYTICS.PROD</option>
+          </select>
+        </div>
+
+        <div class="wf-fld">
+          <label for="f-query"><b>Query</b> <span>returns one value</span></label>
+          <textarea class="wf-field wf-field--code" id="f-query" name="query" rows="3" spellcheck="false">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</textarea>
+          <!-- Progress in place, on the field being tried, naming what is being tried -->
+        </div>
+
+        <div class="wf-formacts">
+          <a class="wf-btn wf-btn--quiet" href="define-metric-running.html">Run again</a>
+          <button class="wf-btn" type="submit">Save metric</button>
+          <span class="wf-formacts__gap"></span>
+        </div>
+      </form>
+
+      <div id="wf-footer" data-variant="app"></div>
+    </main>
+
+    <p class="wf-note">Node 4.5 resolved: the query ran and returned one value. <strong>The analyst sees the number before their name goes on it</strong>, with the moment it was queried beside it, and only now is Save enabled. Found missing at the audit of 2026-12-24: until then Save was disabled on every page of the new metric form, and the value the query returned was never shown to the person about to publish it. The value is not stored; it is read for this check and queried again when a card is opened.</p>
+
+    <div class="wf-routes"><span class="wf-caps">Save metric leads to</span><a href="metric-registry-saved.html">4.1 the registry, with the message</a></div>
+
+    <div class="wf-routes" data-wf-when="new"><span class="wf-caps">Back to</span><a href="define-metric.html">4.4 the form</a></div>
+    <div class="wf-routes" data-wf-when="edit" hidden><span class="wf-caps">Back to</span><a href="define-metric-editing.html">4.7 the form</a></div>
+
+  </div>
+</div>
+
+<script>
+  (function(){
+    var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('wf-navshell');
+    var sync = function(){ el.open = mq.matches; };
+    sync();
+    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  })();
+</script>
+<script src="_nav.js"></script>
+</body>
+</html>

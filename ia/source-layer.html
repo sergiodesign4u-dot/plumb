@@ -92,10 +92,10 @@
         <tbody>
           <tr><td><strong>Source</strong></td><td>Snowflake, <code>ANALYTICS.PROD</code></td><td>Which system answered. A reader who cannot name the system cannot ask a specific question</td></tr>
           <tr><td><strong>Table or view</strong></td><td><code>FACT_SESSIONS</code></td><td>The most specific thing a reader can quote back to an analyst. See the permission note below</td></tr>
-          <tr><td><strong>Last successful run</strong></td><td>14:05 today</td><td>The freshness of the data, as distinct from the freshness of our reading of it</td></tr>
-          <tr><td><strong>Expected cadence</strong></td><td>Hourly</td><td>Configured on the connection at node 3.2, not discovered. Without it, "as of 14:05" has nothing to be measured against</td></tr>
+          <tr><td><strong>Last successful run</strong></td><td>2:05 PM today</td><td>The freshness of the data, as distinct from the freshness of our reading of it</td></tr>
+          <tr><td><strong>Expected update</strong></td><td>Hourly</td><td>Configured on the connection at node 3.2, not discovered. Without it, "as of 2:05 PM" has nothing to be measured against</td></tr>
           <tr><td><strong>The definition this ran against</strong></td><td>Text, version, who, when</td><td><strong>The row that makes state 2.5 meaningful.</strong> The card shows the current definition; this row shows the one this reading used</td></tr>
-          <tr><td><strong>Queried at</strong></td><td>When you opened this page</td><td><strong>We hold no copy.</strong> The one place the product's central constraint becomes visible to the reader</td></tr>
+          <tr><td><strong>Queried at</strong></td><td>When you opened this page, and what came back when that was not a value</td><td><strong>We hold no copy.</strong> The one place the product's central constraint becomes visible to the reader</td></tr>
         </tbody>
       </table>
     </div>
@@ -110,17 +110,17 @@
         <div class="bw wide">
           <div class="nm">Weekly active accounts</div>
           <div class="val">18,432</div>
-          <div class="stl"><b>As of 14:05, 20 minutes ago</b><span>Expected hourly</span></div>
-          <div class="trig"><span>From Snowflake, last run 14:05</span><span class="btn">Where this came from</span></div>
+          <div class="stl"><b>Data as of 2:05 PM, 20 minutes ago</b><span>Expected hourly</span></div>
+          <div class="trig"><span>From Snowflake</span><span class="btn">Where this number came from</span></div>
           <div class="panel">
             <h5>Where this number came from</h5>
             <div class="rows">
               <div class="row"><span class="k">Source</span><span class="v">Snowflake, ANALYTICS.PROD</span></div>
               <div class="row"><span class="k">Table or view</span><span class="v">FACT_SESSIONS</span></div>
-              <div class="row"><span class="k">Last successful run</span><span class="v">14:05 today</span></div>
-              <div class="row"><span class="k">Expected cadence</span><span class="v">Hourly</span></div>
-              <div class="row"><span class="k">Definition it ran against</span><span class="v">Distinct accounts with a session in the last 7 days. Declared by Dana Reyes, 3 August</span></div>
-              <div class="row"><span class="k">Queried at</span><span class="v">14:25, when you opened this page</span></div>
+              <div class="row"><span class="k">Last successful run</span><span class="v">2:05 PM today</span></div>
+              <div class="row"><span class="k">Expected update</span><span class="v">Hourly</span></div>
+              <div class="row"><span class="k">Definition it ran against</span><span class="v">Distinct accounts with a session in the last 7 days. Owner: Dana Reyes, Analytics. Defined on August 3.</span></div>
+              <div class="row"><span class="k">Queried at</span><span class="v">2:25 PM, when you opened this page</span></div>
             </div>
             <div class="close"><span class="btn">Close</span></div>
           </div>
@@ -132,17 +132,17 @@
         <div class="bw">
           <div class="nm">Weekly active accounts</div>
           <div class="val">18,432</div>
-          <div class="stl"><b>As of 14:05, 20 minutes ago</b><span>Expected hourly</span></div>
-          <div class="trig"><span class="btn">Where this came from</span></div>
+          <div class="stl"><b>Data as of 2:05 PM, 20 minutes ago</b><span>Expected hourly</span></div>
+          <div class="trig"><span class="btn">Where this number came from</span></div>
           <div class="panel">
             <h5>Where this number came from</h5>
             <div class="rows">
               <div class="row"><span class="k">Source</span><span class="v">Snowflake, ANALYTICS.PROD</span></div>
               <div class="row"><span class="k">Table or view</span><span class="v">FACT_SESSIONS</span></div>
-              <div class="row"><span class="k">Last successful run</span><span class="v">14:05 today</span></div>
-              <div class="row"><span class="k">Expected cadence</span><span class="v">Hourly</span></div>
-              <div class="row"><span class="k">Definition it ran against</span><span class="v">Distinct accounts with a session in the last 7 days. Dana Reyes, 3 August</span></div>
-              <div class="row"><span class="k">Queried at</span><span class="v">14:25, when you opened this page</span></div>
+              <div class="row"><span class="k">Last successful run</span><span class="v">2:05 PM today</span></div>
+              <div class="row"><span class="k">Expected update</span><span class="v">Hourly</span></div>
+              <div class="row"><span class="k">Definition it ran against</span><span class="v">Distinct accounts with a session in the last 7 days. Owner: Dana Reyes. Defined on August 3.</span></div>
+              <div class="row"><span class="k">Queried at</span><span class="v">2:25 PM, when you opened this page</span></div>
             </div>
             <div class="close"><span class="btn">Close</span></div>
           </div>
@@ -187,6 +187,7 @@
         <thead><tr><th>State</th><th>What is shown</th></tr></thead>
         <tbody>
           <tr><td>Open, ordinary</td><td>All six rows</td></tr>
+          <tr><td><strong>Open on a card in any other state</strong></td><td><strong>The section inherits that state</strong>, set 2026-12-24: the card above stays as it was, the rows say what is true for it, and Close returns to that same card</td></tr>
           <tr><td><strong>Open while the source is down</strong> (from 2.4)</td><td><strong>All six rows still, and this is where they matter most.</strong> The value is missing; the definition, the owner, the last successful run and what it ran against are all still true</td></tr>
           <tr><td>Open on a bare URL</td><td><strong>Six rows, the same six.</strong> "The definition it ran against" is the current one and says so, because there is no earlier reading to compare with. Corrected at stage 04 step 6: this row said five and described six</td></tr>
           <tr><td>Open with restricted visibility</td><td>The table or view row is withheld <strong>with a stated reason, not silently dropped</strong>. Everything else stays</td></tr>

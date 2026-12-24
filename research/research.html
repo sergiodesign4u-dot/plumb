@@ -44,7 +44,7 @@
     <ol>
       <li><strong>Provenance exists in every product and lives nowhere near the reader.</strong> Lineage, catalog and incident are all destinations. To travel to one you must already suspect something, and the person we care about does not suspect anything yet. Strength stated exactly: shown for the five products whose documentation we opened, inferred for the other ten from positioning.</li>
       <li><strong>Attribution on the claim is unoccupied, confirmed from two independent corpora.</strong> In the category, certification is a badge and the name appears only when it is removed. Outside the category, across five products chosen for this dimension, not one scores above 3 on attribution while several score 5 on freshness.</li>
-      <li><strong>The category changed its subject in 2026 and vacated our ground.</strong> Fourteen of the fifteen pages opened put AI or agents in the headline. <code>montecarlodata.com</code> now redirects to <code>montecarlo.ai</code> and the observability leader sells "Trust your agents in production".</li>
+      <li><strong>The category changed its subject in 2026 and vacated our ground.</strong> Fourteen of the fifteen pages opened put AI or agents in the headline or subheading. <code>montecarlodata.com</code> now redirects to <code>montecarlo.ai</code> and the observability leader sells "Trust your agents in production".</li>
       <li><strong>Nobody positions on the moment that matters.</strong> Not one of the fifteen pages mentions a phone, a meeting, or the minutes before one. How those interfaces behave at a narrow viewport stays unknown, since none can be reached without an account.</li>
       <li><strong>There is no reader-pricing norm, only a choice.</strong> Unlimited viewers at Secoda, $20 per viewer per month at Cube, a separate Viewer license at Looker, metric caps of 50 and 200 at PowerMetrics.</li>
     </ol>
@@ -73,17 +73,17 @@
           <h5>2. Business outcomes</h5>
           <ul>
             <li>Registry filled: 10 metrics with owner in 7 days</li>
-            <li>Readers arrive: 8 per paid seat by day 30</li>
-            <li>Habit: 35% four-week reader return</li>
+            <li>Readers arrive: card opens per paid seat by day 30, target to be reset</li>
+            <li>Habit: metrics opened in week 1 and again in week 4, target to be reset</li>
             <li>First 10 paying teams</li>
           </ul>
-          <p class="src" style="margin-top:8px">Every target a hypothesis, every baseline unknown.</p>
+          <p class="src" style="margin-top:8px">Every target a hypothesis, every baseline unknown. Opens are not people.</p>
         </div>
         <div class="cell">
           <h5>3. Users</h5>
           <ul>
-            <li><strong>Analyst or data lead.</strong> Primary user, and the payer</li>
-            <li><strong>Business consumer.</strong> Unpaid, underserved by the market</li>
+            <li><strong>Analyst or data lead.</strong> Secondary user, and the payer</li>
+            <li><strong>Business consumer.</strong> Primary user since stage 02, unpaid, underserved by the market</li>
             <li><strong>Head of data or COO.</strong> Buyer, deliberately given no product surface</li>
           </ul>
         </div>
@@ -128,14 +128,14 @@
     <h3>Audience</h3>
     <p>Three parties, one deliberately without a product surface.</p>
     <ul>
-      <li><strong>Analyst or data lead.</strong> Primary user and the payer. 28 to 40, company of 50 to 300, data team of 1 to 5. Interrupted several times a week by "why is this number different".</li>
-      <li><strong>Business consumer of the number.</strong> PM, marketer, finance. Unpaid, and the one the market underserves. Not our invention as a persona: Secoda names Data Consumers, Business Operations and Product Managers on its own site.</li>
+      <li><strong>Analyst or data lead.</strong> Secondary user and the payer. Named primary at stage 01, superseded at stage 02. 28 to 40, company of 50 to 300, data team of 1 to 5. Interrupted several times a week by "why is this number different".</li>
+      <li><strong>Business consumer of the number.</strong> Primary user since stage 02. PM, marketer, finance. Unpaid, and the one the market underserves. Not our invention as a persona: Secoda names Data Consumers, Business Operations and Product Managers on its own site.</li>
       <li><strong>Head of data or COO.</strong> Buyer, not user. Kept off the product surface so three personas do not compete for 15 to 30 screens.</li>
     </ul>
     <p class="note">All three descriptions come from the brief, not from observation. Ages, team sizes, interruption frequency and buyer behaviour are assumptions, and they stay unverified until stage 02 interviews people. They are here because the product was designed against them, not because they were checked.</p>
 
     <h3>Business model</h3>
-    <p>Seat-based, analyst seats paid, readers free or near free, no cap on metric count. The reasoning is mechanical rather than generous: the value of Plumb grows with the number of people who see a number with its provenance, so charging per reader taxes our own growth mechanism, and charging per metric taxes activation.</p>
+    <p>Seat-based, analyst seats paid, readers free, no cap on metric count. Readers never pay: decided by the owner on 2026-12-24, where stage 01 still allowed a near-zero price. The reasoning is mechanical rather than generous: the value of Plumb grows with the number of people who see a number with its provenance, so charging per reader taxes our own growth mechanism, and charging per metric taxes filling the registry, which activation depends on.</p>
 
     <div class="pull">
       <span class="label">The riskiest assumption</span>
@@ -165,19 +165,21 @@
         <tbody>
           <tr><td>Acquisition</td><td>Analyst</td><td>Qualified workspaces per week</td><td class="num">5/wk</td><td>The public page renders the real card component, not a picture of it</td></tr>
           <tr><td><strong>Activation</strong></td><td><strong>Reader</strong></td><td><strong>Workspaces where a second person opens a card within 7 days</strong></td><td class="num s5">50%</td><td><strong>A card is readable through its link with no account</strong></td></tr>
-          <tr><td>Retention</td><td>Reader</td><td>Four-week reader return</td><td class="num">35%</td><td>One permanent URL per metric, and it is what copy gives you</td></tr>
+          <tr><td>Retention</td><td>Reader</td><td>Metrics opened by a non-author in week 1 that are opened again in week 4</td><td class="num">to be reset</td><td>One permanent URL per metric, and it is what copy gives you</td></tr>
           <tr><td>Revenue</td><td>Analyst</td><td>Activated workspaces buying a seat within 30 days</td><td class="num">20%</td><td>No metric limits and no reader seat; only analyst write access is billable</td></tr>
-          <tr><td>Referral</td><td>Reader</td><td>Distinct readers per paid analyst seat, day 30</td><td class="num">8</td><td>A reader invites a reader in one action, bounded by email domain</td></tr>
+          <tr><td>Referral</td><td>Reader</td><td>Card opens per paid analyst seat, day 30</td><td class="num">to be reset</td><td>Anybody reading a card can send it on as a link in one action</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p class="note">Four of those five targets come from nowhere and are placeholders to be replaced by the first cohort. Only the 30-day window has an external anchor, the PowerMetrics 30-day trial. A stated number can be shown wrong; an unstated one cannot, which is the whole reason they are written down.</p>
+    <p class="note"><strong>Corrected 2026-12-24.</strong> Retention and Referral counted distinct readers, 35% returning and 8 per seat. Nothing that identifies a reader is stored, so neither could be computed. The two metrics above are what an anonymous counter of opens per metric can give. Opens are not people, and the old targets do not carry over. The referral decision, a reader inviting a reader within an email domain, is withdrawn: the Send dialog refuses invitations.</p>
+
+    <p class="note">The targets come from nowhere and are placeholders to be replaced by the first cohort. Only the 30-day window has an external anchor, the PowerMetrics 30-day trial. A stated number can be shown wrong; an unstated one cannot, which is the whole reason they are written down.</p>
 
     <h3>Two conclusions that cost us something</h3>
     <p><strong>Retention is the weakest stage and our own scope cut made it so.</strong> Notification routing is out of MVP, so nothing reaches out, and the stage rests entirely on a permanent URL plus a card that has something new to say when reopened.</p>
-    <p><strong>Referral grows readers, not logos.</strong> Metrics are internal, cards travel inside a company, so the loop raises readers per seat and produces almost no new accounts. New accounts have to be earned in acquisition.</p>
-    <p><strong>One requirement this funnel puts on the IA.</strong> The retention metric can only tell "came back alone" from "was sent the link again" if the share event is recorded next to the open event. Stage 03a step 4 has to carry that into the flow of the main job, otherwise the metric silently measures the analyst instead of the reader.</p>
+    <p><strong>Referral grows readers, not logos.</strong> Metrics are internal, cards travel inside a company, so the loop raises reading per seat, which we see only as opens, and produces almost no new accounts. New accounts have to be earned in acquisition.</p>
+    <p><strong>One requirement this funnel puts on the IA.</strong> The retention metric can only tell a return from a link that was sent again if the sending is visible next to the open. <strong>Still unmet as of 2026-12-24:</strong> the link carries the time it was sent, so the split is possible without identifying anybody, but no node asks for it. Until one does, part of the metric measures the sender instead of the reader.</p>
   </section>
 
   <!-- 4 ................................................................. -->
@@ -191,7 +193,7 @@
       <figure><img src="screens/hard-powermetrics-home.png" alt="PowerMetrics homepage"><figcaption><b>PowerMetrics</b>Public pricing with numbers, metric caps at 50 and 200</figcaption></figure>
       <figure><img src="screens/hard-secoda-home.png" alt="Secoda homepage"><figcaption><b>Secoda</b>Names Data Consumers, Business Ops and PMs. Viewers unlimited on all tiers</figcaption></figure>
       <figure><img src="screens/hard-selectstar-home.png" alt="Select Star homepage"><figcaption><b>Select Star</b>Column-level lineage sold as the product</figcaption></figure>
-      <figure><img src="screens/hard-atlan-metrics-layer.png" alt="Atlan metrics layer page"><figcaption><b>Atlan</b>The one page of fifteen with no AI in the headline</figcaption></figure>
+      <figure><img src="screens/hard-atlan-metrics-layer.png" alt="Atlan metrics layer page"><figcaption><b>Atlan</b>The one page of fifteen with no AI in the headline or subheading</figcaption></figure>
       <figure><img src="screens/hard-dbt-semantic-layer.png" alt="dbt Semantic Layer page"><figcaption><b>dbt</b>"Inconsistent metrics ... can quickly erode trust"</figcaption></figure>
       <figure><img src="screens/soft-looker-home.png" alt="Looker homepage"><figcaption><b>Looker</b>Viewer is a separate license type; token overage priced from 2026-10-01</figcaption></figure>
       <figure><img src="screens/soft-omni-home.png" alt="Omni homepage"><figcaption><b>Omni</b>Pricing page returns 404, per-seat price unknown</figcaption></figure>
@@ -222,7 +224,7 @@
 
     <h3>Three common patterns</h3>
     <ol>
-      <li><strong>Trust is sold as a property of the answering system, not of the number.</strong> Fourteen of the fifteen pages put AI or agents in the headline. The subject of the sentence is always the system that answers.</li>
+      <li><strong>Trust is sold as a property of the answering system, not of the number.</strong> Fourteen of the fifteen pages put AI or agents in the headline or subheading. The subject of the sentence is always the system that answers.</li>
       <li><strong>Definition governance lives in a producer tool and the last mile is delegated.</strong> No product in this set treats the reading surface as its own product.</li>
       <li><strong>Pricing is mostly opaque.</strong> Seven of the ten HARD and SOFT products publish no seat price.</li>
     </ol>
@@ -344,14 +346,14 @@
         <thead><tr><th>Pattern</th><th>Rejected because</th><th>Kept for</th></tr></thead>
         <tbody>
           <tr><td>Catalog and search</td><td>A destination, and the reader does not travel before they suspect. For an unpaid reader it is also the emptiest version of itself, since permissions cut the directory down</td><td>The analyst's own side: the registry list and jump-by-name</td></tr>
-          <tr><td>Lineage graph</td><td>Requires a mental model of the stack, degrades as it grows, and is not a proposition at 360 px</td><td>Depth on request, behind the one-line provenance</td></tr>
+          <tr><td>Lineage graph</td><td>Requires a mental model of the stack, degrades as it grows, and is not a proposition at 360 px</td><td>The idea of depth on request, not the graph. What opens is the source of the number, one hop; the full tree was cut at the CJM stage</td></tr>
           <tr><td>Dedicated doubt surface</td><td>A reader who is not on the channel cannot tell an incident that exists from one that does not</td><td>Its named state vocabulary, which moves onto the card</td></tr>
           <tr><td>Conversational answer</td><td>Moves the trust question up a level, cannot obey the bare-number principle, is the most crowded position in the category, and fights our metadata-only architecture</td><td>Nothing in the interface. The agent as a reader of our surface is a separate open question</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p><strong>The alternative, and the condition under which it wins.</strong> The status board form: named states in a grid, no search, no navigation. It wins if the reader's need turns out to be portfolio-shaped rather than single-number shaped. The signal to watch, named in advance so this stays a decision and not a mood: readers opening three or more distinct cards in one session, repeatedly, on a schedule.</p>
+    <p><strong>The alternative, and the condition under which it wins.</strong> The status board form: named states in a grid, no search, no navigation. It wins if the reader's need turns out to be portfolio-shaped rather than single-number shaped. The signal to watch, named in advance so this stays a decision and not a mood: readers opening three or more distinct cards in one session, repeatedly, on a schedule. The product cannot see this, because nothing ties two opens to one reader, so it has to be asked in interviews or watched in the first test.</p>
 
     <p><strong>One live counter-reference, kept on purpose.</strong> Resend puts its freshness marker in a small update timestamp footer. That is the pattern our first design principle forbids, in a shipped product, which makes it more useful than an invented bad example. Reader named: stage 06, as an anti-reference when the visual language is searched.</p>
   </section>
@@ -391,7 +393,7 @@
         <p class="h-id"><span>H4</span><span>reach</span></p>
         <dl>
           <dt>If</dt><dd>the card is readable with no account at one permanent URL</dd>
-          <dt>Then</dt><dd>readers per paid analyst seat rises to the level the pricing depends on</dd>
+          <dt>Then</dt><dd>card opens per paid analyst seat rise to the level the pricing depends on</dd>
           <dt>Because</dt><dd class="because">there is no reader-pricing norm to violate, and the one competitor whose viewer experience is documented cuts it down</dd>
         </dl>
       </div>
@@ -400,7 +402,7 @@
         <dl>
           <dt>If</dt><dd>we never cap metric count</dd>
           <dt>Then</dt><dd>registry filling is not penalised at the exact moment it is most fragile</dd>
-          <dt>Because</dt><dd class="because">the one competitor with public pricing caps at 50 and 200 metrics, placing the cap directly on the behaviour that is our activation</dd>
+          <dt>Because</dt><dd class="because">of the three competitors that publish a price, PowerMetrics is the only one that caps metric count, at 50 and 200, placing the cap directly on filling the registry, which our activation depends on</dd>
         </dl>
       </div>
       <div class="card">
@@ -426,7 +428,7 @@
           <tr><td class="num">5</td><td>Is the reader's need single-number or portfolio-shaped?</td><td>Business consumers at three target companies</td><td>The chosen pattern. Portfolio-shaped means the status board becomes the product and the card its detail view</td></tr>
           <tr><td class="num">6</td><td>Does an account-free card survive a US B2B security review?</td><td>Head of data or COO as buyer</td><td>Whether the no-account read stays in MVP, and how early SOC 2 Type II work has to start</td></tr>
           <tr><td class="num">7</td><td>What can a free reader be shown when the source's own permissions restrict it?</td><td>Me for the scope call, plus a data lead for the reality</td><td>How deep depth-on-request can go for an unpaid reader</td></tr>
-          <tr><td class="num">8</td><td>How often does the reader's need actually arrive?</td><td>Business consumers at three target companies</td><td>The retention instrument. A monthly need makes a four-week return rate noise rather than signal</td></tr>
+          <tr><td class="num">8</td><td>How often does the reader's need actually arrive?</td><td>Business consumers at three target companies</td><td>The retention instrument. A monthly need makes a comparison of week 1 with week 4 noise rather than signal</td></tr>
         </tbody>
       </table>
     </div>
@@ -494,6 +496,7 @@
     <div class="pull">
       <span class="label">Updated after publication, IA base, stage 03a</span>
       <p>No new collection happened, and two open questions acquired a precise place in a route, which is what an IA is supposed to do to a research gap. <strong>What a data lead considers safe to show a reader with no access is now a branch in the main flow:</strong> either the owner is named and the reader has somebody to ask, or the route is a dead end with no home and nothing to sign into. Both endings are drawn, and the answer decides which one real readers meet. A second half was not in this file before: whether we may show a <strong>route</strong> to reach that person, not only their name.</p>
+      <p style="margin-top:10px"><strong>Updated 2026-12-24.</strong> The route is decided by the owner: yes. The analyst may fill in a contact, and the card then shows it beside the owner's name, as in "Questions: analytics@...". It is optional, so a card without one still ends at a name. The first branch does not fire in MVP: both nodes behind it, 2.9 and 2.10, moved to later, since every MVP card is readable. Its question stays open and waits with them.</p>
       <p style="margin-top:10px"><strong>And one hole nothing here covers at all:</strong> what happens to a metric whose owner has left the company. The product prevents an unowned metric at creation and prevents nothing afterwards, and we do not track employment. Full detail in <code>research/docs/research.md</code>, section 10.</p>
     </div>
   </section>
@@ -553,7 +556,7 @@
           <tr>
             <td>Contradiction</td>
             <td>Retention target 40% in one file, 35% in another, two definitions under one name</td>
-            <td>One instrument: the four-week return at 35%, owned by the funnel file</td>
+            <td>One instrument: the four-week return at 35%, owned by the funnel file. Superseded 2026-12-24: that return could not be computed, see AARRR</td>
             <td class="who who-codex">Codex</td><td>Fixed</td>
           </tr>
           <tr>

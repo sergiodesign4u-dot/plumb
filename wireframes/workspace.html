@@ -44,7 +44,7 @@
           <!-- Block 1. Invite row: email plus role, one action. Inline, not a dialog -->
           <section class="wf-set-block">
             <h2 class="wf-caps">Invite someone</h2>
-            <form class="wf-invite" action="#" method="post">
+            <form class="wf-invite" action="workspace-invitation-pending.html" method="get">
               <label>
                 <span class="wf-caps">Work email</span>
                 <input class="wf-field" type="email" name="email" placeholder="name@company.com" autocomplete="off">
@@ -82,7 +82,7 @@
               </tr>
               <tr>
                 <td class="wf-members__person">Priya Raman</td>
-                <td class="wf-members__role"><select class="wf-field" aria-label="Role"><option>Admin</option><option selected>Analyst</option></select></td>
+                <td class="wf-members__role"><select class="wf-field" aria-label="Role"><option selected>Admin</option><option>Analyst</option></select></td>
                 <td class="wf-members__status">Active</td>
                 <td class="wf-members__act"><button class="wf-btn wf-btn--quiet" type="button">Remove</button></td>
               </tr>
@@ -112,7 +112,7 @@
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 5.1, the ordinary condition: members listed. <strong>The settings shell is defined here and nowhere else</strong>, two items and a panel, and node 5.2 is the same shell with different content, which is the whole reason cluster 5 was written as one specification. Block order is the node's: invite, members, seats. <strong>Both nodes carry no job in the traceability matrix and neither gained one by being drawn</strong>; 5.1 serves tenancy, and this screen is ПОТІМ. Three things are absent on purpose: there is no reader role, because a reader has no account and cannot be a member of anything; there is no 2FA column, because SSO means we do not hold the identity and we will not report a status we do not own; and there are no filters, because a workspace of one to five analysts is a list nobody filters. <strong>The account corner in the header does not point here</strong>, and that is the MVP scope rule rather than a missing link.</p>
+    <p class="wf-note"><strong>Remove and the role field are not wired in this prototype.</strong> There are two admins here, so both may change. Node 5.1, the ordinary condition: members listed. <strong>The settings shell is defined here and nowhere else</strong>, two items and a panel, and node 5.2 is the same shell with different content, which is the whole reason cluster 5 was written as one specification. Block order is the node's: invite, members, seats. <strong>Both nodes carry no job in the traceability matrix and neither gained one by being drawn</strong>; 5.1 serves tenancy, and this screen is ПОТІМ. Three things are absent on purpose: there is no reader role, because a reader has no account and cannot be a member of anything; there is no 2FA column, because SSO means we do not hold the identity and we will not report a status we do not own; and there are no filters, because a workspace of one to five analysts is a list nobody filters. <strong>The account corner in the header does not point here</strong>, and that is the MVP scope rule rather than a missing link.</p>
 
     <div class="wf-routes"><span class="wf-caps">States of node 5.1</span><a href="workspace.html">Members listed</a><a href="workspace-last-admin.html">The last administrator</a><a href="workspace-invitation-pending.html">Invitation pending</a><a href="workspace-no-seats.html">No seats left</a><span class="wf-caps">Back into the product</span><a href="metric-registry.html">Metrics, node 4.1</a><a href="sources.html">Sources, node 3.1</a></div>
   </div>

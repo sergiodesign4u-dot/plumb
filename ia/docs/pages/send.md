@@ -31,6 +31,7 @@
 - **A dialog on node 2.1**, opened from block 7 of the card
 - **No URL of its own, and the contrast with node 2.7 is deliberate.** 2.7 is addressable because it is content somebody would want to link to. This is a transient action with nothing to return to. **The rule is not that everything gets a URL; it is that anything worth linking to gets one**
 - Returns focus to the trigger on close
+- **Inherits the state of the card behind it**, set 2026-12-24. After copying, the dialog and the card stay as they were, and Close returns to that same card
 
 ## Why a dialog and not just a button
 
@@ -45,7 +46,7 @@ A copy-link button with a toast would be smaller, and it was the obvious first a
 | --- | --- | --- |
 | 1 | **Heading** | What this does, one line |
 | 2 | **The link**, visible and selectable | The full URL, including the parameters that carry the moment of reading |
-| 3 | **What the recipient will see**, one line | The metric name, the current definition and its state. **This is the unfurl promise made honest** |
+| 3 | **What the recipient will see**, one line | The metric name and its definition. **Not the value, and not the state**: a preview freezes in a chat, so the state is read on the card. On a card with no value the line says what is true right now and that the card shows its state when opened. **This is the unfurl promise made honest** |
 | 4 | **Copy**, the primary action | |
 | 5 | **Share**, on devices that have a native share sheet | Secondary, and absent where there is none |
 | 6 | **Close** | |

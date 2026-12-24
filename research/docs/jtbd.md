@@ -178,7 +178,7 @@ Different input from the matrix, as required: the inventory is the Solutions blo
 
 **There is not one orphan in the mandated inventory.** That is a clean result and it says something: the scope set at stage 01 was assembled around work people do rather than around ideas.
 
-**Two orphans do exist just outside it, and they are reported separately because this cross-check was not mandated.** `aarrr.md` carries two product decisions that map to no job at all: a reader inviting another reader in one action, and the public page rendering the real card component. Both serve a business outcome, readers per seat and an acquisition channel, rather than a person's progress. That is not a reason to cut them. It is a reason to name them for what they are, growth mechanics with no job underneath. If they start demanding screens at 03a on equal footing with jobs, this line is the only thing that will hold the priority.
+**Two orphans do exist just outside it, and they are reported separately because this cross-check was not mandated.** `aarrr.md` carries two product decisions that map to no job at all: a reader inviting another reader in one action, and the public page rendering the real card component. Both serve a business outcome, readers per seat and an acquisition channel, rather than a person's progress. The first was withdrawn on 2026-12-24, because `ia/docs/pages/send.md` refuses invitations. Having no job was not a reason to cut them. It is a reason to name them for what they are, growth mechanics with no job underneath. If they start demanding screens at 03a on equal footing with jobs, this line is the only thing that will hold the priority.
 
 ---
 
@@ -252,7 +252,7 @@ All 16 findings were repaired in place, each one re-read in the file before it w
 | Does anyone reopen a saved number | **Still `[?]`.** R4 stays a conditional member of the MVP core |
 | Is the reader the right primary | **Unchanged by step 6.** The correction to the catalog claim narrowed the evidence without reversing it: the destination, in whatever form, is still what the reader does not visit |
 
-**Age of the evidence, stated because it qualifies everything above.** The two usable sources are dated 2019 and 2021. They support the **shape** of the problem, not its current intensity, and the market has visibly moved since: ten of the fifteen pages opened in stage 01 now lead with AI.
+**Age of the evidence, stated because it qualifies everything above.** The two usable sources are dated 2019 and 2021. They support the **shape** of the problem, not its current intensity, and the market has visibly moved since: fourteen of the fifteen pages opened in stage 01 put AI or agents in the headline or subheading.
 
 ### Three targeted questions for the follow-up research, most dangerous first
 

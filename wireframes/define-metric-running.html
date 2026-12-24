@@ -23,10 +23,14 @@
       <!-- Node 0.1, the analyst's header. Rendered by the global component -->
       <div id="wf-header"></div>
 
-      <nav class="wf-crumb" aria-label="Breadcrumb">
+      <nav class="wf-crumb" aria-label="Breadcrumb" data-wf-when="new">
         <a href="metric-registry.html">Metrics</a> › Define a metric
       </nav>
-      <h1>Define a metric</h1>
+      <nav class="wf-crumb" aria-label="Breadcrumb" data-wf-when="edit" hidden>
+        <a href="metric-registry.html">Metrics</a> ›
+        <a href="number-card-analyst.html">Weekly active accounts</a> › Edit metric
+      </nav>
+      <h1><span data-wf-when="new">Define a metric</span><span data-wf-when="edit" hidden>Edit metric</span></h1>
 
           <p class="wf-run" role="status" aria-live="polite">
             <b>Querying Snowflake, ANALYTICS.PROD</b>
@@ -51,6 +55,15 @@
           <label for="f-owner"><b>Owner</b></label>
           <input class="wf-field" id="f-owner" name="owner" type="text" value="Dana Reyes">
           <p class="wf-hint">Their name and the date appear on every card for this metric. It can be somebody other than you.</p>
+        </div>
+
+        <!-- 3. The contact, second half of the owner block. Optional, chosen by the analyst:
+             the card has no account in front of it, so what is typed here is public to
+             anyone who holds the link, and the hint says so -->
+        <div class="wf-fld">
+          <label for="f-ask"><b>Contact for questions</b> <span>optional</span></label>
+          <input class="wf-field" id="f-ask" name="contact" type="text" value="analytics@northwind.com">
+          <p class="wf-hint">Anyone who opens the card sees this. Use an address your team shares.</p>
         </div>
 
         <div class="wf-fld">
@@ -79,8 +92,10 @@
 
     <p class="wf-note">Node 4.5, the definition runs against the source. <strong>Progress in place, and it names what is being tried</strong>: which source is being asked and what is being checked. Not a modal, and not a progress bar over a one step form, because a bar measures a thing with parts and this has one part. The form stays filled and visible: nothing is greyed out, nothing is covered, and an analyst who sees a typo while the query is running can still read the whole form. The message sits on the query field rather than at the top, so the place that reports progress is the same place that will report a failure at 4.6. Only the two buttons are held, because pressing Run twice against a warehouse is the one thing the screen has to prevent.</p>
 
-    <div class="wf-routes"><span class="wf-caps">Prototype only, this state resolves into</span><a href="define-metric-error.html">4.6 the definition does not run</a><a href="metric-registry.html">it ran, save returns to the registry with the analyst's toast</a></div>
-    <div class="wf-routes"><span class="wf-caps">Back to</span><a href="define-metric.html">4.4 the form</a></div>
+    <div class="wf-routes"><span class="wf-caps">Prototype only, this state resolves into</span><a href="define-metric-ran.html">4.5 the query returned a value</a><a href="define-metric-error.html">4.6 the query did not run</a></div>
+    <div class="wf-routes" data-wf-when="new"><span class="wf-caps">Back to</span><a href="define-metric.html">4.4 the form</a></div>
+    <div class="wf-routes" data-wf-when="edit" hidden><span class="wf-caps">Back to</span><a href="define-metric-editing.html">4.7 the form</a></div>
+
   </div>
 </div>
 

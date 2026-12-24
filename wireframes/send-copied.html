@@ -9,7 +9,7 @@
      page goes to one of our own public pages. No canonical, no schema. -->
 <meta name="robots" content="noindex, follow">
 <meta property="og:title" content="Weekly active accounts">
-<meta property="og:description" content="Distinct accounts with at least one session in the last 7 days. The current value and where it came from are one click away.">
+<meta property="og:description" content="Distinct accounts with at least one session in the last 7 days. Open the link to see its current state and where it came from.">
 <link rel="stylesheet" href="_wf.css">
 </head>
 <body>
@@ -33,8 +33,8 @@
         <p class="wf-value">18,432</p>
         <!-- 3. The state line, directly beside the value. Wording from node 0.4 -->
         <p class="wf-state">
-          <b>As of 2:05 PM, 20 minutes ago</b>
-          <span>Expected hourly</span>
+          <b>Data as of 2:05 PM, 20 minutes ago</b>
+          <span>Expected hourly. Queried at 2:25 PM</span>
         </p>
         <!-- 4. The definition, in words -->
         <div class="wf-def">
@@ -43,6 +43,8 @@
         </div>
         <!-- 5. Attribution -->
         <p class="wf-att">Owner: Dana Reyes, Analytics. Defined on August 3.</p>
+        <!-- The contact the owner chose to publish, node 2.1 block 5. Absent when none was given -->
+        <p class="wf-att wf-att--ask">Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p>
         <!-- 6. Where this number came from, one line -->
         <p class="wf-src"><span>From Snowflake</span></p>
         </div>
@@ -58,7 +60,7 @@
                a truncated URL cannot be checked by eye -->
           <p class="wf-dialog__link">plumb.app/m/8f2c41?v=7&amp;t=2026-08-12T14:25</p>
           <!-- 3. What the recipient will see. The unfurl promise, made honest -->
-          <p class="wf-muted">The link preview shows the metric name, the current definition and its state. It does not show the value.</p>
+          <p class="wf-muted">The link preview shows the metric name and its definition. It does not show the value.</p>
           <!-- Feedback, node 0.3. The reader's only message in the entire product, and it
                auto dismisses because nothing is lost: the link is in the clipboard and still
                on screen -->

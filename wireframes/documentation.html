@@ -28,6 +28,9 @@
   <div class="wf-main">
     <main class="wf-screen">
 
+      <!-- The public bar, node 6.1, shared by every page of the public surface -->
+      <div id="wf-publicbar"></div>
+
       <div class="wf-doc">
         <!-- The rail. Not navigation: a set of documents. It renders only the targets that
              exist, so the cookie document, node 7.4, is text and not a link -->
@@ -63,8 +66,12 @@
                  is its single source rather than prose written twice -->
             <dl class="wf-rows">
               <div class="wf-row">
-                <dt>As of</dt>
-                <dd>The query ran and returned a value. The card says how old it is and when to expect the next one: As of 2:05 PM, 20 minutes ago. Expected hourly.</dd>
+                <dt>Data as of</dt>
+                <dd>The query ran and returned a value. The card says how old it is and when to expect the next one: Data as of 2:05 PM, 20 minutes ago. Expected hourly.</dd>
+              </div>
+              <div class="wf-row">
+                <dt>Later than expected</dt>
+                <dd>The source answered, but its data is older than it should be by now. You still see the number, its age and when it was queried.</dd>
               </div>
               <div class="wf-row">
                 <dt>Source is down</dt>

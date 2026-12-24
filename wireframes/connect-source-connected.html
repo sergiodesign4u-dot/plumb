@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect a source, connected - Plumb</title>
+<!-- SEO layer 2, validation only. Decided at node 3.2: noindex, and nofollow with it,
+     because this page is private, transactional, and names the customer's
+     infrastructure. No canonical, no schema, no SEO text. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="_wf.css"></head>
+<body>
+<div class="wf-shell">
+
+  <details class="wf-nav" id="wf-navshell" open>
+    <summary>Screens</summary>
+    <div id="wf-sidebar"></div>
+  </details>
+
+  <div class="wf-main">
+    <main class="wf-screen wf-screen--wide">
+
+      <!-- The analyst's header, node 0.1, rendered by the global component -->
+      <div id="wf-header"></div>
+
+      <!-- Root of the form. The whole thing as a modal is refused: nine fields in a
+           modal at 360 is a scroll inside a scroll, and the map says this is a page -->
+      <p class="wf-crumbs" data-wf-when="new"><a href="sources.html">Sources</a> › Connect a source</p>
+      <p class="wf-crumbs" data-wf-when="edit" hidden><a href="sources.html">Sources</a> › Snowflake, ANALYTICS.PROD</p>
+      <h1><span data-wf-when="new">Connect a source</span><span data-wf-when="edit" hidden>Edit source</span></h1>
+
+
+      <!-- 3.3 resolved. The success of a connection is said once, in place, and the three
+           steps that can fail are the three things it confirms -->
+      <p class="wf-banner wf-banner--info" role="status">
+        <b>Snowflake is connected.</b> Plumb reached xy12345.us-east-1, signed in as plumb_reader and found ANALYTICS. You can save this source.
+      </p>
+
+      <form class="wf-form" data-wf-edit-action="sources.html" action="metric-registry-empty.html" method="get">
+        <div class="wf-form-grid">
+        <div class="wf-form-grid__top">
+          <!-- 1. Which warehouse. A block, not a page: with three types a tile screen
+               exists only to be passed through. The choice decides which fields follow -->
+          <fieldset class="wf-choice">
+            <legend class="wf-caps">Source</legend>
+            <div class="wf-choice__list">
+              <label class="wf-choice__item"><input type="radio" name="warehouse" value="snowflake" checked> Snowflake</label>
+              <label class="wf-choice__item"><input type="radio" name="warehouse" value="bigquery"> BigQuery</label>
+              <label class="wf-choice__item"><input type="radio" name="warehouse" value="postgres"> Postgres</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- 2. What you will need. Above the fields it explains at 360, beside them at
+             width: information that unblocks a field is useless after it -->
+        <aside class="wf-aside">
+          <h2>What you will need</h2>
+          <p>An account identifier, a user with read access, and a key or password.</p>
+          <p>Your network may need to allow <code>52.9.0.0/24</code> before Plumb can connect.</p>
+        </aside>
+
+        <div class="wf-form-grid__body">
+          <!-- 3. The credential fields. One block per warehouse type, in the order that
+               warehouse's own documentation uses, because that is the order the person
+               is copying from. The display name is last in every variant -->
+          <div class="wf-field-row">
+            <label class="wf-label" for="user">User name</label>
+            <input class="wf-field" id="user" name="user" type="text" value="plumb_reader">
+          </div>
+
+          <div class="wf-field-row">
+            <span class="wf-label">Private key</span>
+            <!-- The form stays filled in after a failure, but a secret cannot be
+                 refilled: it is written to us and never read out, not even masked. So
+                 it shows that a value is set, and replacing it is one action -->
+            <div class="wf-secret">
+              <span>Set, not shown</span>
+              <button class="wf-btn wf-btn--quiet" type="button">Replace</button>
+            </div>
+          </div>
+
+          <div class="wf-field-row">
+            <label class="wf-label" for="account">Account identifier</label>
+            <input class="wf-field" id="account" name="account" type="text" value="xy12345.us-east-1">
+            <!-- The route out is node 6.4, documentation, which is not in the MVP scope, so
+                 the link renders as text rather than as a link that 404s -->
+            <p class="wf-help"><span class="wf-pending">Where do I find this?</span></p>
+          </div>
+
+          <div class="wf-field-row">
+            <label class="wf-label" for="database">Database</label>
+            <input class="wf-field" id="database" name="database" type="text" value="ANALYTICS">
+          </div>
+
+          <div class="wf-field-row">
+            <label class="wf-label" for="name">Name</label>
+            <input class="wf-field" id="name" name="name" type="text" value="Snowflake, ANALYTICS.PROD">
+            <p class="wf-help">Choose a name your team will recognize.</p>
+          </div>
+
+          <!-- 4. Expected cadence. A claim, not a measurement, and the only value typed
+               on this page that the reader ever sees -->
+          <div class="wf-field-row">
+            <label class="wf-label" for="cadence">Expected update</label>
+            <select class="wf-field" id="cadence" name="cadence">
+              <option selected>Hourly</option>
+              <option>Every 15 minutes</option>
+              <option>Daily</option>
+              <option>Weekly</option>
+            </select>
+            <p class="wf-help">Readers see this beside the number. Choose how often this source actually updates.</p>
+          </div>
+        </div>
+
+        </div>
+
+      <!-- 5. Test the connection, then Save. Test then save is the order, because
+           save then discover is the version that leaves a broken source in a list.
+           Save is enabled only after the connection has tested successfully once.
+           6. Delete is absent: it appears only on a connection that exists -->
+      <p class="wf-actions wf-form__actions">
+        <a class="wf-btn wf-btn--quiet" href="connect-source-testing.html">Test the connection</a>
+        <button class="wf-btn" type="submit">Save source</button>
+      </p>
+      </form>
+
+
+      <!-- Footer, node 0.2, rendered by the global component -->
+      <div id="wf-footer" data-variant="app"></div>
+    </main>
+
+    <p class="wf-note">Node 3.3 resolved: the test passed. <strong>Save is enabled here and nowhere before</strong>, which is the test then save order the node fixes. Found missing at the audit of 2026-12-24, when Save source was disabled on all three pages of the form. Saving the first source of a workspace opens the empty registry, which is what the button does here; a returning source goes back to the list.</p>
+
+    <div class="wf-routes"><span class="wf-caps">Saved, a source that is not the first</span><a href="sources.html">3.1 the list</a></div>
+
+
+  </div>
+</div>
+
+<script>
+  (function(){
+    var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('wf-navshell');
+    var sync = function(){ el.open = mq.matches; };
+    sync();
+    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  })();
+</script>
+<script src="_nav.js"></script>
+</body>
+</html>

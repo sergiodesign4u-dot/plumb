@@ -147,8 +147,15 @@ body{
 .wf-crumb a, .wf-crumbs a,
 .wf-screen p > a:only-child{ display:inline-flex; align-items:center;
             min-height:var(--wf-target); }
-.wf-footer__col > summary{ list-style:none; cursor:pointer; }
+.wf-footer__col > summary{ list-style:none; cursor:pointer; display:flex; align-items:center;
+                           justify-content:space-between; min-height:var(--wf-target); }
 .wf-footer__col > summary::-webkit-details-marker{ display:none; }
+/* The sign that says a collapsed column opens. Same pair of glyphs as the side panel */
+.wf-footer__col > summary::after{ content:'\25be'; }
+.wf-footer__col[open] > summary::after{ content:'\25b4'; }
+
+/* An element hidden for the current context stays hidden whatever its display is */
+[hidden]{ display:none !important; }
 
 /* Text */
 h1,h2,h3,h4,h5{ margin:0; font-weight:700; }
@@ -197,6 +204,12 @@ a{ color:inherit; }
 .wf-def{ border-top:1px dashed var(--wf-rule-dashed); margin-top:var(--wf-space-3);
          padding-top:var(--wf-space-2); }
 .wf-att{ color:var(--wf-muted); font-size:var(--wf-size-small); margin-top:var(--wf-space-2); }
+/* The owner's contact, optional. The address is a target like any other */
+.wf-att--ask{ margin-top:0; }
+/* The rules inside a card run edge to edge; the card is already narrow enough to read */
+.wf-card p{ max-width:none; }
+.wf-att--ask a{ display:inline-flex; align-items:center; min-height:var(--wf-target);
+                overflow-wrap:anywhere; }
 .wf-src{ border-top:1px solid var(--wf-rule-strong); margin-top:var(--wf-space-3);
          padding-top:var(--wf-space-2); display:flex; gap:var(--wf-space-2);
          align-items:center; flex-wrap:wrap; }
@@ -241,6 +254,11 @@ a{ color:inherit; }
            padding:var(--wf-space-2) var(--wf-space-3); margin-top:var(--wf-space-3);
            display:flex; gap:var(--wf-space-3); align-items:center; }
 
+/* The copied message of a state page, shown in place when its address is reached */
+.wf-toast + .wf-listhead{ margin-top:var(--wf-space-4); }
+.wf-toast--target{ display:none; }
+.wf-toast--target:target{ display:flex; }
+
 /* Footer, node 0.2, minimal variant. The only global surface a reader ever sees, and it
    renders only the targets that exist in the current scope. */
 .wf-footer{ border-top:1px solid var(--wf-ink); margin-top:var(--wf-space-5);
@@ -255,7 +273,9 @@ a{ color:inherit; }
 .wf-footer--app{ color:var(--wf-muted); }
 .wf-footer--full{ flex-direction:column; gap:var(--wf-space-3); }
 .wf-footer__cols{ display:grid; gap:var(--wf-space-3); grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); width:100%; }
-.wf-footer__col{ display:flex; flex-direction:column; gap:var(--wf-space-1); }
+/* A details element does not lay its content out as flex children, so each target is a
+   block of its own. Until the audit of 2026-12-24 the links ran together on one line. */
+.wf-footer__col > a, .wf-footer__col > .wf-pending{ display:flex; width:fit-content; }
 /* A target that exists in the product but not yet in the prototype is text, not a link
    that goes nowhere. The footer component decides which from the registry. */
 .wf-pending{ border-bottom:1px dashed var(--wf-rule-strong); color:var(--wf-muted); }
@@ -431,7 +451,10 @@ a{ color:inherit; }
               padding:var(--wf-space-3) 0; margin-top:var(--wf-space-4);
               display:flex; gap:var(--wf-space-2); flex-wrap:wrap; align-items:center; }
 .wf-formacts__gap{ flex:1; }
-.wf-btn--danger{ border-style:dashed; }
+/* Solid: a dashed edge already means "prototype route", and this is a real control */
+.wf-btn--danger{ border-color:var(--wf-ink); color:var(--wf-ink); }
+.wf-btn:disabled{ border-color:var(--wf-rule-strong); color:var(--wf-muted); font-weight:400;
+                  cursor:not-allowed; }
 @media (min-width:700px){
   .wf-versions{ grid-template-columns:1fr 1fr; }
 }
@@ -545,7 +568,7 @@ a{ color:inherit; }
                  border-bottom:1px solid var(--wf-ink);
                  padding:0 var(--wf-space-3) var(--wf-space-1) 0; }
   .wf-list tr{ display:table-row; border-bottom:0; padding:0; }
-  .wf-list td{ display:table-cell; vertical-align:top;
+  .wf-list td{ display:table-cell; vertical-align:baseline;
                  border-bottom:1px solid var(--wf-rule);
                  padding:var(--wf-space-2) var(--wf-space-3) var(--wf-space-2) 0; }
   .wf-list__state, .wf-list__owner{ color:var(--wf-ink); font-size:var(--wf-size-body);
@@ -587,6 +610,7 @@ a{ color:inherit; }
    and it is never a toast fired after one. */
 .wf-blocked{ border:1px solid var(--wf-ink); background:var(--wf-surface);
              padding:var(--wf-space-2) var(--wf-space-3); margin-top:var(--wf-space-2); }
+.wf-blocked{ max-width:var(--wf-measure); }
 .wf-blocked p{ margin:0; max-width:var(--wf-measure); }
 .wf-blocked p + p{ margin-top:var(--wf-space-1); }
 /* A control that is refused stays visible and stays legible. It goes dashed rather than
@@ -613,7 +637,6 @@ a{ color:inherit; }
 .wf-members td{ display:inline; padding:0; border:0; }
 .wf-members__person{ display:block; font-weight:600; }
 .wf-members__role, .wf-members__status{ color:var(--wf-muted); }
-.wf-members__role::after{ content:","; }
 .wf-members__act{ margin-left:var(--wf-space-2); }
 .wf-members__reason{ display:block; }
 @media (min-width:700px){
@@ -634,7 +657,6 @@ a{ color:inherit; }
                     padding:var(--wf-space-2) var(--wf-space-3) var(--wf-space-2) 0;
                     border-bottom:1px solid var(--wf-rule); }
   .wf-members__role, .wf-members__status{ color:var(--wf-ink); }
-  .wf-members__role::after{ content:none; }
   .wf-members__act{ margin-left:0; }
   .wf-members__reason{ display:table-cell; }
 }
@@ -729,7 +751,8 @@ a{ color:inherit; }
    for a crawler whether or not they are open, and the block needs no script. */
 .pp-faq{ border-top:1px solid var(--wf-rule); margin-top:var(--wf-space-3); }
 .pp-faq details{ border-bottom:1px solid var(--wf-rule); padding:var(--wf-space-2) 0; }
-.pp-faq summary{ cursor:pointer; font-weight:600; }
+.pp-faq summary{ cursor:pointer; font-weight:600; min-height:var(--wf-target);
+                 padding:var(--wf-space-2) 0; }
 .pp-faq p{ margin:var(--wf-space-2) 0 0; }
 @media (min-width:600px){
   .pp-four{ grid-template-columns:1fr 1fr; }

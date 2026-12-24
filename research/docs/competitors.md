@@ -12,7 +12,7 @@ Status: all three groups collected, matrix and open questions written.
 | --- | --- | --- | --- |
 | Atlan | Enterprise catalog and governance platform | Sells the metrics layer as "a single source of truth for all KPI definitions", the same object Plumb owns | How the definition is presented to a non-analyst, and whether provenance ever reaches the place where a number is read |
 | Secoda | Catalog built for the whole team, not just data engineers | Names Data Consumers, Business Ops and PMs as personas, which is our second side | How a business reader is served differently from a data engineer inside one product |
-| Select Star | Lineage-first metadata platform | Column-level lineage is the product, and lineage is our screen number one | How a lineage graph stays readable, and what it does when the graph is large |
+| Select Star | Lineage-first metadata platform | Column-level lineage is the product, and at stage 01 lineage was going to be our first screen. Superseded at the CJM stage: the lineage tree was cut, and what opens is the source of the number, one hop | How a lineage graph stays readable, and what it does when the graph is large |
 | PowerMetrics (Klipfolio) | Metric-first analytics platform | Metrics are first-class objects: Metric Catalog, Defined Metrics, Certified Metrics. Closest to the idea of a number card | What a certified metric looks like, what the metric card carries, and what happens when a metric is not certified |
 | dbt Semantic Layer | Semantic layer inside a data platform | The de facto standard for "the definition lives in one place" in the modern stack | Where the definition stops: does it reach a reading surface at all, or only an API |
 
@@ -163,7 +163,7 @@ Status: all three groups collected, matrix and open questions written.
 
 ## Three open questions
 
-**1. Do readers pay?**
+**1. Do readers pay?** Closed 2026-12-24 by the owner: no, never.
 Addressee: me as product owner, no stakeholder exists yet.
 What changes when answered: the business model line in `CLAUDE.md`, whether the MVP needs a shared read-only link at all, and whether the reading surface must work for somebody with no account. This is a pricing decision that reaches straight into the IA.
 

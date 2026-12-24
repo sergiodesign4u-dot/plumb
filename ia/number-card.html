@@ -60,13 +60,13 @@
   <main class="main">
 
   <header class="masthead">
-    <p class="kicker">Plumb &middot; Stage 03b &middot; Node 2.1 and its seven states &middot; pages</p>
+    <p class="kicker">Plumb &middot; Stage 03b &middot; Node 2.1 and its states &middot; pages</p>
     <h1>The whole product for the person who never pays</h1>
     <p class="standfirst lede">The reader has no header, no menu, no home and no account. Their navigation is this page and the two actions on it, and every other node in the map exists so that this one can be true. Answered at zero taps: arrival is the answer.</p>
     <div class="dateline">
       <span>Type: page</span>
       <span>Scope: MVP</span>
-      <span>States: 2.2 to 2.6, 2.9, 2.10</span>
+      <span>States: 2.2 to 2.6 in MVP, 2.9 and 2.10 ПОТІМ</span>
       <span>Source: <code>ia/docs/pages/number-card.md</code></span>
     </div>
   </header>
@@ -107,9 +107,9 @@
         <tbody>
           <tr><td>1</td><td>Metric name, H1</td><td>What am I looking at</td></tr>
           <tr><td>2</td><td><strong>The value</strong>, or the named absence of one</td><td>Design principle 1: never bare</td></tr>
-          <tr><td>3</td><td><strong>The state line</strong>: as of, relative age, expected cadence, or the trouble named in words</td><td>Vocabulary from node 0.4. <strong>Beside the value, not in a footer and not in a tooltip</strong></td></tr>
+          <tr><td>3</td><td><strong>The state line</strong>: data as of, relative age, expected cadence, when the source was queried, or the trouble named in words</td><td>Vocabulary from node 0.4. <strong>Beside the value, not in a footer and not in a tooltip</strong></td></tr>
           <tr><td>4</td><td><strong>The definition, in words</strong></td><td>Design principle 3. Visible, never collapsed</td></tr>
-          <tr><td>5</td><td><strong>Attribution</strong>: who declared this and when</td><td>Design principle 5</td></tr>
+          <tr><td>5</td><td><strong>Attribution</strong>: who declared this and when, and a contact for questions when the owner gave one</td><td>Design principle 5</td></tr>
           <tr><td>6</td><td>Where this number came from, one line, opening on one action</td><td>Node 2.7. Design principle 4</td></tr>
           <tr><td>7</td><td>Send this number</td><td>Node 2.8</td></tr>
           <tr><td>8</td><td>Footer, node 0.2</td><td>The only footer a reader ever sees</td></tr>
@@ -129,10 +129,10 @@
         <div class="bw wide">
           <div class="nm">Weekly active accounts</div>
           <div class="val">18,432</div>
-          <div class="stl"><b>As of 14:05, 20 minutes ago</b><span>Expected hourly</span></div>
+          <div class="stl"><b>Data as of 2:05 PM, 20 minutes ago</b><span>Expected hourly. Queried at 2:25 PM</span></div>
           <div class="def"><em>Definition</em>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</div>
-          <div class="att">Declared by Dana Reyes, Analytics, on 3 August</div>
-          <div class="src"><span>From Snowflake, ANALYTICS.PROD, last run 14:05</span><span class="btn">Where this came from</span></div>
+          <div class="att">Owner: Dana Reyes, Analytics. Defined on August 3.<br>Questions: analytics@northwind.com</div>
+          <div class="src"><span>From Snowflake, ANALYTICS.PROD</span><span class="btn">Where this number came from</span></div>
           <div class="acts"><span class="btn">Send this number</span></div>
           <div class="ftr">Footer, node 0.2</div>
         </div>
@@ -143,11 +143,11 @@
         <div class="bw">
           <div class="nm">Weekly active accounts</div>
           <div class="val">18,432</div>
-          <div class="stl"><b>As of 14:05, 20 minutes ago</b><span>Expected hourly</span></div>
+          <div class="stl"><b>Data as of 2:05 PM, 20 minutes ago</b><span>Expected hourly. Queried at 2:25 PM</span></div>
           <div class="def"><em>Definition</em>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</div>
-          <div class="att">Declared by Dana Reyes, 3 August</div>
-          <div class="src"><span>From Snowflake, last run 14:05</span></div>
-          <div class="acts"><span class="btn">Where this came from</span><span class="btn">Send</span></div>
+          <div class="att">Owner: Dana Reyes, Analytics. Defined on August 3.<br>Questions: analytics@northwind.com</div>
+          <div class="src"><span>From Snowflake</span></div>
+          <div class="acts"><span class="btn">Where this number came from</span><span class="btn">Send</span></div>
           <div class="ftr">Footer, node 0.2</div>
         </div>
       </div>
@@ -158,7 +158,7 @@
 
   <!-- States ............................................................ -->
   <section id="states">
-    <div class="sec-head"><span class="sec-num">03</span><h2>Seven states, every one of them a node</h2></div>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Five states in MVP, two waiting</h2></div>
 
     <div class="tw">
       <table>
@@ -166,11 +166,12 @@
         <tbody>
           <tr><td>2.2</td><td><strong>Loading</strong></td><td>Not yet</td><td><strong>Blocks 1, 4, 5 and 6 are already there.</strong> Only the value is waiting, because only the value is queried at read time</td><td>2.3, 2.4, 2.6</td></tr>
           <tr><td>2.3</td><td><strong>As of</strong>, the ordinary condition</td><td>Shown</td><td>Timestamp, relative age, expected cadence</td><td>Stays</td></tr>
-          <tr><td>2.4</td><td><strong>Source is down</strong></td><td><strong>None at all</strong></td><td>Definition, owner and last successful run stay. We hold no copy, so there is no stale value to fall back on</td><td>2.10</td></tr>
+          <tr><td>2.3</td><td><strong>As of, later than expected</strong></td><td>Shown</td><td>The words "Later than expected" beside the age, and since when the data has not been updated. A variant of 2.3, not a node of its own</td><td>Stays</td></tr>
+          <tr><td>2.4</td><td><strong>Source is down</strong></td><td><strong>None at all</strong></td><td>Definition, owner, contact and last successful run stay. We hold no copy, so there is no stale value to fall back on</td><td>2.7. Stays, with somebody to ask</td></tr>
           <tr><td>2.5</td><td><strong>Definition changed</strong></td><td>Current value shown</td><td>The change, the previous definition, who changed it and when</td><td>2.7</td></tr>
           <tr><td>2.6</td><td><strong>Empty</strong></td><td><strong>Never a zero</strong></td><td>The time it ran, and the reason in words</td><td>2.7</td></tr>
           <tr><td>2.9</td><td><strong>Not readable without an account</strong></td><td>None</td><td>What is missing and why. <strong>No login wall theatre</strong></td><td>2.10, or a dead end</td></tr>
-          <tr><td>2.10</td><td><strong>The owner is named, the number is not</strong></td><td>None</td><td>The reason, name and date. In MVP the reason is always "Source is down", because 2.4 is the only state that leads here</td><td>End, a partial close</td></tr>
+          <tr><td>2.10</td><td><strong>The owner is named, the number is not</strong></td><td>None</td><td>The reason, name and date. <strong>ПОТІМ since 2026-12-24.</strong> The reason comes from the policy behind 2.9</td><td>End, a partial close</td></tr>
         </tbody>
       </table>
     </div>
@@ -180,42 +181,49 @@
         <div class="tag">2.2 Loading</div>
         <div class="nm">Weekly active accounts</div>
         <div class="skel"></div>
-        <div class="stl"><b>Asking the source now</b><span>Expected hourly</span></div>
+        <div class="stl"><b>Querying Snowflake</b><span>Expected hourly</span></div>
         <div class="def"><em>Definition</em>Distinct accounts with a session in the last 7 days</div>
-        <div class="att">Declared by Dana Reyes, 3 August</div>
+        <div class="att">Owner: Dana Reyes, Analytics. Defined on August 3.</div>
+      </div>
+      <div class="st-spec">
+        <div class="tag">2.3 Later than expected</div>
+        <div class="nm">Weekly active accounts</div>
+        <div class="val">18,432</div>
+        <div class="stl"><b>Data as of 9:05 AM, 5 hours ago</b><span>Expected hourly. Queried at 2:25 PM</span></div>
+        <div class="stl"><b>Later than expected</b><span>The source answered, but its data has not been updated since 9:05 AM</span></div>
       </div>
       <div class="st-spec">
         <div class="tag">2.4 Source is down</div>
         <div class="nm">Weekly active accounts</div>
         <div class="val none">No value can be shown</div>
-        <div class="stl"><b>Source is down</b><span>Last successful run 14:05 yesterday</span></div>
+        <div class="stl"><b>Source is down</b><span>Last successful run: 2:05 PM yesterday</span></div>
         <div class="def"><em>Definition</em>Distinct accounts with a session in the last 7 days</div>
-        <div class="att">Declared by Dana Reyes, 3 August</div>
+        <div class="att">Owner: Dana Reyes, Analytics. Defined on August 3.</div>
       </div>
       <div class="st-spec">
         <div class="tag">2.5 Definition changed</div>
         <div class="nm">Weekly active accounts</div>
         <div class="val">18,432</div>
-        <div class="stl"><b>The definition changed after this link was made</b><span>On 3 August by Dana Reyes</span></div>
+        <div class="stl"><b>The definition changed after this link was made</b><span>Dana Reyes changed it on August 3</span></div>
         <div class="def"><em>Previously</em>Distinct users with a session in the last 7 days</div>
       </div>
       <div class="st-spec">
         <div class="tag">2.6 Empty</div>
         <div class="nm">Weekly active accounts</div>
         <div class="val none">The query ran and returned nothing</div>
-        <div class="stl"><b>Not a zero</b><span>Ran at 14:05. A zero would be a different fact</span></div>
+        <div class="stl"><b>Queried at 2:25 PM</b><span>Expected hourly</span></div>
       </div>
       <div class="st-spec">
-        <div class="tag">2.9 Not readable without an account</div>
+        <div class="tag">2.9 Not readable without an account, ПОТІМ</div>
         <div class="nm">Weekly active accounts</div>
         <div class="val none">This number is not shared outside the workspace</div>
         <div class="stl"><b>What is missing</b><span>The workspace restricts who may see values</span></div>
       </div>
       <div class="st-spec">
-        <div class="tag">2.10 Owner named, number not shown</div>
+        <div class="tag">2.10 Owner named, number not shown, ПОТІМ</div>
         <div class="nm">Weekly active accounts</div>
         <div class="val none">No value can be shown</div>
-        <div class="stl"><b>Source is down</b></div>
+        <div class="stl"><b>The workspace restricts who may see values</b></div>
         <div class="att">Owner: Dana Reyes. Defined on August 3.</div>
       </div>
     </div>
@@ -226,21 +234,29 @@
     </div>
 
     <div class="flag warn">
-      <b>2.9 moved to ПОТІМ at step 8, and 2.10 stayed MVP</b>
-      <p>The audit found that <strong>2.9 has no MVP trigger:</strong> restriction is a workspace policy, cluster 5 is entirely ПОТІМ, and in MVP every card is readable. <strong>2.10 stays</strong>, because node 2.4 routes to it when a source is down, which has nothing to do with permission. The specification below is unchanged and waits for the policy that produces it.</p>
+      <b>2.9 moved to ПОТІМ at step 8, and 2.10 followed on 2026-12-24</b>
+      <p><strong>Neither has an MVP trigger:</strong> restriction is a workspace policy, cluster 5 is entirely ПОТІМ, and in MVP every card is readable. Step 8 had kept 2.10 because 2.4 routed to it. The route was wrong: 2.4 already shows the owner, plus the definition and the last successful run, so 2.10 was the same event told with less. <strong>One cause, one screen.</strong></p>
+    </div>
+
+    <div class="flag">
+      <b>Two times on one card, and they are not the same time</b>
+      <p><strong>"Data as of" is when the source last ran. "Queried at" is when Plumb asked it.</strong> The card shows both, because "20 minutes ago" beside a footer saying the number is queried on opening read as a contradiction. The empty card shows only "Queried at".</p>
     </div>
 
     <div class="flag">
       <b>2.9 and 2.10 are the reader's dead end, narrowed rather than accepted</b>
-      <p>The base layer left a red node here: a reader who lands on a card they may not see has no home, no menu and no account. <strong>2.10 is the narrowing</strong>, because showing who owns the claim closes R1 in its reduced form and costs no screen. Whether we may show the owner to somebody with no access is <strong>open research</strong>, and the branch in flow 1 asks it rather than assuming it. dbt's soft access controls, collected for T2, are a live precedent on the yes side.</p>
+      <p>The base layer left a red node here: a reader who lands on a card they may not see has no home, no menu and no account. <strong>2.10 is the narrowing</strong>, because showing who owns the claim closes R1 in its reduced form and costs no screen. Whether we may show the owner to somebody with <strong>no access</strong> is <strong>open research</strong>. The contact on a readable card is not that question: it is there only when the owner chose to publish it, and the branch in flow 1 asks it rather than assuming it. dbt's soft access controls, collected for T2, are a live precedent on the yes side.</p>
     </div>
 
     <p><strong>Combination rules, from node 0.4.</strong> Source down and definition changed: both shown, source down first. Empty and definition changed: both, empty first. Source down and empty: impossible.</p>
 
+    <p><strong>The two actions keep the state.</strong> Opening the source section or the send dialog from a card in any state shows that same card, and closing returns to it. Rule set at nodes 2.7 and 2.8 on 2026-12-24.</p>
+
     <div class="flag">
       <b>The signed-in analyst, added when node 4.1 was written</b>
       <p><strong>A hole found downwards and repaired here.</strong> The registry row does one thing, it opens the card, because a row overflow menu was refused in the block bank. That leaves no route from the list to editing a definition, and node 4.7 has to be reachable from somewhere.</p>
-      <p style="margin-top:8px"><strong>So the card, opened by a signed-in analyst, is exactly the card the reader sees plus one affordance: Edit definition, beside the definition block.</strong> Not a different layout, not an extra panel, not a value shown with more precision. <strong>A separate analyst view of the same number is how two people end up with two different numbers again</strong>, which is the reconciliation this product exists to remove.</p>
+      <p style="margin-top:8px"><strong>The way back to Metrics sits above the card, outside it</strong>, added 2026-12-24. It is navigation around the card, not content in it.</p>
+      <p style="margin-top:8px"><strong>So the card, opened by a signed-in analyst, is exactly the card the reader sees plus one affordance: Edit metric, beside the definition block.</strong> Not a different layout, not an extra panel, not a value shown with more precision. <strong>A separate analyst view of the same number is how two people end up with two different numbers again</strong>, which is the reconciliation this product exists to remove.</p>
     </div>
   </section>
 

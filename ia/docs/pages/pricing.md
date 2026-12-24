@@ -2,7 +2,7 @@
 
 **Page:** Pricing · **Type:** page · **Node:** 6.3 · **Scope:** ПОТІМ · **Group:** pages
 
-**The one page in this product that argues with itself.** The business model is still a hypothesis in `CLAUDE.md` and in `research.md`, and this is the page that would have to state it as a fact. So the node specifies the structure and **names the two things that are not decided**, rather than inventing numbers to fill a card.
+**The one page in this product that argues with itself.** Half of the business model is decided and half is a hypothesis: readers never pay, by the owner's decision of 2026-12-24, and what an analyst pays is not set. This is the page that has to state it as a fact. So the node specifies the structure and **names the two things that are not decided**, rather than inventing numbers to fill a card.
 
 ---
 
@@ -40,7 +40,7 @@
 
 Every pricing page in the bank says what a plan includes. **None says what it will never charge for.**
 
-Ours does, and it is the business hypothesis stated as a promise: **readers are free, and the number of metrics is not capped.** The reason is in `CLAUDE.md`: charging per reader kills the product's own growth mechanism, and charging per metric penalises the exact behaviour activation is defined as.
+Ours does, and it is the business hypothesis stated as a promise: **readers are free, and the number of metrics is not capped.** The reason is in `CLAUDE.md`: charging per reader kills the product's own growth mechanism, and charging per metric penalises filling the registry, which activation depends on.
 
 ### Block 4, one axis instead of six groups
 

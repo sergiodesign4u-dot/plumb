@@ -9,7 +9,7 @@
      page goes to one of our own public pages. No canonical, no schema. -->
 <meta name="robots" content="noindex, follow">
 <meta property="og:title" content="Weekly active accounts">
-<meta property="og:description" content="Distinct accounts with at least one session in the last 7 days. The current value and where it came from are one click away.">
+<meta property="og:description" content="Distinct accounts with at least one session in the last 7 days. Open the link to see its current state and where it came from.">
 <link rel="stylesheet" href="_wf.css">
 </head>
 <body>
@@ -23,6 +23,10 @@
   <div class="wf-main">
     <main class="wf-screen">
 
+      <nav class="wf-crumb" aria-label="Breadcrumb" data-wf-when="analyst" hidden>
+        <a href="metric-registry.html">Metrics</a> › Weekly active accounts
+      </nav>
+
       <article class="wf-card">
         <!-- 1. Metric name, the only H1 on the page -->
         <h1 class="wf-card__name">Weekly active accounts</h1>
@@ -30,8 +34,8 @@
         <p class="wf-value">18,432</p>
         <!-- 3. The state line, directly beside the value. Wording from node 0.4 -->
         <p class="wf-state">
-          <b>As of 2:05 PM, 20 minutes ago</b>
-          <span>Expected hourly</span>
+          <b>Data as of 2:05 PM, 20 minutes ago</b>
+          <span>Expected hourly. Queried at 2:25 PM</span>
         </p>
         <!-- 4. The definition, in words. The main object of the screen, never collapsed -->
         <div class="wf-def">
@@ -40,6 +44,8 @@
         </div>
         <!-- 5. Attribution: who declared this and when -->
         <p class="wf-att">Owner: Dana Reyes, Analytics. Defined on August 3.</p>
+        <!-- The contact the owner chose to publish, node 2.1 block 5. Absent when none was given -->
+        <p class="wf-att wf-att--ask">Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p>
         <!-- 1. The trigger line, block 6 of the card. It stays visible while the
              section is open, because it is the part that satisfies explanation in place -->
         <p class="wf-src">
@@ -56,7 +62,7 @@
           <div class="wf-row"><dt>Table or view</dt><dd>FACT_SESSIONS</dd></div>
           <div class="wf-row"><dt>Last successful run</dt><dd>2:05 PM today</dd></div>
           <div class="wf-row"><dt>Expected update</dt><dd>Hourly</dd></div>
-          <div class="wf-row"><dt>The definition it ran against</dt><dd>Distinct accounts with at least one session in the last 7 days. Owner: Dana Reyes. Defined on August 3.</dd></div>
+          <div class="wf-row"><dt>The definition it ran against</dt><dd>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user. Owner: Dana Reyes. Defined on August 3.</dd></div>
           <div class="wf-row"><dt>Queried at</dt><dd>2:25 PM, when you opened this page</dd></div>
         </dl>
           <p class="wf-actions"><a class="wf-btn wf-btn--quiet" href="number-card.html" data-wf-back>Close</a></p>

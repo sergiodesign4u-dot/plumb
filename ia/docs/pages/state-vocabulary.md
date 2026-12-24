@@ -31,12 +31,13 @@ Three states, and **there is no fourth**. "Healthy" is not a state in this produ
 
 | State | Wording on the surface | When it applies | What is still shown | Node |
 | --- | --- | --- | --- | --- |
-| **As of** | "As of 14:05, 20 minutes ago, expected hourly" | The query ran and returned a value | Everything | 2.3 |
-| **Source is down** | "Source is down. Last successful run: 14:05 yesterday" | The source could not be reached at read time | Definition, owner, last successful run. **No value at all**, because we store no copy | 2.4 |
-| **Definition changed** | "The definition changed after this link was made, on 3 August by Dana Reyes" | The current definition differs from the one carried in the link | The current value, the current definition, and the previous definition | 2.5 |
+| **As of** | "Data as of 2:05 PM, 20 minutes ago. Expected hourly. Queried at 2:25 PM" | The query ran and returned a value | Everything | 2.3 |
+| **As of**, overdue | The same line, plus "Later than expected. The source answered, but its data has not been updated since 9:05 AM" | The query returned a value whose age is more than twice the expected interval | Everything, the value included | 2.3 |
+| **Source is down** | "Source is down. Last successful run: 2:05 PM yesterday" | The source could not be reached at read time | Definition, owner, last successful run. **No value at all**, because we store no copy | 2.4 |
+| **Definition changed** | "The definition changed after this link was made, Dana Reyes changed it on August 3" | The current definition differs from the one carried in the link | The current value, the current definition, and the previous definition | 2.5 |
 | **Empty** | "The query ran and returned nothing" | The query succeeded with no rows | Definition, owner, the time it ran. **Never a zero** | 2.6 |
 
-**Four rows and three states, and the difference is deliberate.** "As of" is the ordinary condition and is always present, including underneath the other three. The other three are conditions that can be true on top of it, and more than one can be true at once.
+**Five rows and three states, and the difference is deliberate.** The overdue row is "as of" with one more true sentence, so it gets no node, no list and no name in the registry beyond those three words. "As of" is the ordinary condition and is always present, including underneath the other three. The other three are conditions that can be true on top of it, and more than one can be true at once.
 
 ### Combination rules, because they will happen
 
@@ -64,8 +65,8 @@ Three states, and **there is no fourth**. "Healthy" is not a state in this produ
 
 | Surface | How it appears |
 | --- | --- |
-| The card (2.1) | In full, in words, beside the value. The primary place |
-| Registry rows (4.1) | Compact: the state name and the age, no explanation. The row links to the card, where the full form lives |
+| The card (2.1) | In full, in words, beside the value. The primary place. **"Data as of" is when the source last ran, "Queried at" is when Plumb asked it** |
+| Registry rows (4.1) | Compact: the state name and the age, no explanation. **The age is always there:** "Definition changed" and "Later than expected" are added after it and never replace it. The row links to the card, where the full form lives |
 | Definition editor (4.7) | As a consequence: "changing this will put the changed state on cards already sent" |
 | Search results (4.3) | Same compact form as the registry |
 
@@ -84,7 +85,9 @@ Three states, and **there is no fourth**. "Healthy" is not a state in this produ
 
 ## Open questions this node hands forward
 
-1. **What "expected hourly" says when no cadence is known.** Not every source declares one, and "as of 14:05" with no expectation is the failure benchmark criterion 3 was taken to prevent.
+1. **What "expected hourly" says when no cadence is known.** Not every source declares one, and "as of 2:05 PM" with no expectation is the failure benchmark criterion 3 was taken to prevent.
 
    **Answered at step 4 and then narrowed at node 3.2.** Freshness is not something a warehouse announces: PowerMetrics gets it from a webhook the customer calls or a cache TTL they pick, so **cadence is configured, not discovered**, and node 3.2 carries a required field for it. **The narrowing is that the field is a claim rather than a measurement.** Nothing checks a declared cadence against what the source actually does, because that would need a history of run times and we keep one overwritten timestamp. So a card can say "expected hourly" in good faith about a source that answers daily. **That is a hole in this state's promise and it stays open**, owned by node 3.2.
-2. **How old is old.** Nothing here decides when "as of" should start looking uncomfortable, and the honest answer is that it depends on the metric's cadence rather than on a fixed threshold. It stays open rather than being invented.
+2. **How old is old. Decided by the owner on 2026-12-24: an overdue number says so in words beside its age.** Design principle 2 promised stale data its own treatment and nothing delivered it, so a five hour old number on an hourly source looked exactly like a fresh one. The words are "Later than expected". They describe the data against its own declared cadence and never call the number wrong.
+
+   **The threshold is ours and untested:** the age is more than twice the expected interval, so one run in progress does not trip it. **When no cadence is declared the words cannot appear**, because there is nothing to be later than. The hole above has a second side here: a cadence declared too tight will mark a healthy source, which at least makes the wrong claim visible to the person who can fix it.

@@ -25,7 +25,7 @@
 ## URL and breadcrumbs
 
 - **URL:** `/metrics/new`, and `/metrics/<id>/edit` for state 4.7
-- **Breadcrumbs:** Metrics > New metric, or Metrics > *name* > Edit. The analyst has a home and a hierarchy, unlike the reader
+- **Breadcrumbs:** Metrics > Define a metric, or Metrics > *name* > Edit metric. The analyst has a home and a hierarchy, unlike the reader
 - **Indexation:** `noindex`. Private and transactional
 
 ## Content blocks, mobile-first priority
@@ -37,6 +37,7 @@ Composition from `ia/docs/blocks.md`, type T3. Single centred column, every fiel
 | 1 | **Name** | Yes | What the reader will see as the H1 of the card |
 | 2 | **The definition, in words** | Yes | **The first and largest field.** See below |
 | 3 | **Owner** | Yes | Defaults to the person writing, and can be somebody else |
+| 3a | **Contact for questions** | No | **Decided by the owner on 2026-12-24.** Shown beside the owner on every card. The card has no account in front of it, so the hint says that anyone who opens it sees this, and suggests a shared address. Empty means no line on the card, never a placeholder |
 | 4 | **Source** | Yes | Which connection, from node 3.1 |
 | 5 | **The query** | Yes | One field. See the decision below |
 | 6 | **Run it**, then **Save** | | Testing before saving, taken from R7 in the bank |
@@ -89,7 +90,7 @@ A definition in words does not compute anything. Something has to make the metri
 
 | Node | State | What happens |
 | --- | --- | --- |
-| **4.5** | **The definition runs against the source** | **Progress in place, naming what is being tried**, not a modal and not a progress bar over a one-step form. The form stays filled and visible behind it |
+| **4.5** | **The definition runs against the source** | **Progress in place, naming what is being tried**, not a modal and not a progress bar over a one-step form. The form stays filled and visible behind it. **When it returns a value, the form shows the value and the time it was queried, and only then can the metric be saved**: the analyst sees the number before their name goes on it. The value is not stored |
 | **4.6** | **The definition does not run** | Banner at the top saying the attempt failed, **inline message on the field that caused it**, and **the form still filled in**. Both, and they are not alternatives |
 | **4.7** | **Editing, previous version retained** | The same form, plus the previous version visible, plus the consequence banner. See below |
 | | Saved | Returns to node 4.1 with a toast. The analyst's toast, not the reader's |
@@ -122,7 +123,7 @@ A definition in words does not compute anything. Something has to make the metri
 
 ### Delete, and what it does to a link
 
-A deleted metric makes every link to it dead. **The reader who follows one gets node 7.1**, which names who deleted the metric and when. So the confirmation here says what the reader will get, in those words. **A destructive action whose consequence is described in the same vocabulary the consequence uses is the cheapest kind of honesty available.**
+A deleted metric makes every link to it dead. **The reader who follows one gets node 7.1**, which names who deleted the metric and when. So the confirmation here says what the reader will get, in those words. The confirmation is the dialog of node 2.8. **A destructive action whose consequence is described in the same vocabulary the consequence uses is the cheapest kind of honesty available.**
 
 ## Filters and facets
 

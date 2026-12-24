@@ -20,7 +20,7 @@ Why this and not warmer or wittier: the reader is about to repeat this number in
 
 **Rule:** we state what happened and when, and never say whether the number is good.
 
-**Example:** "As of 2:05 PM, 20 minutes ago. Expected hourly."
+**Example:** "Data as of 2:05 PM, 20 minutes ago. Expected hourly. Queried at 2:25 PM."
 
 **Counter-example:** "This metric is healthy and trusted."
 
@@ -34,9 +34,9 @@ Why this and not warmer or wittier: the reader is about to repeat this number in
 
 **Counter-example:** "This definition was recently updated by the data team."
 
-**Why:** R1, "so that I can ask a specific person instead of putting doubt into a channel" (`personas.md`, P1, jobs). A name appears in this market only when something is taken away: PowerMetrics shows who **removed** a certification (`research.md`, finding 2). Principle 5 in `CLAUDE.md` forbids "updated recently".
+**Why:** R1, "so that I can ask a specific person rather than guess who to ask" (`personas.md`, P1, jobs). A name appears in this market only when something is taken away: PowerMetrics shows who **removed** a certification (`research.md`, finding 2). Principle 5 in `CLAUDE.md` forbids "updated recently".
 
-**Two limits.** We never guess a person's gender from a name: repeat the name or write "they". And we name a person, we do not promise they will answer: whether we may show a way to reach them is still open question 7.
+**Two limits.** We never guess a person's gender from a name: repeat the name or write "they". And we name a person, we do not promise they will answer: a contact appears only when the owner gave one, as "Questions: analytics@northwind.com" (owner's decision, 2026-12-24).
 
 ### Principle 3. The first words carry the answer, and nobody needs the stack to read it
 
@@ -72,8 +72,8 @@ Why this and not warmer or wittier: the reader is about to repeat this number in
 | --- | --- | --- | --- | --- |
 | **A. The audience approaches** | None. The phase happens outside the product | `[?]` | Nothing is said here | None |
 | **B. The number is taken** (T1, T3) | "Nothing to feel. The provenance is simply present, at no cost in attention." and "The question has a bottom, and reaching it does not require knowing the stack." | The number arrives with no route back to its source, and the definition is often unknown even to those who built the surface | "From Snowflake." The rest opens on "Where this number came from" | 2.1, 2.7, 2.8 |
-| **C. The private moment of doubt** (T2). **The strongest evidence** | "The doubt resolves without the reader going anywhere." | Checking is a place that has to be chosen, and even a frictionless one was entered one to two times a year | "As of 2:05 PM, 20 minutes ago. Expected hourly." | 2.1 and states 2.2 to 2.6 |
-| **D. Trying to resolve the doubt** (T4) | "The question has an addressee." | The answer is made by somebody else and arrives on their schedule | "Owner: Dana Reyes, Analytics. Defined on August 3." | 2.1, 2.10, and 7.1 when the metric is gone |
+| **C. The private moment of doubt** (T2). **One practitioner's account, and it points against us** | "The doubt resolves without the reader going anywhere." | Checking is a place that has to be chosen, and even a frictionless one was entered one to two times a year | "Data as of 2:05 PM, 20 minutes ago. Expected hourly. Queried at 2:25 PM." | 2.1 and states 2.2 to 2.6 |
+| **D. Trying to resolve the doubt** (T4) | "The question has an addressee." | The answer is made by somebody else and arrives on their schedule | "Owner: Dana Reyes, Analytics. Defined on August 3." | 2.1 and 7.1 when the metric is gone |
 | **E, F. Presented, and challenged or not** (T6) | "The reader is not the only evidence for their own number." | `[?]`, searched for and not found | The definition itself, short enough to read aloud: "Distinct accounts with at least one session in the last 7 days." | 2.1 on a phone |
 | **G. The number travels on** (T5) | "A stale number stops being able to pass for a fresh one." | A figure that stopped being computed looks exactly as it did before | "The definition changed after this link was made. Dana Reyes changed it on August 3.", then "Definition before August 3" with the old text in full | 2.5 and its combinations |
 
@@ -107,7 +107,7 @@ From "Emotional and social jobs" in `ia/docs/sitemap.md`. These are orders for t
 
 ## Vocabulary
 
-One thing, one word. Each row settles a divergence marked in `microcopy.md` at step 1, and the code points at it. All 53 pages follow it since step 7.
+One thing, one word. Each row settles a divergence marked in `microcopy.md` at step 1, and the code points at it. All pages follow it since step 7, 69 of them after the repair round of 2026-12-24.
 
 ### What things are called
 
@@ -127,7 +127,7 @@ One thing, one word. Each row settles a divergence marked in `microcopy.md` at s
 
 | Code | We write | We do not write | Why this one |
 | --- | --- | --- | --- |
-| D6 | **As of**: the time the number belongs to. **Last successful run**: only when there is no number now. **Queried**: when we asked the source | last run, ran at, read at, computed | Three facts, so three words, each with one meaning. "Last run" is dropped because it does not say whether that run worked |
+| D6 | **Data as of** on the card, **As of** in a row: the time the number belongs to. **Last successful run**: only when there is no number now. **Queried**: when we asked the source | last run, ran at, read at, computed | Three facts, so three words, each with one meaning. "Last run" is dropped because it does not say whether that run worked |
 | D10 | **The query ran and returned nothing** | The query returned nothing; Not a zero | It says the attempt happened and what came of it. "Not a zero" argues with a mistake the reader has not made |
 | new | **Last known state**, the column in both lists | State at last run | The lists do not query the source when they open, so the word has to say that the state is the last one we know |
 | new | **The query did not run** | The definition did not run | The definition is a sentence. What runs is the query |
@@ -197,7 +197,7 @@ What we never write. The first table is what stands on our own screens today. Th
 | --- | --- | --- |
 | **A verdict about the number** (principle 1) | "Trusted", "verified", "healthy", "certified", "accurate" | "As of 2:05 PM, 20 minutes ago" |
 | **An alarm** | "Warning! This data may be unreliable" | "Source is down. Last successful run: 2:05 PM yesterday." |
-| **Clumsy apology** | "Oops, something went wrong" | "Plumb failed to load this page. Your source was not reached." |
+| **Clumsy apology** | "Oops, something went wrong" | "Plumb failed to load this page. Your source is not the cause." |
 | **Welcome and praise** | "Welcome to Plumb!", "Great job!" | Start with what can be done here |
 | **"Successfully"** | "Link copied successfully" | "Link copied" |
 | **Motivation** | "Start your journey to trusted data" | "Connect a source" |
@@ -234,7 +234,8 @@ Rules by type of element. They apply the principles, they do not add new ones. T
 
 | State | Rule | Example | Not this |
 | --- | --- | --- | --- |
-| **Ordinary, a number is there** | Its age and when to expect the next one. No praise, no badge | "As of 2:05 PM, 20 minutes ago. Expected hourly." | "Up to date" |
+| **Ordinary, a number is there** | Its age and when to expect the next one. No praise, no badge | "Data as of 2:05 PM, 20 minutes ago. Expected hourly. Queried at 2:25 PM." | "Up to date" |
+| **A number older than expected** | The age first, then that it is late, then since when. Never that it is wrong | "Data as of 9:05 AM, 5 hours ago. Later than expected." | "Stale", "Outdated" |
 | **Source is down** | What happened, the last time it worked, and what is still true | "Source is down. Last successful run: 2:05 PM yesterday." | "Unable to load data" |
 | **Definition changed** | That it changed, who and when, and **what was different** | "The definition changed after this link was made. Dana Reyes changed it on August 3.", then both definitions in full | "This metric was updated" |
 | **The query returned nothing** | That it ran, when, and that nothing came back. Never a zero, never a dash | "The query ran and returned nothing. Queried at 2:25 PM. Expected hourly." | "0", "No data" |
@@ -242,7 +243,7 @@ Rules by type of element. They apply the principles, they do not add new ones. T
 | **Nothing found** | What was searched, then two ways out | "No metric matches "pipeline coverage". Try a shorter phrase, or define it." | "No results" |
 | **Loading** | What is being asked, by name. Silent if it takes less than a second | "Querying Snowflake" | "Hang tight" |
 | **Error the person can fix** | What happened, then the fix | "Snowflake refused the sign-in. Check the user name and the key." | "Authentication error" |
-| **Error only we can fix** | That it is on our side, whether their source was touched, and "Try again" | "Plumb failed to load this page. Your source was not reached." | "Oops, something went wrong" |
+| **Error only we can fix** | That it is on our side, whether their source was touched, and "Try again" | "Plumb failed to load this page. Your source is not the cause." | "Oops, something went wrong" |
 | **Success** | The fact. A next step only when there is one | "Metric saved" | "Successfully saved!" |
 | **Dangerous action** | Before pressing: what disappears, for whom, and that it cannot be undone. The button repeats the act | "Every link to this metric will stop working. Readers will see its name, its owner and the date you deleted it. This cannot be undone." Button: "Delete metric" | "Are you sure?" with "Yes" and "No" |
 

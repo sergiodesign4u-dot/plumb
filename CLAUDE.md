@@ -52,13 +52,13 @@ Narrowed at stage 02 from the rough scope of stage 01 to the two core jobs above
 
 **Out:** building dashboards; SQL editor; row-level permissions; notification routing; comments and discussion; version history deeper than the previous definition. Cut logic: everything outside the line is either a separate large product (dashboards, SQL) or only makes sense once trust already works (discussion, permissions).
 
-**Two growth mechanics carry no job underneath them** and are named so they cannot claim screens on equal footing with work people do: a reader inviting another reader in one action, and the public page rendering the real card component.
+**Two growth mechanics carry no job underneath them** and are named so they cannot claim screens on equal footing with work people do: a reader inviting another reader, **withdrawn 2026-12-24** because node 2.8 refuses invitations, and the public page rendering the real card component.
 
 ## Business model hypothesis
 
 Seat-based, paid analysts, no cap on metric count. **Readers never pay, decided by the owner on 2026-12-24**, and the pricing and plan pages say so. *Forbids:* a reader fee, a view limit or a reader seat at any later stage.
 
-Reason: the value of Plumb grows the more people see a number with its provenance. Charging per reader kills the product's own growth mechanism, and charging per connected metric penalises filling the registry, which is exactly what activation is.
+Reason: the value of Plumb grows the more people see a number with its provenance. Charging per reader kills the product's own growth mechanism, and charging per connected metric penalises filling the registry, which activation depends on.
 
 What analysts pay is still a hypothesis, and the research says why it has to stay one: this market has no reader-pricing norm to inherit. Secoda gives unlimited viewers on every tier, Cube charges $20 per viewer per month, Looker makes Viewer a separate license type, PowerMetrics caps metrics at 50 and 200. So free readers are our decision to defend, and charging by seat rather than by metric stays open until question 2 in `research/docs/research.md` is answered.
 
@@ -77,7 +77,7 @@ A principle is useful only when it forbids something. Each of these carries what
 1. **A number is never shown bare.** Freshness and source state sit beside the value where it is read, not one click away. *Forbids:* a large figure with no timestamp, freshness pushed into a footer or a tooltip.
 2. **Doubt is a state, not an error, and not an incident.** "Source is down", "definition changed", "data is stale" get full informational treatment with their own look. Ours is an annotation on a number: no assignee, no severity, nothing to close. *Forbids:* hiding a broken number, replacing it with a dash and no explanation, one red style for every kind of doubt, an incident workflow around a number, any aggregate trust score or health percentage.
 3. **The definition outweighs the visualisation.** The definition text is the main object on the screen, the chart illustrates it. *Forbids:* a screen that opens on a chart with the definition collapsed, any drift towards being another dashboard.
-4. **Explanation in place, depth on request.** One line of provenance is visible immediately, the full lineage opens on action. *Forbids:* a dependency tree as the opening state, a modal as the only route to the source.
+4. **Explanation in place, depth on request.** One line of provenance is visible immediately, the source of the number opens on action, one hop and no further. *Forbids:* a dependency tree as the opening state, a modal as the only route to the source.
 5. **Every claim carries a name and a time.** Who declared the definition and when it last changed is always visible. *Forbids:* anonymous changes, "updated recently" instead of a date.
 
 Principles 1 and 4 work as a pair and are what makes mobile-first survivable: the first demands the state be shown, the fourth stops it eating the screen.
@@ -90,14 +90,14 @@ Six decisions from the research stages that later stages read rather than re-der
 2. **Riskiest assumption: a business consumer will read the number in Plumb, before using it, instead of the figure they already have.** Value risk, not feasibility. Everything downstream pays off only if the reader arrives at the moment of acting. Test and kill condition in `research/docs/lean-ux-canvas.md`, block 8. Read by 02, CJM step 9, 07 step 6.
 3. **Chosen UX pattern: evidence on the claim.** Trust information lives on the object being read and travels with it, one line immediately, depth on request. Rejected: catalog and search, lineage graph, dedicated doubt surface, conversational answer, each with grounds in `research/docs/ux-patterns.md`. Read by 03a step 2.
 4. **Activation is the first time a metric card is opened by somebody other than the author of its definition.** Connecting a source and writing a definition are setup, not activation. Funnel in `research/docs/aarrr.md`. Read by 03a step 4.
-5. **The strongest measurement in this research points against arrival, and it is operative.** In a comparative trial, a dashboard with no login, embedded in the tool the person already worked in and contextualised to them, was entered one to two times per year (`research/docs/cjm-as-is.md`, S1; clinicians, so an adjacent population and a different object). *Forbids:* designing trust information as a place the reader is expected to travel to. What we build has to arrive with the number. Read by 03a, 04 and 07.
+5. **The one account we have of a frictionless destination points against arrival, and we act on it as a bet.** One practitioner wrote that a dashboard with no login, embedded in the tool people already worked in, was entered one to two times per year (`research/docs/cjm-as-is.md`, S1; one comment, no method or sample, clinicians). It is not a measurement and nothing may cite it as one. *Forbids:* designing trust information as a place the reader is expected to travel to. What we build has to arrive with the number. Read by 03a, 04 and 07.
 6. **Nobody knows what the reader feels, and no stage may assert it.** After two mining rounds the As-Is map carries barriers at four phases and **no measured emotion at any of them**; the one plotted point was withdrawn under critique. *Forbids:* an emotional claim about the reader anywhere downstream without an interview behind it, including in copy at 05 and in state design at 04. Designed target states are allowed and must say they are designed.
 
 ## Information architecture
 
 Rules from stage 03a, not a retelling of the map. The map itself is `ia/docs/sitemap.md` and the routes are `ia/docs/flows.md`.
 
-**Top level: five clusters by intent, thirteen screens, and the detail layer resolved them into 42 nodes, 33 of them MVP.** Read a number and judge it (card, source layer); hand it on (send); bring a metric under control (connect a source, define a metric, registry); sign in and be accountable (sign-in, workspace, plan); and a public surface of four pages that carry no job by construction.
+**Top level: five clusters by intent, thirteen screens, and the detail layer resolved them into 42 nodes, 32 of them MVP.** Read a number and judge it (card, source layer); hand it on (send); bring a metric under control (connect a source, define a metric, registry); sign in and be accountable (sign-in, workspace, plan); and a public surface of four pages that carry no job by construction.
 
 **Main flow.** A link arrives, the card opens with no account, the value is queried at read time, and the definition, the states, the age and the attribution are all present on arrival. Depth opens on one action.
 
@@ -107,7 +107,9 @@ Rules from stage 03a, not a retelling of the map. The map itself is `ia/docs/sit
 
 **The registry never appears in the reader's navigation.** A list with search is the rejected "catalog and search" pattern, and the moment it becomes the reader's entry point we have changed the chosen pattern without saying so.
 
-**A state gets no entity.** "As of", "source is down" and "definition changed" are computed and store nothing. *Forbids:* a state acquiring a list, a status, a queue or an assignee, which is exactly how this product would turn into an incident tool.
+**A state gets no entity.** "As of", "source is down" and "definition changed" are computed and store nothing. **An overdue number says "Later than expected" beside its age**, and that is a variant of "as of", not a fourth state. *Forbids:* a state acquiring a list, a status, a queue or an assignee, which is exactly how this product would turn into an incident tool.
+
+**The source section and the send dialog inherit the state of the card they open from**, and closing returns to that card. *Forbids:* showing a value beside a card that has none.
 
 ### The rules the detail layer runs on
 
@@ -129,13 +131,13 @@ Rules from stage 03a, not a retelling of the map. The map itself is `ia/docs/sit
 
 **`wireframes/` is grey and stays grey.** Structure and copy live there; colour arrives at stage 06 on COPIES of those screens in `design/`, never on the originals. *Forbids:* painting a wireframe, and editing a screen's structure in a colour copy instead of at its source.
 
-**The reference screen and the first flow are recorded at the top of `wireframes/docs/screens.md`**, and that path is what later stages read. *Forbids:* a second edition of either name anywhere else, including here.
+**The reference screen, the contrast screen and the first flow are recorded at the top of `wireframes/docs/screens.md`**, and that path is what later stages read. *Forbids:* a second edition of any of the names anywhere else, including here.
 
 ## Voice
 
 Rules in `voice/docs/voice.md`, every string in `voice/docs/microcopy.md`. Say what is known about a number and never give a verdict on it; put a name and a date on every claim; answer first, in words that need no knowledge of the stack; keep a "no" only where it is a promise. *Forbids:* "trusted", "verified" and their kind, and any new interface string written outside `microcopy.md`.
 
-**`wireframes/` is frozen since stage 05 closed.** Later stages work on copies in `design/` and take the words from `microcopy.md`, including the states that have words and no screen yet.
+**`wireframes/` is frozen since stage 05 closed.** The owner opened it once, on 2026-12-24, for the repair round after the audit, and it is frozen again; opening it is their decision only. Later stages work on copies in `design/` and take the words from `microcopy.md`, including the states that have words and no screen yet.
 
 ## Tech stack hypothesis
 

@@ -26,7 +26,7 @@
 ## URL and breadcrumbs
 
 - **URL:** `/sources/new`, and `/sources/<id>` for a connection that exists
-- **Breadcrumbs:** Sources > New connection, or Sources > *name*
+- **Breadcrumbs:** Sources > Connect a source, or Sources > *name*
 - **Indexation:** `noindex`. Private, transactional, and it names infrastructure
 
 ## Content blocks, mobile-first priority
@@ -56,7 +56,7 @@ Snowflake, BigQuery and Postgres do not share a credential shape, so **there is 
 
 ### Block 4, and the one field here that reaches the reader
 
-**We hold no cache, so there is nothing to expire.** PowerMetrics gets freshness from a webhook the customer calls or from a cache TTL they pick. What we need from the same place is the **expected cadence**, so that "as of 14:05" has something to be measured against. Node 0.4 handed this question forward and the domain answered it: **cadence is configured, not discovered.**
+**We hold no cache, so there is nothing to expire.** PowerMetrics gets freshness from a webhook the customer calls or from a cache TTL they pick. What we need from the same place is the **expected cadence**, so that "as of 2:05 PM" has something to be measured against. Node 0.4 handed this question forward and the domain answered it: **cadence is configured, not discovered.**
 
 **So the expected cadence is a claim, not a measurement**, and it is the only value typed on this page that the reader sees. It appears in the state line on the card and as a row in node 2.7. That makes it the field on this form with the largest consequence per keystroke, and the helper content beside it has to say so.
 
@@ -89,8 +89,8 @@ The bank took a constraint from PowerMetrics: **first day of week and time zone 
 
 | Node | State | What happens |
 | --- | --- | --- |
-| **3.2** | New, or an existing connection | The same form. Editing shows the consequence banner below |
-| **3.3** | **Testing** | **Progress in place, naming which half is being tried.** Not a modal and not a success window: the success of a connection is worth saying once, in place |
+| **3.2** | New, or an existing connection | The same form. **Until a test passes, Test carries the weight and Save is disabled.** An existing connection adds the consequence banner, its state in the words of 0.4 when it is down, and Delete, disabled with the reason beside it while metrics read from it |
+| **3.3** | **Testing** | **Progress in place, naming which half is being tried.** Not a modal and not a success window: the success of a connection is worth saying once, in place. **Passed:** what was reached, which user signed in and which database was found, and Save becomes available |
 | **3.4** | **Failed** | Banner at the top, inline message on the field that caused it, **and the form still filled in** |
 | | Saved | **First connection in a workspace: to 4.2**, the empty registry. Returning: to 3.1 |
 

@@ -51,6 +51,15 @@
           <p class="wf-hint">Their name and the date appear on every card for this metric. It can be somebody other than you.</p>
         </div>
 
+        <!-- 3. The contact, second half of the owner block. Optional, chosen by the analyst:
+             the card has no account in front of it, so what is typed here is public to
+             anyone who holds the link, and the hint says so -->
+        <div class="wf-fld">
+          <label for="f-ask"><b>Contact for questions</b> <span>optional</span></label>
+          <input class="wf-field" id="f-ask" name="contact" type="text" value="analytics@northwind.com">
+          <p class="wf-hint">Anyone who opens the card sees this. Use an address your team shares.</p>
+        </div>
+
         <!-- 4. Source: which connection, from node 3.1 -->
         <div class="wf-fld">
           <label for="f-source"><b>Source</b></label>
@@ -72,7 +81,7 @@
         <!-- 6. Run it, then Save. Save is enabled only after the definition has run once -->
         <p class="wf-hint">Run the query once to save this metric.</p>
         <div class="wf-formacts">
-          <a class="wf-btn wf-btn--quiet" href="define-metric-running.html">Run</a>
+          <a class="wf-btn" href="define-metric-running.html">Run</a>
           <button class="wf-btn" type="submit" disabled>Save metric</button>
           <span class="wf-formacts__gap"></span>
         </div>
@@ -81,11 +90,11 @@
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 4.4, the ordinary condition, flow 4. Seven blocks in the order the node fixes, and the order is the argument: <strong>the definition in words is the first and largest field, and it is required</strong>, where the competitor flow this was checked against never asks what the metric means at all. One column at 360 and one capped column at width, because a two column form would put the definition beside the query and make them look equivalent, which is the equivalence this page exists to deny. The query is one paste field by decision: a builder is the BI category we are defined against and a SQL editor is out of scope, and the reader never sees this field. Save is disabled until the definition has run at least once, which is the run then save order the node fixes. Cadence is not here, it lives on the connection at node 3.2. Delete is on the edit state only. Two things are named and not solved: an owner who has left the company, which is a workspace policy question and cluster 5 is ПОТІМ, and the risk that the owner field is where an analyst finds out their name sits on every number including the ones that break.</p>
+    <p class="wf-note">Node 4.4, the ordinary condition, flow 4. Seven blocks in the order the node fixes, and the order is the argument: <strong>the definition in words is the first and largest field, and it is required</strong>, where the competitor flow this was checked against never asks what the metric means at all. One column at 360 and one capped column at width, because a two column form would put the definition beside the query and make them look equivalent, which is the equivalence this page exists to deny. The query is one paste field by decision: a builder is the BI category we are defined against and a SQL editor is out of scope, and the reader never sees this field. Save is disabled until the query has run at least once, and until then <strong>Run carries the weight</strong>, because it is the only step available. Cadence is not here, it lives on the connection at node 3.2. Delete is on the edit state only. Two things are named and not solved: an owner who has left the company, which is a workspace policy question and cluster 5 is ПОТІМ, and the risk that the owner field is where an analyst finds out their name sits on every number including the ones that break.</p>
 
-    <div class="wf-routes"><span class="wf-caps">Run it leads to</span><a href="define-metric-running.html">4.5 the definition runs against the source</a></div>
-    <div class="wf-routes"><span class="wf-caps">Prototype only, the run resolves into</span><a href="define-metric-error.html">4.6 it does not run</a><a href="metric-registry.html">saved, back to the registry with the analyst's toast</a></div>
+    <div class="wf-routes"><span class="wf-caps">Run leads to</span><a href="define-metric-running.html">4.5 the query runs against the source</a></div>
     <div class="wf-routes"><span class="wf-caps">The same form on a saved metric</span><a href="define-metric-editing.html">4.7 editing, previous version retained</a></div>
+
   </div>
 </div>
 

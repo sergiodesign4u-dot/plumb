@@ -28,6 +28,9 @@
   <div class="wf-main">
     <main class="wf-screen">
 
+      <!-- The public bar, node 6.1, shared by every page of the public surface -->
+      <div id="wf-publicbar"></div>
+
       <div class="wf-doc">
         <!-- The rail. Not navigation: a set of documents. It renders only the targets that
              exist, so the cookie document, node 7.4, is text and not a link -->
@@ -65,7 +68,7 @@
                 <p class="wf-caps">We keep</p>
                 <ul>
                   <li>Metric names and definitions, including the previous one, and the query behind each metric</li>
-                  <li>The owner and date of each definition. For a deleted metric: its name, owner and the date</li>
+                  <li>The owner and date of each definition, and a contact for questions if the owner gave one. For a deleted metric: its name, owner and the date</li>
                   <li>Connection settings, with secrets nobody can read back, and the time of the last successful run</li>
                   <li>The name and work email of people who sign in, and how often a metric is opened, without who opened it</li>
                 </ul>

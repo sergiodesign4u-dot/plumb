@@ -1,8 +1,8 @@
 # 6.1 Product page
 
-**Page:** Product page · **Type:** page · **Node:** 6.1 · **Scope:** ПОТІМ · **Group:** pages
+**Page:** Product page · **Type:** page · **Node:** 6.1 · **Scope:** MVP · **Group:** pages
 
-**The reference node for this stage.** It is not the Home, because this product has none: `CLAUDE.md` records that the reader has no header, no menu and no home, and global navigation belongs to the analyst. 6.1 is the acquisition front door and **the only indexed page in the map**, which is why the SEO layer of this stage attaches here and nowhere else.
+**The reference node for this stage.** It is not the Home, because this product has none: `CLAUDE.md` records that the reader has no header, no menu and no home, and global navigation belongs to the analyst. 6.1 is the acquisition front door and **the first indexed page in the map**, one of seven, three of them MVP, which is why the SEO layer of this stage attaches here and nowhere else.
 
 ---
 
@@ -20,7 +20,7 @@
 - **Slug:** none, this is the root
 - **Breadcrumbs:** none. A root page with a breadcrumb trail is a trail of one
 - **Canonical:** the absolute form of `/` on the production domain. **The domain is not decided**, and product runtime hosting is explicitly still open in `CLAUDE.md`, so the canonical is specified by rule rather than by string
-- **Indexation:** `index, follow`. The only page in the MVP-adjacent map that says this
+- **Indexation:** `index, follow`. 6.2 to 6.7 say the same, each in its own node
 
 ## Content blocks, mobile-first priority
 
@@ -49,6 +49,7 @@ Composition from `ia/docs/blocks.md`, type T6. Order reasoned from 360.
 | **Number card** (canonical, defined with node 2.1) | Public, read-only, no send action | **This is the canonical component, used live.** Changing it changes this page, and this page is on the list of copies to walk when the canon changes |
 | State line (canonical, node 0.4) | "As of", ordinary | Inside the card. Real wording, not sample text |
 | Footer (node 0.2) | Public | |
+| **Public bar** | Name, and sign in | **Defined here** and shared by every page of cluster 6, set 2026-12-24. Six of the seven had no way back to the product and no way in |
 | Button | Primary, one instance | |
 | Accordion | FAQ | |
 

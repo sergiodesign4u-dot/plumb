@@ -8,7 +8,7 @@ The first structural node, and the one that sets the level of detail for the oth
 
 ## The decision this node exists to record
 
-**The reader has no global navigation, and the guest state of this component is therefore empty.** That is not an omission to be repaired later. It comes from rule 5 in `CLAUDE.md`: the strongest measurement in this research is that a destination a reader is expected to travel to gets entered once or twice a year, so what we build has to arrive with the number rather than wait to be visited. A header with a logo and a menu on the number card would turn the card into a page of a site the reader has no reason to be on.
+**The reader has no global navigation, and the guest state of this component is therefore empty.** That is not an omission to be repaired later. It comes from rule 5 in `CLAUDE.md`: one practitioner's account, the only one we have, is that a destination a reader is expected to travel to gets entered once or twice a year, so what we build has to arrive with the number rather than wait to be visited. A header with a logo and a menu on the number card would turn the card into a page of a site the reader has no reason to be on.
 
 **So this node serves the secondary persona almost entirely.** The analyst signs in, and gets a navigation with two destinations.
 

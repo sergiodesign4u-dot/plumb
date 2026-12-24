@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly active accounts - Plumb</title>
+<!-- SEO layer 2, validation only. Decided at node 2.1 block A: noindex because indexing
+     a card would publish a customer's numbers, follow because every link leaving this
+     page goes to one of our own public pages. No canonical, no schema. -->
+<meta name="robots" content="noindex, follow">
+<meta property="og:title" content="Weekly active accounts">
+<meta property="og:description" content="Distinct accounts with at least one session in the last 7 days. Open the link to see its current state and where it came from.">
+<link rel="stylesheet" href="_wf.css">
+</head>
+<body>
+<div class="wf-shell">
+
+  <details class="wf-nav" id="wf-navshell" open>
+    <summary>Screens</summary>
+    <div id="wf-sidebar"></div>
+  </details>
+
+  <div class="wf-main">
+    <main class="wf-screen">
+
+      <article class="wf-card">
+        <!-- The card stays legible behind the dialog: the person is about to send this
+             number and may want to check it while the dialog is open -->
+        <div class="wf-behind">
+        <!-- 1. Metric name, the only H1 on the page -->
+        <h1 class="wf-card__name">Weekly active accounts</h1>
+        <!-- 2. The named absence of a value. Never a bare dash, never a zero -->
+        <p class="wf-value wf-value--absent">The query ran and returned nothing</p>
+        <!-- 3. The state line, directly beside the value. Wording from node 0.4 -->
+        <p class="wf-state">
+          <b>Queried at 2:25 PM</b>
+          <span>Expected hourly</span>
+        </p>
+        <!-- 4. The definition, in words. The main object of the screen, never collapsed -->
+        <div class="wf-def">
+          <p class="wf-caps">Definition</p>
+          <p>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</p>
+        </div>
+        <!-- 5. Attribution: who declared this and when -->
+        <p class="wf-att">Owner: Dana Reyes, Analytics. Defined on August 3.</p>
+        <!-- The contact the owner chose to publish, node 2.1 block 5. Absent when none was given -->
+        <p class="wf-att wf-att--ask">Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p>
+        <!-- 6. Where this number came from, one line -->
+        <p class="wf-src"><span>From Snowflake</span></p>
+        </div>
+        <!-- Node 2.8, and it defines the dialog for the whole product: focus trapped,
+             Escape closes, focus returns to the trigger, targets 44 by 44.
+             A sheet from the bottom at 360, a centred panel over the card at width -->
+        <!-- Close returns to the card explicitly rather than stepping back through
+             history: after a copy the previous page is the dialog itself, and a Close
+             that lands on the dialog it just closed is not a close -->
+        <section class="wf-dialog" role="dialog" aria-modal="true" aria-labelledby="send-title">
+          <h2 id="send-title">Send this number</h2>
+          <!-- 2. The link, visible and selectable. It wraps rather than truncates:
+               a truncated URL cannot be checked by eye -->
+          <p class="wf-dialog__link">plumb.app/m/8f2c41?v=7&amp;t=2026-08-12T14:25</p>
+          <!-- 3. What the recipient will see. The unfurl promise, made honest -->
+          <p class="wf-muted">The link preview shows the metric name and its definition. The query returned nothing right now. The card shows its state at the moment it is opened.</p>
+          <!-- Copied, node 0.3, shown in place through the address: the dialog keeps the
+               state of its card instead of jumping to the ordinary one -->
+          <p class="wf-toast wf-toast--target" id="copied" role="status">Link copied</p>
+          <p class="wf-actions">
+            <a class="wf-btn wf-btn--full" href="#copied">Copy link</a>
+            <!-- The native share sheet belongs to the operating system, not to our screen -->
+            <a class="wf-btn wf-btn--quiet" href="#copied">Share</a>
+            <a class="wf-btn wf-btn--quiet" href="number-card-empty.html">Close</a>
+          </p>
+        </section>
+
+      </article>
+
+      <!-- 8. Footer, node 0.2, minimal variant, rendered by the global component -->
+      <div id="wf-footer"></div>
+    </main>
+
+    <p class="wf-note">Node 2.8 opened over a card that is empty. <strong>The dialog inherits the state of its card</strong>, and Close returns to that card. Nothing is blocked because the number is inconvenient. The copied message appears in place here, driven by the address, so this state needs no second page.</p>
+
+  </div>
+</div>
+
+<script>
+  (function(){
+    var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('wf-navshell');
+    var sync = function(){ el.open = mq.matches; };
+    sync();
+    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  })();
+</script>
+<script src="_nav.js"></script>
+</body>
+</html>

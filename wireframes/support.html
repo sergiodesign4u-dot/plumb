@@ -27,6 +27,9 @@
   <div class="wf-main">
     <main class="wf-screen">
 
+      <!-- The public bar, node 6.1, shared by every page of the public surface -->
+      <div id="wf-publicbar"></div>
+
       <!-- The exception of this map: 6.7 carries no rail and no prose. It holds a route
            to a person. The shell around it is the same one -->
       <div class="wf-doc">
@@ -44,7 +47,7 @@
 
             <!-- The one form on a page of this type, and the one call to action on all
                  four pages of the map: it is to reach a person -->
-            <form class="wf-contact" method="post" action="support-sent.html">
+            <form class="wf-contact" method="get" action="support-sent.html">
               <h2>Send a message</h2>
               <p class="wf-formrow">
                 <label for="email">Your email</label>

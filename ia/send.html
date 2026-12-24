@@ -105,7 +105,7 @@
         <tbody>
           <tr><td>1</td><td>Heading</td><td>What this does, one line</td></tr>
           <tr><td>2</td><td><strong>The link</strong>, visible and selectable</td><td>The full URL, including the parameters carrying the moment of reading</td></tr>
-          <tr><td>3</td><td><strong>What the recipient will see</strong>, one line</td><td>The metric name, the current definition and its state. <strong>The unfurl promise made honest</strong></td></tr>
+          <tr><td>3</td><td><strong>What the recipient will see</strong>, one line</td><td>The metric name and its definition, never the value and never the state, because a preview freezes in a chat. <strong>The unfurl promise made honest</strong></td></tr>
           <tr><td>4</td><td>Copy, the primary action</td><td></td></tr>
           <tr><td>5</td><td>Share, where a native share sheet exists</td><td>Secondary, and absent where there is none</td></tr>
           <tr><td>6</td><td>Close</td><td></td></tr>
@@ -129,12 +129,12 @@
           <div class="dim">
             <div class="nm">Weekly active accounts</div>
             <div class="val">18,432</div>
-            <div class="stl"><b>As of 14:05, 20 minutes ago</b><span>Expected hourly</span></div>
+            <div class="stl"><b>Data as of 2:05 PM, 20 minutes ago</b><span>Expected hourly</span></div>
           </div>
           <div class="dlg over">
             <h5>Send this number</h5>
             <div class="link">plumb.app/m/8f2c41?v=7&amp;t=2026-08-12T14:25</div>
-            <div class="willsee">They will see the metric name, the current definition and its state. The value is not in the preview.</div>
+            <div class="willsee">The link preview shows the metric name and its definition. It does not show the value.</div>
             <div class="acts"><span class="btn">Copy</span><span class="btn">Close</span></div>
           </div>
         </div>
@@ -146,12 +146,12 @@
           <div class="dim">
             <div class="nm">Weekly active accounts</div>
             <div class="val">18,432</div>
-            <div class="stl"><b>As of 14:05, 20 minutes ago</b><span>Expected hourly</span></div>
+            <div class="stl"><b>Data as of 2:05 PM, 20 minutes ago</b><span>Expected hourly</span></div>
           </div>
           <div class="dlg sheet">
             <h5>Send this number</h5>
             <div class="link">plumb.app/m/8f2c41?v=7&amp;t=2026-08-12T14:25</div>
-            <div class="willsee">They will see the name, the definition and its state. The value is not in the preview.</div>
+            <div class="willsee">The link preview shows the metric name and its definition. It does not show the value.</div>
             <div class="acts"><span class="btn full">Copy</span><span class="btn">Share</span></div>
             <div class="toast"><span class="sp">Link copied</span><span class="btn">x</span></div>
           </div>
@@ -208,6 +208,7 @@
           <tr><td>Open</td><td>The link is visible and selected on open, so a keyboard user can copy without hunting</td></tr>
           <tr><td>Copied</td><td>Toast from node 0.3, auto-dismissing because nothing is lost: the link is in the clipboard and still on screen</td></tr>
           <tr><td><strong>Clipboard unavailable</strong></td><td><strong>No error toast.</strong> The link is on screen and selectable, so the fallback is already in view</td></tr>
+          <tr><td>Sending a card in any state. <strong>The dialog inherits the state of its card</strong>, and Close returns to it</td><td>Set 2026-12-24. Copying never swaps the card behind the dialog for the ordinary one</td></tr>
           <tr><td>Sending a card whose source is down</td><td>Allowed, and the link works. The recipient gets the same honest state. <strong>Nothing is blocked here because the number is inconvenient</strong></td></tr>
         </tbody>
       </table>

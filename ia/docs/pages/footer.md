@@ -21,7 +21,7 @@ The two are not in conflict and the distinction has to be written down here, bec
 
 | Variant | Where | What it carries |
 | --- | --- | --- |
-| **Minimal** | On the number card (2.1) and its states, seen by the reader | Trust line, wordmark, privacy, terms, and one route to what Plumb is. Nothing else |
+| **Minimal** | On the number card (2.1) and its states, seen by the reader | Trust line, privacy, terms, and one route to what Plumb is. Nothing else |
 | **Full** | On the public surface (6.1 to 6.4), seen by a buyer or an analyst evaluating us | Trust strip, link columns, the SEO block, the bottom line |
 | **App** | Behind sign-in, seen by the analyst | The bottom line only. The analyst has navigation; they do not need a second one |
 

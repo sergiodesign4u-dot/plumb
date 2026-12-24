@@ -54,6 +54,8 @@ flowchart TD
 
 **The dead end was narrowed at the first critique and corrected again at the second.** A reader who lands on a card they may not see still has nowhere to go, but naming a price is not the same as paying the smallest one. The route now asks a question first: **may the owner be shown on a card this reader cannot open?** If yes, the reader gets a name to ask. **That end is deliberately not the green one:** knowing who owns a card you cannot open is not knowing how far a number can be trusted, and the first repair routed it into the closed-job node, which overclaimed. It now ends at a partial close, somebody to ask and no number to use. If no, the dead end stands, red, and it is the direct price of flattening the reader's navigation to nothing. The question itself is open research, `research.md` OQ7, what a data lead considers safe to show.
 
+**2.10 is in ПОТІМ since 2026-12-24**, together with the policy that produces this whole branch. When a source is down the card itself names the owner and, if they gave one, a contact, so that route never needed 2.10.
+
 **A consequence of metadata-only, visible here for the first time.** When the source is down there is no value at all, not even a stale one, because we keep no copy. The route does not die there: the definition, the owner and the age of the last successful run are enough to close the main job in its honest form, since the job is to know how far a number can be trusted, not to hold one. **This is the node where the main job and R1 join.**
 
 ---
@@ -152,30 +154,27 @@ flowchart TD
     Er2 --> C2s
     Q -->|yes| Save["The metric is saved and gets its permanent URL"]
     Save --> B1s["B1. Send this number"]
-    B1s --> Sent{"Did the link come back?"}
-    Sent -->|no| Er3["Error: the link could not be created. Returns to B1"]
-    Er3 --> B1s
-    Sent -->|yes| W4(["Setup complete, and this is deliberately NOT activation"])
+    B1s --> W4(["Setup complete, and this is deliberately NOT activation"])
 
     classDef success fill:#eaf2ee,stroke:#1f5c4e,color:#14161a;
     classDef dead fill:#f7e9e6,stroke:#8c3b2e,color:#14161a;
     classDef neutral fill:#f6f5f1,stroke:#c9c6bf,color:#14161a;
     class S4,W4 success;
-    class D1s,La,Auth,Er0,First,C3s,C1s,Lc,Conn,Er1,Emp,C2s,Lq,Q,Er2,Save,B1s,Sent,Er3 neutral;
-    linkStyle 0,1,2,5,7,8,9,12,13,15,16,19,20,21,24 stroke:#1f5c4e,stroke-width:2px;
+    class D1s,La,Auth,Er0,First,C3s,C1s,Lc,Conn,Er1,Emp,C2s,Lq,Q,Er2,Save,B1s neutral;
+    linkStyle 0,1,2,5,7,8,9,12,13,15,16,19,20,21 stroke:#1f5c4e,stroke-width:2px;
 ```
 
-**There is no red node in this flow, and that is not carelessness.** Every error recovers: failed sign-in returns to D1, a failed connection returns to C1, a definition that does not run returns to C2, and a link that does not come back returns to B1. The analyst has credentials, an account and a way back, which is exactly what the reader in flow 1 does not have.
+**There is no red node in this flow, and that is not carelessness.** Every error recovers: failed sign-in returns to D1, a failed connection returns to C1, and a definition that does not run returns to C2. The analyst has credentials, an account and a way back, which is exactly what the reader in flow 1 does not have.
 
-**Four states were added at the critique**, three of them found by the second instrument. Sign-in had no loading and no failure path, which for a product that sells SSO into US B2B is not a small omission. The registry only ever appeared empty, so the returning analyst had no route at all; the flow now branches on whether this is the first run for the workspace. The definition check jumped from action to verdict with no loading between them. And sending a link had no failure state.
+**Four states were added at the critique**, three of them found by the second instrument. Sign-in had no loading and no failure path, which for a product that sells SSO into US B2B is not a small omission. The registry only ever appeared empty, so the returning analyst had no route at all; the flow now branches on whether this is the first run for the workspace. The definition check jumped from action to verdict with no loading between them. The fourth, a link that could not be created, was withdrawn on 2026-12-24: the link exists as soon as the metric is saved, so node 2.8 has no such state.
 
 **This flow is the definition job on both branches.** A returning analyst inside it is defining another metric, not running a general session: somebody who only wants to send an existing number is in flow 1 and on the send screen. Added at the second critique, because the first-run branch made the diagram readable as a whole session.
 
 **The end of this flow is not activation, and the label says so.** Connecting a source and writing a definition are setup (`aarrr.md`). Activation happens in flow 1, when a second person opens the card. Naming it here stops a later stage from treating a completed analyst setup as the moment of value.
 
-**Decisions.** Whether authentication succeeded. Whether this is the first run for the workspace. Whether the source answers. Whether the definition returns a value. Whether the link came back.
+**Decisions.** Whether authentication succeeded. Whether this is the first run for the workspace. Whether the source answers. Whether the definition returns a value.
 
-**States.** Three loadings (identity provider, connection test, definition run), an empty registry on the first run and a populated one afterwards, and four recoverable errors.
+**States.** Three loadings (identity provider, connection test, definition run), an empty registry on the first run and a populated one afterwards, and three recoverable errors.
 
 ---
 

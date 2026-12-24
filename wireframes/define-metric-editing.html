@@ -10,7 +10,7 @@
      No og tags: a private form has no unfurl. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="_wf.css"></head>
-<body>
+<body data-wf-ctx="edit">
 <div class="wf-shell">
 
   <details class="wf-nav" id="wf-navshell" open>
@@ -35,7 +35,7 @@
         <b>Cards already sent will show that this definition changed.</b> Anyone who opens a link made before this change will see both the new definition and the previous one.
       </p>
 
-      <form class="wf-form">
+      <form class="wf-form" action="metric-registry-saved.html" method="get">
         <div class="wf-fld">
           <label for="f-name"><b>Name</b></label>
           <input class="wf-field" id="f-name" name="name" type="text" value="Weekly active accounts">
@@ -61,6 +61,15 @@
           <p class="wf-hint">Their name and the date appear on every card for this metric. It can be somebody other than you.</p>
         </div>
 
+        <!-- 3. The contact, second half of the owner block. Optional, chosen by the analyst:
+             the card has no account in front of it, so what is typed here is public to
+             anyone who holds the link, and the hint says so -->
+        <div class="wf-fld">
+          <label for="f-ask"><b>Contact for questions</b> <span>optional</span></label>
+          <input class="wf-field" id="f-ask" name="contact" type="text" value="analytics@northwind.com">
+          <p class="wf-hint">Anyone who opens the card sees this. Use an address your team shares.</p>
+        </div>
+
         <div class="wf-fld">
           <label for="f-source"><b>Source</b></label>
           <select class="wf-field" id="f-source" name="source">
@@ -79,18 +88,17 @@
           <a class="wf-btn wf-btn--quiet" href="define-metric-running.html">Run</a>
           <button class="wf-btn" type="submit">Save metric</button>
           <span class="wf-formacts__gap"></span>
-          <button class="wf-btn wf-btn--quiet wf-btn--danger" type="button">Delete metric</button>
+          <a class="wf-btn wf-btn--quiet wf-btn--danger" href="define-metric-delete.html">Delete metric</a>
         </div>
       </form>
 
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 4.7, editing with the previous version retained. The same form, plus two things the new metric form does not have. <strong>The previous definition is visible beside the current one</strong>, one version and only one, because history deeper than the previous definition is out of scope by the brief; it stacks at 360 and sits beside the text at width, which is the only two column arrangement this page allows and it puts the definition next to the definition, never next to the query. <strong>The consequence banner is above everything and it is visible before saving, not after</strong>: editing here is what puts state 2.5 on cards that were already sent. It names the consequence and <strong>never a number</strong>. We could count links minted, since an anonymous counter on the metric holds no identity, but a count of links is not a count of people who will see the change, and putting a figure in front of the analyst invites them to read it as people. Delete sits at the far end of the action row, away from Save. Its confirmation, which this screen does not draw, has to say what the reader gets, in node 7.1's own words: who deleted the metric and when.</p>
+    <p class="wf-note">Node 4.7, editing with the previous version retained. The same form, plus two things the new metric form does not have. <strong>The previous definition is visible beside the current one</strong>, one version and only one, because history deeper than the previous definition is out of scope by the brief; it stacks at 360 and sits beside the text at width, which is the only two column arrangement this page allows and it puts the definition next to the definition, never next to the query. <strong>The consequence banner is above everything and it is visible before saving, not after</strong>: editing here is what puts state 2.5 on cards that were already sent. It names the consequence and <strong>never a number</strong>. We could count links minted, since an anonymous counter on the metric holds no identity, but a count of links is not a count of people who will see the change, and putting a figure in front of the analyst invites them to read it as people. Delete sits at the far end of the action row, away from Save. It opens a confirmation, drawn as its own state, which says what the reader gets in node 7.1's own words.</p>
 
-    <div class="wf-routes"><span class="wf-caps">Run it leads to</span><a href="define-metric-running.html">4.5 the definition runs against the source</a></div>
-    <div class="wf-routes"><span class="wf-caps">Prototype only, saving leads to</span><a href="metric-registry.html">4.1 the registry, with the analyst's toast</a><a href="number-card-definition-changed.html">2.5 what a reader with an older link now sees</a></div>
-    <div class="wf-routes"><span class="wf-caps">Arrived from</span><a href="number-card-analyst.html">2.1 the card, signed in as the analyst</a></div>
+    <div class="wf-routes"><span class="wf-caps">After saving, a reader with an older link sees</span><a href="number-card-definition-changed.html">2.5 the definition changed</a></div>
+
   </div>
 </div>
 

@@ -2,7 +2,7 @@
 
 Stage 04, step 1. Built from `ia/docs/sitemap.md`, `ia/docs/flows.md`, `ia/docs/pages/*.md` and `research/docs/jtbd.md`. **Nothing here is chosen by taste:** the screens are the ones flow 1 walks, the states are the ones each node's specification carries, and the scope labels are carried over from the IA rather than re-derived.
 
-**Reference screen: node 2.1, the number card. First flow assembled end to end: flow 1, the main job.** Taken at step 1 on 2026-08-18, with the candidates and the arguments at the end of this file. This line is the single place either is recorded: stages 05 and 06 read the reference screen from here rather than re-deriving it, and `CLAUDE.md` will carry the path to this file rather than a second copy of the name.
+**Reference screen: node 2.1, the number card. Contrast screen: node 4.1, the metric registry. First flow assembled end to end: flow 1, the main job.** Taken at step 1 on 2026-08-18, with the candidates and the arguments at the end of this file. The contrast screen was named by the owner on 2026-12-24: the same facts as the card, in dense rows for the other persona, so a language that works on both is not a language for one card. This line is the single place any of them is recorded: stages 05 and 06 read the reference screen from here rather than re-deriving it, and `CLAUDE.md` will carry the path to this file rather than a second copy of the name.
 
 ---
 
@@ -26,9 +26,9 @@ The analyst's three screens (3.1, 3.2, 4.1, 4.4 and their states) are what make 
 
 | Screen | Loading | Ordinary (success) | Empty | Error | Role: reader | Role: analyst | Domain states | Transitional |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **2.1 The number card** | ✓ 2.2 | ✓ 2.3, as of | ✓ 2.6 | - [1] | ✓ the base case | ✓ same card plus one affordance | ✓ 2.4, 2.5, 2.10, and two combinations | - [2] |
-| **2.7 Where this number came from** | - [3] | ✓ open, all six rows | - [4] | - [1] | ✓ | ✓ no difference [5] | ✓ open while the source is down, open on a bare URL, open with restricted visibility | ✓ the section opens and closes |
-| **2.8 Send this number** | - [6] | ✓ copied | - [7] | - [8] | ✓ | ✓ same dialog [5] | ✓ sending a card that is in the source-down state | ✓ the dialog opens and closes |
+| **2.1 The number card** | ✓ 2.2 | ✓ 2.3, as of | ✓ 2.6 | - [1] | ✓ the base case | ✓ same card plus one affordance | ✓ 2.4, 2.5, later than expected (2.3), and two combinations | - [2] |
+| **2.7 Where this number came from** | - [3] | ✓ open, all six rows | - [4] | - [1] | ✓ | ✓ no difference [5] | ✓ open over every state of the card, open on a bare URL. Restricted visibility is ПОТІМ | ✓ the section opens and closes |
+| **2.8 Send this number** | - [6] | ✓ copied | - [7] | - [8] | ✓ | ✓ same dialog [5] | ✓ over every state of the card | ✓ the dialog opens and closes |
 
 **Reasons for every dash.**
 
@@ -53,12 +53,12 @@ Base file is the ordinary condition; every other state is its own page so the pr
 | --- | --- | --- | --- |
 | `number-card.html` | 2.3 | The ordinary condition: value, as of, relative age, expected cadence | Stays. Source layer and send are the two secondary actions |
 | `number-card-loading.html` | 2.2 | **Only the value is waiting.** Definition, attribution, state line and the source line are already rendered | 2.3, 2.4 or 2.6 |
-| `number-card-source-down.html` | 2.4 | No value at all. Definition, owner and last successful run stay | 2.10 |
+| `number-card-source-down.html` | 2.4 | No value at all. Definition, owner, contact and last successful run stay | 2.7 |
 | `number-card-definition-changed.html` | 2.5 | Current value, the change, the previous definition, who changed it and when | 2.7 |
 | `number-card-empty.html` | 2.6 | **Never a zero.** The time it ran and the reason in words | 2.7 |
-| `number-card-owner-only.html` | 2.10 | Name and date only, no value. A partial close | End of the reader's route, with the owner named |
+| `number-card-overdue.html` | 2.3, overdue | The value, its age, and "Later than expected" beside it | 2.7 |
 | `number-card-analyst.html` | 2.1, role | The reader's card plus one affordance, "edit definition", beside the definition block | The definition editor, which is node 4.7 and is not in this round |
-| `number-card-down-and-changed.html` | 2.4 + 2.5 | Both, source down first. From the combination rules at node 0.4 | 2.10 |
+| `number-card-down-and-changed.html` | 2.4 + 2.5 | Both, source down first. From the combination rules at node 0.4 | 2.7 |
 | `number-card-empty-and-changed.html` | 2.6 + 2.5 | Both, empty first | 2.7 |
 
 **Source down and empty is impossible** by the same table, so it is not drawn.
@@ -69,7 +69,8 @@ Base file is the ordinary condition; every other state is its own page so the pr
 | --- | --- | --- |
 | `source-layer.html` | Open, all six rows | Closes back to the card |
 | `source-layer-source-down.html` | All six rows, and this is where they matter most: the value is missing and everything else is still true | Back to 2.4 |
-| `source-layer-bare-url.html` | Five rows. The definition this ran against is the current one and says so, because there is no earlier reading to compare with | Back to the card |
+| `source-layer-overdue.html`, `-definition-changed`, `-empty`, `-down-and-changed`, `-empty-and-changed` | The section over a card in that state. Six rows, each true for the state | Back to that same card |
+| `source-layer-bare-url.html` | Six rows. The definition this ran against is the current one and says so, because there is no earlier reading to compare with | Back to the card |
 
 ### 2.8 Send this number
 
@@ -80,6 +81,8 @@ Base file is the ordinary condition; every other state is its own page so the pr
 | `send-clipboard-unavailable.html` | **No error toast.** The link stays on screen and selectable | Back to the card |
 | `send-source-down.html` | Sending a card that is in the source-down state. Allowed, and the recipient gets the same honest state | Back to the card |
 
+| `send-overdue.html`, `-definition-changed`, `-empty`, `-down-and-changed`, `-empty-and-changed` | The dialog over a card in that state. "Link copied" appears in place | Back to that same card |
+
 **Fifteen pages in this round.** Nine for the card, three for the source layer, four for the send dialog, minus the two deferred below.
 
 ---
@@ -89,6 +92,7 @@ Base file is the ordinary condition; every other state is its own page so the pr
 | Page | Node | Why it is not in this round |
 | --- | --- | --- |
 | `number-card-restricted.html` | 2.9 | ПОТІМ at the IA audit. Restriction is a workspace policy, cluster 5 is entirely deferred, so in MVP every card is readable and this state cannot fire |
+| `number-card-owner-only.html` | 2.10 | ПОТІМ since 2026-12-24, by the owner's decision. It was drawn, and it told the event of 2.4 with less. The page is removed and git keeps it |
 | `source-layer-restricted.html` | 2.7, fourth state | **A scope discrepancy, named rather than fixed quietly.** The state is listed in the specification of 2.7 with no scope label of its own, and its trigger is the same workspace policy that sent 2.9 to ПОТІМ. It cannot fire in MVP for the same reason. **The IA is where this is repaired**, and it is a label, not a structure, so it does not block this stage |
 
 ---
@@ -96,6 +100,8 @@ Base file is the ordinary condition; every other state is its own page so the pr
 ## One divergence between two IA artefacts, found at this step
 
 **`ia/docs/flows.md` flow 4 carries a node the send specification does not have.** The flow draws "Error: the link could not be created, returns to B1" as one of the four recoverable errors of the analyst's setup path. Node 2.8's state table has four states and none of them is that one, and node 0.3 records the reader's side as settled: no failure toast, because the link is on screen before anything is copied.
+
+**Settled 2026-12-24: the node is removed from the flow.** The link exists as soon as the metric is saved. What follows is the reasoning of the time.
 
 **Not repaired here and not drawn here.** It sits in the analyst's flow, which is the step 8 round, and the two readings can both be right: the link is created when the metric is saved, not when the dialog opens. **It is written down now** so that the analyst round starts by settling it in the IA rather than by inventing a state at the wireframe.
 
@@ -111,15 +117,15 @@ Step 1 filled this file for the main flow only, and from here it is read as the 
 | --- | --- | --- | --- | --- | --- |
 | **Sign in through SSO** | 1.1 | Precondition of R5 and R2 | MVP | 1.2 the provider is answering, **with no cancel by decision**; 1.3 authentication failed, which names three different failures with the fix in a different place each time | 3 |
 | **Sources** | 3.1 | The main job as a precondition | MVP | 3.5 no sources connected, **a recovery state and not an onboarding one** | 2 |
-| **Connect a source** | 3.2 | R5, and the precondition | MVP | 3.3 testing, naming which half is being tried; 3.4 failed, where the node found three failures where the map said two | 3 |
-| **Metric registry** | 4.1 | R2 and R5 | MVP | 4.2 no metrics yet, which is the first screen of every workspace; 4.3 search results, including the no-match case that carries the query into the primary action | 3 |
-| **Define a metric** | 4.4 | R5 and R3 | MVP | 4.5 running against the source; 4.6 does not run, three named failure modes of which one does not block; 4.7 editing with the previous version and the consequence banner | 4 |
+| **Connect a source** | 3.2 | R5, and the precondition | MVP | 3.3 testing, naming which half is being tried; 3.4 failed, where the node found three failures where the map said two; **the test passed; a source that exists; a source that exists and is down** | 6 |
+| **Metric registry** | 4.1 | R2 and R5 | MVP | 4.2 no metrics yet, which is the first screen of every workspace; 4.3 search results, including the no-match case that carries the query into the primary action; **a metric was just saved** | 4 |
+| **Define a metric** | 4.4 | R5 and R3 | MVP | 4.5 running against the source; 4.6 does not run, three named failure modes of which one does not block; 4.7 editing with the previous version and the consequence banner; **the query returned a value; the delete confirmation** | 6 |
 
 ### The public surface
 
 | Screen | Node | Job | Scope | States, one page each | Pages |
 | --- | --- | --- | --- | --- | --- |
-| **Product page** | 6.1 | Acquisition. **The only indexed page in the product** | MVP | Signed in as an analyst; signed in with no workspace; **the live card cannot load and renders its own source-is-down state in public** | 4 |
+| **Product page** | 6.1 | Acquisition. The first of seven indexed pages | MVP | Signed in as an analyst; signed in with no workspace; **the live card cannot load and renders its own source-is-down state in public** | 4 |
 | **Privacy policy** | 6.5 | Legal, and an argument for a metadata-only product | MVP | None. Default is the only state | 1 |
 | **Terms of service** | 6.6 | Legal | MVP | None | 1 |
 | Trust and security | 6.2 | The buyer, who has no product surface | ПОТІМ | A document is requested | 2 |
@@ -150,9 +156,8 @@ Step 1 filled this file for the main flow only, and from here it is read as the 
 
 The prototype was walked by clicks along `ia/docs/flows.md`, and the link graph was read mechanically as well, because a walk finds what a graph cannot and the reverse is just as true.
 
-**Two pages are exceptional by design, and both are named rather than repaired.**
+**Two pages were exceptional by design at that step.** The first, `number-card-owner-only.html`, had no exit and left the MVP on 2026-12-24.
 
-- **`number-card-owner-only.html` has no exit at all.** It is node 2.10, a partial close: somebody to ask and no number to use. The reader has no home, no menu and no account, so there is genuinely nowhere for them to go. The IA argued this narrowing rather than accepting it, and inventing a way out here would be a fourth route the product does not have. In the prototype the panel is the way back, and the panel is not part of the product.
 - **`number-card-loading.html` has nothing linking to it.** It is an arrival state: a person gets there by opening the address, not by pressing anything. Every other arrival state, the analyst's card and the two combinations, is now reachable from the state it follows, but nothing precedes the first read.
 
 **Two mechanics were decided during the wiring.**
@@ -234,3 +239,11 @@ Every agent was told to use `var(--wf-...)` and to report anything missing rathe
 | `--wf-choice-basis` | 9rem | The flex basis of a warehouse option | Connect a source |
 
 **None has been added.** A token is a decision about the system, and the second row shows why: three screens want a wider canvas and none of them wants the same width, so adding a variable now would freeze a number nobody has argued for. They go to the critique at step 9 with the rest.
+
+## Who opened the page: one file, two contexts
+
+Added 2026-12-24. **The card, its source section and its send dialog are one file for the reader and the analyst.** Opened from the registry they carry `?ctx=analyst`, which shows the way back to Metrics and Edit metric. The running, returned and error pages of the metric form, and the testing, connected and error pages of the source form, serve a new object and a saved one the same way with `?ctx=edit`. An element says who it is for in `data-wf-when`, and `_nav.js` does the rest. This is prototype plumbing, not a product decision, and stage 06 does not copy it.
+
+**Not wired, and each page says so in its note:** Replace on a stored key, Remove and the role field on People, Update seats, Request the document.
+
+**Total after the repair round of 2026-12-24: 21 screens, 69 pages.** One page left, seventeen arrived.

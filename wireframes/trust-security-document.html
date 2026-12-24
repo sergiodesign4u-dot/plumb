@@ -55,6 +55,9 @@
   <div class="wf-main">
     <main class="wf-screen">
 
+      <!-- The public bar, node 6.1, shared by every page of the public surface -->
+      <div id="wf-publicbar"></div>
+
       <!-- No analyst header: this is a public page and the reader of it is the buyer,
            who has no account and no navigation. No primary call to action either, by
            the node's decision: the act on this page is reading. -->
@@ -82,7 +85,7 @@
               <td><span class="tp-lab">We do not keep</span><strong>Any copy of your data rows</strong></td>
             </tr>
             <tr>
-              <td><span class="tp-lab">We keep</span>The owner and date of each definition. For a deleted metric: its name, owner and the date</td>
+              <td><span class="tp-lab">We keep</span>The owner and date of each definition, and a contact for questions if the owner gave one. For a deleted metric: its name, owner and the date</td>
               <td><span class="tp-lab">We do not keep</span>Past values. We keep only the time of the last successful run for each metric, and the next one replaces it</td>
             </tr>
             <tr>
@@ -166,7 +169,7 @@
         </ul>
         <!-- The gate, and the only form on this page. It stands in front of the
              documents that legally need an NDA and in front of nothing else. -->
-        <form class="tp-box tp-box--gate tp-form" method="post" action="#documents" aria-labelledby="gate-title">
+        <form class="tp-box tp-box--gate tp-form" method="get" action="#documents" aria-labelledby="gate-title">
           <h3 id="gate-title">Request a document under NDA</h3>
           <p class="wf-muted">We ask because an NDA covers the document, not to contact you later.</p>
           <label class="tp-field">
@@ -201,7 +204,7 @@
       <div id="wf-footer" data-variant="full"></div>
     </main>
 
-    <p class="wf-note">Node 6.2, the state <strong>a document is requested</strong>. The page does not change: the claim still leads, the table, the identity block, the honest certification row, the subprocessors, the policies and the vulnerability route are all still readable without giving a name. <strong>Only the last block changes</strong>, and the form that appears there is the only form on the page. That is the whole argument of this node in one screen: the gate exists where an NDA legally requires it and nowhere else, so a reviewer who does not want to identify themselves still completes most of the review. The two documents that need no NDA stay listed above the form rather than being pulled behind it. The way out is Cancel, back to the default state. The field list is not in the IA and was decided here, and it is reported.</p>
+    <p class="wf-note"><strong>Request the document is not wired:</strong> what happens after the request is not specified in the IA, so nothing is drawn for it. Node 6.2, the state <strong>a document is requested</strong>. The page does not change: the claim still leads, the table, the identity block, the honest certification row, the subprocessors, the policies and the vulnerability route are all still readable without giving a name. <strong>Only the last block changes</strong>, and the form that appears there is the only form on the page. That is the whole argument of this node in one screen: the gate exists where an NDA legally requires it and nowhere else, so a reviewer who does not want to identify themselves still completes most of the review. The two documents that need no NDA stay listed above the form rather than being pulled behind it. The way out is Cancel, back to the default state. The field list is not in the IA and was decided here, and it is reported.</p>
 
     <div class="wf-routes">
       <span class="wf-caps">Where this goes</span>

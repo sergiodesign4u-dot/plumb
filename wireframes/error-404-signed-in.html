@@ -32,6 +32,8 @@
 
   <div class="wf-main">
     <main class="wf-screen">
+      <!-- Node 0.1, the analyst's header. Rendered by the global component -->
+      <div id="wf-header"></div>
 
       <section class="sys">
         <!-- 1. What was expected at this address, in words. The only H1 on the page:
@@ -42,7 +44,7 @@
         <!-- 2. The two honest causes, named without choosing between them and without
              blaming the person who followed the link -->
         <div class="sys__said">
-          <p><strong>Dana Reyes deleted this metric on August 3.</strong></p>
+          <p><strong>Dana Reyes deleted this metric on August 11.</strong></p>
           <p>Links to this metric no longer work.</p>
         </div>
 
@@ -65,8 +67,7 @@
 
       <!-- Footer, node 0.2, minimal variant, rendered by the global component. It is the
            signed-out reader's route out, and it renders only targets that exist -->
-      <div id="wf-header"></div>
-      <div id="wf-footer"></div>
+      <div id="wf-footer" data-variant="app"></div>
     </main>
 
     <p class="wf-note">Node 7.1, MVP, and it is not an edge case: the reader's only entrance is a link, so a broken one is where they meet us. Four blocks in the node's order, one centred column at 360 and at width. <strong>There is deliberately no call to action in the signed-out rendering</strong>, because the honest act is to ask whoever sent the link, and a button that goes nowhere useful is the wall this node refuses. The tombstone carries three fields only, the name it had, its owner and the date it was removed: no definition, no value, no history. Refused by name at the node and absent here: "contact the owner of the site that linked you", which hands the problem to the one person who cannot solve it; "Go to Homepage", because the reader has no home; and a sitemap footer of twenty-five links, which is a shrug rather than a route. Two decisions are not visible on screen: noindex with follow, and a real HTTP 404, since a soft 404 returning 200 is the version of this page that gets indexed.</p>

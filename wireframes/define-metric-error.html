@@ -23,10 +23,14 @@
       <!-- Node 0.1, the analyst's header. Rendered by the global component -->
       <div id="wf-header"></div>
 
-      <nav class="wf-crumb" aria-label="Breadcrumb">
+      <nav class="wf-crumb" aria-label="Breadcrumb" data-wf-when="new">
         <a href="metric-registry.html">Metrics</a> › Define a metric
       </nav>
-      <h1>Define a metric</h1>
+      <nav class="wf-crumb" aria-label="Breadcrumb" data-wf-when="edit" hidden>
+        <a href="metric-registry.html">Metrics</a> ›
+        <a href="number-card-analyst.html">Weekly active accounts</a> › Edit metric
+      </nav>
+      <h1><span data-wf-when="new">Define a metric</span><span data-wf-when="edit" hidden>Edit metric</span></h1>
 
       <!-- 4.6, first of the three parts: the banner at the top of the form -->
       <p class="wf-banner" role="alert">
@@ -52,6 +56,15 @@
           <p class="wf-hint">Their name and the date appear on every card for this metric. It can be somebody other than you.</p>
         </div>
 
+        <!-- 3. The contact, second half of the owner block. Optional, chosen by the analyst:
+             the card has no account in front of it, so what is typed here is public to
+             anyone who holds the link, and the hint says so -->
+        <div class="wf-fld">
+          <label for="f-ask"><b>Contact for questions</b> <span>optional</span></label>
+          <input class="wf-field" id="f-ask" name="contact" type="text" value="analytics@northwind.com">
+          <p class="wf-hint">Anyone who opens the card sees this. Use an address your team shares.</p>
+        </div>
+
         <div class="wf-fld">
           <label for="f-source"><b>Source</b></label>
           <select class="wf-field" id="f-source" name="source">
@@ -69,7 +82,7 @@
 
         <p class="wf-hint">You can save this metric after the query runs.</p>
         <div class="wf-formacts">
-          <a class="wf-btn wf-btn--quiet" href="define-metric-running.html">Run again</a>
+          <a class="wf-btn" href="define-metric-running.html">Run again</a>
           <button class="wf-btn" type="submit" disabled>Save metric</button>
           <span class="wf-formacts__gap"></span>
         </div>
@@ -80,8 +93,9 @@
 
     <p class="wf-note">Node 4.6, the definition does not run, in its <strong>blocking</strong> form. Three things at once, and they are not alternatives: a banner at the top saying the attempt failed, an inline message on the field that caused it in the warehouse's own words, and the form still filled in. The banner alone leaves the analyst hunting for the field, the inline message alone can be scrolled past, and a form that empties itself turns a typo into retyping a definition. <strong>The node names three failure modes and only two of them are drawn here.</strong> The second blocking one is a query that came back with more than one row or column, where the message says that a metric is one value and what came back instead. The third is not an error at all: <strong>a query that ran and returned nothing is a warning and does not block</strong>, because a metric can legitimately be empty right now and blocking would stop somebody defining a metric before the data exists. That is the same distinction node 0.4 draws for the reader, where empty is a state rather than an error and never a zero.</p>
 
-    <div class="wf-routes"><span class="wf-caps">Run it again leads to</span><a href="define-metric-running.html">4.5 the definition runs against the source</a></div>
-    <div class="wf-routes"><span class="wf-caps">Back to</span><a href="define-metric.html">4.4 the form</a><a href="metric-registry.html">4.1 the registry, without saving</a></div>
+    <div class="wf-routes" data-wf-when="new"><span class="wf-caps">Back to</span><a href="define-metric.html">4.4 the form</a><a href="metric-registry.html">4.1 the registry, without saving</a></div>
+    <div class="wf-routes" data-wf-when="edit" hidden><span class="wf-caps">Back to</span><a href="define-metric-editing.html">4.7 the form</a><a href="metric-registry.html">4.1 the registry, without saving</a></div>
+
   </div>
 </div>
 

@@ -110,7 +110,7 @@ One merge is declared rather than hidden. Pattern 4 covers two forms, the incide
 
 **It wins if the reader's real need turns out to be portfolio-shaped rather than single-number shaped.** Concretely: if research at stage 02 or the first test shows that readers arrive with a recurring set (the same twelve numbers every Monday for a business review) rather than with one number under time pressure, then annotating twelve cards is worse than one board, and pattern 1 becomes the detail view underneath it rather than the product.
 
-The signal to watch for, so this is a decision and not a mood: readers opening three or more distinct cards in one session, repeatedly, on a schedule. One or two cards ad hoc means the key task was stated correctly.
+The signal to watch for, so this is a decision and not a mood: readers opening three or more distinct cards in one session, repeatedly, on a schedule. One or two cards ad hoc means the key task was stated correctly. **Limit, added 2026-12-24:** the product cannot see this signal, because nothing ties two opens to one reader. It has to be asked in interviews or watched in the first test.
 
 **A different fork, recorded here so it is not confused with the one above.** If the riskiest assumption fails outright and readers never arrive at all (`lean-ux-canvas.md`, block 7), the fallback is not the status board, it is pattern 2, catalog and search, with the analyst as the only user. That is a strategic downgrade, not a pattern swap: it puts us on Secoda's and Atlan's ground, competing on the definition, which is the fight the positioning exists to avoid. It should be accepted only after the kill condition in block 8 has actually fired.
 
@@ -130,7 +130,7 @@ Not because it is bad, and not because it is hard. Because it is structurally wr
 | Pattern | Rejected because | Kept for |
 | --- | --- | --- |
 | 2. Catalog and search | A destination, and B2 says the reader does not travel. For the unpaid reader it is also the emptiest version of itself, because permissions cut the directory down (Secoda) | The analyst's own side: the registry list, search and jump to a metric by name are in MVP scope. Correct pattern, wrong audience for the key task |
-| 3. Lineage graph | Requires a mental model of the stack, degrades as it grows, and is not a proposition at 360 px. Forbidden as an opening state by design principle 4 | Depth on request. It is what opens behind the one-line provenance, for the person who wants it |
+| 3. Lineage graph | Requires a mental model of the stack, degrades as it grows, and is not a proposition at 360 px. Forbidden as an opening state by design principle 4 | The idea of depth on request, not the graph. Superseded at the CJM stage: the lineage tree was cut, and what opens behind the one-line provenance is the source of the number, one hop |
 | 4. Dedicated doubt surface | The reader is not on the channel, so an incident that exists and one that does not look identical from the deck. Our doubt has no assignee and nothing to close | Its vocabulary, which is the best thing in the benchmark: named states with distinct treatments, imported onto the card rather than into a separate surface (`benchmark.md`, mechanism 1) |
 
 None of the four is discarded whole. Three of them survive as material inside the chosen one, which is the argument that the choice is a locus decision rather than a taste decision.

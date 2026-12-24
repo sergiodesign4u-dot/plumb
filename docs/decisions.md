@@ -196,3 +196,23 @@ Full facts in `research/docs/competitors.md`. The grouping is the decision, the 
 **What the critique taught.** One broad Codex prompt over 53 files returned a single finding on text with known defects. Three narrow prompts over a flattened list of every visible line returned 18. **A clean result from a broad prompt is not evidence.** Thirteen of the 18 were prototype navigation that the list should have left out, so the input matters as much as the prompt. And a string can pass every table and still break a button: "Cancel invitation" wrapped, and so did its first repair.
 
 **Left open.** No reader has read these words. Nine states have words and no screen. The privacy page says nothing about cookies while the public pages carry a cookie notice. The last administrator can still change their own role. Times in the source section name no time zone.
+
+---
+
+## The audit of stages 01 to 05 and its repair round, 2026-12-24
+
+The owner asked for a full audit before stage 06. It ran in several instruments (a crawl of every page at three widths, click walks, three independent readers, Codex on the sources) and found 30 classes of defect. The report is `docs/audit-2026-12-24.html`.
+
+**Five decisions, all the owner's, all "yes" to the recommendation.**
+
+1. **`wireframes/` was opened for one repair round and is frozen again.** Otherwise the defects would have been copied into colour.
+2. **Node 2.10, the owner named with no value, left the MVP and joined 2.9.** It told the event of 2.4 with less. One cause, one screen. MVP is 32 nodes of 42.
+3. **An overdue number says "Later than expected" beside its age.** A variant of "as of": no state, list, severity or verdict. Rejected: a fourth state, which the vocabulary forbids, and leaving it open, which broke principle 2. The threshold, twice the expected interval, is ours and untested.
+4. **The card shows a contact for questions when the owner entered one.** Rejected: showing the sign-in address by default, because the card is public to anyone with the link. This closes the half of open question 7 about a route to the owner. What a reader sees under restricted permissions stays open.
+5. **The contrast screen for stage 06 is the metric registry, node 4.1.**
+
+**Taken by the assistant inside the round, and the owner may reverse any of them.** The source section and the dialog inherit the state of the card. "Data as of" and "Queried at" became two named times. The link preview carries neither the value nor the state, because both freeze in a chat. The promise to pay by invoice was removed from pricing: nobody had decided it. The growth mechanic "a reader invites a reader" was withdrawn, because node 2.8 refuses invitations. The error "the link could not be created" was removed from flow 4.
+
+**What the audit corrected in our own evidence.** S1 had been called a measured trial and the strongest measurement in the research. It is one Hacker News comment. The rule built on it stands as a bet. Two metrics, Retention and Referral, could not be computed without identifying readers, which we promise not to do, so both now count opens.
+
+**What it teaches.** Every state had been checked as a page and none as a journey: each card was right, and one click later the wrong card was behind the dialog. A state has to be walked through its actions, not only opened.

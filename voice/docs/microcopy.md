@@ -86,7 +86,7 @@ Taken from the registry in `wireframes/_nav.js`, not from the folder, so a missi
 | Maintenance | 7.3 | 1 | step 7 |
 | Cookie notice | 7.4 | 1 | step 7 |
 
-**21 screens, 53 pages.**
+**21 screens, 53 pages.** After the repair round of 2026-12-24 there are 69: one left, seventeen arrived. The table above is the census as it was taken.
 
 ## Global
 
@@ -116,8 +116,8 @@ Taken from the registry in `wireframes/_nav.js`, not from the folder, so a missi
 | Sources, Connect a source, Product page | Connect a source | unchanged | heading (H1) | the pages | 6 | D1, D9 |
 | The number card, Where this number came from, Send this number, Metric registry, Define a metric, Product page, 404, Cookie notice | Weekly active accounts | not ours | customer content, not ours | the pages | 29 |  |
 | The number card, Where this number came from, Send this number, Product page, Cookie notice | 18,432 | not ours | customer content, not ours | the pages | 12 |  |
-| The number card, Where this number came from, Send this number, Sources, Product page, Cookie notice | As of 14:05, 20 minutes ago | As of 2:05 PM, 20 minutes ago | state message | the pages | 13 |  |
-| The number card, Where this number came from, Send this number, Product page, Cookie notice | Expected hourly | unchanged | state message | the pages | 13 |  |
+| The number card, Where this number came from, Send this number, Sources, Product page, Cookie notice | As of 14:05, 20 minutes ago | Data as of 2:05 PM, 20 minutes ago | state message | the pages | 13 |  |
+| The number card, Where this number came from, Send this number, Product page, Cookie notice | Expected hourly | Expected hourly. Queried at 2:25 PM | state message | the pages | 13 |  |
 | The number card, Where this number came from, Send this number, Product page, Cookie notice | Definition | unchanged | label | the pages | 20 |  |
 | The number card, Where this number came from, Send this number, Define a metric, Product page, Cookie notice | Distinct accounts with at least one session in the last 7 days, counted on the account, not the user. | not ours | customer content, not ours | the pages | 24 |  |
 | The number card, Where this number came from, Send this number, Product page, Cookie notice | Declared by Dana Reyes, Analytics, on 3 August | Owner: Dana Reyes, Analytics. Defined on August 3. | body text | the pages | 20 | D2 |
@@ -135,7 +135,7 @@ Taken from the registry in `wireframes/_nav.js`, not from the folder, so a missi
 | Privacy policy, Terms of service, Documentation | Last updated 12 August 2026 | Last updated August 12, 2026 | body text | the pages | 3 |  |
 | The number card, Where this number came from, Send this number, Product page, Documentation | Source is down | unchanged | table label | the pages | 6 | D1 |
 | The number card, Where this number came from, Send this number | Weekly active accounts - Plumb | unchanged | SEO / owned by IA (title) | the pages | 16 |  |
-| The number card, Where this number came from, Send this number | Distinct accounts with at least one session in the last 7 days. The current value and where it came from are one click away. | unchanged | SEO / owned by IA (og:description) | the pages | 15 |  |
+| The number card, Where this number came from, Send this number | Distinct accounts with at least one session in the last 7 days. The current value and where it came from are one click away. | Distinct accounts with at least one session in the last 7 days. Open the link to see its current state and where it came from. | SEO / owned by IA (og:description) | the pages | 15 |  |
 | The number card, Where this number came from, Send this number | Send this number | unchanged | button | the pages | 15 | D15 |
 | The number card, Where this number came from, Send this number, Product page | No value can be shown | unchanged | state message | the pages | 5 | D12 |
 | The number card, Where this number came from, Send this number, Product page | Last successful run 14:05 yesterday | Last successful run: 2:05 PM yesterday | state message | the pages | 5 | D6 |
@@ -175,9 +175,6 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Ran at 14:05. A zero would be a different fact | Expected hourly | D10: no argument with a mistake nobody made. When to look again is the useful fact | `number-card-empty-and-changed`, `number-card-empty` |
 | Asking the source now | Querying Snowflake | Loading names what is asked | `number-card-loading` |
 | the value is being queried | Querying Snowflake, no value yet | Screen reader label says what is seen | `number-card-loading` |
-| No value shown | No value can be shown | D12 | `number-card-owner-only` |
-| Dana Reyes declared this metric on 3 August. She can tell you the number. | Owner: Dana Reyes. Defined on August 3. | D2, no guessed gender, no promise that a person will answer | `number-card-owner-only` |
-| Weekly active accounts. Dana Reyes declared this metric and can tell you the number. | Weekly active accounts. Owner: Dana Reyes. | D2, no promise that a person will answer | `number-card-owner-only` |
 | Edit definition | Edit metric | D8 | `number-card-analyst` |
 | The definition changed after this link was made | unchanged | D14 | `number-card-definition-changed`, `number-card-down-and-changed`, `number-card-empty-and-changed` |
 | The query ran and returned nothing | unchanged | D10 | `number-card-empty`, `number-card-empty-and-changed` |
@@ -196,7 +193,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Expected cadence | Expected update | vocabulary: nobody outside a data team says cadence | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
 | Hourly | unchanged | plain word | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
 | The definition it ran against | unchanged | says which definition produced the reading | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
-| Distinct accounts with at least one session in the last 7 days. Declared by Dana Reyes, 3 August | Distinct accounts with at least one session in the last 7 days. Owner: Dana Reyes. Defined on August 3. | D2, D18 | `source-layer`, `source-layer-source-down` |
+| Distinct accounts with at least one session in the last 7 days. Declared by Dana Reyes, 3 August | Distinct accounts with at least one session in the last 7 days, counted on the account, not the user. Owner: Dana Reyes. Defined on August 3. | D2, D18 | `source-layer`, `source-layer-source-down` |
 | The current definition. This address carries no earlier reading to compare with | The current definition. This link does not say when it was made, so there is nothing to compare it with | D5 link not address, D14, plain words | `source-layer-bare-url` |
 | Queried at | unchanged | D6 | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
 | 14:25, when you opened this page | 2:25 PM, when you opened this page | D18 time format | `source-layer`, `source-layer-bare-url` |
@@ -210,8 +207,8 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | --- | --- | --- | --- |
 | Send this number | unchanged | D15 | `send`, `send-copied`, `send-clipboard-unavailable`, `send-source-down` |
 | plumb.app/m/8f2c41?v=7&t=2026-08-12T14:25 | unchanged | URL, machine format | `send`, `send-copied`, `send-clipboard-unavailable`, `send-source-down` |
-| They will see the metric name, the current definition and its state. The value is not in the preview. | The link preview shows the metric name, the current definition and its state. It does not show the value. | "They" had no antecedent; principle 4, the value promise is kept | `send`, `send-copied`, `send-clipboard-unavailable` |
-| They will see the metric name, the current definition and its state. Right now that state is that the source is down, and it travels with the link. | The link preview shows the metric name, the current definition and its state. The source is down right now. The card shows its state at the moment it is opened. | plain words, D1, D5 | `send-source-down` |
+| They will see the metric name, the current definition and its state. The value is not in the preview. | The link preview shows the metric name and its definition. It does not show the value. | "They" had no antecedent; principle 4, the value promise is kept | `send`, `send-copied`, `send-clipboard-unavailable` |
+| They will see the metric name, the current definition and its state. Right now that state is that the source is down, and it travels with the link. | The link preview shows the metric name and its definition. The source is down right now. The card shows its state at the moment it is opened. | plain words, D1, D5 | `send-source-down` |
 | Select the link above to copy it. | The button cannot copy here. Select the link above and copy it. | Disabled button: the reason stands beside it | `send-clipboard-unavailable` |
 | Copy | Copy link | D15, verb plus object | `send`, `send-copied`, `send-clipboard-unavailable`, `send-source-down` |
 | Share | unchanged | D15 | `send`, `send-copied`, `send-clipboard-unavailable`, `send-source-down` |
@@ -302,9 +299,6 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | State at last run | Last known state | D6; same words as the column | `metric-registry-empty` |
 | Owner | unchanged | fixed column name | `metric-registry`, `metric-registry-empty`, `metric-registry-search` |
 | Metric name | Name | one name for the column; step 8 | `metric-registry-empty` |
-| As of 09:12, 3 hours ago | As of 9:12 AM, 3 hours ago | D18 time format | `metric-registry` |
-| As of 06:00, 6 hours ago | As of 6:00 AM, 6 hours ago | D18 time format | `metric-registry` |
-| As of 08:00, 4 hours ago | As of 8:00 AM, 4 hours ago | D18 time format | `metric-registry`, `metric-registry-search` |
 | Source is down. Last run 07:40 | Source is down. Last successful run: 7:40 AM | D6, D18 | `metric-registry` |
 | Definition changed 3 August | Definition changed August 3 | D14, D18 | `metric-registry`, `metric-registry-search` |
 | Snowflake is connected and no metric is defined yet. The first one takes a name, a sentence saying what it means, and the query you already have. | No metrics yet. Snowflake is connected. Define the first one: you need a name, a sentence saying what it means, and the query you already have. | Empty list: what is missing, then the next step | `metric-registry-empty` |
@@ -400,7 +394,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | 5 of 5 seats used | unchanged | fact | `workspace-no-seats` |
 | Readers are not seats and are never counted here. | Readers do not need an account or a seat. | principle 4: keep the promise, say it about people | `workspace`, `workspace-invitation-pending`, `workspace-last-admin`, `workspace-no-seats`, `plan-and-seats` |
 | An invitation holds a seat until it is accepted. | unchanged | fact the count depends on | `workspace-invitation-pending`, `workspace-no-seats` |
-| Dana Reyes cannot be removed. | unchanged | D13 | `workspace-last-admin` |
+| Dana Reyes cannot be removed. | Dana Reyes has to stay an admin. | D13 | `workspace-last-admin` |
 | A workspace needs one admin, and this is the only one. Change somebody else's role to Admin in the row above, then this becomes removable. | A workspace needs at least one admin, and Dana Reyes is the only one. Make another person an admin first. | X2: no direction on the screen; the fix by name | `workspace-last-admin` |
 | No seats left. | unchanged | disabled button has its reason beside it | `workspace-no-seats` |
 | All 5 seats are in use, and an invitation holds a seat until it is accepted. | unchanged | reason for the disabled button | `workspace-no-seats` |
@@ -466,7 +460,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Your warehouse, queried when the card is opened. Snowflake, BigQuery and Postgres in the first release. | From your own source, queried when somebody opens the card. Plumb works with Snowflake, BigQuery and Postgres. | D1; 'first release' is our process | `product-page`, `product-page-analyst`, `product-page-no-workspace`, `product-page-card-down`, `cookie-notice` |
 | What happens when the source is down? | unchanged | plain | `product-page`, `product-page-analyst`, `product-page-no-workspace`, `product-page-card-down`, `cookie-notice` |
 | The card says so, in words, and still shows the definition, the owner and the time of the last successful run. It does not show a stale number and it does not show a dash. | The card says that the source is down and shows no value. You still see the definition, the owner and the time of the last successful run. | principle 4: say what is there | `product-page`, `product-page-analyst`, `product-page-no-workspace`, `product-page-card-down`, `cookie-notice` |
-| The card above is the component, not a picture of it. | The card above is a working number card. | X1: 'component' is our word | `product-page`, `product-page-card-down`, `cookie-notice` |
+| The card above is the component, not a picture of it. | The card above is an example. | X1: 'component' is our word | `product-page`, `product-page-card-down`, `cookie-notice` |
 
 ### Privacy policy
 
@@ -481,7 +475,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Nothing that identifies you. A card is opened at a permanent link with no account. We count how often a metric is opened, and that count names nobody. | Anyone with the link can open the card. They do not need an account, and nothing that identifies them is kept. We count how often a metric is opened, without who opened it. For people who sign in, we keep their name and work email. | fixed reader wording; full list includes name and work email | `privacy` |
 | What does Plumb hold, and what does it never hold? | What does Plumb keep, and what does it never keep? | D16: one verb, keeps | `privacy` |
 | Metric definitions, in words | Metric names and definitions, including the previous one, and the query behind each metric | brief: full list of what we keep, four items | `privacy`, `trust-security`, `trust-security-document` |
-| Owners, and the date on each claim | The owner and date of each definition. For a deleted metric: its name, owner and the date | brief: full list of what we keep, four items | `privacy`, `trust-security`, `trust-security-document` |
+| Owners, and the date on each claim | The owner and date of each definition, and a contact for questions if the owner gave one. For a deleted metric: its name, owner and the date | brief: full list of what we keep, four items | `privacy`, `trust-security`, `trust-security-document` |
 | Connection settings, with secrets write-only | Connection settings, with secrets nobody can read back, and the time of the last successful run | brief: full list of what we keep, four items | `privacy`, `trust-security`, `trust-security-document` |
 | The link a card was sent as | The name and work email of people who sign in, and how often a metric is opened, without who opened it | brief: full list of what we keep, four items; old item was false | `privacy`, `trust-security`, `trust-security-document` |
 | We hold | We keep | D16 | `privacy`, `trust-security`, `trust-security-document` |
@@ -591,7 +585,6 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Everything in Team | unchanged | states the fact | `pricing` |
 | A SOC 2 report when the certification is held. It is  | A SOC 2 Type II report after certification. We are  | person as the actor | `pricing` |
 | not held yet | not certified yet | person as the actor | `pricing` |
-| Payment by invoice | unchanged | states the fact | `pricing` |
 | A named contact for support | unchanged | states the fact | `pricing` |
 | What is never charged for | What we never charge for | active voice | `pricing` |
 | Never charged for | unchanged | label | `pricing` |
@@ -621,8 +614,6 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | trust and security | unchanged | says where it goes | `pricing` |
 | What counts as a seat? | unchanged | plain | `pricing` |
 | A person who connects a source, writes a definition or puts their name on one. Opening a card, reading its definition, checking where the figure came from and passing it on is not a seat and never becomes one. | A person who connects a source, defines a metric or owns one. Opening a card, reading its definition, seeing where the number came from and sending it on never takes a seat. | D2, D3, D15 | `pricing` |
-| Can I pay by invoice? | unchanged | plain | `pricing` |
-| On the Enterprise plan, yes. On Team, payment is by card. | Yes, on the Enterprise plan. The Team plan takes payment cards. | 'card' means the number card elsewhere | `pricing` |
 | Sign in to start a workspace | unchanged | verb and object, 28 chars | `pricing` |
 | Sign-in is through your identity provider. By signing in you agree to the  | You sign in through your identity provider. By signing in you agree to the  | person as the actor | `pricing` |
 | Terms of service | unchanged | sentence case | `pricing` |
@@ -642,10 +633,10 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Weekly active accounts, as it stands today: | unchanged | already follows voice.md | `documentation` |
 | What do the states beside a number mean? | unchanged | already follows voice.md | `documentation` |
 | Three states, and there is no fourth. A number with nothing wrong carries its age, not a badge saying it is fine. | A number with nothing wrong shows its age. When something is different, the card says what. | principle 4; the old count contradicted the four rows below | `documentation` |
-| As of | unchanged | state names | `documentation` |
+| As of | Data as of | state names | `documentation` |
 | Source is down | unchanged | state names | `documentation` |
 | Definition changed | unchanged | state names | `documentation` |
-| The query ran and returned a value. The card says how old it is and what cadence is expected: as of 14:05, 20 minutes ago, expected hourly. | The query ran and returned a value. The card says how old it is and when to expect the next one: As of 2:05 PM, 20 minutes ago. Expected hourly. | Vocabulary: no cadence; D18 time | `documentation` |
+| The query ran and returned a value. The card says how old it is and what cadence is expected: as of 14:05, 20 minutes ago, expected hourly. | The query ran and returned a value. The card says how old it is and when to expect the next one: Data as of 2:05 PM, 20 minutes ago. Expected hourly. | Vocabulary: no cadence; D18 time | `documentation` |
 | The source could not be reached when you opened the card. You still get the definition, the owner and the last successful run. No value at all, because we keep no copy of it. | The source could not be reached when you opened the card. You still see the definition, the owner and the last successful run. No value can be shown, because we keep no copy of your data rows. | D12: reason follows | `documentation` |
 | The current definition differs from the one your link carried. You get the current value, the current definition and what it used to say. | The definition changed after your link was made. You see the current value, the current definition and the one before it. | D14 | `documentation` |
 | The query returned nothing | The query ran and returned nothing | D10 | `documentation` |
@@ -683,7 +674,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | There is no number at this link - Plumb | unchanged | already follows voice.md | `error-404`, `error-404-signed-in` |
 | There is no number at this link | unchanged | H1, D5 link | `error-404`, `error-404-signed-in` |
 | A number card was expected at this address. | This link pointed to a number card. | D5: link | `error-404`, `error-404-signed-in` |
-| Two things could have happened. | Dana Reyes deleted this metric on August 3. | D13, X2: say what happened | `error-404`, `error-404-signed-in` |
+| Two things could have happened. | Dana Reyes deleted this metric on August 11. | D13, X2: say what happened | `error-404`, `error-404-signed-in` |
 | The link may have expired, or the metric may have been removed. We cannot tell which from here. | Links to this metric no longer work. | X2: links do not expire | `error-404`, `error-404-signed-in` |
 | The metric that was here | unchanged | already follows voice.md | `error-404`, `error-404-signed-in` |
 | Removed by Dana Reyes on 3 August. | Owner: Dana Reyes, Analytics. | brief; date stated once, above | `error-404`, `error-404-signed-in` |
@@ -697,7 +688,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Something broke on our side - Plumb | unchanged | already follows voice.md | `error-500` |
 | Something broke on our side | unchanged | H1: states it is on our side | `error-500` |
 | This is Plumb failing, not your data. | Plumb failed to load this page. | states: error only we can fix | `error-500` |
-| Nothing was shown to you. | Your source was not reached. | voice.md example | `error-500` |
+| Nothing was shown to you. | Your source is not the cause. | voice.md example | `error-500` |
 | We did not reach your source, so there is no number on this page to doubt. Plumb keeps no copy of your values, so there is no old figure behind this either. | No number was shown. Plumb keeps no copy of your data rows. | D16; no repeat of the line above; step 8 | `error-500` |
 | Try this link again | Try again | D11 | `error-500` |
 
@@ -723,14 +714,58 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Decline | Decline cookies | fixed wording, equal weight | `cookie-notice` |
 | Cookie notice | unchanged | aria-label names the region | `cookie-notice` |
 
+### Repair round, 2026-12-24
+
+Strings added when the owner opened the wireframes for one round after the audit. Everything else on the new pages reuses the rows above: `source-layer-*` and `send-*` repeat the state of their card word for word. Removed in the same round: the owner-only card (node 2.10, ПОТІМ) and the promise to pay by invoice, which nobody had decided.
+
+| Was | Became | Rule | Pages |
+| --- | --- | --- | --- |
+| (nothing) | Data as of 9:05 AM, 5 hours ago | the age of an overdue number | `number-card-overdue` |
+| (nothing) | Later than expected | owner's decision of 2026-12-24: about the data against its own cadence, never a verdict | `number-card-overdue`, `metric-registry`, `documentation` |
+| (nothing) | The source answered, but its data has not been updated since 9:05 AM | says what is true, and that the source is not down | `number-card-overdue`, `source-layer-overdue`, `send-overdue` |
+| (nothing) | The source answered, but its data is older than it should be by now. You still see the number, its age and when it was queried. | the same state, explained | `documentation` |
+| (nothing) | Questions: analytics@northwind.com | owner's decision of 2026-12-24. A route, not a promise that somebody answers. No contact, no line | `number-card`, `number-card-source-down`, `number-card-empty`, `number-card-definition-changed` |
+| (nothing) | Contact for questions | field label is a noun | `define-metric`, `define-metric-running`, `define-metric-ran`, `define-metric-error`, `define-metric-editing` |
+| (nothing) | optional | marks the one field that may stay empty | `define-metric` |
+| (nothing) | Anyone who opens the card sees this. Use an address your team shares. | hint: who will see it, then how to fill it | `define-metric`, `define-metric-editing` |
+| (nothing) | 2:25 PM, when you opened this page. The query returned nothing | what came back, beside when | `source-layer-empty`, `source-layer-empty-and-changed` |
+| (nothing) | The query returned nothing right now. The card shows its state at the moment it is opened. | what the recipient will meet | `send-empty`, `send-empty-and-changed` |
+| (nothing) | The query returned 18,432. | the number before a name goes on it | `define-metric-ran` |
+| (nothing) | Queried at 2:25 PM. Check the number, then save the metric. | principle 1 in a preview, then the next step | `define-metric-ran` |
+| (nothing) | Define a metric, the query returned a value - Plumb | title | `define-metric-ran` |
+| (nothing) | Delete Weekly active accounts? | dangerous action: the question names the object | `define-metric-delete` |
+| (nothing) | Every link to this metric will stop working. Readers will see its name, its owner and the date you deleted it. This cannot be undone. | the consequence, in the words of the 404. Written at step 8, drawn 2026-12-24 | `define-metric-delete` |
+| (nothing) | Delete a metric - Plumb | title | `define-metric-delete` |
+| (nothing) | Metric saved | toast, a past fact. Written at step 8, drawn 2026-12-24 | `metric-registry-saved` |
+| (nothing) | Metrics, metric saved - Plumb | title | `metric-registry-saved` |
+| (nothing) | As of 9:05 AM, 5 hours ago. Later than expected | compact form: the age first, always | `metric-registry` |
+| (nothing) | As of 2:05 PM, 20 minutes ago. Definition changed August 3 | compact form: the age first, always | `metric-registry`, `metric-registry-search` |
+| (nothing) | Snowflake is connected. | success is the fact | `connect-source-connected` |
+| (nothing) | Plumb reached xy12345.us-east-1, signed in as plumb_reader and found ANALYTICS. You can save this source. | the same three steps the test named, then the next one | `connect-source-connected` |
+| (nothing) | Connect a source, connected - Plumb | title | `connect-source-connected` |
+| (nothing) | Edit source | same verb as Edit metric | `connect-source-existing`, `connect-source-existing-down` |
+| (nothing) | Edit source - Plumb | title | `connect-source-existing` |
+| (nothing) | Edit source, source is down - Plumb | title | `connect-source-existing-down` |
+| (nothing) | 8 metrics read from this source. | the consequence, before the change. Metrics are ours to count, readers are not | `connect-source-existing` |
+| (nothing) | If you change these details, they show no value until the connection test passes. | the consequence | `connect-source-existing` |
+| (nothing) | Source is down. Last successful run: 7:40 AM. | the words of node 0.4 | `connect-source-existing-down` |
+| (nothing) | 4 metrics read from this source and show no value now. Test the connection to see what failed. | the consequence, then the step | `connect-source-existing-down` |
+| (nothing) | This source cannot be deleted. | the reason stands beside a disabled button | `connect-source-existing`, `connect-source-existing-down` |
+| (nothing) | 8 metrics read from it. Delete them or move them to another source first. | what to do first | `connect-source-existing` |
+| (nothing) | 4 metrics read from it. Delete them or move them to another source first. | what to do first | `connect-source-existing-down` |
+| (nothing) | Delete source | verb plus object | `connect-source-existing`, `connect-source-existing-down` |
+| (nothing) | A project ID, a service account with read access, and its key. | BigQuery's own names | `connect-source-existing-down` |
+| (nothing) | Service account | BigQuery's own name | `connect-source-existing-down` |
+| (nothing) | Service account key | BigQuery's own name | `connect-source-existing-down` |
+| (nothing) | Project ID | BigQuery's own name | `connect-source-existing-down` |
+| (nothing) | Dataset | BigQuery's own name | `connect-source-existing-down` |
+
 ### States with no screen yet
 
 Written at step 8 for states the IA names and stage 04 did not draw. No page carries them, so whoever draws the state takes the words from here. Names and addresses are examples.
 
 | Was | Became | Rule | Pages |
 | --- | --- | --- | --- |
-| Confirmation before a metric is deleted, node 4.4 | Delete Weekly active accounts? Every link to this metric will stop working. Readers will see its name, its owner and the date you deleted it. This cannot be undone. | dangerous action; the button is "Delete metric" | not drawn |
-| Toast after saving, node 0.3 | Metric saved | success is the fact | not drawn |
 | Toast after sign-out, node 0.3 | You are signed out | success is the fact | not drawn |
 | The host could not be reached, node 3.4 | Plumb could not reach Snowflake. Ask your network admin to allow 52.9.0.0/24, then test again. | what happened, then the fix | not drawn |
 | Signed in, but the database is not visible, node 3.4 | Plumb signed in to Snowflake but cannot see ANALYTICS. Give plumb_reader read access to it, then test again. | what happened, then the fix | not drawn |

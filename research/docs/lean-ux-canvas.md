@@ -27,13 +27,15 @@ What has to become true for this to be a business, and how we would know. No bas
 | # | Outcome | How it is measured | Target | Status |
 | --- | --- | --- | --- | --- |
 | 1 | The registry gets filled | Metrics carrying both a definition and a named owner, per team, in the first 7 days | 10 metrics [hypothesis] | Baseline `[?]` |
-| 2 | Readers actually arrive | Distinct business readers who open at least one metric card per paid analyst seat, day 30 | 8 readers per paid seat [hypothesis] | Baseline `[?]` |
-| 3 | Reading becomes a habit, not a rescue | 4-week reader return: readers active in week 1 who open a card again in week 4 | 35% [hypothesis] | Baseline `[?]`, instrument owned by `aarrr.md` |
+| 2 | Readers actually arrive | Card opens per paid analyst seat, day 30, the author's own signed-in opens left out | To be reset [hypothesis] | Baseline `[?]`. Replaced 2026-12-24, see below |
+| 3 | Reading becomes a habit, not a rescue | Share of metrics opened by a non-author in week 1 that are opened again in week 4 | To be reset [hypothesis] | Baseline `[?]`, instrument owned by `aarrr.md`. Replaced 2026-12-24, see below |
 | 4 | The reconciliation tax drops | Self-reported "why is this number different" interruptions per analyst per week, asked before and after | Halved [hypothesis] | Baseline `[?]`, and self-report is a weak instrument, named as such |
-| 5 | It monetises the way the model says | Paying teams, seats billed to analysts only, readers free | First 10 paying teams [hypothesis] | Open, see open question 1 in `competitors.md` |
+| 5 | It monetises the way the model says | Paying teams, seats billed to analysts only, readers free | First 10 paying teams [hypothesis] | Readers free is decided, by the owner on 2026-12-24. What analysts pay stays open |
 | 6 | The purchasing gate stays reachable | SOC 2 Type II named as a later goal with a trust surface present in the IA from the start (`CLAUDE.md`) | Not MVP, not forgotten | Deliberate |
 
-Outcome 2 is the one that carries the model. Seats are charged to analysts and readers are free or near free (`CLAUDE.md`), which means every unpaid reader is the growth mechanism rather than a cost. It also means outcome 2 failing does not just slow us down, it removes the reason the pricing is shaped that way.
+Outcome 2 is the one that carries the model. Seats are charged to analysts and readers never pay (owner decision of 2026-12-24; at stage 01 a near-zero price was still allowed), which means every unpaid reader is the growth mechanism rather than a cost. It also means outcome 2 failing does not just slow us down, it removes the reason the pricing is shaped that way.
+
+**Outcomes 2 and 3 were replaced on 2026-12-24.** They counted distinct readers, 8 per seat and 35% returning, and nothing that identifies a reader is stored, so neither could be computed. The anonymous counter of opens per metric can give the two that stand now. **Opens are not people**, so outcome 2 can rise because one reader opens a card many times. The old targets do not carry over to the new units.
 
 ---
 
@@ -41,9 +43,9 @@ Outcome 2 is the one that carries the model. Seats are charged to analysts and r
 
 Three parties, and one of them deliberately gets no product surface.
 
-**1. Analyst or data lead. Primary user, and the payer.** 28 to 40, company of 50 to 300, data team of 1 to 5 (`CLAUDE.md`). Interrupted several times a week by "why is this number different", and every answer costs manual digging. Wants to stop being a human API to their own data, and wants the reputation of being the person whose numbers are trusted.
+**1. Analyst or data lead. Secondary user, and the payer.** Named primary at stage 01, superseded at stage 02 (`personas.md`). 28 to 40, company of 50 to 300, data team of 1 to 5 (`CLAUDE.md`). Interrupted several times a week by "why is this number different", and every answer costs manual digging. Wants to stop being a human API to their own data, and wants the reputation of being the person whose numbers are trusted.
 
-**2. Business consumer of the number. Second side, unpaid, and the one the market underserves.** PM, marketer, finance, 25 to 45. Takes a number from a dashboard into a decision or a deck with no way to check whether it still holds. Wants not to be caught out in front of leadership.
+**2. Business consumer of the number. Primary user since stage 02, unpaid, and the one the market underserves.** PM, marketer, finance, 25 to 45. Takes a number from a dashboard into a decision or a deck with no way to check whether it still holds. Wants not to be caught out in front of leadership.
 
 This persona is not our invention: Secoda names Data Consumers, Business Operations and Product Managers on its own site, Sifflet names Data Users (`competitors.md`). What we claim is not that they exist but that they are served badly, and there is a concrete reason: Secoda's permissions reach into lineage, so "Editors and Viewers only see lineage for resources they have access to" (`docs.secoda.co/features/data-lineage`), and dbt keeps its four health states inside a catalog a non-analyst has no reason to open.
 
@@ -126,7 +128,7 @@ Format: we believe [business outcome] will be achieved if [user] attains [benefi
 
 **H5.** We believe **trust transferring to the product itself** will be achieved if **both sides** attain **a name and a date on every definition, always visible** with **attribution rendered on the claim rather than in a history tab**. Evidence: not one of the five best-in-class products scores above 3 on attribution, while several score 5 on freshness (`benchmark.md`).
 
-**H6.** We believe **the monetisation shape (outcome 5)** will be achieved if the **analyst** attains **no penalty for filling the registry** with **seats billed to analysts and readers free**. Evidence that there is no norm to inherit, only a choice: Secoda gives unlimited viewers on all three tiers, Cube charges $20 per viewer per month, Looker makes Viewer a separate license type, PowerMetrics caps metrics at 50 and 200 (`competitors.md`, difference 1 and 3). This hypothesis is entangled with open questions 1 and 2 in `competitors.md` and cannot be closed by design work alone.
+**H6.** We believe **the monetisation shape (outcome 5)** will be achieved if the **analyst** attains **no penalty for filling the registry** with **seats billed to analysts and readers free**. Evidence that there is no norm to inherit, only a choice: Secoda gives unlimited viewers on all three tiers, Cube charges $20 per viewer per month, Looker makes Viewer a separate license type, PowerMetrics caps metrics at 50 and 200 (`competitors.md`, difference 1 and 3). This hypothesis is entangled with open question 2 in `competitors.md` and cannot be closed by design work alone. Question 1, whether readers pay, was closed by the owner on 2026-12-24: never.
 
 ---
 
@@ -165,7 +167,7 @@ For two weeks, the analyst answers every "why is this number different" with tha
 
 **Kill condition, written before the test rather than after.** If readers open the link but signal 4 never occurs in two weeks across three companies, H1 is not confirmed, whatever the open rate says. A card that gets looked at and changes nothing is a documentation page, and we would rather learn that for the price of two weeks of manual work than after building a registry.
 
-**Cost and blocker.** Cost is analyst time plus manual page updates. The blocker is access: we do not currently have three analysts at target companies, and neither open question 1 nor 2 in `competitors.md` can be answered until we do. Recruiting is therefore the first task, not the test.
+**Cost and blocker.** Cost is analyst time plus manual page updates. The blocker is access: we do not currently have three analysts at target companies, and open question 2 in `competitors.md` cannot be answered until we do. Question 1 was closed by the owner on 2026-12-24. Recruiting is therefore the first task, not the test.
 
 **One thing this test cannot answer.** Whether the mobile reading path works, which is the platform bet in `CLAUDE.md` and one of the two gaps nobody in the category serves. Static pages will be opened on whatever device the reader happens to hold, and that is a sample, not an instrument. The measured 360 px method from `benchmark.md` stays the instrument for the layout question, and it belongs to the wireframe and UI stages, not to this test.
 

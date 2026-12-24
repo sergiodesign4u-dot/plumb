@@ -25,8 +25,9 @@
 
       <!-- Root of the form. The whole thing as a modal is refused: nine fields in a
            modal at 360 is a scroll inside a scroll, and the map says this is a page -->
-      <p class="wf-crumbs"><a href="sources.html">Sources</a> › Connect a source</p>
-      <h1>Connect a source</h1>
+      <p class="wf-crumbs" data-wf-when="new"><a href="sources.html">Sources</a> › Connect a source</p>
+      <p class="wf-crumbs" data-wf-when="edit" hidden><a href="sources.html">Sources</a> › Snowflake, ANALYTICS.PROD</p>
+      <h1><span data-wf-when="new">Connect a source</span><span data-wf-when="edit" hidden>Edit source</span></h1>
 
       <!-- Banner at the top of the form, node 0.3. Never a toast: a message that
            disappears is not a message about a thing somebody has to fix -->
@@ -119,7 +120,7 @@
            Save is enabled only after the connection has tested successfully once.
            6. Delete is absent: it appears only on a connection that exists -->
       <p class="wf-actions wf-form__actions">
-        <a class="wf-btn wf-btn--quiet" href="connect-source-testing.html">Test the connection</a>
+        <a class="wf-btn" href="connect-source-testing.html">Test the connection</a>
         <button class="wf-btn" type="submit" disabled>Save source</button>
       </p>
       </form>

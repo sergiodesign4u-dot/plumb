@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sitemap - Plumb</title>
-<meta name="description" content="The node map of Plumb as a tree: eight clusters, 42 nodes, 33 of them MVP, with states and dialogs counted as nodes rather than notes.">
+<meta name="description" content="The node map of Plumb as a tree: eight clusters, 42 nodes, 32 of them MVP, with states and dialogs counted as nodes rather than notes.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fcfcfa'/%3E%3Cpath d='M9 7h6a5 5 0 0 1 0 10H9V7zm0 12h14' stroke='%231f5c4e' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../_nav.css">
 <link rel="stylesheet" href="../research/_page.css">
@@ -44,10 +44,10 @@
   <header class="masthead">
     <p class="kicker">Plumb &middot; Stage 03b &middot; Information Architecture</p>
     <h1>Forty-two nodes, because a state is a node and not a note</h1>
-    <p class="standfirst lede">The concept map said which screens exist. This is the tree they expand into: eight clusters, every node numbered, states and dialogs counted separately. Seven MVP screens became 33 MVP nodes, and the map keeps growing as one node promises another.</p>
+    <p class="standfirst lede">The concept map said which screens exist. This is the tree they expand into: eight clusters, every node numbered, states and dialogs counted separately. Seven MVP screens became 32 MVP nodes, and the map keeps growing as one node promises another.</p>
     <div class="dateline">
       <span>Drawn 2026-08-11, rebuilt 2026-08-18</span>
-      <span>42 nodes, 33 MVP</span>
+      <span>42 nodes, 32 MVP</span>
       <span>Source: <code>ia/docs/sitemap.md</code></span>
     </div>
   </header>
@@ -127,7 +127,7 @@ graph TD
 
     <div class="cl" data-c="2">
       <h3>2. The number card</h3>
-      <p class="meta">10 nodes, 9 MVP. The reader's whole product, and the one thing we have to win on. The exception is 2.9, which moved to ПОТІМ at step 8: it inherits from the workspace policy that produces it, not from the card.</p>
+      <p class="meta">10 nodes, 8 MVP. The reader's whole product, and the one thing we have to win on. The exceptions are 2.9, which moved to ПОТІМ at step 8, and 2.10, which followed on 2026-12-24: both inherit from the workspace policy that produces it, not from the card.</p>
       <div class="nodes">
         <div><span class="n">2.1</span> The number card <span class="ty">page</span><span class="sc mvp">MVP</span></div>
         <div><span class="n">2.2</span> Loading: value queried at read time <span class="ty">state</span><span class="sc mvp">MVP</span></div>
@@ -138,7 +138,7 @@ graph TD
         <div><span class="n">2.7</span> Where this number came from <span class="ty">section</span><span class="sc mvp">MVP</span></div>
         <div><span class="n">2.8</span> Send this number <span class="ty">dialog</span><span class="sc mvp">MVP</span></div>
         <div><span class="n">2.9</span> State: not readable without an account <span class="ty">state</span><span class="sc later">ПОТІМ</span></div>
-        <div><span class="n">2.10</span> State: the owner is named, the number is not shown <span class="ty">state</span><span class="sc mvp">MVP</span></div>
+        <div><span class="n">2.10</span> State: the owner is named, the number is not shown <span class="ty">state</span><span class="sc later">ПОТІМ</span></div>
       </div>
     </div>
 
@@ -218,7 +218,7 @@ graph TD
       <li><strong>0.4 State vocabulary, MVP.</strong> Found while looking for what else is global. Three states are consumed by the card, the registry rows, the search results and the definition editor, and a vocabulary that is not canonical drifts: the registry would say "stale", the card "out of date" and the editor "changed".</li>
     </ul>
 
-    <p><strong>Four scope labels changed at the step 8 audit, and the tree above carries the result rather than the original.</strong> The MVP footer could not render its own minimal composition inside the MVP: its minimal variant carries privacy, terms and one route to what Plumb is, and all three targets were ПОТІМ. <strong>6.1, 6.5 and 6.6 moved into the MVP</strong>, because a publicly reachable product cannot ship a footer whose every link is a 404, and node 1.1 already says "you agree to the Terms of Service". In the other direction, <strong>2.9 moved out</strong>: restriction is a workspace policy, cluster 5 is entirely deferred, so in MVP every card is readable and that state cannot fire. The MVP grew from 31 nodes to 33, <strong>in the public surface rather than in the product</strong>, and that is the honest price of shipping a page a stranger can open.</p>
+    <p><strong>Four scope labels changed at the step 8 audit, and the tree above carries the result rather than the original.</strong> The MVP footer could not render its own minimal composition inside the MVP: its minimal variant carries privacy, terms and one route to what Plumb is, and all three targets were ПОТІМ. <strong>6.1, 6.5 and 6.6 moved into the MVP</strong>, because a publicly reachable product cannot ship a footer whose every link is a 404, and node 1.1 already says "you agree to the Terms of Service". In the other direction, <strong>2.9 moved out</strong>: restriction is a workspace policy, cluster 5 is entirely deferred, so in MVP every card is readable and that state cannot fire. The MVP grew from 31 nodes to 33, <strong>in the public surface rather than in the product</strong>, and is 32 since 2.10 joined 2.9 on 2026-12-24. That is the honest price of shipping a page a stranger can open.</p>
 
     <p><strong>One discrepancy, not corrected silently.</strong> The cookie notice is labelled ПОТІМ because the market is US B2B and GDPR was deliberately deferred. But the public card with no account will almost certainly carry analytics, and at that point the question stops being legal and becomes a product question <strong>on the very screen where we promise to store nothing about the reader</strong>. The label stays, the discrepancy is recorded, and the system-nodes step comes back to it.</p>
   </section>

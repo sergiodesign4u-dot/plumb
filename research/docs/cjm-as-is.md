@@ -138,7 +138,7 @@ Eight sources came out of the Deep pass and a ninth out of the step 6 follow-up.
 
 | Tag | Source | Venue | What it carries |
 | --- | --- | --- | --- |
-| S1 | `news.ycombinator.com/item?id=28330744`, 2021-08-27, screen `research/screens/cjm-hn-28330744-push-vs-pull.png` | Perfidy thread | A comparative trial in healthcare: push beat pull, and a no-login, in-context, linked dashboard was visited one to two times per year |
+| S1 | `news.ycombinator.com/item?id=28330744`, 2021-08-27, screen `research/screens/cjm-hn-28330744-push-vs-pull.png` | Perfidy thread | One practitioner's comment recounting approaches they tried in healthcare: push engaged better than pull, and a no-login, in-context, linked dashboard was visited "1-2 times per year", given in brackets with no method or sample |
 | S2 | `news.ycombinator.com/item?id=28331383`, 2021-08-27, screen `research/screens/cjm-hn-28331383-view-source.png` | Perfidy thread | A first-person statement that trust depends on being able to see the source. **Author is technical, so this is not our reader** |
 | S3 | `news.ycombinator.com/item?id=28331531`, 2021-08-27, screen `research/screens/cjm-hn-28331531-provenance-attribution.png` | Perfidy thread | What clinicians mean when they ask for "more data" is lineage and provenance, plus attribution matching their own definition |
 | S4 | `news.ycombinator.com/item?id=28330651`, 2021-08-27 | Perfidy thread | No one but an analyst will slice and dice their own data. **This is about exploratory analysis, not about checking where a number came from** |
@@ -148,11 +148,13 @@ Eight sources came out of the Deep pass and a ninth out of the step 6 follow-up.
 | S8 | `discourse.getdbt.com/t/712`, thread dated 2019-11, already cited in `research.md` | dbt Community Forum | The same question reaches the analyst repeatedly, and business readers do not have the time to dig |
 | S9 | `news.ycombinator.com/item?id=28050270`, 2021-08-03, screen `research/screens/cjm-hn-28050270-cfo-spreadsheets.png` | HN thread on spreadsheets | A CFO of thirty years, in the first person, on waiting in an IT queue, on hard-coded values that once were formulas, and on versions nobody tracks. **The only source in this research from a person holding our primary persona's role** |
 
-**S1 in full, because it is the hardest source this research has produced and paraphrase would soften it:**
+**The S1 passage this file leans on, quoted because paraphrase would change its weight:**
 
 > "We pretty quickly found that sending data ("push") was way more effective at engagement than just having a tableau report they could go to ("pull"), even when that dashboard was linked directly within the EHR, didn't require a login, and was contextualized for the provider (basically as low friction as you could get-- they would actually venture into it 1-2 times per year)."
 
-**What matches our design and what does not, since the difference decides how much this source may be made to carry.** What matches is the delivery conditions: no login, placed inside the tool the person already works in, contextualised to that person. What does not match is the object. Theirs is a dashboard to be explored, ours is a single number with its provenance, and nothing in the trial separates the two. So this measures how often a placed, frictionless **destination** is entered, which is the assumption underneath our design, not our design itself. The population is clinicians rather than B2B business readers, which is the second thing that keeps it from being decisive.
+**What kind of source this is, corrected 2026-12-24.** Earlier versions of this file called S1 a measured trial and the strongest instrument in this research. It is neither. It is one Hacker News comment in which a practitioner recounts work they took part in. The author does say they "would run trials comparing different approaches", and gives outcomes for two of them: how the data was phrased ("~20% improved screening") and a newsfeed against data marts ("around 60% better outcomes"). The push and pull sentence is not one of those. It opens with "We pretty quickly found", and "1-2 times per year" stands in brackets with no sample, no period and no way of counting. By the rule of this section that is one mention, so a signal.
+
+**What matches our design and what does not, since the difference decides how much this source may be made to carry.** What matches is the delivery conditions: no login, placed inside the tool the person already works in, contextualised to that person. What does not match is the object. Theirs is a dashboard to be explored, ours is a single number with its provenance, and nothing in the comment separates the two. So this is one account of how often a placed, frictionless **destination** is entered, which is the assumption underneath our design, not our design itself. The population is clinicians rather than B2B business readers, which is the second thing that keeps it from being decisive.
 
 ### Phase A. The audience approaches
 
@@ -172,9 +174,9 @@ Eight sources came out of the Deep pass and a ninth out of the step 6 follow-up.
 ### Phase C. The private moment of doubt
 
 - **Thoughts and questions.** The nearest thing found is a trust condition stated in the first person: trust depends on being able to see what the number was made from (S2). **The author is technically sophisticated and is therefore not P1**, and the line is kept for its shape rather than as our reader's voice.
-- **Emotion.** `[?]` for our population. What this pass produced is behaviour, not feeling, and the behaviour points against the phase happening **often**: a low-friction destination was entered one to two times per year (S1). S4 is not evidence here and is not used as such: it says nobody but an analyst will slice and dice their data, which is exploratory analysis rather than checking where a number came from.
-- **Barrier.** Checking is a destination that has to be chosen (`competitors.md`), and S1 adds the harder half: a destination chosen **for** the reader and placed in their path was still entered only once or twice a year. Rare, not never, and the difference is kept because the product's whole bet sits in that gap.
-- **Strength.** S1 is a measured trial, which is stronger than any single comment, and it is on an adjacent population with a different object, which is what stops it settling the question outright. S2 is a signal from the wrong population.
+- **Emotion.** `[?]` for our population. What this pass produced is behaviour, not feeling, and the behaviour points against the phase happening **often**: by one practitioner's account, a low-friction destination was entered one to two times per year (S1). S4 is not evidence here and is not used as such: it says nobody but an analyst will slice and dice their data, which is exploratory analysis rather than checking where a number came from.
+- **Barrier.** Checking is a destination that has to be chosen (`competitors.md`), and S1 adds the harder half, on one practitioner's account: a destination chosen **for** the reader and placed in their path was still entered only once or twice a year. Rare, not never, and the difference is kept because the product's whole bet sits in that gap.
+- **Strength.** S1 is a single comment, so a signal, on an adjacent population with a different object. It cannot settle the question, and the design consequence drawn from it, that trust must not be a destination, is a bet resting on one account. S2 is a signal from the wrong population.
 - **Quote.** "I have trouble trusting any dashboard if it doesn't have the equivalent of a "view source" button that lets me see what data sources were used for it and how they were manipulated. Sadly dashboard systems that encourage this are extremely rare" (S2).
 
 ### Phase D. Trying to resolve the doubt
@@ -246,7 +248,7 @@ Built at step 5 and corrected at step 6, as the input for the chart on `cjm-as-i
 | --- | --- | --- | --- | --- |
 | A. The audience approaches | `[?]` | `[?]` | nothing | Undefined |
 | B. The number is taken | `[?]` | `[?]` | Barrier, pattern across two venues | Barrier only |
-| C. The private moment of doubt | `[?]` | `[?]` | Barrier plus a measured behaviour on an adjacent population | Barrier only |
+| C. The private moment of doubt | `[?]` | `[?]` | Barrier plus one practitioner's account of behaviour in an adjacent population | Barrier only |
 | D. Trying to resolve the doubt | `[?]` | `[?]` | Barrier, narrowed at step 6 to what the sources establish | Barrier only |
 | E. The number is presented | `[?]` | `[?]` | nothing | Undefined |
 | F. The number is challenged | `[?]` | `[?]` | nothing | Undefined |
@@ -264,13 +266,13 @@ Built at step 5 and corrected at step 6, as the input for the chart on `cjm-as-i
 
 Where today's experience hurts most and where the competition is winnable. Each zone names the specific barrier from step 4 that it sits on, and the market gap from `research.md`, `benchmark.md` or `competitors.md` where there is one. **No solutions are written here.** They belong in `cjm-to-be.md` at step 7, and a remedy written into this file would stop it being a mirror.
 
-Ordered by strength of evidence, not by how appealing the zone is to build for. **Reordered at step 6:** the previous order put a measured trial last while calling it the strongest instrument in this research, which contradicted the ordering rule stated in this same sentence.
+Z1 comes first because it decides whether the other three matter. Z2 to Z4 are ordered by strength of evidence, not by how appealing the zone is to build for. **Corrected 2026-12-24:** step 6 had put Z1 first as the strongest evidence, reading S1 as a measured trial. It is one practitioner's comment, so the place in the list stays and the reason for it changes.
 
 ### Z1. The reader rarely travels to the trust information
 
-- **Barrier it sits on.** Phase C: checking is a destination that has to be chosen (`competitors.md`), and S1 adds that a destination chosen for the reader and placed in their path was still entered only once or twice a year.
+- **Barrier it sits on.** Phase C: checking is a destination that has to be chosen (`competitors.md`), and S1, one practitioner's account, adds that a destination chosen for the reader and placed in their path was still entered only once or twice a year.
 - **Market gap.** Not one of the fifteen products positions itself on the moment of reading, and none sells the minutes before a meeting (`competitors.md`, "Our gaps"). That is a claim about their positioning, which is what their pages prove. **What their interfaces do about arrival is unknown for ten of the fifteen** and is not claimed here.
-- **Strength.** The strongest instrument in this research, a measured trial, on an adjacent population and a different object. **This is the only zone where the evidence points against us**, and it is first in the list for exactly that reason: it decides whether the other three matter.
+- **Strength.** A signal: one practitioner's comment, with no method or sample, on an adjacent population and a different object. **This is the only zone where the evidence points against us**, and it is first in the list for exactly that reason: it decides whether the other three matter.
 
 ### Z2. The number arrives with no route back to what made it
 
@@ -341,6 +343,10 @@ Codex ran first and blind, read-only, without seeing our table. Our own pass ran
 **No verdict conflicts between the two instruments.** One extension: Codex read finding 10 as an error in the count of authors, and it is also an error about the venues.
 
 **The cause shared by findings 1, 3, 4, 5, 7 and 10 is one habit, and it is worse than any single row.** Once a source had been accepted as being about our problem, its specifics stopped constraining what was written from it. That is how "1-2 times per year" became "is not visited" and how two different statements became mutual confirmation. The blind spot in the stage 01 critique was treating the brief as a source; this one is finer, because here the sources are real and it is the reading of them that drifts.
+
+### Corrected after the critique, 2026-12-24
+
+**Findings 1 and 19 read S1 more strongly than it is, and so did this file.** Finding 19 calls it a measured trial and the strongest instrument, and Z1 was moved to the top on that ground. The rows stay as written because they are the log of that step. The correction is in the S1 passage above: one practitioner's comment, a figure in brackets, no method. It is the same habit named in the paragraph before this one, and both instruments missed it.
 
 ### Follow-up research after the critique
 

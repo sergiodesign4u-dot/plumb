@@ -91,31 +91,37 @@
       <div class="spec">
         <div class="num">18,432</div>
         <div class="nm">Weekly active accounts</div>
-        <div class="st"><b>As of 14:05, 20 minutes ago</b><span>Expected hourly</span></div>
-      </div>
-      <div class="spec">
-        <div class="nm">Weekly active accounts</div>
-        <div class="noval">No value can be shown</div>
-        <div class="st"><b>Source is down</b><span>Last successful run 14:05 yesterday. The definition and its owner are below</span></div>
+        <div class="st"><b>Data as of 2:05 PM, 20 minutes ago</b><span>Expected hourly. Queried at 2:25 PM</span></div>
       </div>
       <div class="spec">
         <div class="num">18,432</div>
         <div class="nm">Weekly active accounts</div>
-        <div class="st"><b>The definition changed after this link was made</b><span>On 3 August by Dana Reyes. The previous wording is below</span></div>
+        <div class="st"><b>Data as of 9:05 AM, 5 hours ago</b><span>Later than expected. The source answered, but its data has not been updated since 9:05 AM</span></div>
+      </div>
+      <div class="spec">
+        <div class="nm">Weekly active accounts</div>
+        <div class="noval">No value can be shown</div>
+        <div class="st"><b>Source is down</b><span>Last successful run: 2:05 PM yesterday. The definition and its owner are below</span></div>
+      </div>
+      <div class="spec">
+        <div class="num">18,432</div>
+        <div class="nm">Weekly active accounts</div>
+        <div class="st"><b>The definition changed after this link was made</b><span>Dana Reyes changed it on August 3. The previous wording is below</span></div>
       </div>
       <div class="spec">
         <div class="nm">Weekly active accounts</div>
         <div class="noval">The query ran and returned nothing</div>
-        <div class="st"><b>Not a zero</b><span>Ran at 14:05. A zero would be a different fact, and we will not print one we did not get</span></div>
+        <div class="st"><b>Queried at 2:25 PM</b><span>Expected hourly</span></div>
       </div>
     </div>
 
     <div class="tw">
       <table>
-        <caption>Four rows and three states, and the difference is deliberate</caption>
+        <caption>Five rows and three states, and the difference is deliberate</caption>
         <thead><tr><th>State</th><th>When it applies</th><th>What is still shown</th><th>Node</th></tr></thead>
         <tbody>
           <tr><td><strong>As of</strong></td><td>The query ran and returned a value</td><td>Everything</td><td>2.3</td></tr>
+          <tr><td><strong>As of</strong>, overdue</td><td>The query returned a value whose age is more than twice the expected interval</td><td>Everything, the value included, plus "Later than expected"</td><td>2.3</td></tr>
           <tr><td><strong>Source is down</strong></td><td>The source could not be reached at read time</td><td>Definition, owner, last successful run. <strong>No value at all</strong>, because we store no copy</td><td>2.4</td></tr>
           <tr><td><strong>Definition changed</strong></td><td>The current definition differs from the one carried in the link</td><td>Current value, current definition, and the previous definition</td><td>2.5</td></tr>
           <tr><td><strong>Empty</strong></td><td>The query succeeded with no rows</td><td>Definition, owner, the time it ran. <strong>Never a zero</strong></td><td>2.6</td></tr>
@@ -160,7 +166,7 @@
         <thead><tr><th>Surface</th><th>How it appears</th></tr></thead>
         <tbody>
           <tr><td>The card (2.1)</td><td>In full, in words, beside the value. The primary place</td></tr>
-          <tr><td>Registry rows (4.1)</td><td>Compact: the state name and the age, no explanation. The row links to the card, where the full form lives</td></tr>
+          <tr><td>Registry rows (4.1)</td><td>Compact: the state name and the age, no explanation. <strong>The age is always there:</strong> "Definition changed" and "Later than expected" are added after it. The row links to the card, where the full form lives</td></tr>
           <tr><td>Definition editor (4.7)</td><td>As a consequence: "changing this will put the changed state on cards already sent"</td></tr>
           <tr><td>Search results (4.3)</td><td>The same compact form as the registry</td></tr>
         </tbody>
@@ -177,10 +183,10 @@
     </ul>
 
     <div class="flag warn">
-      <b>Two open questions this node hands forward</b>
-      <p><strong>What "expected hourly" says when no cadence is known.</strong> Not every source declares one, and "as of 14:05" with no expectation beside it is the failure the benchmark mechanism was taken to prevent.</p>
+      <b>One open question this node hands forward, and one it closed</b>
+      <p><strong>What "expected hourly" says when no cadence is known.</strong> Not every source declares one, and "as of 2:05 PM" with no expectation beside it is the failure the benchmark mechanism was taken to prevent.</p>
       <p style="margin-top:8px"><strong>Answered at step 4, then narrowed at node 3.2.</strong> Freshness is not something a warehouse announces, so <strong>cadence is configured rather than discovered</strong> and node 3.2 carries a required field for it. The narrowing: <strong>that field is a claim, not a measurement.</strong> Nothing checks a declared cadence against what the source actually does, because that needs a history of run times and we keep one overwritten timestamp. A card can therefore say "expected hourly" in good faith about a source that answers daily. <strong>The hole stays open and node 3.2 owns it.</strong></p>
-      <p style="margin-top:8px"><strong>How old is old.</strong> Nothing here decides when "as of" should start looking uncomfortable, and the honest answer is that it depends on the metric's cadence rather than on a fixed threshold. It stays open rather than being invented.</p>
+      <p style="margin-top:8px"><strong>How old is old.</strong> <strong>Decided by the owner on 2026-12-24:</strong> an overdue number says "Later than expected" beside its age. The words compare the data with its own declared cadence and never call the number wrong. The threshold, more than twice the expected interval, is ours and untested. With no declared cadence the words cannot appear.</p>
     </div>
   </section>
 

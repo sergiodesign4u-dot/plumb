@@ -38,7 +38,7 @@ Nodes are grouped by page type, not one by one. States and dialogs inherit the t
 
 | Type | Nodes | Total | MVP | In this round |
 | --- | --- | --- | --- | --- |
-| **T1. Object detail, the read surface** | 2.1 to 2.10 | 10 | 9 | Yes |
+| **T1. Object detail, the read surface** | 2.1 to 2.10 | 10 | 8 | Yes |
 | **T2. Listing with search** | 3.1, 3.5, 4.1, 4.2, 4.3 | 5 | 5 | Yes |
 | **T3. Form and editor** | 3.2 to 3.4, 4.4 to 4.7 | 7 | 7 | Yes |
 | **T4. Gate (SSO)** | 1.1 to 1.3 | 3 | 3 | Yes |
@@ -47,7 +47,7 @@ Nodes are grouped by page type, not one by one. States and dialogs inherit the t
 | T5. Account settings | 5.1, 5.2 | 2 | 0 | Deferred, **collected in the ПОТІМ round** |
 | T7. Content, legal, support | 6.4 to 6.7 | 4 | 2 | Deferred, **collected in the ПОТІМ round**, though 6.5 and 6.6 are MVP after the audit and are specified in the legal map |
 | T0. Global frame | 0.1 to 0.4 | 4 | 4 | Done at steps 2 and 3 |
-| | | **42** | **33** | |
+| | | **42** | **32** | |
 
 **Why a type with no MVP node was in the round anyway.** This was the reasoning at the step 4 gate, when T6 held nothing in the MVP. In the MVP subset there was **not one indexed page**: the card is public but noindex by the decision at node 0.2, and the registry, sources, sign-in and system pages are all noindex. The SEO layer belongs to this stage, and with T6 left out it would have no subject at all. **6.1 is taken in as the SEO reference**, and it shares the canonical card component with T1, so the two are cheaper together than apart.
 
@@ -57,7 +57,7 @@ Nodes are grouped by page type, not one by one. States and dialogs inherit the t
 
 ## T1. Object detail, the read surface
 
-**Nodes:** 2.1 the card, 2.2 to 2.6 and 2.9 to 2.10 its states, 2.7 the source layer, 2.8 send. Ten nodes, **nine of them MVP**: 2.9 moved to ПОТІМ at step 8, because restriction is a workspace policy and cluster 5 is deferred. This is the type the product has to win on and the only one the primary persona ever sees.
+**Nodes:** 2.1 the card, 2.2 to 2.6 and 2.9 to 2.10 its states, 2.7 the source layer, 2.8 send. Ten nodes, **eight of them MVP**: 2.9 moved to ПОТІМ at step 8 and 2.10 on 2026-12-24, because restriction is a workspace policy and cluster 5 is deferred. This is the type the product has to win on and the only one the primary persona ever sees.
 
 ### Sources
 
@@ -201,7 +201,7 @@ Order reasoned from 360, top to bottom.
 
 **The search field does not survive the reuse.** A US B2B company of 50 to 300 people has one to three warehouse connections, so search over 3.1 is dead weight, and a field that returns everything it is given teaches that search in this product is pointless. **This is agreement with node 0.1 rather than a deviation:** search was always a persistent affordance over the registry, and sources were never in its scope.
 
-**The three columns written above for 3.1 collapse into two.** "Reachability" and "last successful run" are the same fact in both directions once node 0.4 is applied: a connection with nothing wrong carries the time it last answered, not a badge, and a connection that is down reads "Source is down. Last run 07:40", which already carries a time. The line above was written by analogy with 4.1 and is corrected here.
+**The three columns written above for 3.1 collapse into two.** "Reachability" and "last successful run" are the same fact in both directions once node 0.4 is applied: a connection with nothing wrong carries the time it last answered, not a badge, and a connection that is down reads "Source is down. Last successful run: 7:40 AM", which already carries a time. The line above was written by analogy with 4.1 and is corrected here.
 
 | Block added | Traces to | Why it is taken |
 | --- | --- | --- |
@@ -248,7 +248,7 @@ Node 0.4 handed forward "what does expected hourly say when no cadence is known"
 | D5 | **Credentials, in order: user name, private key file, passphrase, account identifier, database, schema, warehouse, role, display name** | TAKE, and keep the order | R5, main job as a precondition | MVP | Nine fields is what a warehouse connection costs, and pretending otherwise would produce a form that cannot connect. The display name last is right: it is the only field about us rather than about them |
 | D5 | **Prerequisites stated before the form: what to have ready, and the IP addresses to allowlist** | **TAKE** | R5 | MVP | A connection form that fails on a network policy the person has not set is a dead end with no route out, and the route is on their side of the wall. R7 puts the same content in a panel beside the form |
 | D5 | **First day of week and time zone must match the warehouse, or weekly figures are wrong** | TAKE as a constraint, not as a field | Main job, R4 | MVP | This is a silent-wrong-number generator, which is the exact failure this product sells against. It belongs in the connection as a stated assumption rather than as a setting somebody has to find |
-| D5 | **Webhook URL with a copy button, or a cache expiry TTL** | **DO DIFFERENTLY, and it becomes our cadence field** | Main job, node 0.4, node 2.3 | MVP | We hold no cache, so there is nothing to expire. What we need from the same place is the **expected cadence**, so that "as of 14:05" has something to be measured against |
+| D5 | **Webhook URL with a copy button, or a cache expiry TTL** | **DO DIFFERENTLY, and it becomes our cadence field** | Main job, node 0.4, node 2.3 | MVP | We hold no cache, so there is nothing to expire. What we need from the same place is the **expected cadence**, so that "as of 2:05 PM" has something to be measured against |
 | D5 | **"Share account connection with editor users" toggle** | DO NOT TAKE in MVP | Nothing yet | ПОТІМ | Sharing a connection is a workspace question, and cluster 5 is entirely ПОТІМ |
 | D5 | **A "Connection successful" window** | TAKE, as a state rather than a window | R5, node 3.3 | MVP | The success of a connection is worth saying once, in place. A modal that must be dismissed adds a step to the one flow that already has nine fields |
 | D5 | **Metric creation: table or view, then source filters, then measure column, then dimensions** | DO DIFFERENTLY | R5, R3, node 4.4 | MVP | **This is the row the whole type turns on.** Their order is table first and meaning never. Ours is meaning first: the definition in words, the owner, then the binding to a source |

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit source, source is down - Plumb</title>
+<!-- SEO layer 2, validation only. Decided at node 3.2: noindex, and nofollow with it,
+     because this page is private, transactional, and names the customer's
+     infrastructure. No canonical, no schema, no SEO text. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="_wf.css"></head>
+<body data-wf-ctx="edit">
+<div class="wf-shell">
+
+  <details class="wf-nav" id="wf-navshell" open>
+    <summary>Screens</summary>
+    <div id="wf-sidebar"></div>
+  </details>
+
+  <div class="wf-main">
+    <main class="wf-screen wf-screen--wide">
+
+      <!-- The analyst's header, node 0.1, rendered by the global component -->
+      <div id="wf-header"></div>
+
+      <!-- Root of the form. The whole thing as a modal is refused: nine fields in a
+           modal at 360 is a scroll inside a scroll, and the map says this is a page -->
+      <p class="wf-crumbs"><a href="sources.html">Sources</a> › BigQuery, finance-prod</p>
+      <h1>Edit source</h1>
+
+
+      <!-- The state in the words of node 0.4, then the consequence, then the next step -->
+      <p class="wf-banner">
+        <b>Source is down. Last successful run: 7:40 AM.</b> 4 metrics read from this source and show no value now. Test the connection to see what failed.
+      </p>
+
+      <form class="wf-form" action="sources.html" method="get">
+        <div class="wf-form-grid">
+        <div class="wf-form-grid__top">
+          <!-- 1. Which warehouse. A block, not a page: with three types a tile screen
+               exists only to be passed through. The choice decides which fields follow -->
+          <fieldset class="wf-choice">
+            <legend class="wf-caps">Source</legend>
+            <div class="wf-choice__list">
+              <label class="wf-choice__item"><input type="radio" name="warehouse" value="snowflake"> Snowflake</label>
+              <label class="wf-choice__item"><input type="radio" name="warehouse" value="bigquery" checked> BigQuery</label>
+              <label class="wf-choice__item"><input type="radio" name="warehouse" value="postgres"> Postgres</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- 2. What you will need. Above the fields it explains at 360, beside them at
+             width: information that unblocks a field is useless after it -->
+        <aside class="wf-aside">
+          <h2>What you will need</h2>
+          <p>A project ID, a service account with read access, and its key.</p>
+          <p>Your network may need to allow <code>52.9.0.0/24</code> before Plumb can connect.</p>
+        </aside>
+
+        <div class="wf-form-grid__body">
+          <!-- 3. The credential fields. One block per warehouse type, in the order that
+               warehouse's own documentation uses, because that is the order the person
+               is copying from. The display name is last in every variant -->
+          <div class="wf-field-row">
+            <label class="wf-label" for="user">Service account</label>
+            <input class="wf-field" id="user" name="user" type="text" value="plumb-reader@finance-prod.iam.gserviceaccount.com">
+          </div>
+
+          <div class="wf-field-row">
+            <span class="wf-label">Service account key</span>
+            <!-- The form stays filled in after a failure, but a secret cannot be
+                 refilled: it is written to us and never read out, not even masked. So
+                 it shows that a value is set, and replacing it is one action -->
+            <div class="wf-secret">
+              <span>Set, not shown</span>
+              <button class="wf-btn wf-btn--quiet" type="button">Replace</button>
+            </div>
+          </div>
+
+          <div class="wf-field-row">
+            <label class="wf-label" for="account">Project ID</label>
+            <input class="wf-field" id="account" name="account" type="text" value="finance-prod">
+            <!-- The route out is node 6.4, documentation, which is not in the MVP scope, so
+                 the link renders as text rather than as a link that 404s -->
+            <p class="wf-help"><span class="wf-pending">Where do I find this?</span></p>
+          </div>
+
+          <div class="wf-field-row">
+            <label class="wf-label" for="database">Dataset</label>
+            <input class="wf-field" id="database" name="database" type="text" value="revenue">
+          </div>
+
+          <div class="wf-field-row">
+            <label class="wf-label" for="name">Name</label>
+            <input class="wf-field" id="name" name="name" type="text" value="BigQuery, finance-prod">
+            <p class="wf-help">Choose a name your team will recognize.</p>
+          </div>
+
+          <!-- 4. Expected cadence. A claim, not a measurement, and the only value typed
+               on this page that the reader ever sees -->
+          <div class="wf-field-row">
+            <label class="wf-label" for="cadence">Expected update</label>
+            <select class="wf-field" id="cadence" name="cadence">
+              <option selected>Hourly</option>
+              <option>Every 15 minutes</option>
+              <option>Daily</option>
+              <option>Weekly</option>
+            </select>
+            <p class="wf-help">Readers see this beside the number. Choose how often this source actually updates.</p>
+          </div>
+        </div>
+
+        </div>
+
+      <!-- 5 and 6. The source exists, so Delete appears, apart from both. It is blocked while
+           metrics read from it, and the reason sits beside it, before the action -->
+      <p class="wf-actions wf-form__actions">
+        <a class="wf-btn" href="connect-source-testing.html">Test the connection</a>
+        <button class="wf-btn" type="submit" disabled>Save source</button>
+      </p>
+      </form>
+      <div class="wf-blocked" id="source-in-use">
+        <p><b>This source cannot be deleted.</b></p>
+        <p>4 metrics read from it. Delete them or move them to another source first.</p>
+      </div>
+      <p class="wf-actions"><button class="wf-btn wf-btn--quiet wf-btn--danger" type="button" disabled aria-describedby="source-in-use">Delete source</button></p>
+
+
+      <!-- Footer, node 0.2, rendered by the global component -->
+      <div id="wf-footer" data-variant="app"></div>
+    </main>
+
+    <p class="wf-note">Node 3.2 on a source that is down, opened from its row. <strong>The words are the reader's own</strong>, from node 0.4, followed by how many metrics show no value because of it and the one step that finds out why. The fields are BigQuery's, because there is no generic connection form. The test pages of this prototype are drawn once, for Snowflake, so Test the connection leads to those. The Replace button is not wired.</p>
+
+
+  </div>
+</div>
+
+<script>
+  (function(){
+    var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('wf-navshell');
+    var sync = function(){ el.open = mq.matches; };
+    sync();
+    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  })();
+</script>
+<script src="_nav.js"></script>
+</body>
+</html>

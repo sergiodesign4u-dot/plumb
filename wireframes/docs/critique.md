@@ -176,3 +176,26 @@ A wireframe may not repair an IA hole, so these waited. They were settled in the
 **Settled in node 0.2 without a fourth variant:** the trust line is worded by what the page holds rather than by the variant it carries. On a page with a number the sentence is about that number; anywhere else it is the general claim. The gate takes the minimal shape with the general wording, and so do the system pages.
 
 **Measured after all three: 53 pages, no horizontal overflow, no control under 44px, and exactly one visible search field on every registry screen.**
+
+---
+
+## The repair round of 2026-12-24, opened once by the owner after stage 05
+
+A full audit of stages 01 to 05 was read by the owner (`docs/audit-2026-12-24.html`), who answered yes to all five questions and opened this folder for one round. **It is frozen again since.** The IA was repaired first, then these screens, then `microcopy.md`.
+
+| Was | Became |
+| --- | --- |
+| Opening the source section or Send from a card with no value showed the ordinary card with 18,432 | The section and the dialog inherit the state of their card, and Close returns to it. Ten pages added |
+| One cause, two screens: 2.4 and 2.10 | 2.10 left the MVP, its page is removed |
+| A five hour old number on an hourly source looked fresh | "Later than expected" beside the age |
+| "20 minutes ago" beside "queried when the card is opened" | "Data as of" and "Queried at" name two different times |
+| Every registry row opened the reader's card, so editing could not be reached | Rows open the analyst's rendering in the state the row names, with a way back |
+| Save metric and Save source were disabled on every page of a new object | "The query returned 18,432" and "Snowflake is connected", with Save available |
+| A source's row opened an empty form | Two pages for a source that exists, answering and down |
+| Delete metric led nowhere | The confirmation of node 4.4 |
+| Six public pages with no header, footer links run together | One public bar, footer links in columns with a sign that they open |
+| Send message ended in an error on the live site | The forms no longer post to a static host |
+| Try again opened another page | It reloads the address the person is on |
+| The only admin could still demote themselves | Both routes are blocked, with the reason |
+
+**Measured after the round:** see `docs/audit-2026-12-24.html`, last section.

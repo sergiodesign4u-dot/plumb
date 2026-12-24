@@ -25,8 +25,9 @@
 
       <!-- Root of the form. The whole thing as a modal is refused: nine fields in a
            modal at 360 is a scroll inside a scroll, and the map says this is a page -->
-      <p class="wf-crumbs"><a href="sources.html">Sources</a> › Connect a source</p>
-      <h1>Connect a source</h1>
+      <p class="wf-crumbs" data-wf-when="new"><a href="sources.html">Sources</a> › Connect a source</p>
+      <p class="wf-crumbs" data-wf-when="edit" hidden><a href="sources.html">Sources</a> › Snowflake, ANALYTICS.PROD</p>
+      <h1><span data-wf-when="new">Connect a source</span><span data-wf-when="edit" hidden>Edit source</span></h1>
 
 
         <!-- Progress in place, naming which half is being tried. Not a modal, and not
@@ -136,7 +137,8 @@
 
     <p class="wf-note">Node 3.3, testing the connection. <strong>Progress in place, naming which half is being tried</strong>, and it is three steps rather than two because a warehouse test fails in three distinct ways whose fixes are in three different places. It is not a modal and it is not a success window: a modal over a filled form hides the fields the result is about, and the success of a connection is worth saying once, in place. The form stays on screen and stays filled. The private key now reads as set rather than as characters, because it has been written to us and is never read back. Both buttons are inert while the test runs: Test because it is running, Save because it is enabled only by a test that passed.</p>
 
-    <div class="wf-routes"><span class="wf-caps">This state resolves into</span><a href="connect-source-error.html">3.4 the connection failed</a><a href="metric-registry-empty.html">4.2 saved, the first connection in this workspace</a><a href="sources.html">3.1 saved, a returning connection</a></div>
+    <div class="wf-routes"><span class="wf-caps">This state resolves into</span><a href="connect-source-connected.html">3.3 the test passed</a><a href="connect-source-error.html">3.4 the connection failed</a></div>
+
   </div>
 </div>
 

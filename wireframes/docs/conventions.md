@@ -29,14 +29,15 @@ Taken from the IA mockups, not invented. Every screen in the product uses this o
 | --- | --- |
 | Metric | Weekly active accounts |
 | Value | 18,432 |
-| Read at | 14:25 |
-| As of | 14:05, 20 minutes ago |
-| Expected cadence | Hourly |
+| Queried at | 2:25 PM |
+| Data as of | 2:05 PM, 20 minutes ago. Overdue: 9:05 AM, 5 hours ago |
+| Expected update | Hourly |
 | Definition | Distinct accounts with at least one session in the last 7 days, counted on the account, not the user |
-| Declared by | Dana Reyes, Analytics, on 3 August |
+| Owner | Dana Reyes, Analytics. Defined on August 3. |
+| Questions | analytics@northwind.com |
 | Source | Snowflake, ANALYTICS.PROD |
 | Table or view | FACT_SESSIONS |
-| Last successful run | 14:05 today. When the source is down, **last successful run 14:05 yesterday** |
+| Last successful run | 2:05 PM today. When the source is down, **Last successful run: 2:05 PM yesterday** |
 | Permanent link | plumb.app/m/8f2c41?v=7&t=2026-08-12T14:25 |
 | Previous definition | Distinct **users** with at least one session in the last 7 days |
 
@@ -64,13 +65,13 @@ Taken from the IA mockups, not invented. Every screen in the product uses this o
 - Latin file names, taken from the node names in `ia/docs/sitemap.md`.
 - `wireframes/<screen>.html` is the **ordinary condition**. Every other state is `wireframes/<screen>-<state>.html`, one page per state, so that the prototype navigates between them.
 - `overview.html` is the hub. It is not the home screen and never becomes one.
-- **`index.html` is reserved and stays uncreated in this round.** The pipeline reserves that name for the home screen of the product, and this product deliberately has none: the reader arrives at a card by link and has no home. The entry point of the map is node 6.1, the product page, which is the only indexed page in the product and belongs to the step 8 round. **If anything ever becomes `wireframes/index.html`, it is 6.1 and nothing else.**
+- **`index.html` is reserved and stays uncreated in this round.** The pipeline reserves that name for the home screen of the product, and this product deliberately has none: the reader arrives at a card by link and has no home. The entry point of the map is node 6.1, the product page, which is the first of seven indexed pages in the product and belongs to the step 8 round. **If anything ever becomes `wireframes/index.html`, it is 6.1 and nothing else.**
 
 ## States
 
 - Every state is its own page, with the same structure and different content.
 - **The floor is four**, empty, error, loading and success. The real set comes from the node. Success is not added everywhere by reflex.
-- **Every state has a visible way out**, checked against `ia/docs/flows.md`. No dead ends, with one recorded exception: node 2.10 is a partial close, and the reader's dead end when the owner may not be shown is a price the IA named and accepted.
+- **Every state has a visible way out**, checked against `ia/docs/flows.md`. No dead ends. Until 2026-12-24 there was one recorded exception: node 2.10 is a partial close, and the reader's dead end when the owner may not be shown is a price the IA named and accepted.
 - A state that is not in the node specification is not drawn. If one is missing, **the IA is repaired first**, then the screen is rendered.
 
 ## Inline CSS is transport, not a home

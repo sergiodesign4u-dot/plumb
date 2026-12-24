@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete a metric - Plumb</title>
+<!-- SEO layer 2, validation only. Node 4.4: noindex, no schema and no SEO text, because
+     this page is private and transactional and nothing on it is ours to publish.
+     nofollow because every link leaving it goes to another screen behind sign-in.
+     No og tags: a private form has no unfurl. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="_wf.css"></head>
+<body data-wf-ctx="edit">
+<div class="wf-shell">
+
+  <details class="wf-nav" id="wf-navshell" open>
+    <summary>Screens</summary>
+    <div id="wf-sidebar"></div>
+  </details>
+
+  <div class="wf-main">
+    <main class="wf-screen">
+      <!-- Node 0.1, the analyst's header. Rendered by the global component -->
+      <div id="wf-header"></div>
+
+      <nav class="wf-crumb" aria-label="Breadcrumb">
+        <a href="metric-registry.html">Metrics</a> ›
+        <a href="number-card-analyst.html">Weekly active accounts</a> › Edit metric
+      </nav>
+      <h1>Edit metric</h1>
+
+      <!-- The consequence banner, visible BEFORE saving. It names the consequence and
+           never a number: a count of links minted is not a count of people -->
+      <p class="wf-banner wf-banner--info">
+        <b>Cards already sent will show that this definition changed.</b> Anyone who opens a link made before this change will see both the new definition and the previous one.
+      </p>
+
+      <div class="wf-behind" inert>
+      <form class="wf-form" action="metric-registry-saved.html" method="get">
+        <div class="wf-fld">
+          <label for="f-name"><b>Name</b></label>
+          <input class="wf-field" id="f-name" name="name" type="text" value="Weekly active accounts">
+        </div>
+
+        <!-- One previous version and only one, stacked at 360 and beside the current
+             text from 700px. Deeper history is out of scope by the brief -->
+        <div class="wf-fld">
+          <label for="f-def"><b>Definition</b></label>
+          <div class="wf-versions">
+            <textarea class="wf-field wf-field--big" id="f-def" name="definition" rows="4" required>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</textarea>
+            <div class="wf-prev">
+              <p class="wf-caps">Definition before August 3</p>
+              <p>Distinct users with at least one session in the last 7 days.</p>
+            </div>
+          </div>
+          <p class="wf-hint">This is what the reader sees. Write it for somebody who did not build it.</p>
+        </div>
+
+        <div class="wf-fld">
+          <label for="f-owner"><b>Owner</b></label>
+          <input class="wf-field" id="f-owner" name="owner" type="text" value="Dana Reyes">
+          <p class="wf-hint">Their name and the date appear on every card for this metric. It can be somebody other than you.</p>
+        </div>
+
+        <!-- 3. The contact, second half of the owner block. Optional, chosen by the analyst:
+             the card has no account in front of it, so what is typed here is public to
+             anyone who holds the link, and the hint says so -->
+        <div class="wf-fld">
+          <label for="f-ask"><b>Contact for questions</b> <span>optional</span></label>
+          <input class="wf-field" id="f-ask" name="contact" type="text" value="analytics@northwind.com">
+          <p class="wf-hint">Anyone who opens the card sees this. Use an address your team shares.</p>
+        </div>
+
+        <div class="wf-fld">
+          <label for="f-source"><b>Source</b></label>
+          <select class="wf-field" id="f-source" name="source">
+            <option selected>Snowflake, ANALYTICS.PROD</option>
+          </select>
+        </div>
+
+        <div class="wf-fld">
+          <label for="f-query"><b>Query</b> <span>returns one value</span></label>
+          <textarea class="wf-field wf-field--code" id="f-query" name="query" rows="3" spellcheck="false">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</textarea>
+          <p class="wf-hint"><span class="wf-pending">Where do I find this?</span></p>
+        </div>
+
+        <!-- Destructive and primary at opposite ends of the same row -->
+        <div class="wf-formacts">
+          <a class="wf-btn wf-btn--quiet" href="define-metric-running.html">Run</a>
+          <button class="wf-btn" type="submit">Save metric</button>
+          <span class="wf-formacts__gap"></span>
+          <a class="wf-btn wf-btn--quiet wf-btn--danger" href="define-metric-delete.html">Delete metric</a>
+        </div>
+      </form>
+      </div>
+
+      <!-- The dialog of node 2.8, reused. The consequence is told in the words the reader
+           will meet at node 7.1. The button repeats the act by name, and Cancel changes nothing -->
+      <section class="wf-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+        <h2 id="delete-title">Delete Weekly active accounts?</h2>
+        <p>Every link to this metric will stop working. Readers will see its name, its owner and the date you deleted it. This cannot be undone.</p>
+        <p class="wf-actions">
+          <a class="wf-btn wf-btn--danger" href="metric-registry.html">Delete metric</a>
+          <a class="wf-btn wf-btn--quiet" href="define-metric-editing.html">Cancel</a>
+        </p>
+      </section>
+
+      <div id="wf-footer" data-variant="app"></div>
+    </main>
+
+    <p class="wf-note">Node 4.4, deleting a metric. <strong>The confirmation says what the reader will meet</strong>, in the words of node 7.1: the name, the owner and the date. The words were written at stage 05 and had no screen; the Delete button led nowhere until the audit of 2026-12-24. The dialog is the one node 2.8 defines.</p>
+
+    <div class="wf-routes"><span class="wf-caps">What a reader sees after this</span><a href="error-404.html">7.1 there is no number at this link</a></div>
+
+
+  </div>
+</div>
+
+<script>
+  (function(){
+    var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('wf-navshell');
+    var sync = function(){ el.open = mq.matches; };
+    sync();
+    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  })();
+</script>
+<script src="_nav.js"></script>
+</body>
+</html>

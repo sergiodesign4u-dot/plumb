@@ -8,6 +8,8 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 
 **One structural note before the stages.** This funnel has two bodies and one wallet. The analyst pays and never spreads; the business reader spreads and never pays. They enter at different points, and any metric that averages them hides the exact thing we are trying to learn. That is why the stages below name whose funnel they are.
 
+**One limit on every reader metric, added 2026-12-24.** Nothing that identifies a reader is stored. The only instrument is an anonymous, server-side counter of opens per metric (`ia/docs/pages/system-pages.md`). **Opens are not people:** one reader opening a card five times and five readers opening it once look the same. The author's own opens can be left out only while the author is signed in. Two metrics below, Retention and Referral, counted distinct readers and could never have been computed; they are replaced, and their old targets do not carry over.
+
 ---
 
 ## Acquisition
@@ -74,7 +76,7 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 **One metric:** share of new workspaces where a card is opened by a second person within 7 days.
 **Target:** 50% [hypothesis].
 
-**One product decision for the MVP:** **a metric card is readable through its link with no account.** The logged-out card carries the value, the freshness line, the source line, the definition and the attribution. It does not carry the lineage tree, the registry or any other metric, and the link is revocable by the owner. The honest cost is named rather than discovered later: this is a security surface in a market where SOC 2 Type II is the purchasing gate, and it is the reason the trust surface has to exist in the IA from the start rather than after the first enterprise call.
+**One product decision for the MVP:** **a metric card is readable through its link with no account.** The logged-out card carries the value, the freshness line, the source line, the definition and the attribution. It does not carry the lineage tree, the registry or any other metric, and in MVP the only way to stop a link is to delete the metric. Corrected 2026-12-24: this line promised a link the owner could revoke, and no node in the IA does that. The honest cost is named rather than discovered later: this is a security surface in a market where SOC 2 Type II is the purchasing gate, and it is the reason the trust surface has to exist in the IA from the start rather than after the first enterprise call.
 
 ---
 
@@ -102,9 +104,10 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 - Whether a link pasted into a deck is ever clicked again by anyone, `[?]`.
 - Whether the absence of notifications is a retention hole or the reason the product stays welcome, `[?]`. Both are plausible and we should not decide it from the armchair.
 
-**One metric:** 4-week reader return, the share of readers who opened a card in their first week and open one again in week 4.
-**Target:** 35% [hypothesis].
-**Instrument caveat, named because it will bite:** distinguishing "returned on their own" from "was sent the link again" needs the share event recorded next to the open event. If that is not built, the metric silently measures the analyst's behaviour instead of the reader's.
+**One metric:** the share of metrics opened by somebody other than the author in week 1 that are opened again in week 4.
+**Target:** to be reset [hypothesis]. The earlier 35% was set for returning readers and says nothing about reopened metrics.
+**Replaced 2026-12-24.** The metric was 4-week reader return, the share of readers coming back. It needs a reader we can recognise, and we store none. What the new one cannot say is whether the week 4 open came from the same person.
+**Instrument caveat, named because it will bite:** a week 4 open may be a return or a link that was sent again, and the counter does not tell them apart. The link carries the time it was sent (`t` in `ia/docs/pages/send.md`), so the split is possible without identifying anybody, but no node asks for it yet. Until one does, part of this metric measures the sender's behaviour instead of the reader's.
 
 **One product decision for the MVP:** **one permanent URL per metric, and it is what the copy action gives you.** No expiring share tokens, no "open in app" redirect that costs a login, no per-share copies of a card. The URL is the unit of sharing, quoting and returning, which is also what makes the metric above measurable at all.
 
@@ -116,19 +119,19 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 
 **Mechanics**
 
-- Seat-based. Analyst seats are paid, readers are free or near free.
+- Seat-based. Analyst seats are paid, readers are free, always. Decided by the owner on 2026-12-24; at stage 01 this line still allowed a near-zero price.
 - The paywall sits on write access: defining, owning and connecting. Reading is never metered.
 - SSO through WorkOS or Auth0, and SOC 2 Type II as the later purchasing gate. That US B2B asks about SSO in the first call is stated in `CLAUDE.md`, which is our own brief rather than a source, so it stays `[?]` until a buyer conversation confirms it.
 
 **Hypotheses**
 
 1. Charging per reader kills the mechanism the product grows by, so we do not. There is no norm to inherit here, only a choice: Secoda gives unlimited viewers on all three tiers, Cube charges $20 per viewer per month, Looker makes Viewer a separate license type (`competitors.md`, difference 1).
-2. Charging by metric count penalises exactly the behaviour that is activation. PowerMetrics caps at 50 and 200 metrics on its two public tiers (`powermetrics.app/pricing`). We take the opposite side of that trade deliberately.
+2. Charging by metric count penalises filling the registry, which activation depends on. It is not activation itself: that is the first opening by somebody other than the author. PowerMetrics caps at 50 and 200 metrics on its two public tiers (`powermetrics.app/pricing`). We take the opposite side of that trade deliberately.
 3. The price anchor in this market is wide and mostly hidden: dbt Starter is $100 per seat per month, PowerMetrics is $24 and $35 per month billed annually with extra users at $288 and $420 per year, and seven of the ten HARD and SOFT products publish no seat price (`competitors.md`). Our own number is `[?]` and will be set against a customer conversation, not against this range.
 
 **What is unknown**
 
-- Whether readers pay, which is open question 1 in `competitors.md` and reaches straight into the IA.
+- Whether readers pay. **Closed 2026-12-24: no, never.** It was open question 1 in `competitors.md`.
 - Whether free unlimited readers create a ceiling where a team buys one seat and stops, `[?]`.
 - Whether SOC 2 Type II blocks the first paid deal or only the first deal above some company size, `[?]`.
 
@@ -152,7 +155,7 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 **Hypotheses**
 
 1. The dominant loop is **lateral, inside one company**, not between companies. Metrics are internal by nature, and a card carrying a real revenue figure is not going to be forwarded to another firm.
-2. Therefore the referral engine raises readers per paid seat, which is the business outcome the pricing depends on (`lean-ux-canvas.md`, outcome 2), and does **not** produce new logos. New logos come from Acquisition, and we should stop expecting a viral curve this product shape cannot make.
+2. Therefore the referral engine raises reading per paid seat, which is the business outcome the pricing depends on and which we see only as card opens (`lean-ux-canvas.md`, outcome 2), and does **not** produce new logos. New logos come from Acquisition, and we should stop expecting a viral curve this product shape cannot make.
 3. The rare cross-company case, an analyst or reader who changes jobs or works with an agency, is high intent and low volume. Worth nothing in a forecast, worth watching in interviews.
 
 **What is unknown**
@@ -161,10 +164,12 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 - Whether a reader who received a card ever tries to make one, or whether the two roles never swap, `[?]`.
 - Whether a public, non-sensitive card (a definition with no value attached) is a thing anyone would share outwards, `[?]`. If yes, it is a second, slower acquisition channel and it changes what the public surface has to support.
 
-**One metric:** distinct readers per paid analyst seat at day 30.
-**Target:** 8 [hypothesis], matching business outcome 2 in `lean-ux-canvas.md`.
+**One metric:** card opens per paid analyst seat at day 30.
+**Target:** to be reset [hypothesis], together with business outcome 2 in `lean-ux-canvas.md`. The earlier target of 8 counted distinct readers, which we cannot count, and 8 opens is not the same claim.
 
-**One product decision for the MVP:** **a reader can bring another reader in one action, with no admin approval and no seat**, bounded by verified email domain so the blast radius is the company that already has access. Routing invitations through the analyst or an admin would put a queue in the middle of the only loop the model depends on, and free readers with a gatekeeper are not free readers.
+**One product decision for the MVP:** **anybody reading a card can send it on as a link in one action, with no admin approval and no seat** (node 2.8, `ia/docs/pages/send.md`).
+
+**Withdrawn 2026-12-24: a reader inviting a reader, bounded by verified email domain.** That was the decision here at stage 01. `send.md` refuses an invitation and an email field, because Send is delivery and not recruitment, and a reader has no account whose domain could be verified. The reason behind it still holds for sending. Routing invitations through the analyst or an admin would put a queue in the middle of the only loop the model depends on, and free readers with a gatekeeper are not free readers.
 
 ---
 
@@ -180,11 +185,11 @@ One of them does have an addressee and has been promoted: how often the reader's
 | --- | --- | --- | --- | --- |
 | Acquisition | Analyst | Qualified workspaces created per week | 5 per week by month 3 | `[?]` |
 | **Activation** | **Reader** | **Workspaces where a second person opens a card within 7 days** | **50%** | `[?]` |
-| Retention | Reader | 4-week reader return | 35% | `[?]` |
+| Retention | Reader | Metrics opened by a non-author in week 1 that are opened again in week 4 | To be reset | `[?]` |
 | Revenue | Analyst | Activated workspaces buying a seat within 30 days | 20% | `[?]` |
-| Referral | Reader | Distinct readers per paid analyst seat, day 30 | 8 | `[?]` |
+| Referral | Reader | Card opens per paid analyst seat, day 30 | To be reset | `[?]` |
 
-**Where these five numbers come from, said plainly: four of them come from nowhere.** Only the 30-day window in Revenue has an external anchor, PowerMetrics running a 30-day full-access trial. The rest are placeholders whose single function is to be replaced by the first cohort, and their value is that a stated number can be shown wrong in public while an unstated one cannot. Do not treat any of them as a forecast, and do not let a later stage quote them as a benchmark.
+**Where these numbers come from, said plainly: nowhere.** Two of the five are waiting to be reset since 2026-12-24. Of the three that stand, only the 30-day window in Revenue has an external anchor, PowerMetrics running a 30-day full-access trial. The targets are placeholders whose single function is to be replaced by the first cohort, and their value is that a stated number can be shown wrong in public while an unstated one cannot. Do not treat any of them as a forecast, and do not let a later stage quote them as a benchmark.
 
 | Stage | The one product decision |
 | --- | --- |
@@ -192,7 +197,7 @@ One of them does have an addressee and has been promoted: how often the reader's
 | Activation | A card is readable through its link with no account |
 | Retention | One permanent URL per metric, and it is what copy gives you |
 | Revenue | No metric limits and no reader seat; only analyst write access is billable |
-| Referral | A reader invites a reader in one action, bounded by email domain |
+| Referral | Anybody reading a card can send it on as a link in one action. The invitation bounded by email domain is withdrawn |
 
 ---
 
@@ -204,6 +209,6 @@ One of them does have an addressee and has been promoted: how often the reader's
 
 **3. Retention is the weakest stage and the cut that made it weak was ours.** No notification routing means nothing reaches out, so the whole stage rests on a permanent URL and on a card that has something new to say when reopened. If retention fails in the first cohort, the first thing to reconsider is that scope cut, not the metric or the target.
 
-**4. Referral grows readers, not logos, and saying so now prevents a bad forecast later.** Metrics are internal, so cards travel inside a company. That raises readers per seat, which is the one number the pricing model depends on, and produces almost no new accounts. New accounts have to be bought or earned in Acquisition.
+**4. Referral grows readers, not logos, and saying so now prevents a bad forecast later.** Metrics are internal, so cards travel inside a company. That raises reading per seat, which is what the pricing model depends on and which we can see only as opens, and produces almost no new accounts. New accounts have to be bought or earned in Acquisition.
 
 **5. Four of the five product decisions land on the same object.** The card must work with no account, keep one permanent address, carry no upgrade wall, and be the public demo. The reading surface is therefore not one screen among fifteen, it is the load-bearing object of the whole IA, and stage 03a should treat it that way.

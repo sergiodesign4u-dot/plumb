@@ -46,7 +46,7 @@ The grey clickable prototype, and the last stop before the product has a visual 
 - `wireframes/<screen>.html` is the ordinary condition of a screen, `wireframes/<screen>-<state>.html` is one state. **Every state is its own page**, so the prototype navigates between them.
 - `wireframes/docs/screens.md` is the state matrix and the top line records the reference screen and the first flow. `conventions.md` is the contract, `critique.md` is the log of the critique.
 - `wireframes/_wf.css` is the single source of appearance and it stays grey. `wireframes/_nav.js` is the registry of screens and the global components.
-- **Frozen since stage 05 closed.** Voice was the last stage to edit it. Concept and UI colour COPIES of these screens in `design/`, and stage 12 rolls out the rest of the product from the same structure.
+- **Frozen since stage 05 closed.** Voice was the last stage to edit it; the owner opened it once more on 2026-12-24 for the repair round after the audit. Concept and UI colour COPIES of these screens in `design/`, and stage 12 rolls out the rest of the product from the same structure.
 
 ## Voice
 
@@ -63,8 +63,8 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Foundation Research | Done. Fifteen competitors, benchmark on trust at the point of reading, canvas, funnel, chosen pattern, critique in two instruments, page published |
 | User Research (Personas + JTBD) | Done. Two behavioural personas with the reader as primary, one main job and five related, matrix, MVP core of two jobs, critique in two instruments, both pages published |
 | CJM (As-Is + To-Be) | Done. Seven As-Is phases with four evidenced barriers and no measured emotion, nine mined sources, four growth zones, six traced To-Be steps, eleven backlog items with one orphan cut, two critiques in two instruments, both pages published |
-| Information Architecture (Base + Detail) | Done. Base: entity inventory, thirteen screens in five clusters by intent, navigation with the main job at zero taps, four flows, traceability matrix, two critiques. Detail: 42 nodes with 33 MVP, a block bank built by page type from live competitor pages plus craft references, eighteen specified node pages with SEO decided ahead of drawing, audit in two instruments over both axes plus a second pass, four scope labels changed by it, and a third pass on 2026-08-18 that ran the stage contract as a checklist and rebuilt the three renders the closing step had left on pre-audit counts, four pages published |
-| Wireframes | Done. A grey clickable prototype of the whole product: 21 screens on 53 pages, every state its own page, the card as the reference screen and flow 1 assembled end to end. Styles consolidated into one stylesheet with six collisions caught, critique in five instruments with 30 findings repaired, and every page measured at 360 |
+| Information Architecture (Base + Detail) | Done. Base: entity inventory, thirteen screens in five clusters by intent, navigation with the main job at zero taps, four flows, traceability matrix, two critiques. Detail: 42 nodes with 32 MVP, a block bank built by page type from live competitor pages plus craft references, eighteen specified node pages with SEO decided ahead of drawing, audit in two instruments over both axes plus a second pass, four scope labels changed by it, and a third pass on 2026-08-18 that ran the stage contract as a checklist and rebuilt the three renders the closing step had left on pre-audit counts, four pages published |
+| Wireframes | Done. A grey clickable prototype of the whole product: 21 screens on 69 pages after the repair round of 2026-12-24, every state its own page, the card as the reference screen and flow 1 assembled end to end. Styles consolidated into one stylesheet with six collisions caught, critique in five instruments with 30 findings repaired, and every page measured at 360 |
 | Voice | Done. An own voice from scratch: four principles, tone by phase, one word per thing, microcopy rules. Text of all 21 screens on 53 pages rewritten, every string with its was and became, SEO strings synced back to the IA, critique in two instruments with a second pass, page published. Not tested on a real reader |
 | Concept | Not started |
 | UI + Visual | Not started |
@@ -75,10 +75,11 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Rollout | Not started |
 | Handoff | Not started |
 
-**Where we are, 2026-12-24.** Five stages of thirteen are closed, 01 to 05. Next is 06 Concept: the visual language on two screens, on copies in `design/`.
+**Where we are, 2026-12-24.** Five stages of thirteen are closed, 01 to 05. A full audit of all five was read on 2026-12-24 ([report, in Russian](docs/audit-2026-12-24.html)) and its repairs are done. Next is 06 Concept: the visual language on two screens, the number card and the metric registry, on copies in `design/`.
 
 - **Waiting for the owner:** visual references and anything the look must avoid, before Concept starts; what a free reader sees when the source's own permissions restrict the number (question 7 in `research/docs/research.md`).
-- **Open in the product:** nobody has read the words or tested the riskiest assumption (question 4); nine states have words and no screen; the privacy page says nothing about cookies; the last administrator can change their own role; times in the source section name no time zone.
+- **Open in the product:** nobody has read the words or tested the riskiest assumption (question 4); seven states have words and no screen; the privacy page says nothing about cookies; times in the source section name no time zone.
+- **Hypotheses to set again:** targets for Retention and Referral in `research/docs/aarrr.md`, which now count opens because readers are not identified; the threshold for "Later than expected", twice the expected interval.
 - **Recommended:** test the riskiest assumption with static cards before the look is expensive to change.
 
 ## Licence

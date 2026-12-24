@@ -98,8 +98,8 @@
           <p class="wf-value">18,432</p>
           <!-- 3. The state line, directly beside the value. Wording from node 0.4 -->
           <p class="wf-state">
-            <b>As of 2:05 PM, 20 minutes ago</b>
-            <span>Expected hourly</span>
+            <b>Data as of 2:05 PM, 20 minutes ago</b>
+            <span>Expected hourly. Queried at 2:25 PM</span>
           </p>
           <!-- 4. The definition, in words. The main object, never collapsed -->
           <div class="wf-def">
@@ -108,6 +108,8 @@
           </div>
           <!-- 5. Attribution: who declared this and when -->
           <p class="wf-att">Owner: Dana Reyes, Analytics. Defined on August 3.</p>
+          <!-- The contact the owner chose to publish, node 2.1 block 5. Absent when none was given -->
+          <p class="wf-att wf-att--ask">Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p>
           <!-- 6. Where this number came from: one line here, the grid opens on one action -->
           <p class="wf-src">
             <span>From Snowflake</span>
@@ -184,17 +186,17 @@
            target, the same words. It is a plain link rather than a second primary button,
            because the node allows one instance of the primary and the strip holds it. -->
       <section class="pp-sect">
-        <p>The card above is a working number card. <a href="number-card.html">Open an example card</a>.</p>
+        <p>The card above is an example. <a href="number-card.html">Open an example card</a>.</p>
       </section>
 
       <!-- Block 9. Footer, node 0.2, rendered by the global component -->
 
         <section class="sys__banner" aria-label="Cookie notice">
           <p>Plumb uses cookies on this page to measure how the site is used.</p>
-          <span class="wf-actions">
-            <button class="wf-btn wf-btn--quiet" type="button">Accept cookies</button>
-            <button class="wf-btn wf-btn--quiet" type="button">Decline cookies</button>
-          </span>
+          <form class="wf-actions" action="product-page.html" method="get">
+            <button class="wf-btn wf-btn--quiet" type="submit">Accept cookies</button>
+            <button class="wf-btn wf-btn--quiet" type="submit">Decline cookies</button>
+          </form>
         </section>
       <div id="wf-footer" data-variant="full"></div>
     </main>

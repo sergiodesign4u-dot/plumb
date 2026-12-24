@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metrics, metric saved - Plumb</title>
+<!-- SEO layer 2, validation only. Decided at node 4.1: noindex, no schema and no SEO
+     text, because this page sits behind sign-in and the rows are the customer's own
+     metrics. Nothing to unfurl either, so no og block. -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="_wf.css"></head>
+<body>
+<div class="wf-shell">
+
+  <details class="wf-nav" id="wf-navshell" open>
+    <summary>Screens</summary>
+    <div id="wf-sidebar"></div>
+  </details>
+
+  <div class="wf-main">
+    <main class="wf-screen wf-screen--wide">
+
+      <!-- 0. The analyst's header, node 0.1, rendered by the global component -->
+      <div id="wf-header"></div>
+
+      <!-- Feedback, node 0.3. The analyst's message, polite, about what they just did -->
+      <p class="wf-toast" role="status">Metric saved</p>
+
+      <div class="wf-listhead">
+        <!-- 1. Title with a count. The count is the block that carries R5 -->
+        <h1>Metrics <span class="wf-listhead__count">12</span></h1>
+        <!-- 2. Search field. The placeholder names what is searched -->
+        <form class="wf-listhead__search" role="search" action="metric-registry-search.html" method="get">
+          <input class="wf-field" type="search" name="q" value=""
+                 placeholder="Search names and definition text"
+                 aria-label="Search names and definition text">
+        </form>
+        <!-- 3. The primary action. Third at 360, beside the title from 700 -->
+        <p class="wf-listhead__action">
+          <a class="wf-btn wf-btn--full" href="define-metric.html">Define a metric</a>
+        </p>
+      </div>
+
+      <!-- 4. The list. Three columns, sorted by name, and the fourth column is refused
+           by name at the node: popularity is a proxy for authority. The state comes
+           from our own store at the last successful run, never from the warehouse,
+           which is why there is no loading state for this table. -->
+      <table class="wf-list">
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="ascending">Name <span aria-hidden="true">&darr;</span></th>
+            <th scope="col">Last known state</th>
+            <th scope="col">Owner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="wf-list__name"><a href="number-card-analyst.html">Activation rate</a></td>
+            <td class="wf-list__state">As of 2:05 PM, 20 minutes ago</td>
+            <td class="wf-list__owner">Dana Reyes</td>
+          </tr>
+          <tr>
+            <td class="wf-list__name"><a href="number-card-source-down.html?ctx=analyst">Average contract value</a></td>
+            <td class="wf-list__state">Source is down. Last successful run: 7:40 AM</td>
+            <td class="wf-list__owner">Priya Raman</td>
+          </tr>
+          <tr>
+            <td class="wf-list__name"><a href="number-card-source-down.html?ctx=analyst">Churned accounts</a></td>
+            <td class="wf-list__state">Source is down. Last successful run: 7:40 AM</td>
+            <td class="wf-list__owner">Priya Raman</td>
+          </tr>
+          <tr>
+            <td class="wf-list__name"><a href="number-card-source-down.html?ctx=analyst">Expansion revenue</a></td>
+            <td class="wf-list__state">Source is down. Last successful run: 7:40 AM</td>
+            <td class="wf-list__owner">Priya Raman</td>
+          </tr>
+          <tr>
+            <td class="wf-list__name"><a href="number-card-source-down.html?ctx=analyst">Gross margin</a></td>
+            <td class="wf-list__state">Source is down. Last successful run: 7:40 AM</td>
+            <td class="wf-list__owner">Priya Raman</td>
+          </tr>
+          <tr>
+            <td class="wf-list__name"><a href="number-card-analyst.html">Monthly active accounts</a></td>
+            <td class="wf-list__state">As of 2:05 PM, 20 minutes ago</td>
+            <td class="wf-list__owner">Dana Reyes</td>
+          </tr>
+          <tr>
+            <td class="wf-list__name"><a href="number-card-analyst.html">Net revenue retention</a></td>
+            <td class="wf-list__state">As of 2:05 PM, 20 minutes ago</td>
+            <td class="wf-list__owner">Dana Reyes</td>
+          </tr>
+          <tr>
+            <td class="wf-list__name"><a href="number-card-overdue.html?ctx=analyst">New accounts</a></td>
+            <td class="wf-list__state">As of 9:05 AM, 5 hours ago. Later than expected</td>
+            <td class="wf-list__owner">Dana Reyes</td>
+          </tr>
+          <tr>
+            <td class="wf-list__name"><a href="number-card-analyst.html">Paid seats</a></td>
+            <td class="wf-list__state">As of 2:05 PM, 20 minutes ago</td>
+            <td class="wf-list__owner">Priya Raman</td>
+          </tr>
+          <tr>
+            <td class="wf-list__name"><a href="number-card-analyst.html">Qualified leads</a></td>
+            <td class="wf-list__state">As of 2:05 PM, 20 minutes ago</td>
+            <td class="wf-list__owner">Priya Raman</td>
+          </tr>
+          <tr>
+            <td class="wf-list__name"><a href="number-card-analyst.html">Seven day retention</a></td>
+            <td class="wf-list__state">As of 2:05 PM, 20 minutes ago</td>
+            <td class="wf-list__owner">Priya Raman</td>
+          </tr>
+          <tr>
+            <td class="wf-list__name"><a href="number-card-analyst.html">Weekly active accounts</a></td>
+            <td class="wf-list__state">As of 2:05 PM, 20 minutes ago. Definition changed August 3</td>
+            <td class="wf-list__owner">Dana Reyes</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 5. Result count line -->
+      <p class="wf-tail">12 of 12</p>
+
+      <!-- Node 0.2 gives a signed-in screen the APP variant of the footer, the bottom
+           line only, and the component in _nav.js renders the reader's minimal variant.
+           No mount here rather than the wrong footer. Reported to the reconcile pass. -->
+      <div id="wf-footer" data-variant="app"></div>
+    </main>
+
+    <p class="wf-note">Node 4.1 straight after a save. <strong>The message of node 0.3 in its analyst form:</strong> a past fact in two words, announced politely and dismissed on its own, because the result is already visible in the list. The words existed since stage 05 and had no screen until the audit of 2026-12-24.</p>
+
+    <div class="wf-routes"><span class="wf-caps">When the message is gone</span><a href="metric-registry.html">4.1 the registry</a></div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('wf-navshell');
+    var sync = function(){ el.open = mq.matches; };
+    sync();
+    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  })();
+</script>
+<script src="_nav.js"></script>
+</body>
+</html>

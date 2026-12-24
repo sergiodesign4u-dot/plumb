@@ -80,6 +80,7 @@
           <tr><td>1</td><td>Name</td><td>Yes</td><td>What the reader will see as the H1 of the card</td></tr>
           <tr><td>2</td><td><strong>The definition, in words</strong></td><td>Yes</td><td><strong>The first and largest field</strong></td></tr>
           <tr><td>3</td><td>Owner</td><td>Yes</td><td>Defaults to the person writing, and can be somebody else</td></tr>
+          <tr><td>3a</td><td><strong>Contact for questions</strong></td><td>No</td><td>Decided by the owner on 2026-12-24. Shown beside the owner on every card, and the hint says that anyone who opens the card sees it. Empty means no line on the card</td></tr>
           <tr><td>4</td><td>Source</td><td>Yes</td><td>Which connection, from node 3.1</td></tr>
           <tr><td>5</td><td>The query</td><td>Yes</td><td>One field. See below</td></tr>
           <tr><td>6</td><td>Run it, then Save</td><td></td><td>Testing before saving, taken from Retool in the bank</td></tr>
@@ -153,7 +154,7 @@
       <table>
         <thead><tr><th>Node</th><th>State</th><th>What happens</th></tr></thead>
         <tbody>
-          <tr><td><strong>4.5</strong></td><td>The definition runs against the source</td><td><strong>Progress in place, naming what is being tried.</strong> Not a modal, and not a progress bar over a one-step form. The form stays filled and visible</td></tr>
+          <tr><td><strong>4.5</strong></td><td>The definition runs against the source</td><td><strong>Progress in place, naming what is being tried.</strong> Not a modal, and not a progress bar over a one-step form. The form stays filled and visible. <strong>When it returns a value, the form shows it with the time it was queried, and only then can the metric be saved.</strong> The value is not stored</td></tr>
           <tr><td><strong>4.6</strong></td><td>The definition does not run</td><td>A banner at the top saying the attempt failed, <strong>an inline message on the field that caused it</strong>, and <strong>the form still filled in</strong>. Both, and they are not alternatives</td></tr>
           <tr><td><strong>4.7</strong></td><td>Editing, previous version retained</td><td>The same form, plus the previous version visible, plus the consequence banner</td></tr>
           <tr><td></td><td>Saved</td><td>Returns to node 4.1 with a toast. The analyst's toast, not the reader's</td></tr>
@@ -195,7 +196,7 @@
           <div class="crumb">Metrics &gt; Weekly active accounts &gt; Edit</div>
           <div class="banner info"><b>Cards already sent will show that this definition changed.</b> Anyone who opens a link made before today will see what it used to say, next to what it says now.</div>
           <div class="fld"><label><b>What this metric means</b></label><div class="inp big">Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</div>
-            <div class="prev"><em>Previous, declared by Dana Reyes on 3 August</em>Distinct users with at least one session in the last 7 days.</div>
+            <div class="prev"><em>Previous, defined by Dana Reyes on August 3</em>Distinct users with at least one session in the last 7 days.</div>
           </div>
           <div class="fld"><label><b>Owner</b></label><div class="inp sel"><span>Dana Reyes</span><span>v</span></div></div>
           <div class="acts"><span class="btn ghost">Run it</span><span class="btn">Save</span><span class="sp"></span><span class="btn ghost">Delete metric</span></div>

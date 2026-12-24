@@ -35,21 +35,32 @@ window.WF_NAV = [
     { label:'Source is down', node:'2.4', file:'number-card-source-down.html' },
     { label:'Definition changed', node:'2.5', file:'number-card-definition-changed.html' },
     { label:'Empty: nothing returned', node:'2.6', file:'number-card-empty.html' },
-    { label:'Owner named, no value', node:'2.10', file:'number-card-owner-only.html' },
+    { label:'Later than expected', node:'2.3', file:'number-card-overdue.html' },
     { label:'Signed in analyst', node:'2.1', file:'number-card-analyst.html' },
     { label:'Source down and changed', node:'2.4 + 2.5', file:'number-card-down-and-changed.html' },
     { label:'Empty and changed', node:'2.6 + 2.5', file:'number-card-empty-and-changed.html' },
-    { label:'Not readable without an account', node:'2.9', file:null, deferred:true }
+    { label:'Not readable without an account', node:'2.9', file:null, deferred:true },
+    { label:'Owner named, no value', node:'2.10', file:null, deferred:true }
   ] },
   { cluster:'2. The number card', label:'Where this number came from', node:'2.7', scope:'MVP', file:'source-layer.html', spec:'source-layer.html', status:'built', flow:1, states:[
     { label:'Open while the source is down', node:'2.7', file:'source-layer-source-down.html' },
+    { label:'On a card later than expected', node:'2.7', file:'source-layer-overdue.html' },
+    { label:'On a card whose definition changed', node:'2.7', file:'source-layer-definition-changed.html' },
+    { label:'On an empty card', node:'2.7', file:'source-layer-empty.html' },
+    { label:'On a card down and changed', node:'2.7', file:'source-layer-down-and-changed.html' },
+    { label:'On a card empty and changed', node:'2.7', file:'source-layer-empty-and-changed.html' },
     { label:'Open on a bare URL', node:'2.7', file:'source-layer-bare-url.html' },
     { label:'Open with restricted visibility', node:'2.7', file:null, deferred:true }
   ] },
   { cluster:'2. The number card', label:'Send this number', node:'2.8', scope:'MVP', file:'send.html', spec:'send.html', status:'built', flow:1, states:[
     { label:'Copied', node:'0.3', file:'send-copied.html' },
     { label:'Clipboard unavailable', node:'2.8', file:'send-clipboard-unavailable.html' },
-    { label:'Sending a card that is down', node:'2.4', file:'send-source-down.html' }
+    { label:'Sending a card that is down', node:'2.8', file:'send-source-down.html' },
+    { label:'On a card later than expected', node:'2.8', file:'send-overdue.html' },
+    { label:'On a card whose definition changed', node:'2.8', file:'send-definition-changed.html' },
+    { label:'On an empty card', node:'2.8', file:'send-empty.html' },
+    { label:'On a card down and changed', node:'2.8', file:'send-down-and-changed.html' },
+    { label:'On a card empty and changed', node:'2.8', file:'send-empty-and-changed.html' }
   ] },
 
   { cluster:'3. Sources', label:'Sources', node:'3.1', scope:'MVP', file:'sources.html', spec:'sources.html', status:'built', states:[
@@ -57,17 +68,23 @@ window.WF_NAV = [
   ] },
   { cluster:'3. Sources', label:'Connect a source', node:'3.2', scope:'MVP', file:'connect-source.html', spec:'connect-source.html', status:'built', states:[
     { label:'Loading: testing the connection', node:'3.3', file:'connect-source-testing.html' },
-    { label:'Error: connection failed', node:'3.4', file:'connect-source-error.html' }
+    { label:'Connected: the test passed', node:'3.3', file:'connect-source-connected.html' },
+    { label:'Error: connection failed', node:'3.4', file:'connect-source-error.html' },
+    { label:'A source that exists', node:'3.2', file:'connect-source-existing.html' },
+    { label:'A source that exists and is down', node:'3.2', file:'connect-source-existing-down.html' }
   ] },
 
   { cluster:'4. Registry and definition', label:'Metric registry', node:'4.1', scope:'MVP', file:'metric-registry.html', spec:'metric-registry.html', status:'built', states:[
     { label:'Empty: no metrics yet', node:'4.2', file:'metric-registry-empty.html' },
-    { label:'Search results', node:'4.3', file:'metric-registry-search.html' }
+    { label:'Search results', node:'4.3', file:'metric-registry-search.html' },
+    { label:'A metric was just saved', node:'0.3', file:'metric-registry-saved.html' }
   ] },
   { cluster:'4. Registry and definition', label:'Define a metric', node:'4.4', scope:'MVP', file:'define-metric.html', spec:'define-metric.html', status:'built', states:[
     { label:'Loading: the definition runs', node:'4.5', file:'define-metric-running.html' },
+    { label:'The query returned a value', node:'4.5', file:'define-metric-ran.html' },
     { label:'Error: the definition does not run', node:'4.6', file:'define-metric-error.html' },
-    { label:'Editing, previous version retained', node:'4.7', file:'define-metric-editing.html' }
+    { label:'Editing, previous version retained', node:'4.7', file:'define-metric-editing.html' },
+    { label:'Deleting, the confirmation', node:'4.4', file:'define-metric-delete.html' }
   ] },
 
   { cluster:'5. Workspace', label:'Workspace and people', node:'5.1', scope:'ПОТІМ', file:'workspace.html', spec:'workspace.html', status:'built', states:[
@@ -108,7 +125,7 @@ window.WF_FLOWS = [
     note:'The reader. Assembled first, and it is the flow this stage starts from.',
     nodes:['2.1','2.7','2.8'] },
   { n:2, label:'Flow 2. R1: who is answerable',
-    note:'The same card. The job closes on the attribution line, and 2.10 is its reduced form.',
+    note:'The same card. The job closes on the attribution line, with a contact when the owner gave one.',
     nodes:['2.1'] },
   { n:3, label:'Flow 3. R4: an old figure does not travel as a current one',
     note:'The same card again, entered from a link that carries the moment it was read.',
@@ -176,6 +193,19 @@ window.WF_GLOBALS = {
     account.appendChild(menu);
     h.appendChild(account);
     mount.appendChild(h);
+  },
+
+  /* The public bar, node 6.1. Eight public pages had no way back to the product and no way
+     in until the audit of 2026-12-24. One component, so they cannot drift apart. */
+  publicbar: function (mount) {
+    var b = document.createElement('header');
+    b.className = 'pp-bar';
+    var m = document.createElement('a');
+    m.className = 'pp-bar__mark'; m.href = 'product-page.html'; m.textContent = 'Plumb';
+    var i = document.createElement('a');
+    i.className = 'wf-btn wf-btn--quiet'; i.href = 'sign-in.html'; i.textContent = 'Sign in';
+    b.appendChild(m); b.appendChild(i);
+    mount.appendChild(b);
   },
 
   /* Node 0.2 defines THREE footer variants and the mount says which one it wants through
@@ -266,7 +296,36 @@ window.WF_GLOBALS = {
   if (headerMount) window.WF_GLOBALS.header(headerMount);
   var footerMount = document.getElementById('wf-footer');
   if (footerMount) window.WF_GLOBALS.footer(footerMount);
+  var barMount = document.getElementById('wf-publicbar');
+  if (barMount) window.WF_GLOBALS.publicbar(barMount);
   var here = (location.pathname.split('/').pop() || '');
+
+  /* Who opened this page. Prototype plumbing, and it exists so that one state is one file:
+     the card, its source section and its send dialog are the same for the reader and the
+     analyst, and the running and error states are the same for a new metric and a saved
+     one. The context comes from the body of the page that starts it, travels in ?ctx=, and
+     switches the elements that carry data-wf-when. */
+  var FAMILY = { analyst:/^(number-card|source-layer|send)(-|\.)/,
+                 edit:/^(define-metric-(running|ran|error|delete|editing)|connect-source-(testing|connected|error))\./ };
+  var ctx = document.body.getAttribute('data-wf-ctx') ||
+            new URLSearchParams(location.search).get('ctx') || '';
+  if (!FAMILY.hasOwnProperty(ctx)) ctx = '';
+  document.querySelectorAll('[data-wf-when]').forEach(function (e) {
+    var w = e.getAttribute('data-wf-when');
+    e.hidden = w === 'new' ? ctx === 'edit' : w !== ctx;
+  });
+  if (ctx) {
+    document.querySelectorAll('main a[href], .wf-routes a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (FAMILY[ctx].test(h) && h.indexOf('?') === -1) a.setAttribute('href', h + '?ctx=' + ctx);
+    });
+    document.querySelectorAll('main form[action]').forEach(function (f) {
+      if (ctx === 'edit' && f.hasAttribute('data-wf-edit-action')) f.setAttribute('action', f.getAttribute('data-wf-edit-action'));
+      if (!FAMILY[ctx].test(f.getAttribute('action'))) return;
+      var i = document.createElement('input');
+      i.type = 'hidden'; i.name = 'ctx'; i.value = ctx; f.appendChild(i);
+    });
+  }
 
   function byCluster(){
     var order = [], map = {};

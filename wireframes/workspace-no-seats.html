@@ -44,7 +44,7 @@
           <!-- Block 1. Invite row: email plus role, one action. Inline, not a dialog -->
           <section class="wf-set-block">
             <h2 class="wf-caps">Invite someone</h2>
-            <form class="wf-invite" action="#" method="post">
+            <form class="wf-invite" action="workspace-invitation-pending.html" method="get">
               <label>
                 <span class="wf-caps">Work email</span>
                 <input class="wf-field" type="email" name="email" placeholder="name@company.com" autocomplete="off">
@@ -88,7 +88,7 @@
               </tr>
               <tr>
                 <td class="wf-members__person">Priya Raman</td>
-                <td class="wf-members__role"><select class="wf-field" aria-label="Role"><option>Admin</option><option selected>Analyst</option></select></td>
+                <td class="wf-members__role"><select class="wf-field" aria-label="Role"><option selected>Admin</option><option>Analyst</option></select></td>
                 <td class="wf-members__status">Active</td>
                 <td class="wf-members__act"><button class="wf-btn wf-btn--quiet" type="button">Remove</button></td>
               </tr>
@@ -108,7 +108,7 @@
                 <td class="wf-members__person">sam@northwind.com</td>
                 <td class="wf-members__role"><select class="wf-field" aria-label="Role"><option>Admin</option><option selected>Analyst</option></select></td>
                 <td class="wf-members__status">Invited August 12</td>
-                <td class="wf-members__act"><button class="wf-btn wf-btn--quiet" type="button">Cancel</button></td>
+                <td class="wf-members__act"><a class="wf-btn wf-btn--quiet" href="workspace.html">Cancel</a></td>
               </tr>
               </tbody>
             </table>
@@ -131,7 +131,7 @@
       <div id="wf-footer" data-variant="app"></div>
     </main>
 
-    <p class="wf-note">Node 5.1, no seats left. <strong>Stated at the invite row, not at submission.</strong> The limit is known before anybody is typed in, so it is said where the typing happens; discovering it after a submit is the same defect as the toast refused on the last administrator state, one screen further on. The two fields stay enabled so the refusal can be read without the form vanishing, the action is dashed and refused, and two ways out are named in the same block: remove somebody, or change the number of seats. <strong>No price appears anywhere on this screen.</strong> The seat allowance is illustrative and comes from the IA mockup; the business model is still an open hypothesis and a wireframe is not where it gets settled.</p>
+    <p class="wf-note"><strong>Remove and the role field are not wired in this prototype.</strong> There are two admins here, so both may change. Node 5.1, no seats left. <strong>Stated at the invite row, not at submission.</strong> The limit is known before anybody is typed in, so it is said where the typing happens; discovering it after a submit is the same defect as the toast refused on the last administrator state, one screen further on. The two fields stay enabled so the refusal can be read without the form vanishing, the action is dashed and refused, and two ways out are named in the same block: remove somebody, or change the number of seats. <strong>No price appears anywhere on this screen.</strong> The seat allowance is illustrative and comes from the IA mockup; the business model is still an open hypothesis and a wireframe is not where it gets settled.</p>
 
     <div class="wf-routes"><span class="wf-caps">States of node 5.1</span><a href="workspace.html">Members listed</a><a href="workspace-last-admin.html">The last administrator</a><a href="workspace-invitation-pending.html">Invitation pending</a><a href="workspace-no-seats.html">No seats left</a><span class="wf-caps">Back into the product</span><a href="metric-registry.html">Metrics, node 4.1</a><a href="sources.html">Sources, node 3.1</a></div>
   </div>

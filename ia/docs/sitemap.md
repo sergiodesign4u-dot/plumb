@@ -14,7 +14,7 @@ Objects first, screens second. Screens only show objects, and objects grow out o
 
 | # | Entity | What it is made of | The job that produces it |
 | --- | --- | --- | --- |
-| E1 | **Metric** | Name, a pointer to the current definition, a binding to a source, a permanent URL | R5 produces it as an object, the main job reads it |
+| E1 | **Metric** | Name, a pointer to the current definition, a binding to a source, a permanent URL, an optional contact for questions | R5 produces it as an object, the main job reads it |
 | E2 | **Definition version** | The text in words, who declared it, when it was declared, a pointer to the previous one | R5 to write it once, R1 for the name and date on the claim, R3 for the correction travelling, R4 for having something to compare against |
 | E3 | **Source connection** | Warehouse type, reachability, time of the last successful run, expected cadence | The main job **as a precondition**: with no source a number has no age and no state. The wording is inherited from `jtbd.md`, which already calls this a precondition rather than a job of its own |
 | E4 | **Owner of the claim** | Name, role, a route for reaching them `[?]` | R1. **The `[?]` is load-bearing:** asking a specific person requires a route, the reader has no account, and whether we may show a contact at all is unknown |
@@ -53,7 +53,7 @@ A metric has one current definition version and a pointer to the previous one; n
 
 **How to read a node.** `X.Y` where X is the cluster and Y is a step or a state inside it. Type is page, dialog, state, flow or section. Group is `global` or `pages` and is exactly the value in `ia/_nav.js`, which is what sorts the chips on the hub. Scope is carried over from the base layer, not re-derived; derived nodes inherit the label of the screen they belong to, and the six nodes with no parent are named below.
 
-**Eight clusters, 42 nodes, 33 of them MVP.** Four were added at step 3: three the footer promised, and the state vocabulary, which turned out to be a canonical list consumed by four surfaces rather than a paragraph inside the card. **3.5 was added at step 6** and the counts were revised at step 8. The number rose because states and dialogs are nodes now, not notes. Seven MVP screens in the base layer became 33 MVP nodes, and that is the honest count the two estimates in this stage depend on.
+**Eight clusters, 42 nodes, 32 of them MVP.** 33 until 2026-12-24, when 2.10 joined 2.9 in ПОТІМ. Four were added at step 3: three the footer promised, and the state vocabulary, which turned out to be a canonical list consumed by four surfaces rather than a paragraph inside the card. **3.5 was added at step 6** and the counts were revised at step 8. The number rose because states and dialogs are nodes now, not notes. Seven MVP screens in the base layer became 32 MVP nodes, and that is the honest count the two estimates in this stage depend on.
 
 ### Four scope labels changed at step 8, and the audit is why
 
@@ -64,9 +64,9 @@ A metric has one current definition version and a pointer to the previous one; n
 | **6.1 Product page** | ПОТІМ | **MVP** | The minimal footer needs a destination for "what is this", and **node 7.1's route for a signed-out reader is 6.1**. Without it the reader's 404 is the dead end 7.1 exists to prevent. It is also the only indexed page in the map, so with it deferred the MVP carries no page at all for the structural SEO layer this stage produced |
 | **6.5 Privacy policy** | ПОТІМ | **MVP** | A public page carrying a footer cannot ship without one, and for this product the page is an argument rather than boilerplate |
 | **6.6 Terms of service** | ПОТІМ | **MVP** | Node 1.1 states "you agree to the Terms of Service", and that has to lead somewhere |
-| **2.9 Not readable without an account** | MVP | **ПОТІМ** | It has no MVP trigger. Restriction is a workspace policy and cluster 5 is entirely ПОТІМ, so in MVP every card is readable and this state cannot fire. **2.10 stays MVP**, because 2.4 routes to it when a source is down |
+| **2.9 Not readable without an account** | MVP | **ПОТІМ** | It has no MVP trigger. Restriction is a workspace policy and cluster 5 is entirely ПОТІМ, so in MVP every card is readable and this state cannot fire. 2.10 stayed MVP at step 8 and moved on 2026-12-24, see its row |
 
-**The cost is named rather than hidden:** the MVP grew by two nodes net, from 31 to 33, and it grew in the public surface rather than in the product. That is the honest consequence of shipping a page a stranger can open.
+**The cost is named rather than hidden:** the MVP grew by two nodes net, from 31 to 33 at step 8, 32 since 2.10 left on 2026-12-24, and it grew in the public surface rather than in the product. That is the honest consequence of shipping a page a stranger can open.
 
 ### One rule replaces nine annotations, and the second pass is what produced it
 
@@ -95,22 +95,22 @@ That is what node 0.1 now does with the account corner, what node 0.2 does with 
 
 ### Cluster 2. The number card
 
-The reader's whole product. **Every node here is MVP except one**, because the card is the one thing this product has to win on.
+The reader's whole product. **Every node here is MVP except two**, because the card is the one thing this product has to win on.
 
-**The exception is named rather than fixed silently, which is what the inheritance rule requires.** Derived nodes inherit the label of the screen they belong to, and **2.9 does not**: its parent 2.1 is MVP and 2.9 is ПОТІМ. It is not inherited from the card, it is inherited from **the workspace policy that produces it**, and that policy is cluster 5. A state that cannot fire is not MVP because its parent is.
+**The exception is named rather than fixed silently, which is what the inheritance rule requires.** Derived nodes inherit the label of the screen they belong to, and **2.9 does not**: its parent 2.1 is MVP and 2.9 is ПОТІМ. It is not inherited from the card, it is inherited from **the workspace policy that produces it**, and that policy is cluster 5. A state that cannot fire is not MVP because its parent is. **2.10 is the second exception since 2026-12-24**, for the same reason: its only MVP route came from 2.4, which already shows the owner and more.
 
 | # | Name | Type | Group | Includes | Transitions | Serves | Scope |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2.1 | The number card | page | pages | Value, definition in words, named state, age with expected cadence, name and date on the claim | 2.7, 2.8 | P1, main job plus R1 and R4 | MVP |
 | 2.2 | Loading: value queried at read time | state | pages | The value only; definition and attribution are already there | 2.3, 2.4, 2.6 | P1 | MVP |
 | 2.3 | State: as of, fresh | state | pages | Timestamp, relative age, expected cadence | 2.1 | P1 | MVP |
-| 2.4 | State: source is down | state | pages | No value at all, definition, owner, last successful run | 2.10 | P1, and the node where the main job and R1 join | MVP |
+| 2.4 | State: source is down | state | pages | No value at all, definition, owner, contact, last successful run | 2.7 | P1, and the node where the main job and R1 join | MVP |
 | 2.5 | State: definition changed after this was saved | state | pages | The change, the previous definition, who changed it and when | 2.7 | P1, R4, and R3 from the other side | MVP |
 | 2.6 | Empty: the query returned nothing | state | pages | The reason in words. **Never a zero** | 2.7 | P1 | MVP |
 | 2.7 | Where this number came from | section | pages | Source, last run, what it ran against. One hop, in words | 2.1 | P1 | MVP |
 | 2.8 | Send this number | dialog | pages | The permanent link, one action, the moment of reading carried in it | 0.3 | Both. Delivery, not recruitment | MVP |
 | 2.9 | State: not readable without an account | state | pages | What is missing and why, no login wall theatre | 2.10 or a dead end | P1 | **ПОТІМ, changed at step 8** |
-| 2.10 | State: the owner is named, the number is not shown | state | pages | The reason, name and date, no value | End, partial close | P1, R1 | MVP |
+| 2.10 | State: the owner is named, the number is not shown | state | pages | The reason, name and date, no value | End, partial close | P1, R1 | **ПОТІМ, changed 2026-12-24** |
 
 ### Cluster 3. Sources
 
@@ -167,15 +167,16 @@ Jobless by construction, and that is recorded rather than repaired.
 | 7.4 | Cookie notice | section | global | Consent, only if anything is set | Dismiss | Legal | ПОТІМ |
 
 
-### The nine deferred nodes, collected as a list rather than left as labels
+### The ten deferred nodes, collected as a list rather than left as labels
 
-**A scope label scattered across eight tables is not a start list.** The next round would begin by re-deriving it, which is how a deferred node becomes a forgotten one. The nine are here with what each one waits on, and the list is the entry point of the ПОТІМ round.
+**A scope label scattered across eight tables is not a start list.** The next round would begin by re-deriving it, which is how a deferred node becomes a forgotten one. The ten are here with what each one waits on, and the list is the entry point of the ПОТІМ round.
 
 | Node | Type | What it waits on |
 | --- | --- | --- |
 | **2.9** State: not readable without an account | state | Cluster 5. Restriction is a workspace policy, so this state cannot fire until there is a policy to set it |
+| **2.10** State: the owner is named, the number is not shown | state | The same policy as 2.9. Moved here on 2026-12-24 |
 | **5.1** Workspace and people | page | A workspace with more than one analyst. It serves tenancy and closes no job, which is why it earns no MVP surface |
-| **5.2** Plan and seats | page | The business model hypothesis in `research/docs/research.md`, still open: this market has no reader-pricing norm to inherit |
+| **5.2** Plan and seats | page | The business model hypothesis in `research/docs/research.md`, half open: readers never pay, decided 2026-12-24, and what an analyst pays is not set |
 | **6.2** Trust and security | page | The SOC 2 position becoming real. The page is the buyer's surface and the buyer is deliberately not a persona |
 | **6.3** Pricing | page | The same hypothesis as 5.2. A pricing page written before the model is decided is a claim we would have to withdraw |
 | **6.4** Documentation | page | Enough product for there to be something to document |
@@ -183,7 +184,7 @@ Jobless by construction, and that is recorded rather than repaired.
 | **7.3** Maintenance | page | Nothing structural, it is cheap and rare. It stays deferred rather than dropped because 7.1 and 7.2 already carry the shell it reuses |
 | **7.4** Cookie notice | section | The analytics decision on the public card, which is the discrepancy named below rather than a legal question |
 
-**Two of the nine are specified anyway, and that is deliberate rather than scope creep.** 2.9 is written inside `number-card.md` because a state omitted from its parent's matrix reads as an oversight to stage 04, and 5.2 is written inside `workspace.md` because the settings shell is defined once. Neither gets a wireframe in the MVP round.
+**Three of the ten are specified anyway, and that is deliberate rather than scope creep.** 2.9 and 2.10 are written inside `number-card.md` because a state omitted from its parent's matrix reads as an oversight to stage 04, and 5.2 is written inside `workspace.md` because the settings shell is defined once. Neither gets a wireframe in the MVP round.
 
 ### Six nodes with no parent, each named out loud
 
@@ -206,7 +207,7 @@ The scope label was assigned here, because there was nothing to inherit it from.
 
 ### The finding that shapes this whole section
 
-**The primary persona has no global navigation, and that is the design rather than a gap.** The reader arrives by a link, holds no account, and the strongest measurement in this research says a destination they are expected to travel to is entered once or twice a year (`CLAUDE.md`, rule 5). So the reader's navigation is the card itself and the two actions on it. Global navigation in this product belongs to the **secondary** persona.
+**The primary persona has no global navigation, and that is the design rather than a gap.** The reader arrives by a link, holds no account, and one practitioner's account, the only one we have, says a destination they are expected to travel to is entered once or twice a year (`CLAUDE.md`, rule 5). So the reader's navigation is the card itself and the two actions on it. Global navigation in this product belongs to the **secondary** persona.
 
 Written down because it is the kind of thing a later stage silently repairs by adding a header with a logo and a menu, which would turn the card into a page of a site the reader has no reason to be on.
 
@@ -292,7 +293,7 @@ Rows are the **functional** jobs from `jtbd.md`. Emotional and social jobs are n
 | Orphan | Decision |
 | --- | --- |
 | **D2. Workspace and people** | **Deliberately in the backlog, and the row stays empty.** A workspace with more than one analyst has to be administrable, so it is not deleted; it serves tenancy rather than anybody's job, so it earns no MVP surface. An empty row that is marked is an honest state, and putting a tick here to tidy the table would be the defect this stage exists to catch |
-| **D3. Plan and seats** | **Deliberately in the backlog.** It hangs off the business model hypothesis, which is still open in `research.md`: this market has no reader-pricing norm to inherit, and we have not decided ours |
+| **D3. Plan and seats** | **Deliberately in the backlog.** It hangs off the business model hypothesis, of which half is still open: readers never pay, decided 2026-12-24, and what an analyst pays is not set |
 
 **One MVP screen carries no X at all, and it is named rather than quietly ticked: D1, sign in.** It is not an orphan, because it is a precondition of three jobs. It is also the screen most likely to grow: **sign-in is a gate, not a place**, and if it ever acquires product surface, that is the moment to come back to this line.
 

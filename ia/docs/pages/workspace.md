@@ -98,7 +98,7 @@ Butter shows an error toast: you cannot remove the last admin. **We take the rul
 | State | What happens |
 | --- | --- |
 | Default | Members listed |
-| **The last administrator** | Removal is blocked inline, with the reason, before the action |
+| **The last administrator** | Removal **and a change of their own role** are blocked inline, with the reason, before the action. The second half was added 2026-12-24: both end in a workspace nobody can run |
 | Invitation pending | The row exists with its status, and it is not a second list |
 | No seats left | Stated at the invite row, not at submission |
 

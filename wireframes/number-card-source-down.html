@@ -9,7 +9,7 @@
      page goes to one of our own public pages. No canonical, no schema. -->
 <meta name="robots" content="noindex, follow">
 <meta property="og:title" content="Weekly active accounts">
-<meta property="og:description" content="Distinct accounts with at least one session in the last 7 days. The current value and where it came from are one click away.">
+<meta property="og:description" content="Distinct accounts with at least one session in the last 7 days. Open the link to see its current state and where it came from.">
 <link rel="stylesheet" href="_wf.css">
 </head>
 <body>
@@ -22,6 +22,12 @@
 
   <div class="wf-main">
     <main class="wf-screen">
+
+      <!-- The analyst's way back, shown only when the card is opened from the registry.
+           The card itself is the reader's card: navigation sits around it, never in it -->
+      <nav class="wf-crumb" aria-label="Breadcrumb" data-wf-when="analyst" hidden>
+        <a href="metric-registry.html">Metrics</a> › Weekly active accounts
+      </nav>
 
       <article class="wf-card">
         <!-- 1. Metric name, the only H1 on the page -->
@@ -37,9 +43,12 @@
         <div class="wf-def">
           <p class="wf-caps">Definition</p>
           <p>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</p>
+          <p class="wf-actions" data-wf-when="analyst" hidden><a class="wf-btn wf-btn--quiet" href="define-metric-editing.html">Edit metric</a></p>
         </div>
         <!-- 5. Attribution: who declared this and when -->
         <p class="wf-att">Owner: Dana Reyes, Analytics. Defined on August 3.</p>
+        <!-- The contact the owner chose to publish, node 2.1 block 5. Absent when none was given -->
+        <p class="wf-att wf-att--ask">Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p>
         <!-- 6. Where this number came from: one line here, the grid opens on one action -->
         <p class="wf-src">
           <span>From Snowflake</span>
@@ -57,7 +66,6 @@
     </main>
 
     <p class="wf-note">Node 2.4, the source is down. <strong>There is no value at all, not even a stale one</strong>, because we keep no copy: that is the metadata only architecture showing on the screen. Everything that is still true stays, and it is enough to close the main job in its honest form, which is knowing how far a number can be trusted rather than holding one. Sending it is allowed: the recipient gets the same honest state.</p>
-    <div class="wf-routes"><span class="wf-caps">The IA routes this to</span><a href="number-card-owner-only.html">2.10 the owner is named</a></div>
 
     <div class="wf-routes"><span class="wf-caps">If the definition also changed</span><a href="number-card-down-and-changed.html">2.4 and 2.5 together</a></div>
   </div>

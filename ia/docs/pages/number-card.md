@@ -1,8 +1,8 @@
-# 2.1 The number card, with its seven states
+# 2.1 The number card, with its states
 
 **Page:** The number card · **Type:** page · **Node:** 2.1 · **Scope:** MVP · **Group:** pages
 
-**States specified in the same pass, because they change one block rather than the composition:** 2.2 loading, 2.3 as of, 2.4 source is down, 2.5 definition changed, 2.6 empty, 2.9 not readable without an account, 2.10 the owner is named and the number is not shown.
+**States specified in the same pass, because they change one block rather than the composition:** 2.2 loading, 2.3 as of, 2.4 source is down, 2.5 definition changed, 2.6 empty, and two that wait in ПОТІМ: 2.9 not readable without an account, 2.10 the owner is named and the number is not shown.
 
 **This is the whole product for the primary persona.** The reader has no header, no menu, no home and no account. Their navigation is this page and the two actions on it. Every other node in the map exists so that this one can be true.
 
@@ -41,9 +41,9 @@ Composition from `ia/docs/blocks.md`, type T1. Order reasoned from 360.
 | --- | --- | --- | --- |
 | 1 | **Metric name**, H1 | Main job | What am I looking at |
 | 2 | **The value**, or the named absence of one | Main job | Design principle 1: never bare |
-| 3 | **The state line**: as of, relative age, expected cadence, or the named trouble in words | Main job | Vocabulary from node 0.4. **Directly beside the value, not in a footer and not in a tooltip** |
+| 3 | **The state line**: data as of, relative age, expected cadence, when the source was queried, or the named trouble in words | Main job | Vocabulary from node 0.4. **Directly beside the value, not in a footer and not in a tooltip** |
 | 4 | **The definition, in words** | Main job | Design principle 3: the definition is the main object. Visible, never collapsed |
-| 5 | **Attribution**: who declared this definition and when | R1, and P2's social job | Design principle 5 |
+| 5 | **Attribution**: who declared this definition and when, and **a contact for questions when the owner gave one** (node 4.4) | R1, and P2's social job | Design principle 5 |
 | 6 | **Where this number came from**: one line present, the full label and value grid opens on one action | Main job, depth | Node 2.7. Design principle 4 |
 | 7 | **Send this number** | R2 from the sender's side | Node 2.8 |
 | 8 | **Footer**, node 0.2 | Legal, identity | Minimal. This is the only footer a reader ever sees |
@@ -65,31 +65,38 @@ Composition from `ia/docs/blocks.md`, type T1. Order reasoned from 360.
 
 ## States
 
-Seven, and every one of them is a node in the map.
+Five in MVP and two in ПОТІМ, and every one of them is a node in the map. The overdue row is a variant of 2.3 and not a node of its own.
 
 | Node | State | The value | What else changes | Route out |
 | --- | --- | --- | --- | --- |
 | 2.2 | **Loading** | Not yet | **Blocks 1, 4, 5 and 6 are already there.** Only the value is waiting, because only the value is queried at read time | 2.3, 2.4 or 2.6 |
 | 2.3 | **As of**, the ordinary condition | Shown | Timestamp, relative age, expected cadence | Stays |
-| 2.4 | **Source is down** | **None at all** | Definition, owner and last successful run stay. We hold no copy, so there is no stale value to fall back on | 2.10 |
+| 2.3 | **As of, later than expected** | Shown | The words "Later than expected" beside the age, and since when the data has not been updated. Variant of 2.3, added 2026-12-24, rule in node 0.4 | Stays |
+| 2.4 | **Source is down** | **None at all** | Definition, owner, contact and last successful run stay. We hold no copy, so there is no stale value to fall back on | 2.7. Stays, with somebody to ask |
 | 2.5 | **Definition changed after this was saved** | Current value shown | The change, the previous definition, who changed it and when | 2.7 |
 | 2.6 | **Empty**, the query ran and returned nothing | **Never a zero** | The time it ran, and the reason in words | 2.7 |
 | 2.9 | **Not readable without an account** | None | What is missing and why. **No login wall theatre** | 2.10, or a dead end |
-| 2.10 | **The owner is named, the number is not shown** | None | The reason, name and date. **In MVP the reason is always "Source is down"**, because 2.4 is the only state that leads here. Added at stage 05: a missing number with no reason leaves the reader guessing | End, a partial close |
+| 2.10 | **The owner is named, the number is not shown** | None | The reason, name and date. **ПОТІМ since 2026-12-24.** The reason comes from the policy behind 2.9 | End, a partial close |
 
 **2.2 is the one people get wrong, so it is spelled out.** A loading state that greys the whole card would hide the definition and the attribution, which are already known and cost nothing to render. **Only the value waits.** This is also what keeps the LCP of node 6.1 off the warehouse.
 
-**2.9 moved to ПОТІМ at step 8, and 2.10 stayed MVP.** The audit found that 2.9 has no MVP trigger: restriction is a workspace policy, cluster 5 is entirely ПОТІМ, and in MVP every card is readable. **2.10 stays**, because node 2.4 routes to it when a source is down, which has nothing to do with permission. The specification below is unchanged and waits for the policy that produces it.
+**2.9 moved to ПОТІМ at step 8, and 2.10 followed it on 2026-12-24, by the owner's decision.** Neither has an MVP trigger: restriction is a workspace policy, cluster 5 is entirely ПОТІМ, and in MVP every card is readable. Step 8 had kept 2.10 because 2.4 routed to it. The audit found that route wrong: 2.4 already shows the owner, plus the definition and the last successful run, so 2.10 was the same event told with less. **One cause, one screen.** The specification below waits for the policy that produces it.
 
-**2.9 and 2.10 are the reader's dead end, narrowed rather than accepted.** The base layer left a red node here: a reader who lands on a card they may not see has no home, no menu and no account. **2.10 is the narrowing:** showing who owns the claim closes R1 in its reduced form and costs no screen. Whether we may show the owner to somebody with no access is **open research**, and the branch in flow 1 asks it rather than assuming it. dbt's soft access controls, collected at T2, are a live precedent on the yes side.
+**Two times, and they are not the same time.** "Data as of" is when the source last ran. "Queried at" is when Plumb asked it. The card shows both, because "20 minutes ago" beside a footer that says the number is queried on opening read as a contradiction. Without a value, the empty card shows only "Queried at".
+
+**2.9 and 2.10 are the reader's dead end, narrowed rather than accepted.** The base layer left a red node here: a reader who lands on a card they may not see has no home, no menu and no account. **2.10 is the narrowing:** showing who owns the claim closes R1 in its reduced form and costs no screen. Whether we may show the owner to somebody with **no access** is **open research**. The contact on a readable card is not that question: it is there only when the owner chose to publish it, and the branch in flow 1 asks it rather than assuming it. dbt's soft access controls, collected at T2, are a live precedent on the yes side.
 
 **Combination rules, from node 0.4.** Source down and definition changed: both shown, source down first. Empty and definition changed: both, empty first. Source down and empty: impossible.
+
+**The two actions keep the state.** Opening the source section or the send dialog from a card in any state shows that same card, and closing returns to it. Rule set at nodes 2.7 and 2.8 on 2026-12-24.
 
 ### The signed-in analyst, added when node 4.1 was written
 
 **A hole found downwards and repaired here.** The registry row does one thing, it opens the card, because a row overflow menu was refused in the block bank. That leaves no route from the list to editing a definition, and node 4.7 has to be reachable from somewhere.
 
-**So the card, opened by a signed-in analyst, is exactly the card the reader sees plus one affordance: Edit definition, beside the definition block.** Not a different layout, not an extra panel, not a value shown with more precision.
+**The way back to Metrics sits above the card, outside it**, added 2026-12-24: the row opens the card, so the card needs a way back. It is navigation around the card, not content in it.
+
+**So the card, opened by a signed-in analyst, is exactly the card the reader sees plus one affordance: Edit metric, beside the definition block.** Not a different layout, not an extra panel, not a value shown with more precision.
 
 **The reason is the product's own argument.** A separate analyst view of the same number is how two people end up with two different numbers again, which is the reconciliation this product exists to remove. The analyst checking their own metric has to see what they are about to be quoted on.
 
@@ -140,7 +147,7 @@ Three of the four mechanisms in the emotional and social table of `ia/docs/sitem
 
 **The card is sent as a link into Slack and email, so it will be unfurled.** An unfurl is a preview card generated once and then frozen in a chat log.
 
-**The preview carries the metric name and the state. It does not carry the value.**
+**The preview carries the metric name and the definition. It does not carry the value, and it does not carry the state.** Corrected 2026-12-24: this line promised the state while the paragraph below described a preview without one. A state freezes in a chat exactly as a value does.
 
 Three reasons, and each one is a rule this project already holds.
 
@@ -148,4 +155,4 @@ Three reasons, and each one is a rule this project already holds.
 2. **It would rebuild the As-Is problem inside our own growth mechanic.** Phase G of `cjm-as-is.md`, from S9: a figure that was once computed stops being computed and keeps looking exactly as it did. A frozen unfurl in a Slack thread is exactly that, forever, and forwarding it is one click.
 3. **It contradicts the product.** We store no copy of a value. Baking one into an image or a meta tag is storing a copy in the least revocable place available.
 
-**So:** `og:title` is the metric name, `og:description` is the first line of the definition plus a line saying that the current value and its provenance are one click away, and there is no `og:image` carrying a number. **The unfurl's job is to make the link worth opening, not to answer instead of it.**
+**So:** `og:title` is the metric name, `og:description` is the first line of the definition plus a line saying that the current state and its provenance are one click away. **It never promises a value**, because on a card whose source is down there is none, and there is no `og:image` carrying a number. **The unfurl's job is to make the link worth opening, not to answer instead of it.**

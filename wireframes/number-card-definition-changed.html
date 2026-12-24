@@ -9,7 +9,7 @@
      page goes to one of our own public pages. No canonical, no schema. -->
 <meta name="robots" content="noindex, follow">
 <meta property="og:title" content="Weekly active accounts">
-<meta property="og:description" content="Distinct accounts with at least one session in the last 7 days. The current value and where it came from are one click away.">
+<meta property="og:description" content="Distinct accounts with at least one session in the last 7 days. Open the link to see its current state and where it came from.">
 <link rel="stylesheet" href="_wf.css">
 </head>
 <body>
@@ -23,6 +23,12 @@
   <div class="wf-main">
     <main class="wf-screen">
 
+      <!-- The analyst's way back, shown only when the card is opened from the registry.
+           The card itself is the reader's card: navigation sits around it, never in it -->
+      <nav class="wf-crumb" aria-label="Breadcrumb" data-wf-when="analyst" hidden>
+        <a href="metric-registry.html">Metrics</a> › Weekly active accounts
+      </nav>
+
       <article class="wf-card">
         <!-- 1. Metric name, the only H1 on the page -->
         <h1 class="wf-card__name">Weekly active accounts</h1>
@@ -30,8 +36,8 @@
         <p class="wf-value">18,432</p>
         <!-- 3. The state line, directly beside the value. Wording from node 0.4 -->
         <p class="wf-state">
-          <b>As of 2:05 PM, 20 minutes ago</b>
-          <span>Expected hourly</span>
+          <b>Data as of 2:05 PM, 20 minutes ago</b>
+          <span>Expected hourly. Queried at 2:25 PM</span>
         </p>
         <!-- 3. The state line, directly beside the value. Wording from node 0.4 -->
         <p class="wf-state">
@@ -42,9 +48,12 @@
         <div class="wf-def">
           <p class="wf-caps">Definition</p>
           <p>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</p>
+          <p class="wf-actions" data-wf-when="analyst" hidden><a class="wf-btn wf-btn--quiet" href="define-metric-editing.html">Edit metric</a></p>
         </div>
         <!-- 5. Attribution: who declared this and when -->
         <p class="wf-att">Owner: Dana Reyes, Analytics. Defined on August 3.</p>
+        <!-- The contact the owner chose to publish, node 2.1 block 5. Absent when none was given -->
+        <p class="wf-att wf-att--ask">Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p>
 
         <!-- The previous definition, required by state 2.5 so the change is legible -->
         <div class="wf-def">
@@ -54,11 +63,11 @@
         <!-- 6. Where this number came from: one line here, the grid opens on one action -->
         <p class="wf-src">
           <span>From Snowflake</span>
-          <a class="wf-btn wf-btn--quiet" href="source-layer.html">Where this number came from</a>
+          <a class="wf-btn wf-btn--quiet" href="source-layer-definition-changed.html">Where this number came from</a>
         </p>
         <!-- 7. Send this number -->
         <p class="wf-actions">
-          <a class="wf-btn wf-btn--quiet" href="send.html">Send this number</a>
+          <a class="wf-btn wf-btn--quiet" href="send-definition-changed.html">Send this number</a>
         </p>
 
       </article>
@@ -68,7 +77,7 @@
     </main>
 
     <p class="wf-note">Node 2.5, the definition changed after this was saved. It can only fire on a link that carries the moment it was read; on a bare address there is no since to compare against, and that is honest rather than a gap. The previous definition is shown in full, because the whole job here is that an old figure does not travel as a current one.</p>
-    <div class="wf-routes"><span class="wf-caps">In the flow this leads to</span><a href="source-layer.html">2.7 where this came from</a></div>
+    <div class="wf-routes"><span class="wf-caps">In the flow this leads to</span><a href="source-layer-definition-changed.html">2.7 where this came from</a></div>
 
   </div>
 </div>

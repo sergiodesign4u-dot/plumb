@@ -32,7 +32,7 @@ Rules that hold throughout. Every fact about the market comes from a page opened
 
 **Narrowed, and this is the most useful outcome of opening the documentation.** Two of the four gaps we thought we had are partly occupied. Doubt as a vocabulary already exists: dbt runs four health states, Healthy, Caution, Degraded and Unknown, with detail on hover. Ownership on the claim already exists as an exception: PowerMetrics names who removed a certification. Our version of both is **placement**, not invention. Saying that plainly is worth more than an unchecked claim of novelty, because the design work is now aimed at the right thing.
 
-**Changed.** Four things the brief did not have. First, mobile-first stopped being a preference and became the measured gap. Second, permissions reach into provenance: Secoda states that "Editors and Viewers only see lineage for resources they have access to", which touches the free-reader model directly and is now open question 7. Third, column-level lineage sits behind Enterprise at dbt, which says what deep lineage costs and supports keeping it as depth-on-request rather than as the opening state. Fourth, two decisions the brief could not have anticipated: **our doubt is not an incident** (it has no assignee and nothing to close, unlike Sifflet's), and **we build no trust score** (an aggregate of the "99.42% over 90 days" shape is indefensible for a metric and lets the reader skip the only question that matters).
+**Changed.** Four things the brief did not have. First, mobile-first stopped being a preference and became the measured gap. Second, permissions reach into provenance: Secoda states that "Editors and Viewers only see lineage for resources they have access to", which touches the free-reader model directly and is now open question 7. Third, column-level lineage sits behind Enterprise at dbt, which says what deep lineage costs and supports keeping it as depth-on-request rather than as the opening state (superseded at the CJM stage: the lineage tree was cut, and what opens is the source of the number, one hop). Fourth, two decisions the brief could not have anticipated: **our doubt is not an incident** (it has no assignee and nothing to close, unlike Sifflet's), and **we build no trust score** (an aggregate of the "99.42% over 90 days" shape is indefensible for a metric and lets the reader skip the only question that matters).
 
 ---
 
@@ -44,8 +44,8 @@ The one-sheet version is `lean-ux-canvas.md`. This is the same strategy with the
 
 **Audience.** Three parties, one deliberately without a product surface.
 
-- **Analyst or data lead.** Primary user and the payer. 28 to 40, company of 50 to 300, data team of 1 to 5. Interrupted several times a week by "why is this number different", and every answer costs manual digging.
-- **Business consumer of the number.** PM, marketer, finance, 25 to 45. Unpaid, and the one the market underserves. Not our invention as a persona: Secoda names Data Consumers, Business Operations and Product Managers on its own site, Sifflet names Data Users. What we claim is that they are served badly, and there is a documented reason, since permissions and catalog placement both cut them out.
+- **Analyst or data lead.** Secondary user and the payer. Named primary at stage 01, superseded at stage 02 (`personas.md`). 28 to 40, company of 50 to 300, data team of 1 to 5. Interrupted several times a week by "why is this number different", and every answer costs manual digging.
+- **Business consumer of the number.** Primary user since stage 02. PM, marketer, finance, 25 to 45. Unpaid, and the one the market underserves. Not our invention as a persona: Secoda names Data Consumers, Business Operations and Product Managers on its own site, Sifflet names Data Users. What we claim is that they are served badly, and there is a documented reason, since permissions and catalog placement both cut them out.
 - **Head of data or COO.** Buyer, not user. Asks about SOC 2 and SSO, never opens the product daily. Kept off the product surface so that three personas do not compete for 15 to 30 screens.
 
 All three descriptions come from the brief in `CLAUDE.md`, not from observation. The ages, the team sizes, the interruption frequency and the buyer's behaviour are assumptions we wrote down before the research, and they stay `[?]` until stage 02 interviews people. They are here because the product was designed against them, not because they were verified.
@@ -55,7 +55,7 @@ All three descriptions come from the brief in `CLAUDE.md`, not from observation.
 - Reader: when I am about to paste a number into a deck, I want to know in a few seconds whether it still holds, so I am not caught out in front of leadership.
 - Analyst: when I am asked for the third time this week why two dashboards disagree, I want to answer once and have the answer stay answered.
 
-**Business model.** Seat-based, analyst seats paid, readers free or near free, no cap on metric count. The reasoning is mechanical rather than generous: the value of Plumb grows with the number of people who see a number with its provenance, so charging per reader taxes our own growth mechanism, and charging per metric taxes activation, which is the behaviour we most need.
+**Business model.** Seat-based, analyst seats paid, readers free, no cap on metric count. Readers never pay: decided by the owner on 2026-12-24, where stage 01 still allowed a near-zero price. The reasoning is mechanical rather than generous: the value of Plumb grows with the number of people who see a number with its provenance, so charging per reader taxes our own growth mechanism, and charging per metric taxes filling the registry, which activation depends on.
 
 **Riskiest assumption.**
 
@@ -87,17 +87,19 @@ That definition is deliberate instrument design: the activation event and the ev
 | --- | --- | --- | --- | --- |
 | Acquisition | Analyst | Qualified workspaces per week | 5 per week by month 3 | The public page renders the real card component, not a picture of it |
 | **Activation** | **Reader** | **Workspaces where a second person opens a card within 7 days** | **50%** | **A card is readable through its link with no account** |
-| Retention | Reader | 4-week reader return | 35% | One permanent URL per metric, and it is what copy gives you |
+| Retention | Reader | Metrics opened by a non-author in week 1 that are opened again in week 4 | To be reset | One permanent URL per metric, and it is what copy gives you |
 | Revenue | Analyst | Activated workspaces buying a seat within 30 days | 20% | No metric limits and no reader seat; only analyst write access is billable |
-| Referral | Reader | Distinct readers per paid analyst seat, day 30 | 8 | A reader invites a reader in one action, bounded by email domain |
+| Referral | Reader | Card opens per paid analyst seat, day 30 | To be reset | Anybody reading a card can send it on as a link in one action |
 
-Four of those five targets come from nowhere and are placeholders to be replaced by the first cohort. Only the 30-day window has an external anchor, the PowerMetrics 30-day trial. A stated number can be shown wrong; an unstated one cannot, which is the whole reason they are written down.
+**Corrected 2026-12-24.** Retention and Referral counted distinct readers, 35% returning and 8 per seat. Nothing that identifies a reader is stored, so neither could be computed. The two metrics above are what the anonymous counter of opens per metric can give. Opens are not people, and the old targets do not carry over. The referral decision, a reader inviting a reader within an email domain, is withdrawn: `ia/docs/pages/send.md` refuses invitations.
+
+The targets come from nowhere and are placeholders to be replaced by the first cohort. Only the 30-day window has an external anchor, the PowerMetrics 30-day trial. A stated number can be shown wrong; an unstated one cannot, which is the whole reason they are written down.
 
 Every baseline is `[?]`: no product, no cohort, and nothing to borrow from a category where seven of the ten HARD and SOFT products publish no seat price.
 
-**Two conclusions that cost us something.** Retention is the weakest stage and our own scope cut made it so: notification routing is out of MVP, so nothing reaches out and the stage rests entirely on a permanent URL plus a card that has something new to say when reopened. And referral grows readers, not logos: metrics are internal, cards travel inside a company, so the loop raises readers per seat and produces almost no new accounts. New accounts have to be earned in acquisition.
+**Two conclusions that cost us something.** Retention is the weakest stage and our own scope cut made it so: notification routing is out of MVP, so nothing reaches out and the stage rests entirely on a permanent URL plus a card that has something new to say when reopened. And referral grows readers, not logos: metrics are internal, cards travel inside a company, so the loop raises reading per seat, which we see only as opens, and produces almost no new accounts. New accounts have to be earned in acquisition.
 
-**One requirement this funnel puts on the IA, and it needs a reader.** The retention metric can only tell "came back alone" from "was sent the link again" if the share event is recorded next to the open event. That is an event-model requirement, not a screen: stage 03a step 4 has to carry it into the flow of the main job, otherwise the metric silently measures the analyst instead of the reader (`aarrr.md`, Retention).
+**One requirement this funnel puts on the IA, and it needs a reader.** The retention metric can only tell a return from a link that was sent again if the sending is visible next to the open. That is an event-model requirement, not a screen. **Still unmet as of 2026-12-24:** the link carries the time it was sent, so the split is possible without identifying anybody, but no node asks for it. Until one does, part of the metric measures the sender instead of the reader (`aarrr.md`, Retention).
 
 **One consequence for the next stage.** Four of the five product decisions land on the same object. The card must work with no account, keep one permanent address, carry no upgrade wall and serve as the public demo. The reading surface is not one screen among fifteen, it is the load-bearing object of the IA.
 
@@ -194,7 +196,7 @@ Five patterns were compared, taxonomy by **where trust information lives**: on t
 
 **Three reasons.** It is the only locus that survives the entry-point behaviour, and it serves the reader's job verbatim. It is the open gap, confirmed from two independent corpora, competitors and benchmark. And it is the only one of the five still legible at 360 px in five minutes, which is also what four of the five AARRR product decisions already assume.
 
-**Alternative, and the condition under which it wins.** The status board form: named states in a grid, no search, no navigation, GitHub Status as reference and the top scorer in the benchmark. It wins if the reader's need turns out to be portfolio-shaped rather than single-number shaped, for example the same twelve numbers every Monday for a business review. The signal to watch, named in advance so this stays a decision and not a mood: readers opening three or more distinct cards in one session, repeatedly, on a schedule.
+**Alternative, and the condition under which it wins.** The status board form: named states in a grid, no search, no navigation, GitHub Status as reference and the top scorer in the benchmark. It wins if the reader's need turns out to be portfolio-shaped rather than single-number shaped, for example the same twelve numbers every Monday for a business review. The signal to watch, named in advance so this stays a decision and not a mood: readers opening three or more distinct cards in one session, repeatedly, on a schedule. The product cannot see this, because nothing ties two opens to one reader, so it has to be asked in interviews or watched in the first test (limit added 2026-12-24).
 
 **A different fork, not to be confused with that one.** If the riskiest assumption fails outright and readers never arrive, the fallback is not the board, it is catalog and search with the analyst as the only user. That is a strategic downgrade onto Secoda's and Atlan's ground, and it should be accepted only after the kill condition has actually fired.
 
@@ -202,7 +204,7 @@ Five patterns were compared, taxonomy by **where trust information lives**: on t
 
 **One live counter-reference, kept on purpose.** Resend puts its freshness marker in a small update timestamp footer (`refero.design/pages/9d0debce-382e-442d-91a2-31a623730246`, checked 2026-08-11). That is the pattern design principle 1 forbids, in a shipped product, which makes it more useful than an invented bad example. Reader named: stage 06 step 1, as an anti-reference when the visual language is searched.
 
-**None of the four rejected patterns is discarded whole.** Catalog and search stays as the analyst's side, the registry list and jump-by-name. The lineage graph stays as depth on request, behind the one-line provenance. The dedicated doubt surface gives up its best asset, the named state vocabulary, which moves onto the card. That is the argument that the choice is about locus rather than taste.
+**None of the four rejected patterns is discarded whole.** Catalog and search stays as the analyst's side, the registry list and jump-by-name. The lineage graph leaves only the idea of depth on request: what opens behind the one-line provenance is the source of the number, one hop (superseded at the CJM stage, where the full tree was cut). The dedicated doubt surface gives up its best asset, the named state vocabulary, which moves onto the card. That is the argument that the choice is about locus rather than taste.
 
 ---
 
@@ -229,9 +231,9 @@ Format: if / then / because [data].
 
 **H3.** If every definition carries a name and a date, always visible, then trust transfers from the individual analyst to the product, **because** not one of five best-in-class products scores above 3 on attribution while several score 5 on freshness, so the market has proved the adjacency habit but not the accountability one (`benchmark.md`).
 
-**H4.** If the card is readable with no account at one permanent URL, then readers per paid analyst seat rises to the level the pricing depends on, **because** there is no reader-pricing norm to violate, and the one competitor whose viewer experience is documented cuts it down: Secoda restricts the lineage graph to what a viewer may access (`competitors.md`, difference 1; `docs.secoda.co/features/data-lineage`). What Cube and Looker show their paid viewers is `[?]`.
+**H4.** If the card is readable with no account at one permanent URL, then card opens per paid analyst seat rise to the level the pricing depends on, **because** there is no reader-pricing norm to violate, and the one competitor whose viewer experience is documented cuts it down: Secoda restricts the lineage graph to what a viewer may access (`competitors.md`, difference 1; `docs.secoda.co/features/data-lineage`). What Cube and Looker show their paid viewers is `[?]`.
 
-**H5.** If we never cap metric count, then registry filling is not penalised at the exact moment it is most fragile, **because** the one competitor with public pricing caps at 50 and 200 metrics, placing the cap directly on the behaviour that is our activation (`powermetrics.app/pricing`).
+**H5.** If we never cap metric count, then registry filling is not penalised at the exact moment it is most fragile, **because** of the three competitors that publish a price, PowerMetrics is the only one that caps metric count, at 50 and 200, placing the cap directly on filling the registry, which our activation depends on (`powermetrics.app/pricing`). Activation itself is the first opening by somebody other than the author.
 
 **H6.** If the trust signal survives a measured 360 px, then the check happens in the five minutes before a meeting rather than not at all, **because** the one benchmark product that overflowed at 360 is one of the three that score 5 on freshness adjacency, which shows the two qualities are independent and must be verified separately (`benchmark.md`).
 
@@ -246,7 +248,7 @@ Format: if / then / because [data].
 | 5 | Is the reader's need single-number or portfolio-shaped? | Business consumers at three target companies | The chosen pattern. Portfolio-shaped means the status board becomes the product and the card becomes its detail view | Open |
 | 6 | Does an account-free card survive a US B2B security review? | Head of data or COO as buyer, at one target company | Whether the no-account read stays in MVP, and how early SOC 2 Type II work has to start | Open |
 | 7 | What can a free reader be shown when the source's own permissions restrict it? | Me as owner for the scope call, plus a data lead for the reality | How deep depth-on-request can go for an unpaid reader, which is the implementation of design principle 4 | Open |
-| 8 | How often does the reader's need actually arrive: weekly, monthly, or only when contradicted? | Business consumers at three target companies | The retention instrument. A monthly need makes a 4-week return rate noise rather than a signal, and it feeds question 5 on whether the chosen pattern or its alternative is right | Open |
+| 8 | How often does the reader's need actually arrive: weekly, monthly, or only when contradicted? | Business consumers at three target companies | The retention instrument. A monthly need makes a comparison of week 1 with week 4 noise rather than a signal, and it feeds question 5 on whether the chosen pattern or its alternative is right | Open |
 
 Questions 1 to 3 came out of the competitor round, 4 to 8 out of the strategy, funnel and pattern work. Question 8 stays open after the follow-up research at step 6, recorded in section 8 below. Question 8 was promoted out of the stage unknowns in `aarrr.md` during the step 9 critique, because unlike the other eight unknowns there it has an addressee. Stage 02 step 1 reads this table as its list of candidate holes about people, and steps 5 and 6 take the most dangerous of them into critique and targeted follow-up research.
 
@@ -301,11 +303,15 @@ Added 2026-08-11 at stage 03a step 8. No new collection happened: this records w
 
 **Open question 7 now has a location.** "What does a data lead consider safe to show a reader who has no access to the source" was an abstract scope question. It is now a **branch in the main flow**: when a reader opens a card they may not see, either the owner's name is shown, giving them somebody to ask, or the route is a dead end with no home, no menu and nothing to sign into. Both endings are drawn. The question decides which one real readers meet.
 
-**A second half of the same question, and it was not in this file before.** Whether we may show a **route** to reach the owner, not only their name. The job is worded as finding out who is answerable, so a name closes it and the asking happens elsewhere; but a name with no route returns the reader to working out how to reach somebody, which is the friction we claim to remove. It is the weakest branch in the IA.
+**Updated 2026-12-24: the branch does not fire in MVP.** Both nodes behind it, 2.9 (not readable without an account) and 2.10 (the owner is named, the number is not shown), are now ПОТІМ, since every MVP card is readable. Question 7 stays open and waits with them.
+
+**A second half of the same question, and it was not in this file before.** Whether we may show a **route** to reach the owner, not only their name. The job is worded as finding out who is answerable, so a name closes it and the asking happens elsewhere; but a name with no route returns the reader to working out how to reach somebody, which is the friction we claim to remove. It was the weakest branch in the IA.
+
+**Decided by the owner on 2026-12-24: yes.** The analyst may fill in a contact, and the card then shows it beside the owner's name, as in "Questions: analytics@...". It is optional, so a card without one still ends at a name.
 
 **One thing nothing in the research covers at all.** What happens to a metric whose owner has left the company. A definition cannot be saved without an owner, so the product prevents an unowned metric at creation and prevents nothing afterwards. We do not track employment and have no signal that would tell us. Recorded as a hole rather than designed around.
 
-**Method note.** These are not findings. They are three questions that acquired a precise place in a route, which is what an IA is supposed to do to a research gap: not close it, but make it expensive to keep ignoring.
+**Method note.** These are not findings. They are three questions, one of them decided since, that acquired a precise place in a route, which is what an IA is supposed to do to a research gap: not close it, but make it expensive to keep ignoring.
 
 ---
 
