@@ -1,12 +1,12 @@
 /* Analyst header. Organism. Page: design/kit/header.html.
-   Reads: bg-band, line-current; menu bg-surface. */
+   Reads: bg-band, line-current; menu bg-surface, lift-page. */
 .header{display:flex;align-items:center;gap:var(--space-20);padding:var(--space-8) var(--space-gutter);background:var(--bg-band);font-weight:600}
 .header a,.header summary{display:inline-flex;align-items:center;min-height:var(--control-small);text-decoration:none;cursor:pointer}
 .header__nav{display:flex;gap:var(--space-20);margin-right:auto}
 .header__nav a[aria-current]{box-shadow:inset 0 -4px var(--line-current)}
 .header__account{position:relative}
 .header__account summary{list-style:none}.header__account summary::-webkit-details-marker{display:none}
-.header__menu{position:absolute;top:100%;right:0;z-index:3;padding:var(--space-4) var(--space-16);border-radius:var(--radius-card);background:var(--bg-surface);box-shadow:var(--shadow-plain);white-space:nowrap}
+.header__menu{position:absolute;top:100%;right:0;z-index:3;padding:var(--space-4) var(--space-16);border-radius:var(--radius-card);background:var(--bg-surface);box-shadow:var(--lift-page);white-space:nowrap}
 
 /* states */
 .header__nav a:hover,.header__menu a:hover,.header__route:hover,.header__account summary:hover{text-decoration:underline;text-decoration-thickness:var(--border-control)}

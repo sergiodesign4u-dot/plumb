@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The dark theme, tested - Plumb</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../_nav.css">
+<link rel="stylesheet" href="../../research/_page.css">
+<style>
+  td,th{ text-align:left; vertical-align:top; padding:10px 14px 10px 0; border-bottom:1px solid var(--rule); font-size:15px; } table{ border-collapse:collapse; width:100%; }
+  .sw{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px; margin:20px 0; font-size:14px; line-height:1.4; } .sw i{ display:block; height:64px; border:1px solid var(--rule-strong); margin-bottom:8px; } .sw b,.sw span{ display:block; }
+  .g{ display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); margin:12px 0 32px; } figure{ margin:0; min-width:0; } figcaption{ font-family:var(--sans); font-size:14px; margin-bottom:6px; } iframe{ width:100%; border:0; display:block; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <details class="nav-shell" id="navshell" open><summary>Contents</summary><aside id="sidebar"></aside></details>
+  <main class="main">
+  <header class="masthead"><p class="kicker">Plumb &middot; Tokens + Components</p><h1>The dark theme, tested</h1>
+  <p class="standfirst lede">Stage 08, step 7. Accepted by the owner, December 25, 2026.</p></header>
+<section id="result"><div class="sec-head"><h2>The result</h2></div><p>48 coloured pages in a trial on the system and 55 pages of the showcase, in both themes, at 360 and 1280px.</p><div style="overflow-x:auto" tabindex="0"><table><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Text under 4.5:1 in dark, 48 pages after the repair</td><td>none</td></tr><tr><td>Roles without a dark pair</td><td>none</td></tr><tr><td>Parts that merged with the ground in dark</td><td>2 kinds, repaired below</td></tr><tr><td>Light theme after the repair</td><td>no change of colour, shadow or height on the 48 pages</td></tr></tbody></table></div></section>
+<section id="late"><div class="sec-head"><h2>1. "Later than expected" was lost</h2></div><h3>Number card</h3><p>In light this strip is black on white, 17.8:1. In dark it was black on nearly black, 1.3:1. It now turns light, 12.9:1.</p><div class="g"><figure><figcaption>Before</figcaption><img src="screens/step7-number-card-overdue-before.jpg" width="360" height="760" loading="lazy" alt="Number card, dark theme, before" style="max-width:100%;height:auto;border:1px solid var(--rule-strong)"></figure><figure><figcaption>After</figcaption><img src="screens/step7-number-card-overdue-after.jpg" width="360" height="760" loading="lazy" alt="Number card, dark theme, after" style="max-width:100%;height:auto;border:1px solid var(--rule-strong)"></figure></div><h3>Registry</h3><p>The same words in a row of the list.</p><div class="g"><figure><figcaption>Before</figcaption><img src="screens/step7-metric-registry-before.jpg" width="360" height="760" loading="lazy" alt="Registry, dark theme, before" style="max-width:100%;height:auto;border:1px solid var(--rule-strong)"></figure><figure><figcaption>After</figcaption><img src="screens/step7-metric-registry-after.jpg" width="360" height="760" loading="lazy" alt="Registry, dark theme, after" style="max-width:100%;height:auto;border:1px solid var(--rule-strong)"></figure></div></section>
+<section id="edge"><div class="sec-head"><h2>2. Sheets had no edge</h2></div><h3>Dialog</h3><p>A shadow is not seen on a dark ground, so the dialog ran into the form behind it. In dark it now has a thin line.</p><div class="g"><figure><figcaption>Before</figcaption><img src="screens/step7-define-metric-delete-before.jpg" width="760" height="760" loading="lazy" alt="Dialog, dark theme, before" style="max-width:100%;height:auto;border:1px solid var(--rule-strong)"></figure><figure><figcaption>After</figcaption><img src="screens/step7-define-metric-delete-after.jpg" width="760" height="760" loading="lazy" alt="Dialog, dark theme, after" style="max-width:100%;height:auto;border:1px solid var(--rule-strong)"></figure></div><h3>Card with no value</h3><p>The same line, on the card, the form, the document and the account menu.</p><div class="g"><figure><figcaption>Before</figcaption><img src="screens/step7-number-card-source-down-before.jpg" width="360" height="760" loading="lazy" alt="Card with no value, dark theme, before" style="max-width:100%;height:auto;border:1px solid var(--rule-strong)"></figure><figure><figcaption>After</figcaption><img src="screens/step7-number-card-source-down-after.jpg" width="360" height="760" loading="lazy" alt="Card with no value, dark theme, after" style="max-width:100%;height:auto;border:1px solid var(--rule-strong)"></figure></div></section>
+<section id="stay"><div class="sec-head"><h2>Quieter than in light, and left so</h2></div><div style="overflow-x:auto" tabindex="0"><table><thead><tr><th scope="col">What</th><th scope="col">Why</th></tr></thead><tbody><tr><td>Black source section, footer and tiles</td><td>They are areas, not signals. Their headings and white text carry them, and a white area of this size would shout</td></tr><tr><td>Grey panels and the previous definition</td><td>1.2:1 against the sheet, in light it is 1.3:1. Nearly the same</td></tr><tr><td>Card on the dark yellow</td><td>The yellow divides it already, no line is needed</td></tr></tbody></table></div></section>
+<section id="why"><div class="sec-head"><h2>Why step 5 did not see it</h2></div><p>Step 5 looked at each component alone, on the ground of its own page. The strip read well there, 20.4:1 for its words. Only the card around it shows that the strip itself disappears.</p><p>Four component files read a shadow directly, because shadows counted as geometry. A shadow depends on the theme, so it has roles now: <code>--lift-page</code> and <code>--lift-dialog</code>. "Later" has its own pair: <code>--bg-late</code> and <code>--text-on-late</code>.</p></section>
+<section id="decide"><div class="sec-head"><h2>What was decided</h2></div><ol><li>The two repairs above are accepted.</li><li>The product does not get the dark theme in the MVP. The bright yellow page says "a number is here" at first sight, and in dark that signal is much quieter. The theme stays in the system and in this showcase, so it can be switched on later.</li></ol></section>
+</main>
+</div>
+<script>
+  (function(){ var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('navshell');
+    var sync = function(){ el.open = mq.matches; }; sync(); mq.addEventListener('change', sync); })();
+  window.NAV_BASE = '../../';
+  window.NAV_SECTIONS = [{id:'result',label:'The result'},{id:'late',label:'1. Later than expected'},{id:'edge',label:'2. Edges of sheets'},{id:'stay',label:'Left as it is'},{id:'why',label:'Why step 5 missed it'},{id:'decide',label:'What was decided'}];
+  window.NAV_ACTIVE = 'design/kit/overview.html'; window.NAV_ACTIVE_LABEL = 'The dark theme, tested';
+</script>
+<script src="../../_nav.js"></script>
+</body>
+</html>

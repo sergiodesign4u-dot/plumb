@@ -116,6 +116,65 @@ Measured contrast: ink on tape 11.5, on paper 17.8, on concrete 14.0, on string 
 
 **The String Rule.** Orange is a ground under ink text. As text on paper it reaches only 3.5:1.
 
+### Two themes
+
+Every role of colour has a pair in the dark theme, and the pair is counted against its own ground, not mirrored. Values live in `design/system/tokens.css`. The table is written by `python3 design/_system.py`, which stops when a pair falls under its limit.
+
+<!-- contrast -->
+| Role | On | Light | Dark | Limit |
+| --- | --- | --- | --- | --- |
+| `--bg-changed` | surface | 3.5 | 4.7 | 3 |
+| `--bg-late` | surface | 17.8 | 12.9 | 3 |
+| `--bg-initials` | surface | 17.8 | 12.9 | 3 |
+| `--bg-action` | surface | 17.8 | 16.3 | 3 |
+| `--bg-action` | page | 14.0 | 18.6 | 3 |
+| `--bg-delete` | surface | 7.1 | 6.8 | 3 |
+| `--text-primary` | surface | 17.8 | 12.9 | 4.5 |
+| `--text-primary` | page | 14.0 | 14.7 | 4.5 |
+| `--text-primary` | page-value | 11.5 | 8.3 | 4.5 |
+| `--text-primary` | quiet | 14.0 | 10.8 | 4.5 |
+| `--text-primary` | highlight | 11.5 | 8.3 | 4.5 |
+| `--text-secondary` | surface | 7.2 | 9.6 | 4.5 |
+| `--text-secondary` | page | 5.6 | 10.9 | 4.5 |
+| `--text-secondary` | band | 4.6 | 6.2 | 4.5 |
+| `--text-secondary` | quiet | 5.6 | 8.0 | 4.5 |
+| `--text-on-inverse` | inverse | 17.8 | 20.4 | 4.5 |
+| `--text-label-on-inverse` | inverse | 11.5 | 13.2 | 4.5 |
+| `--text-on-late` | late | 17.8 | 14.0 | 4.5 |
+| `--text-on-changed` | changed | 5.1 | 5.1 | 4.5 |
+| `--text-on-tape` | tape-fill | 11.5 | 11.5 | 4.5 |
+| `--text-initials` | initials | 11.5 | 14.0 | 4.5 |
+| `--text-on-action` | action | 17.8 | 17.8 | 4.5 |
+| `--text-delete` | surface | 7.1 | 6.8 | 4.5 |
+| `--text-delete` | page | 5.6 | 7.8 | 4.5 |
+| `--text-on-delete` | delete | 7.1 | 7.4 | 4.5 |
+| `--text-disabled` | disabled | 5.6 | 5.1 | 4.5 |
+| `--line-control` | surface | 17.8 | 12.9 | 3 |
+| `--line-control` | page | 14.0 | 14.7 | 3 |
+| `--line-strong` | surface | 17.8 | 12.9 | 3 |
+| `--line-strong` | page | 14.0 | 14.7 | 3 |
+| `--line-strong` | page-value | 11.5 | 8.3 | 3 |
+| `--line-current` | band | 11.5 | 8.3 | 3 |
+| `--line-current` | surface | 17.8 | 12.9 | 3 |
+| `--line-delete` | surface | 7.1 | 6.8 | 3 |
+| `--line-delete` | page | 5.6 | 7.8 | 3 |
+| `--line-disabled` | surface | 7.2 | 6.1 | 3 |
+| `--line-disabled` | page | 5.6 | 6.9 | 3 |
+| `--tape-line` | tape-fill | 11.5 | 11.5 | 3 |
+| `--fill-drawing` | surface | 17.8 | 12.9 | 3 |
+| `--fill-drawing` | band | 11.5 | 8.3 | 3 |
+| `--fill-drawing-on-inverse` | inverse | 11.5 | 13.2 | 3 |
+| `--bg-hover` | surface | 17.8 | 12.9 | 3 |
+| `--bg-hover` | page | 14.0 | 14.7 | 3 |
+| `--text-on-hover` | hover | 11.5 | 14.0 | 4.5 |
+| `--text-on-action-hover` | action-hover | 11.5 | 11.5 | 4.5 |
+| `--line-focus` | surface | 17.8 | 16.3 | 3 |
+| `--line-focus` | page | 14.0 | 18.6 | 3 |
+| `--line-focus` | page-value | 11.5 | 10.5 | 3 |
+| `--line-focus` | quiet | 14.0 | 13.6 | 3 |
+| `--line-focus-on-inverse` | inverse | 11.5 | 13.2 | 3 |
+<!-- /contrast -->
+
 ## Typography
 
 **Display:** Big Shoulders Display, 800 and 900. Origin: matched to character, numerals printed on a tape.
@@ -146,6 +205,7 @@ Flat inside, one lift outside. The card lies on the ground, and nothing inside i
 
 - **Card on yellow** (`--shadow-card`): `0 26px 50px -18px rgb(70 48 0/.45)`. Origin: tape yellow, darkened.
 - **On concrete, and the account menu** (`--shadow-plain`): `0 22px 44px -20px rgb(23 24 26/.4)`.
+- **In the dark theme** a shadow is not seen, so a sheet on a page with no value, the menu and the dialog get a hairline (`--shadow-edge`).
 
 ## Shapes
 

@@ -1,9 +1,9 @@
 /* Document shell. Organism. Page: design/kit/document.html.
-   Reads: bg-page, bg-surface. */
+   Reads: bg-page, bg-surface, lift-page. */
 .document{container-type:inline-size;background:var(--bg-page)}
 .document__grid{display:grid;grid-template-columns:minmax(0,1fr)}
 .document__grid>.page-heading{padding-bottom:var(--space-40)}
-.prose{margin:var(--space-24) var(--space-16);padding:var(--space-card);border-radius:var(--radius-card);background:var(--bg-surface);box-shadow:var(--shadow-plain)}
+.prose{margin:var(--space-24) var(--space-16);padding:var(--space-card);border-radius:var(--radius-card);background:var(--bg-surface);box-shadow:var(--lift-page)}
 .prose h2{margin-bottom:var(--space-16);font:900 var(--size-title)/1 var(--font-display);text-wrap:balance}
 .prose>h2:not(:first-child){margin-top:clamp(48px,7cqi,80px)}
 .prose p{max-width:62ch}.prose>p+p{margin-top:var(--space-16)}

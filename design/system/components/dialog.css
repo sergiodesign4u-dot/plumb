@@ -1,6 +1,6 @@
 /* Dialog. Organism. Page: design/kit/dialog.html.
-   Reads: bg-surface, bg-highlight, text-secondary. Behind it the primitive color-veil, its only place. */
-.dialog{position:fixed;inset:auto 0 0;z-index:5;max-height:86vh;overflow:auto;padding:var(--space-24) var(--space-20) var(--space-20);border-radius:var(--radius-sheet) var(--radius-sheet) 0 0;background:var(--bg-surface);box-shadow:0 0 0 100vmax var(--color-veil)}
+   Reads: bg-surface, bg-highlight, text-secondary, lift-dialog. Behind it the primitive color-veil, its only place. */
+.dialog{position:fixed;inset:auto 0 0;z-index:5;max-height:86vh;overflow:auto;padding:var(--space-24) var(--space-20) var(--space-20);border-radius:var(--radius-sheet) var(--radius-sheet) 0 0;background:var(--bg-surface);box-shadow:var(--lift-dialog),0 0 0 100vmax var(--color-veil)}
 .dialog h2{margin-bottom:var(--space-16);font:900 var(--size-title)/1 var(--font-display)}
 .dialog__text{margin-bottom:var(--space-16)}
 .dialog__link{padding:var(--space-16);border-radius:var(--radius-card);background:var(--bg-highlight);font-weight:600;overflow-wrap:anywhere;user-select:all}

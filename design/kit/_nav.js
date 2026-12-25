@@ -69,6 +69,7 @@ window.KIT_NAV = [
     { file: 'pixel-proof.html', label: 'The facts before', blurb: 'Step 1: what the kit held before it was split' },
     { file: 'consolidation.html', label: 'The family, folded', blurb: 'Step 2: 50 components and what was merged' },
     { file: 'reconcile.html', label: 'System and product', blurb: 'Step 6: what is missing, what is old, what nobody wears' },
+    { file: 'dark-test.html', label: 'The dark theme, tested', blurb: 'Step 7: two repairs, before and after' },
     { file: 'kit.html', label: 'Kit of stage 07', blurb: 'The flat kit the coloured screens still use' }
   ] }
 ];

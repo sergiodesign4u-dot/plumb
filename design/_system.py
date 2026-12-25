@@ -32,6 +32,9 @@ for r in ROLES:
     src = src.replace(r[3], r[3][:m.start()] + f' On {m[1]}: light {f(1)}, dark {f(2)}, {m[2]}.')
     r[3] = r[3][:m.start()]
 open(T, 'w').write(src)
+D = open('DESIGN.md').read()   # the measured pairs, kept in DESIGN.md between two marks
+dm = '| Role | On | Light | Dark | Limit |\n| --- | --- | --- | --- | --- |\n' + ''.join(f'| `--{n}` | {g.replace("bg-", "")} | {a:.1f} | {b:.1f} | {lim:g} |\n' for n, (rows, lim) in MEAS.items() if lim for g, a, b in rows)
+D = re.sub(r'(<!-- contrast -->\n).*?(<!-- /contrast -->)', lambda x: x[1] + dm + x[2], D, flags=re.S); open('DESIGN.md', 'w').write(D)
 
 md1 = lambda s: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', re.sub(r'`(.+?)`', r'<code>\1</code>', esc(s)))
 def table(head, rows, cls=''): return f'<div class="kit-scroll" tabindex="0"><table class="{cls}"><thead><tr>' + ''.join(f'<th scope="col">{h}</th>' for h in head) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows) + '</tbody></table></div>'
@@ -89,6 +92,7 @@ def sample(r, k):
     if n.startswith('bg-') and n not in MEAS: inner, g = '<span>Aa</span>', n
     elif n.startswith('text-'): inner = f'<span style="color:var(--{n})">Aa 18,432</span>'
     elif n.startswith('line-'): inner = f'<i class="is-line" style="border-color:var(--{n})"></i>'
+    elif n.startswith('lift-'): inner, g = f'<i style="background:var(--bg-surface);box-shadow:var(--{n})"></i>', 'bg-page'
     else: inner = f'<i style="background:var(--{n})"></i>'
     ink = '--text-on-inverse' if n == 'bg-inverse' else '--text-disabled' if n == 'bg-disabled' else '--text-primary'
     return f'<span class="kit-role" data-theme="{k}" style="background:var(--{g});color:var({ink})">{inner}</span>'
@@ -96,7 +100,7 @@ rows, last = '', ''
 for r in ROLES:
     if r[4] != last: last = r[4]; rows += f'<tr class="kit-group-row"><td colspan="6">{last.capitalize()}</td></tr>'
     ms, lim = MEAS.get(r[0], ([], 0))
-    rows += f'<tr><td><code>--{r[0]}</code><br><small>{esc(r[3])}</small></td><td>{sample(r, "light")}<small>{r[1][6:]}</small></td><td>{sample(r, "dark")}<small>{r[2][6:]}</small></td><td>' + ('<br>'.join('on ' + x[0].replace('bg-', '') for x in ms) or 'by the text on it') + '</td><td class="kit-num">' + ('<br>'.join(f'{x[1]:.1f} / {x[2]:.1f}' for x in ms) or '') + '</td><td>' + (f'{lim:g}, passes' if lim else 'none' if ms else '') + '</td></tr>'
+    rows += f'<tr><td><code>--{r[0]}</code><br><small>{esc(r[3])}</small></td><td>{sample(r, "light")}<small>{r[1][6:]}</small></td><td>{sample(r, "dark")}<small>{r[2][6:]}</small></td><td>' + ('<br>'.join('on ' + x[0].replace('bg-', '') for x in ms) or ('not colour' if r[0].startswith('lift-') else 'by the text on it')) + '</td><td class="kit-num">' + ('<br>'.join(f'{x[1]:.1f} / {x[2]:.1f}' for x in ms) or '') + '</td><td>' + (f'{lim:g}, passes' if lim else 'none' if ms else '') + '</td></tr>'
 SCREENS = [('number-card', 'Number card'), ('number-card-definition-changed', 'Definition changed'), ('metric-registry', 'Registry'), ('define-metric-delete', 'Deleting a metric'), ('product-page', 'Product page')]
 sw = lambda ns: '<div class="kit-sw">' + ''.join(f'<div><i style="background:var(--{n})"></i><b>{n[6:]}</b><code>{v}</code><small>{esc(c)}</small></div>' for n, v, c in ns) + '</div>'
 cols = [x for x in PRIM if x[0].startswith('color-')]; i = next(k for k, x in enumerate(cols) if x[0] == 'color-night')

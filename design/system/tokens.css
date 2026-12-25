@@ -35,6 +35,9 @@
 
   --shadow-press:inset 0 0 0 3px currentColor;  /* pressed: a ring inside the edge, in the colour of the label. Follows the theme by itself */
 
+  --shadow-edge:0 0 0 1px var(--color-soft);  /* dark theme, step 7: a shadow is not seen on a dark ground, so a sheet gets a hairline instead */
+  --shadow-none:0 0 #0000;  /* nothing, in a form that can stand in a list of shadows */
+
   /* type: families */
   --font-display:"Big Shoulders Display",sans-serif;  /* matched to character: printed tape numerals */
   --font-text:"Work Sans",sans-serif;  /* matched to character: plain, wide, legible small */
@@ -115,6 +118,7 @@
   --bg-highlight:var(--color-tape);  /* chosen or found: 2 screens and the search (radio, link in the dialog, found words). */
   --bg-inverse:var(--color-ink);  /* black area: 9 screens, 10 places (source section, footer, banner, strip). Stays black in both themes. Tape direction. */
   --bg-changed:var(--color-string);  /* a changed definition and nothing else: 6 screens, 3 places. Same in both themes, one colour for one meaning. Loud, not alarming. On surface: light 3.5, dark 4.7, limit 3. */
+  --bg-late:var(--color-ink);  /* "Later than expected": the strip under a value and the words in a row, 2 screens. Apart from bg-inverse since step 7: in dark a black mark was lost on the sheet. On surface: light 17.8, dark 12.9, limit 3. */
   --bg-initials:var(--color-ink);  /* owner's mark: 5 screens, 2 places (attribution, row of the registry). On surface: light 17.8, dark 12.9, limit 3. */
   --bg-action:var(--color-ink);  /* main button: 5 screens. In dark it turns light, so that it stays the strongest thing in the row. On surface, page: light 17.8/14.0, dark 16.3/18.6, limit 3. */
   --bg-delete:var(--color-danger);  /* button that confirms a deletion: 1 screen, 1 place. Kept as a role by exception: red on a dark sheet gives 2.3:1. Owner, 2026-12-24. On surface: light 7.1, dark 6.8, limit 3. */
@@ -125,6 +129,7 @@
   --text-secondary:var(--color-soft);  /* captions, hints, second lines: 9 screens, 8 places. Technical: contrast. On surface, page, band, quiet: light 7.2/5.6/4.6/5.6, dark 9.6/10.9/6.2/8.0, limit 4.5. */
   --text-on-inverse:var(--color-paper);  /* text of a black area: 9 screens, 10 places. Same in both themes, because the area stays black. On inverse: light 17.8, dark 20.4, limit 4.5. */
   --text-label-on-inverse:var(--color-tape);  /* labels and links of a black area: 3 screens (source section, product page, privacy). On inverse: light 11.5, dark 13.2, limit 4.5. */
+  --text-on-late:var(--color-paper);  /* its words: 2 screens. On late: light 17.8, dark 14.0, limit 4.5. */
   --text-on-changed:var(--color-ink);  /* words on the orange: 6 screens. On changed: light 5.1, dark 5.1, limit 4.5. */
   --text-on-tape:var(--color-ink);  /* time printed on the yellow of the tape: 4 screens. The tape stays yellow in both themes, so its text stays ink. Found at step 4 on real screens in dark. On tape-fill: light 11.5, dark 11.5, limit 4.5. */
   --text-initials:var(--color-tape);  /* letters of the owner's mark: 5 screens. On initials: light 11.5, dark 14.0, limit 4.5. */
@@ -148,6 +153,10 @@
   --tape-line:var(--color-ink);  /* age and marks on the tape: 5 screens, 3 places. On tape-fill: light 11.5, dark 11.5, limit 3. */
   --fill-drawing:var(--color-ink);  /* lines of a drawing: 5 screens, 4 places (connection, plumb bob, arrow of a select). On surface, band: light 17.8/11.5, dark 12.9/8.3, limit 3. */
   --fill-drawing-on-inverse:var(--color-tape);  /* the same on black: 2 screens (transfer, plumb bob). On inverse: light 11.5, dark 13.2, limit 3. */
+
+  /* LIFTS. How a sheet leaves the ground: a shadow in light, a hairline in dark. No limit, the fill divides too */
+  --lift-page:var(--shadow-plain);  /* sheet on a page with no value, and the account menu: 7 screens, 4 places (card, form, document, menu). */
+  --lift-dialog:var(--shadow-none);  /* dialog: 2 screens, 1 place. In light the veil is enough. */
 
   /* STATES. Fill, ink and line, limits as above */
   --bg-hover:var(--color-ink);  /* pointed at or pressed, outlined button. Stage 06. On surface, page: light 17.8/14.0, dark 12.9/14.7, limit 3. */
@@ -175,6 +184,7 @@
   --bg-highlight:var(--color-tape-dark);
   --bg-inverse:var(--color-deep);
   --bg-changed:var(--color-string);
+  --bg-late:var(--color-concrete);
   --bg-initials:var(--color-concrete);
   --bg-action:var(--color-paper);
   --bg-delete:var(--color-rose);
@@ -184,6 +194,7 @@
   --text-primary:var(--color-concrete);
   --text-secondary:var(--color-on-ink);
   --text-on-inverse:var(--color-paper);
+  --text-on-late:var(--color-ink);
   --text-label-on-inverse:var(--color-tape);
   --text-on-changed:var(--color-ink);
   --text-on-tape:var(--color-ink);
@@ -208,6 +219,10 @@
   --tape-line:var(--color-ink);
   --fill-drawing:var(--color-concrete);
   --fill-drawing-on-inverse:var(--color-tape);
+
+  /* lifts */
+  --lift-page:var(--shadow-edge);
+  --lift-dialog:var(--shadow-edge);
 
   /* states */
   --bg-hover:var(--color-concrete);

@@ -365,6 +365,18 @@ Compared with `kit.css` at 360 and 1280px: 16 organisms and variants, by place, 
 
 New looks that the product did not have: the links of the header, its account and its menu are underlined when pointed at; Settings shell, which stood only in grey. No new roles, no new raw values. Primitives of colour read by a component, each in one place: `--color-veil` (dialog), `--color-string` and `--color-soft` (plumb bob), as listed above.
 
+### Dark pairs moved apart (step 7)
+
+Light does not move: checked on 48 pages at 360 and 1280px, the same colours, shadows and heights. Accepted by the owner, 2026-12-25.
+
+| Role | Was | Became | Why |
+| --- | --- | --- | --- |
+| `--bg-late`, `--text-on-late` | `--bg-inverse`, `--text-on-inverse` | own pair, light in dark | A black mark on a dark sheet had 1.3:1 and was lost |
+| `--lift-page` | `--shadow-plain` read directly | the same in light, `--shadow-edge` in dark | A shadow is not seen on a dark ground |
+| `--lift-dialog` | nothing | nothing in light, `--shadow-edge` in dark | The dialog ran into the form behind it |
+
+Escaped from step 5: a component was looked at alone, on the ground of its own page. Files touched: `state`, `mark`, `card`, `form`, `document`, `header`, `dialog`. New raw values: `--shadow-edge`, `--shadow-none`, no new colour.
+
 ### Moved to classes of the system (step 6)
 
 The new names are written in `design/_names.py` and put on by `_build.py --system FOLDER`. The pages of `design/` take them at step 8, together with the stylesheet. Checked against a translation made in the browser: 48 of 48 pages have the same structure and height.

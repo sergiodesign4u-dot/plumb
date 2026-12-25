@@ -350,3 +350,7 @@ The owner asked for one more audit of the whole project in several rounds and an
 **The system covers the coloured product, and five things of the grey one wait.** Accepted by the owner, 2026-12-25, after a trial of the system on all 48 coloured pages. A list inside a text is added now; the row of a member, the cookie bar, the sign-in page, the plans and the statements about security wait in `design/kit/docs/backlog.md`.
 
 **New names arrive on the screens together with the new stylesheet, at step 8.** Accepted by the owner, 2026-12-25. The stage plan renames at step 6, but a new name has no look on the old stylesheet. The translation is written and checked.
+
+**The dark theme stays in the system and is not in the product for the MVP.** Decided by the owner, 2026-12-25. The bright yellow ground says "a number is here" at first sight, and in dark that signal is much quieter; every screen would also be checked twice. The dark values, their contrast table and the switch of the showcase stay, so it can be switched on later. Only the switch on the product pages is left out.
+
+**Two repairs of the dark theme.** Accepted by the owner, 2026-12-25. "Later than expected" turns light in dark, and sheets get a thin line where a shadow is not seen. Light does not change.
