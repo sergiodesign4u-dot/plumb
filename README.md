@@ -70,7 +70,7 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Voice | Done. An own voice from scratch: four principles, tone by phase, one word per thing, microcopy rules. Text of all 21 screens on 53 pages rewritten, every string with its was and became, SEO strings synced back to the IA, critique in two instruments with a second pass, page published. Not tested on a real reader |
 | Concept | Done. The visual language is a measuring tape that shows the age of a number, proved on the card family and the registry: 27 pages in colour with no structural difference from the wireframes, critique in two instruments, page published. Not tested on a real reader |
 | UI + Visual | Done. Ready: the language, a kit of 43 components for the whole product, and a sample of 9 screens of 21 in colour, 48 pages with their states: the card, its source section, the send dialog, the registry, the product page, connecting a source, defining a metric, the privacy policy and the 404. The other 12 screens stay grey until Rollout. Not tested on a real reader or a real iPhone |
-| Tokens + Components | In progress. Step 7 of 9: the foundations are accepted, all 50 components have a file, a page and their states. The 14 atoms, the 23 molecules and the 13 organisms are accepted. The system was tried on all 48 coloured pages; the three lists of step 6 are accepted, and what waits is in `design/kit/docs/backlog.md`. Step 7 tried the dark theme on everything at once: two repairs are accepted, and the product does not ship it in the MVP, `design/kit/dark-test.html`. Next is step 8, the screens move to the system |
+| Tokens + Components | In progress. Step 8 of 9: the foundations are accepted, all 50 components have a file, a page and their states. The 14 atoms, the 23 molecules and the 13 organisms are accepted. The system was tried on all 48 coloured pages; the three lists of step 6 are accepted, and what waits is in `design/kit/docs/backlog.md`. Step 7 tried the dark theme on everything at once: two repairs are accepted, and the product does not ship it in the MVP, `design/kit/dark-test.html`. Step 8 moved all 48 coloured pages to the system; the old kit is deleted. Every difference is accepted, `design/kit/move.html`. Next is step 9, the audit and the close |
 | Design System | Not started |
 | Responsive | Not started |
 | Animation | Not started |
@@ -89,7 +89,7 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 
 The visual language. **Open [Concept](https://sergiodesign4u-dot.github.io/plumb/design/concept/concept.html).**
 
-- `design/kit/kit.css` is the only place where visual values and component classes live; `design/kit/kit.html` shows them all and is built by `python3 design/_kit.py`. `DESIGN.md` records their roles and origins; `DESIGN-artifacts.md` is its draft from stage 06.
+- `design/system/` is the only place where visual values and component classes live: `tokens.css`, `base.css` and a file for each component. `design/kit/overview.html` shows them all and is built by `python3 design/_system.py`. `DESIGN.md` records their roles and origins; `DESIGN-artifacts.md` is its draft from stage 06.
 - `design/*.html` are colour copies of nine screens with their states, listed in `design/overview.html`. `python3 design/_build.py` builds them from `wireframes/`; do not edit them by hand.
 - `design/concept/docs/` holds the attributes, the references and the critique. `python3 design/_stand.py` builds the Concept page.
 

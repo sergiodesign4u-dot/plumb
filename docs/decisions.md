@@ -354,3 +354,7 @@ The owner asked for one more audit of the whole project in several rounds and an
 **The dark theme stays in the system and is not in the product for the MVP.** Decided by the owner, 2026-12-25. The bright yellow ground says "a number is here" at first sight, and in dark that signal is much quieter; every screen would also be checked twice. The dark values, their contrast table and the switch of the showcase stay, so it can be switched on later. Only the switch on the product pages is left out.
 
 **Two repairs of the dark theme.** Accepted by the owner, 2026-12-25. "Later than expected" turns light in dark, and sheets get a thin line where a shadow is not seen. Light does not change.
+
+**The old kit is gone, and `kit.html` only leads to the system.** 2026-12-25, step 8. The pipeline keeps `kit.html` as a frozen page on the new stylesheet. Here the showcase of the system already shows all 50 components, and a frozen second one would go stale, so the address stays and forwards. `kit.css`, `shell.html`, `_kit.py` and the trial stylesheet are deleted; git keeps them.
+
+**The screens stand on the system, with four small differences.** Accepted by the owner, 2026-12-25. The black part of the tape on a tile is at the right end, as in the registry; the breadcrumb of a document, the first line of a banner and the previous definition in a form look as they do everywhere else.

@@ -1,6 +1,6 @@
 # Design artifacts
 
-Draft of the visual language, stage 06. Stage 07 forms the product `DESIGN.md` from the code and this file. **Values live in `design/kit/kit.css`**; this file records the role, the origin and the attribute. Attributes are defined in `design/concept/docs/concept.md`.
+Draft of the visual language, stage 06. Stage 07 forms the product `DESIGN.md` from the code and this file. **Values live in `design/system/tokens.css`** since stage 08; this file records the role, the origin and the attribute. Attributes are defined in `design/concept/docs/concept.md`.
 
 ## Colour
 
@@ -44,4 +44,4 @@ The look of the documentation pages (`_nav.css`, `research/_page.css`: green, se
 
 ## Sources
 
-`design/kit/kit.css`, `design/concept/directions/tape.html`, `design/concept/docs/references.md`.
+`design/system/tokens.css`, `design/concept/directions/tape.html`, `design/concept/docs/references.md`.

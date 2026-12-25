@@ -1,7 +1,7 @@
-"""Builds design/concept/concept.html. Colours are read from :root of design/kit/kit.css, contrasts are computed.
+"""Builds design/concept/concept.html. Colours are read from design/system/tokens.css, the light ones, contrasts are computed.
 Run from the repository root: python3 design/_stand.py"""
 import html, re
-css = open('design/kit/kit.css').read()
+css = open('design/system/tokens.css').read().split('colour of the dark theme')[0]
 C = {n: (v, c.strip()) for n, v, c in re.findall(r'--color-([\w-]+):(#[0-9a-f]{6});\s*/\*(.*?)\*/', css)}
 def lum(h):
     f = lambda x: x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4
@@ -54,7 +54,7 @@ page = f'''<!doctype html>
   <main class="main">
   <header class="masthead"><p class="kicker">Plumb &middot; Stage 06 &middot; Concept</p><h1>A tape measure for numbers</h1>
   <p class="standfirst lede">Plumb is a builder's tool by name. The look comes from there: tape yellow, black metal, concrete, string. The tape shows how old a number is and never says whether it is good.</p>
-  <div class="dateline"><span>Assembled 2026-12-24</span><span>27 pages in colour</span><span>Source: <code>design/kit/kit.css</code> and <code>design/concept/docs/</code></span></div></header>
+  <div class="dateline"><span>Assembled 2026-12-24</span><span>27 pages in colour</span><span>Source: <code>design/system/tokens.css</code> and <code>design/concept/docs/</code></span></div></header>
   <div class="pull"><span class="label">What this does not prove</span><p>No reader has seen it. That the tape reads as age, and that the orange does not read as an error, are assumptions.</p></div>
 ''' + ''.join(f'<section id="{i}"><div class="sec-head"><span class="sec-num">{k:02d}</span><h2>{h}</h2></div>{b}</section>\n' for k, (i, h, b) in enumerate(SEC, 1)) + '''  </main>
 </div>

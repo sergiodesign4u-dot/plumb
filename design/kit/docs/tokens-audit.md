@@ -379,10 +379,32 @@ Escaped from step 5: a component was looked at alone, on the ground of its own p
 
 ### Moved to classes of the system (step 6)
 
-The new names are written in `design/_names.py` and put on by `_build.py --system FOLDER`. The pages of `design/` take them at step 8, together with the stylesheet. Checked against a translation made in the browser: 48 of 48 pages have the same structure and height.
+The new names are written in `design/_names.py` and put on by `_build.py`. The pages of `design/` took them at step 8, together with the stylesheet. Checked against a translation made in the browser: 48 of 48 pages have the same structure and height.
 
 | Class | Was | Became | Why |
 | --- | --- | --- | --- |
 | Rows of the map of renames | old names | names of the system | `inventory.md`, no change of look beyond the tables above |
 | `.state[data-kind=late] span` | `--color-on-ink`, light grey | `--text-on-inverse`, white | Step 5 missed it, found by the trial. Accepted 2026-12-25: the orange strip works the same way, and grey would be a role with one place |
 | `.bullets` | nothing, only grey lists | a style of text in `base.css` | Three grey pages need it. Accepted 2026-12-25 |
+
+### The move (step 8)
+
+48 pages at 360 and 1280px, before and after: every line of text and every box by computed style and place. Page: `design/kit/move.html`. `kit.css`, `_kit.py`, `shell.html` and `trial/` are deleted, git keeps them (`9c665a4`).
+
+**Defects, repaired in the system.** Both came from step 5.
+
+| Where | What was lost | Repair |
+| --- | --- | --- |
+| `.connection__value .skeleton` | The width: the empty slot was 0px wide from 520px up | `width:3.1em` in `connection.css` |
+| `.list__blank` on a phone | The line under the message | `listing.css` |
+
+**Differences no list had.** Accepted by the owner, 2026-12-25.
+
+| Class | Was | Became | Why |
+| --- | --- | --- | --- |
+| `.tile__state` tape | Black part near the left, 29% | At the right end, 4.2% | One small tape, as in the registry |
+| `.crumb` of a document | weight 500 | 600 | One breadcrumb |
+| `.banner strong` | 700, the default of the browser | 600 | One first line of a banner |
+| `.definition__text` before the change, in a form from 520px up | line 1.5 | 1.32 | One definition |
+
+The dark theme was walked on the 96 moved views: no text under its limit, no pair moved apart.

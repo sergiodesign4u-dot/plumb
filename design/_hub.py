@@ -80,7 +80,7 @@ page = f'''<!doctype html>
   <p class="standfirst lede">A yellow card is ready and opens the product in colour, with the list of screens beside it. A dashed one is still grey, opens its wireframe and waits for stage 12, Rollout.</p>
   <div class="dateline"><span>{len(col)} of {len(every)} screens ready</span><span>{pages} pages with their states</span><span>Stage closed December 24, 2026</span></div></header>
 {chr(10).join(map(group, reg))}
-<section id="kit"><div class="sec-head"><h2>Kit and tokens</h2></div><ul class="o-cards"><li class="o-card is-colour"><p class="o-top"><span>Kit</span><span>Ready</span></p><h3><a href="kit/kit.html">Kit of components</a></h3><p class="o-meta">43 components with their states, four blocks of the product page, every colour, size and space</p></li></ul></section>
+<section id="kit"><div class="sec-head"><h2>Kit and tokens</h2></div><ul class="o-cards"><li class="o-card is-colour"><p class="o-top"><span>System</span><span>Ready</span></p><h3><a href="kit/overview.html">Tokens and components</a></h3><p class="o-meta">50 components with their states, colours, sizes and spaces, in one system</p></li></ul></section>
 {became()}
   </main>
 </div>

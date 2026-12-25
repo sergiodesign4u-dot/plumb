@@ -13,6 +13,7 @@
 
 /* the far end is a slot for the number */
 .connection .connection__value{display:flex;align-items:baseline;gap:var(--space-12);font-weight:900;font-size:var(--size-title)}
+.connection__value .skeleton{width:3.1em}   /* a fixed width: in a column that fits its content 100% is nothing */
 .connection__value>span:not(.skeleton){font:500 var(--size-small)/1 var(--font-text)}
 .connection:not([data-line=try]) .skeleton{animation:none}
 @media(max-width:519px){.connection .connection__value{padding-inline:var(--space-12)}.connection__value .skeleton{width:1.8em}.connection__value>span:not(.skeleton){display:none}}

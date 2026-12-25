@@ -70,7 +70,7 @@ window.KIT_NAV = [
     { file: 'consolidation.html', label: 'The family, folded', blurb: 'Step 2: 50 components and what was merged' },
     { file: 'reconcile.html', label: 'System and product', blurb: 'Step 6: what is missing, what is old, what nobody wears' },
     { file: 'dark-test.html', label: 'The dark theme, tested', blurb: 'Step 7: two repairs, before and after' },
-    { file: 'kit.html', label: 'Kit of stage 07', blurb: 'The flat kit the coloured screens still use' }
+    { file: 'move.html', label: 'Screens on the system', blurb: 'Step 8: every screen before and after' }
   ] }
 ];
 (function () {
@@ -105,12 +105,11 @@ window.KIT_NAV = [
   wide.addEventListener('change', function () { show(wide.matches); });
   show(root.getAttribute('data-panel') === 'open'); paint();
 })();
-/* A frame may show a real screen of the product with a trial stylesheet in place of the kit: data-css, data-dark, data-to (the part to scroll to). */
-document.querySelectorAll('iframe[data-css],iframe[data-dark],iframe[data-to]').forEach(function (f) {
+/* A frame may show a real screen of the product in the dark theme (data-dark) or at a part of it (data-to). */
+document.querySelectorAll('iframe[data-dark],iframe[data-to]').forEach(function (f) {
   function put() {
-    var d = f.contentDocument, l = d && d.querySelector('link[href*="kit.css"]');
-    if (!l) return;
-    if (f.dataset.css) l.href = 'kit/trial/' + f.dataset.css + '.css';
+    var d = f.contentDocument;
+    if (!d || !d.body) return;
     if (f.dataset.to) setTimeout(function () { var e = d.querySelector(f.dataset.to), w = f.contentWindow; if (e) w.scrollTo(0, e.getBoundingClientRect().top + w.scrollY - 24); }, 400);
     if ('dark' in f.dataset) d.documentElement.setAttribute('data-theme', 'dark');
   }

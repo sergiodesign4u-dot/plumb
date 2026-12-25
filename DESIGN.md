@@ -50,7 +50,7 @@ components:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
     rounded: "{rounded.card}"
-    padding: "0 22px"
+    padding: "0 24px"
     height: "52px"
   button-outline-hover:
     backgroundColor: "{colors.ink}"
@@ -59,7 +59,7 @@ components:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
     rounded: "{rounded.card}"
-    padding: "0 22px"
+    padding: "0 24px"
     height: "52px"
   card:
     backgroundColor: "{colors.paper}"
@@ -78,7 +78,7 @@ components:
 
 # Design System: Plumb
 
-Read from the code of the card family and the metric registry on 2026-12-24. The normative values live in `design/kit/kit.css`, and `design/kit/kit.html` shows every component. This file describes them and adds none.
+Read from the code of the card family and the metric registry on 2026-12-24. The normative values live in `design/system/`, and `design/kit/overview.html` shows every component. This file describes them and adds none.
 
 ## Overview
 
@@ -279,4 +279,4 @@ Wordmark, two items, search and the account. The current item carries a 4px ink 
 
 ## Sources
 
-`design/kit/kit.css`, `DESIGN-artifacts.md`, `design/concept/docs/concept.md`, `design/concept/docs/references.md`.
+`design/system/`, `DESIGN-artifacts.md`, `design/concept/docs/concept.md`, `design/concept/docs/references.md`.

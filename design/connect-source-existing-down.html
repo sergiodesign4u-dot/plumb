@@ -5,18 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edit source, source is down - Plumb</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Work+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="system/index.css">
 <link rel="stylesheet" href="_nav.css">
 <script src="_panel.js"></script>
 </head>
 <body data-state="plain" data-wf-ctx="edit">
 <main class="page page--wide page--form">
-      <header class="header"><a href="metric-registry.html" class="header__mark">Plumb</a><nav class="header__nav" aria-label="Main"><a href="metric-registry.html">Metrics</a><a href="../wireframes/sources.html" aria-current="true">Sources</a></nav><a href="metric-registry.html" class="header__search-route">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="../wireframes/sign-in.html">Sign out</a></div></details></header>
-      <p class="crumb"><a href="../wireframes/sources.html">Sources</a> › BigQuery, finance-prod</p>
-      <h1>Edit source</h1><div class="connection" data-line="off" aria-hidden="true"><b>BigQuery</b><i></i><b>Plumb</b></div>
+      <header class="header"><a href="metric-registry.html" class="wordmark">Plumb</a><nav class="header__nav" aria-label="Main"><a href="metric-registry.html">Metrics</a><a href="../wireframes/sources.html" aria-current="true">Sources</a></nav><a href="metric-registry.html" class="header__route">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="../wireframes/sign-in.html">Sign out</a></div></details></header>
+      <header class="page-heading page-heading--band"><p class="crumb crumb--flush"><a href="../wireframes/sources.html">Sources</a> › BigQuery, finance-prod</p>
+      <h1>Edit source</h1></header><div class="connection connection--band" data-line="off" aria-hidden="true"><b>BigQuery</b><i></i><b>Plumb</b></div>
       <p class="banner banner--sheet">
         <b>Source is down. Last successful run: 7:40 AM.</b> 4 metrics read from this source and show no value now. Test the connection to see what failed.
       </p>
@@ -27,9 +24,9 @@
           <fieldset class="field-row">
             <legend class="label">Source</legend>
             <div class="choice">
-              <label class="choice__item"><input type="radio" name="warehouse" value="snowflake"> Snowflake</label>
-              <label class="choice__item"><input type="radio" name="warehouse" value="bigquery" checked> BigQuery</label>
-              <label class="choice__item"><input type="radio" name="warehouse" value="postgres"> Postgres</label>
+              <label class="radio"><input type="radio" name="warehouse" value="snowflake"> Snowflake</label>
+              <label class="radio"><input type="radio" name="warehouse" value="bigquery" checked> BigQuery</label>
+              <label class="radio"><input type="radio" name="warehouse" value="postgres"> Postgres</label>
             </div>
           </fieldset>
         </div>
@@ -70,7 +67,7 @@
           </div>
           <div class="field-row">
             <label class="label" for="cadence">Expected update</label>
-            <select class="field" id="cadence" name="cadence">
+            <select class="field select" id="cadence" name="cadence">
               <option selected>Hourly</option>
               <option>Every 15 minutes</option>
               <option>Daily</option>
@@ -82,7 +79,7 @@
 
         </div>
       <p class="hint" id="save-note">Test the connection once to save this source.</p>
-      <p class="actions">
+      <p class="actions actions--sticky">
         <a class="btn btn--main btn--compact-phone" href="connect-source-testing.html">Test the connection</a>
         <button class="btn btn--main btn--compact-phone" type="submit" aria-describedby="save-note" disabled>Save source</button>
       </p>

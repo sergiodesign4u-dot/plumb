@@ -79,7 +79,7 @@ def page(f, title, lead, secs, head=''):
 </body>
 </html>
 ''')
-def frame(f, cap, css='', dark=False, h=0, to=''): return f'<figure><figcaption>{cap}</figcaption><iframe src="../{f}.html" title="{cap}, {f}" loading="lazy"' + (f' data-css="{css}"' if css else '') + (' data-dark' if dark else '') + (f' data-to="{to}"' if to else '') + (f' style="height:{h}px"' if h else '') + '></iframe></figure>'
+def frame(f, cap, dark=False, h=0, to=''): return f'<figure><figcaption>{cap}</figcaption><iframe src="../{f}.html" title="{cap}, {f}" loading="lazy"' + (' data-dark' if dark else '') + (f' data-to="{to}"' if to else '') + (f' style="height:{h}px"' if h else '') + '></iframe></figure>'
 pair = lambda *x: '<div class="kit-pair">' + ''.join(x) + '</div>'
 
 # rules
@@ -105,7 +105,7 @@ SCREENS = [('number-card', 'Number card'), ('number-card-definition-changed', 'D
 sw = lambda ns: '<div class="kit-sw">' + ''.join(f'<div><i style="background:var(--{n})"></i><b>{n[6:]}</b><code>{v}</code><small>{esc(c)}</small></div>' for n, v, c in ns) + '</div>'
 cols = [x for x in PRIM if x[0].startswith('color-')]; i = next(k for k, x in enumerate(cols) if x[0] == 'color-night')
 page('color', 'Colour', f'{len(cols)} colours, {len(ROLES)} roles. A colour is a paint, a role is a job. The dark theme changes the roles and leaves the colours alone.', [
- ('dark', 'Both themes', '<p>Real screens, light and dark. The dark theme was accepted by the owner on 2026-12-24. The screens still stand on the kit of stage 07, so a script puts the roles under it. The product has no switch of its own yet.</p><p>The ground under a number becomes a dark yellow. The tape stays bright. The main button turns white. Orange still means only a changed definition.</p>' + ''.join(f'<h3>{n}</h3>' + pair(frame(f, 'Light'), frame(f, 'Dark', 'theme', True)) for f, n in SCREENS)),
+ ('dark', 'Both themes', '<p>Real screens, light and dark. The dark theme was accepted by the owner on 2026-12-24. The product does not have it in the MVP, decided by the owner on 2026-12-25: here a script turns it on.</p><p>The ground under a number becomes a dark yellow. The tape stays bright. The main button turns white. Orange still means only a changed definition.</p>' + ''.join(f'<h3>{n}</h3>' + pair(frame(f, 'Light'), frame(f, 'Dark', True)) for f, n in SCREENS)),
  ('roles', 'Roles', '<p>The sample stands on the ground it is measured on. Contrast is written light / dark.</p><div class="kit-scroll" tabindex="0"><table class="kit-roles"><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Measured</th><th scope="col">Contrast</th><th scope="col">Limit</th></tr></thead><tbody>' + rows + '</tbody></table></div>'),
  ('palette', 'Colours', '<h3>In the product since stage 06 and 07</h3>' + sw(cols[:i]) + '<h3>New, for the dark theme only</h3>' + sw(cols[i:]))])
 
@@ -243,7 +243,7 @@ open('design/kit/overview.html', 'w').write(f'''<!doctype html>
   <details class="nav-shell" id="navshell" open><summary>Contents</summary><aside id="sidebar"></aside></details>
   <main class="main">
   <header class="masthead"><p class="kicker">Plumb &middot; Stage 08</p><h1>Tokens + Components</h1>
-  <p class="standfirst lede">The kit of stage 07, split into a system: values with roles, two themes, one file for each of 50 components. The coloured screens move to it at step 8.</p></header>
+  <p class="standfirst lede">The kit of stage 07, split into a system: values with roles, two themes, one file for each of 50 components. The coloured screens stand on it.</p></header>
 ''' + ''.join(f'<section id="{i}"><div class="sec-head"><h2>{h}</h2></div>{b}</section>\n' for i, h, b in sec) + '''</main>
 </div>
 <script>

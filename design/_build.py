@@ -1,16 +1,17 @@
 """Builds the colour copies of the number card (2.1), its source section (2.7), the send dialog (2.8),
 connecting a source (3.2), defining a metric (4.4), the metric registry (4.1), the product page (6.1), the privacy policy (6.5) and the 404 (7.1) from the frozen wireframes. Run from the repository root: python3 design/_build.py
-The copy owns the visual layer only. It takes its classes from the kit (design/kit/kit.css), adds data attributes
+The copy owns the visual layer only. It takes its classes from the system (design/system/), adds data attributes
 for the tape, one element, <mark>, and the drawings of DECOR, which are hidden from assistive technology."""
-import glob, html, os, re, sys
+import collections, glob, html, os, re
+from _names import to_system
 
 W, D = 'wireframes', 'design'
 files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send', 'product-page', 'connect-source', 'define-metric') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html', 'metric-registry-empty.html', 'metric-registry-saved.html', 'privacy.html', 'error-404.html', 'error-404-signed-in.html']
 STATE = [('down', 'Source is down'), ('empty', 'The query ran and returned nothing'), ('loading', 'wf-skeleton'), ('overdue', '<b>Later than expected</b>')]
 FOOT = ('<footer class="wf-footer wf-footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span>'
         '<span class="wf-footer__links"><a href="product-page.html">What Plumb is</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></footer>')
-FULLFOOT = open(f'{D}/kit/shell.html').read().split('<!-- PUBLIC -->')[1]
-FULLFOOT = re.search(r'<footer.*?</footer>', FULLFOOT, re.S)[0]
+FULLFOOT = '''<footer class="footer footer--full"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span><div class="footer__columns">
+<details class="disclosure disclosure--column" open><summary>Product</summary><a href="#shell">What Plumb is</a><a href="#shell">Pricing</a><a href="#shell">Documentation</a></details><details class="disclosure disclosure--column" open><summary>Trust and legal</summary><a href="#shell">Trust and security</a><a href="#shell">Privacy</a><a href="#shell">Terms</a></details><details class="disclosure disclosure--column" open><summary>Support</summary><a href="#shell">Support and contact</a></details></div><span>Plumb, 2026</span></footer>'''
 for label, page in {'What Plumb is': 'product-page', 'Pricing': 'pricing', 'Documentation': 'documentation', 'Trust and security': 'trust-security', 'Privacy': 'privacy', 'Terms': 'terms', 'Support and contact': 'support'}.items():
     FULLFOOT = FULLFOOT.replace(f'href="#shell">{label}<', f'href="{page}.html">{label}<')
 BAR = '<header class="pp-bar"><a class="pp-bar__mark" href="product-page.html">Plumb</a><a class="wf-btn wf-btn--quiet" href="sign-in.html">Sign in</a></header>'
@@ -243,17 +244,14 @@ def build(name):
     title = re.search(r'<title>.*?</title>', src)[0]
     ctx = re.search(r'<body[^>]*data-wf-ctx="(\w+)"', src)
     body = f'<body data-state="{state}"' + (f' data-wf-ctx="{ctx[1]}"' if ctx else '') + '>'
-    open(f'{D}/{name}', 'w').write(f'''<!doctype html>
+    return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {title}
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Work+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="system/index.css">
 <link rel="stylesheet" href="_nav.css">
 <script src="_panel.js"></script>
 </head>
@@ -263,7 +261,7 @@ def build(name):
 <script src="_nav.js"></script>
 </body>
 </html>
-''')
+'''
 
 def skeleton(t, strip, name=''):
     t = re.search(r'<main.*?</main>', t, re.S)[0]
@@ -280,7 +278,16 @@ def skeleton(t, strip, name=''):
     t = re.sub(r' role="status"| aria-describedby="key-msg"', '', t)   # announcements, tied here after the critique
     return re.sub(r'\s+', '', html.unescape(re.sub(r' class="[^"]*"', '', t)))
 
-for f in files: build(f)
+def words(t):   # the initials of an owner are drawn, so they are not words of the page
+    t = re.sub(r'<span class="owner-mark[^>]*>\w+</span>', '', re.search(r'<main.*?</main>', t, re.S)[0])
+    return collections.Counter(re.sub(r'<[^>]*>', ' ', t).split())
+RULES = set(re.findall(r'\.([a-zA-Z][\w-]*)', ''.join(open(f).read() for f in glob.glob(f'{D}/system/**/*.css', recursive=True))))
+PAGES, bad, lost = {}, [], {}   # rows: the name of a list, its look is in the rows
+for f in files:   # compared with the wireframe under the old names, then written under the names of the system
+    old = build(f); PAGES[f] = to_system(old)
+    if skeleton(open(f'{W}/{f}').read(), 0, f) != skeleton(old, 1) or words(old) != words(PAGES[f]): bad.append(f)
+    for c in {c for m in re.findall(r'class="([^"]*)"', PAGES[f]) for c in m.split()} - RULES - {'rows'}: lost.setdefault(c, []).append(f)
+    open(f'{D}/{f}', 'w').write(PAGES[f])
 for f in files:   # a disabled Save says why
     t = open(f'{D}/{f}').read()
     for s in re.findall(r'<button[^>]*type="submit"[^>]*disabled>Save', t): assert 'aria-describedby="save-note"' in s and t.count('id="save-note"') == 1, f
@@ -296,10 +303,5 @@ open(f'{D}/index.html', 'w').write('''<!doctype html>
 <body><p><a href="product-page.html">What Plumb is</a></p></body>
 </html>
 ''')
-if '--system' in sys.argv:   # a trial until step 8: the same pages with the names of the system
-    from _names import to_system
-    out = sys.argv[sys.argv.index('--system') + 1]
-    for f in files: open(os.path.join(out, f), 'w').write(to_system(open(f'{D}/{f}').read()))
-    print(len(files), 'pages on the system in', out)
-bad = [f for f in files if skeleton(open(f'{W}/{f}').read(), 0, f) != skeleton(open(f'{D}/{f}').read(), 1)]
 print(len(files), 'copies, structural differences from the wireframes:', bad or 'none')
+print('classes without a rule in the system:', lost or 'none')

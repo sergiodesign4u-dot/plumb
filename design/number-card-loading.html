@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weekly active accounts - Plumb</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Work+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="system/index.css">
 <link rel="stylesheet" href="_nav.css">
 <script src="_panel.js"></script>
 </head>
@@ -18,16 +15,15 @@
       <article class="card">
         <h1 class="card__name">Weekly active accounts</h1>
         <p class="value"><span class="skeleton" role="img" aria-label="Querying Snowflake, no value yet"></span></p>
-        <p class="state" role="status" data-kind="time" data-run="" data-now="">
+        <p class="state" role="status">
           <b>Querying Snowflake</b>
           <span>Expected hourly</span>
-        </p>
+        </p><span class="tape" data-state="loading" data-run="" data-now="" aria-hidden="true"></span>
         <div class="definition">
           <p class="caption">Definition</p>
-          <p>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</p>
+          <p class="definition__text">Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</p>
         </div>
-        <p class="attribution" data-initials="DR">Owner: Dana Reyes, Analytics. Defined on August 3.</p>
-        <p class="attribution attribution--contact">Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p>
+        <div class="attribution"><span class="owner-mark" aria-hidden="true">DR</span><div><p>Owner: Dana Reyes, Analytics. Defined on August 3.</p><p>Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p></div></div>
         <p class="source-line">
           <span>From Snowflake</span>
           <a class="btn btn--wide-phone" href="source-layer.html">Where this number came from</a>

@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy: what Plumb keeps and what it does not</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Work+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="system/index.css">
 <link rel="stylesheet" href="_nav.css">
 <script src="_panel.js"></script>
 </head>
@@ -17,7 +14,9 @@
       <header class="bar"><a class="wordmark" href="product-page.html">Plumb</a><a class="btn btn--small" href="../wireframes/sign-in.html">Sign in</a></header>
 
       <div class="document">
-        <nav class="side-list" aria-label="Documents">
+        
+
+        <div class="document__grid"><nav class="side-list side-list--line" aria-label="Documents">
           <p class="caption">Legal and content</p>
           <a href="../wireframes/documentation.html">Documentation</a>
           <a href="privacy.html" aria-current="page">Privacy policy</a>
@@ -26,14 +25,12 @@
           <a href="../wireframes/cookie-notice.html">Cookie notice</a>
           <a class="side-list__out" href="product-page.html">What Plumb is</a>
         </nav>
-
-        <div class="document__body">
-          <header class="page-heading">
-            <p class="crumb"><span>Legal</span> &rsaquo; Privacy policy</p>
+          <header class="page-heading page-heading--band">
+            <p class="crumb crumb--flush"><span>Legal</span> &rsaquo; Privacy policy</p>
             <h1>Privacy policy</h1>
-            <p class="caption">Last updated August 12, 2026</p>
+            <p class="page-heading__date">Last updated August 12, 2026</p>
           </header>
-          <section class="section prose">
+          <section class="prose">
             <h2>What does Plumb keep about your data?</h2>
             <p>Definitions, owners and connection settings. We keep no copy of your data rows. A number is queried from your source when somebody opens the card, and it is not kept afterwards.</p><div class="transfer transfer--sheet" aria-hidden="true"><div class="transfer__rows"><b>Your source</b></div><div class="transfer__way"></div><div class="transfer__words"><b>Plumb</b>Definitions<br>Owners<br>Connection settings</div></div>
 
@@ -43,7 +40,7 @@
             <h2>What does Plumb keep, and what does it never keep?</h2>
             <div class="holds">
               <div>
-                <p class="caption">We keep</p>
+                <p class="caption caption--display">We keep</p>
                 <ul>
                   <li>Metric names and definitions, including the previous one, and the query behind each</li>
                   <li>The owner and date of each definition, and a contact for questions if the owner gave one. For a deleted metric: its name, its owner, who deleted it and the date</li>
@@ -52,7 +49,7 @@
                 </ul>
               </div>
               <div>
-                <p class="caption">We do not keep</p>
+                <p class="caption caption--display">We do not keep</p>
                 <ul>
                   <li>Any copy of your data rows</li>
                   <li>Past values. We keep only the time of the last successful run for each metric, and the next one replaces it</li>

@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weekly active accounts - Plumb</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Work+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="system/index.css">
 <link rel="stylesheet" href="_nav.css">
 <script src="_panel.js"></script>
 </head>
@@ -21,17 +18,16 @@
       <article class="card">
         <h1 class="card__name">Weekly active accounts</h1>
         <p class="value">18,432</p>
-        <p class="state" data-kind="time" data-run="2:05" data-now="2:25">
+        <p class="state">
           <b>Data as of 2:05 PM, 20 minutes ago</b>
           <span>Expected hourly. Queried at 2:25 PM</span>
-        </p>
+        </p><span class="tape" data-run="2:05" data-now="2:25" aria-hidden="true"></span>
         <div class="definition">
           <p class="caption">Definition</p>
-          <p>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</p>
+          <p class="definition__text">Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</p>
           <p class="actions" data-wf-when="analyst" hidden><a class="btn btn--small" href="define-metric-editing.html">Edit metric</a></p>
         </div>
-        <p class="attribution" data-initials="DR">Owner: Dana Reyes, Analytics. Defined on August 3.</p>
-        <p class="attribution attribution--contact">Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p>
+        <div class="attribution"><span class="owner-mark" aria-hidden="true">DR</span><div><p>Owner: Dana Reyes, Analytics. Defined on August 3.</p><p>Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p></div></div>
         <p class="source-line">
           <span>From Snowflake</span>
           <a class="btn btn--wide-phone" href="source-layer.html">Where this number came from</a>

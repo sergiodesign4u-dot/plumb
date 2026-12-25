@@ -487,11 +487,7 @@ window.DESIGN_NAV = [
   fold.type = 'button'; fold.setAttribute('aria-controls', 'dn-tree');
   var tree = add(nav, el('div', 'dn-tree')); tree.id = 'dn-tree';
 
-  var kit = add(tree, el('ul')), kitRow = row(kit, '', 'Kit of components', 'kit/kit.html', true);
-  if (kitRow.hasAttribute('aria-current') && window.NAV_SECTIONS) {
-    var parts = add(kitRow.parentNode, el('ul', 'dn-states'));
-    window.NAV_SECTIONS.forEach(function (x) { var a = el('a', 'dn-link'); a.href = '#' + x.id; add(a, el('b', '', x.label)); add(add(parts, el('li')), a); });
-  }
+  row(add(tree, el('ul')), '', 'Kit and tokens', 'kit/overview.html', true);
   window.DESIGN_NAV.forEach(function (g) {
     var ready = g.screens.filter(function (s) { return s.done; }).length;
     add(tree, el('div', 'dn-group', g.group + ', ' + ready + ' of ' + g.screens.length));

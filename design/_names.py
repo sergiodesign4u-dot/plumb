@@ -1,6 +1,5 @@
 """Old names of the kit to the classes of the system. The map with its reasons: design/kit/docs/inventory.md, "Map of renames".
-Used by _build.py. Off until step 8 of stage 08, because a new name has no look on the old stylesheet:
-python3 design/_build.py --system FOLDER writes the 48 pages on the system into FOLDER and leaves design/ alone."""
+Used by _build.py: a copy is checked against its wireframe first and translated here after that."""
 import re
 
 STATE = {'overdue': 'late', 'down': 'down', 'empty': 'empty', 'loading': 'loading'}
@@ -91,8 +90,6 @@ def to_system(t):
     t = t.replace('class="hero__claim"', 'class="page-heading hero__claim"')
     if '<section class="system"' in t: t = re.sub(r'class="footer footer--(\w+)"', r'class="footer footer--\1 footer--wide"', t)
 
-    # the head: one stylesheet, fonts from the project
-    t = re.sub(r'<link rel="preconnect".*?(?=<link rel="stylesheet" href="_nav)', '<link rel="stylesheet" href="system/index.css">\n', t, flags=re.S)
     left = {c for m in re.findall(r'class="([^"]*)"', t) for c in m.split()} & set(OLD)
     assert not left, left
     return t

@@ -1,5 +1,5 @@
 /* Listing. Organism. Page: design/kit/listing.html.
-   Reads: bg-surface, line-strong, text-secondary. */
+   Reads: bg-surface, line-strong, line-hair, text-secondary. */
 .list{width:100%;border-collapse:collapse;background:var(--bg-surface)}
 .list th{padding:var(--space-12) var(--space-20);border-bottom:var(--border-control) solid var(--line-strong);font-size:var(--size-small);font-weight:600;text-align:left}
 .list__blank td{padding:0}
@@ -10,6 +10,7 @@
 /* a phone: no head, each row is a block. Over an empty list the names of the columns stay as one line */
 @media(max-width:699px){
   .list,.list tbody,.list__blank,.list__blank td{display:block}
+  .list__blank{border-bottom:var(--border-hair) solid var(--line-hair)}
   .list thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .list__ghost{display:flex;justify-content:space-between;padding:var(--space-12) var(--space-20);font-size:var(--size-small);font-weight:600;color:var(--text-secondary)}
 }

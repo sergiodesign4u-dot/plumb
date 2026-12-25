@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plumb: every number with its source and owner</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Work+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="system/index.css">
 <link rel="stylesheet" href="_nav.css">
 <script src="_panel.js"></script>
 </head>
@@ -21,7 +18,7 @@
 
       <section class="hero">
 
-        <div class="hero__claim">
+        <div class="page-heading hero__claim">
           <h1>Every number carries its source, its age and its owner</h1>
           <p class="lede">Two people bring different numbers for the same thing to a meeting, and the next half hour goes to working out which one is right.</p>
         </div>
@@ -30,17 +27,16 @@
         <article class="card">
           <h2 class="card__name">Weekly active accounts</h2>
           <p class="value value--figure">18,432</p>
-          <p class="state" data-kind="time" data-run="2:05" data-now="2:25">
+          <p class="state">
             <b>Data as of 2:05 PM, 20 minutes ago</b>
             <span>Expected hourly. Queried at 2:25 PM</span>
-          </p>
+          </p><span class="tape" data-run="2:05" data-now="2:25" aria-hidden="true"></span>
           <div class="definition">
             <p class="caption">Definition</p>
-            <p>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</p>
+            <p class="definition__text">Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</p>
           </div>
-          <p class="attribution" data-initials="DR">Owner: Dana Reyes, Analytics. Defined on August 3.</p>
-          <p class="attribution attribution--contact">Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p>
-          <p class="source-line source-line--last">
+          <div class="attribution"><span class="owner-mark" aria-hidden="true">DR</span><div><p>Owner: Dana Reyes, Analytics. Defined on August 3.</p><p>Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p></div></div>
+          <p class="source-line">
             <span>From Snowflake</span>
             <a class="btn btn--wide-phone" href="source-layer.html">Where this number came from</a>
           </p>
@@ -52,25 +48,25 @@
         </div>
 
       </section>
-      <section class="section band band--split band--concrete">
+      <section class="band band--split band--concrete">
         <h2>Two people, two numbers, half an hour</h2>
         <p>The person presenting a number usually did not compute it and often cannot see how it was built. When somebody asks about it in the meeting, they have no way to check. The meeting turns to the figure, and the decision waits.</p><div class="slips" aria-hidden="true"><span><b>18,432</b>Distinct accounts with at least one session in the last 7 days</span><span><b>21,960</b>Distinct users with at least one session in the last 7 days</span></div>
       </section>
-      <section class="section band">
+      <section class="band">
         <h2>What Plumb puts next to a number</h2>
         <div class="tiles">
-          <p class="tile"><span class="tile__art tile__words" aria-hidden="true"><span>Distinct <mark>accounts</mark> with at least one session in the last 7 days<mark>, counted on the account, not the user</mark></span></span>The definition in plain words, so the number means one thing.</p>
-          <p class="tile tile--quiet"><span class="tile__art" aria-hidden="true"><span class="tile__state">Data as of 2:05 PM, 20 minutes ago</span><span class="tile__state" data-kind="down">Source is down</span><span class="tile__state" data-kind="changed">The definition changed after this link was made</span></span>Its state, in words: the time the number belongs to, whether the source is down, and whether the definition changed after a link was made.</p>
-          <p class="tile tile--ink"><span class="tile__art" aria-hidden="true"><span class="tile__owner" data-initials="DR"><span><b>Dana Reyes</b>Defined on August 3</span></span></span>The owner and the date of the definition, so you know who to ask.</p>
+          <p class="tile"><span class="tile__art tile__words" aria-hidden="true"><span>Distinct <mark class="mark mark--plain">accounts</mark> with at least one session in the last 7 days<mark class="mark mark--plain">, counted on the account, not the user</mark></span></span>The definition in plain words, so the number means one thing.</p>
+          <p class="tile tile--quiet"><span class="tile__art" aria-hidden="true"><span class="tile__state"><span class="tape tape--small" aria-hidden="true"></span>Data as of 2:05 PM, 20 minutes ago</span><span class="tile__state"><span class="tape tape--small" data-state="down" aria-hidden="true"></span>Source is down</span><span class="tile__state"><span class="tape tape--small" data-state="changed" aria-hidden="true"></span>The definition changed after this link was made</span></span>Its state, in words: the time the number belongs to, whether the source is down, and whether the definition changed after a link was made.</p>
+          <p class="tile tile--ink"><span class="tile__art" aria-hidden="true"><span class="tile__owner"><span class="owner-mark owner-mark--large" aria-hidden="true">DR</span><span><b>Dana Reyes</b>Defined on August 3</span></span></span>The owner and the date of the definition, so you know who to ask.</p>
           <p class="tile"><span class="tile__art" aria-hidden="true"><span class="tile__link">plumb.app/m/8f2c41</span></span>One permanent link per metric, which you can send instead of explaining the number again.</p>
         </div>
       </section>
-      <section class="section band band--split band--ink">
+      <section class="band band--split band--ink">
         <h2>We keep no copy of your data rows</h2>
         <p>Plumb keeps definitions, owners and connection settings. A number is queried from your source, such as Snowflake, BigQuery or Postgres, when somebody opens the card. Your data rows stay in your source.</p>
         <p><a href="../wireframes/trust-security.html">Trust and security</a></p><div class="transfer" aria-hidden="true"><div class="transfer__rows"><b>Your source</b></div><div class="transfer__way"></div><div class="transfer__words"><b>Plumb</b>Definitions<br>Owners<br>Connection settings</div></div>
       </section>
-      <section class="section band band--split">
+      <section class="band band--split">
         <h2>Questions</h2>
         <div class="faq">
           <details class="disclosure">
@@ -91,7 +87,7 @@
           </details>
         </div>
       </section>
-      <section class="section band band--tape">
+      <section class="band band--tape">
         <p>The card above is an example. <a href="number-card.html">Open an example card</a>.</p>
       </section>
       <footer class="footer footer--full"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span><div class="footer__columns">

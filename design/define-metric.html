@@ -5,20 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Define a metric - Plumb</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Work+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="system/index.css">
 <link rel="stylesheet" href="_nav.css">
 <script src="_panel.js"></script>
 </head>
 <body data-state="plain">
 <main class="page page--wide page--form">
-      <header class="header"><a href="metric-registry.html" class="header__mark">Plumb</a><nav class="header__nav" aria-label="Main"><a href="metric-registry.html" aria-current="true">Metrics</a><a href="../wireframes/sources.html">Sources</a></nav><a href="metric-registry.html" class="header__search-route">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="../wireframes/sign-in.html">Sign out</a></div></details></header>
-      <nav class="crumb" aria-label="Breadcrumb">
+      <header class="header"><a href="metric-registry.html" class="wordmark">Plumb</a><nav class="header__nav" aria-label="Main"><a href="metric-registry.html" aria-current="true">Metrics</a><a href="../wireframes/sources.html">Sources</a></nav><a href="metric-registry.html" class="header__route">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="../wireframes/sign-in.html">Sign out</a></div></details></header>
+      <header class="page-heading page-heading--band"><nav class="crumb crumb--flush" aria-label="Breadcrumb">
         <a href="metric-registry.html">Metrics</a> › Define a metric
       </nav>
-      <h1>Define a metric</h1><div class="connection" data-line="none" aria-hidden="true"><b>Snowflake</b><i></i><b class="connection__value"><span class="skeleton"></span></b></div>
+      <h1>Define a metric</h1></header><div class="connection connection--band" data-line="none" aria-hidden="true"><b>Snowflake</b><i></i><b class="connection__value"><span class="skeleton"></span></b></div>
 
       <form class="form">
         <div class="field-row">
@@ -42,7 +39,7 @@
         </div>
         <div class="field-row">
           <label class="label" for="f-source"><b>Source</b></label>
-          <select class="field" id="f-source" name="source">
+          <select class="field select" id="f-source" name="source">
             <option selected>Snowflake, ANALYTICS.PROD</option>
           </select>
         </div>
@@ -52,7 +49,7 @@
         </div>
         <p class="hint" id="save-note">Run the query once to save this metric.</p>
         <p class="hint">Anyone with the link can open the card. They do not need an account.</p>
-        <div class="actions">
+        <div class="actions actions--sticky">
           <a class="btn btn--main btn--compact-phone" href="define-metric-running.html">Run</a>
           <button class="btn btn--main btn--compact-phone" type="submit" aria-describedby="save-note" disabled>Save metric</button>
           <span class="actions__gap"></span>

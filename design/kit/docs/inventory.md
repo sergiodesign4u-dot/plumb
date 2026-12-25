@@ -131,7 +131,7 @@ The critique found rules that changed a component because of where it stood. Eac
 
 ## One-off
 
-Not components: they have no level and are not counted in the 43. Where one is already coloured, its classes stand in `kit.css`, because a coloured page has no styles of its own.
+Not components: they have no level and are not counted in the 43. Where one is already coloured, its classes stand in the system, because a coloured page has no styles of its own.
 
 Members table (5.1), sign-in gate (1.1), cookie notice with two equal actions (7.4), certification badges (6.2), kept and not kept lists (6.5), the permanent link box in the send dialog (2.8), seat price rows (5.2), plan price line (6.3), the steps of a connection test (3.3, inside Banner).
 
