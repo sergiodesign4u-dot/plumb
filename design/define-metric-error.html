@@ -10,8 +10,10 @@
 <script src="_panel.js"></script>
 </head>
 <body data-state="plain">
-<main class="page page--wide page--form">
+<div class="page page--wide page--form">
+      <a class="skip" href="#main">Skip to content</a>
       <header class="header"><a href="metric-registry.html" class="wordmark">Plumb</a><nav class="header__nav" aria-label="Main"><a href="metric-registry.html" aria-current="true">Metrics</a><a href="../wireframes/sources.html">Sources</a></nav><a href="metric-registry.html" class="header__route">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="../wireframes/sign-in.html">Sign out</a></div></details></header>
+      <main id="main" tabindex="-1">
 
       <header class="page-heading page-heading--band"><nav class="crumb crumb--flush" aria-label="Breadcrumb" data-wf-when="new">
         <a href="metric-registry.html">Metrics</a> › Define a metric
@@ -35,19 +37,19 @@
 
         <div class="field-row">
           <label class="label" for="f-def"><b>Definition</b></label>
-          <textarea class="field field--text field--definition" id="f-def" name="definition" rows="4" required>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</textarea>
-          <p class="hint">This is what the reader sees. Write it for somebody who did not build it.</p>
+          <textarea aria-describedby="f-def-hint" class="field field--text field--definition" id="f-def" name="definition" rows="4" required>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</textarea>
+          <p class="hint" id="f-def-hint">This is what the reader sees. Write it for somebody who did not build it.</p>
         </div>
 
         <div class="field-row">
           <label class="label" for="f-owner"><b>Owner</b></label>
-          <input class="field" id="f-owner" name="owner" type="text" value="Dana Reyes">
-          <p class="hint">Their name and the date appear on every card for this metric. It can be somebody other than you.</p>
+          <input aria-describedby="f-owner-hint" class="field" id="f-owner" name="owner" type="text" value="Dana Reyes">
+          <p class="hint" id="f-owner-hint">Their name and the date appear on every card for this metric. It can be somebody other than you.</p>
         </div>
         <div class="field-row">
           <label class="label" for="f-ask"><b>Contact for questions</b> <span>optional</span></label>
-          <input class="field" id="f-ask" name="contact" type="text" value="analytics@northwind.com">
-          <p class="hint">Anyone who opens the card sees this. Use an address your team shares.</p>
+          <input aria-describedby="f-ask-hint" class="field" id="f-ask" name="contact" type="text" value="analytics@northwind.com">
+          <p class="hint" id="f-ask-hint">Anyone who opens the card sees this. Use an address your team shares.</p>
         </div>
 
         <div class="field-row">
@@ -70,9 +72,9 @@
           <span class="actions__gap"></span>
         </div>
       </form>
-
+      </main>
       <footer class="footer footer--app"><span>Plumb</span><span>2026</span></footer>
-    </main>
+</div>
 <script src="_ctx.js"></script>
 <script src="_nav.js"></script>
 </body>

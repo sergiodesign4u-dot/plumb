@@ -149,6 +149,8 @@ Rules in `voice/docs/voice.md`, every string in `voice/docs/microcopy.md`. Say w
 
 **Colour copies are generated.** `python3 design/_build.py` rebuilds them from `wireframes/` with the classes of the system and must report no structural differences and no class without a rule. `python3 design/_system.py` rebuilds the showcase and stops when a pair of colours fails its contrast; the words of a component page live in `design/kit/src/`. `python3 design/_hub.py` rebuilds `design/overview.html` and the registry of the panel, after a new screen. *Forbids:* editing `design/*.html` or `design/kit/*.html` by hand, and a rule that restyles any component through its container: a variant is a named modifier. Words the owner changed after the wireframes froze live in `edits()` of `_build.py`.
 
+**The system has two levels of tokens, not three,** a raw value and a role of colour, and a role lives in both themes or does not exist. The dark theme stays in the system and is not in the product for the MVP, the owner's decision of 2026-12-25. A new component is five things: css, page, registry entry, row of the inventory with its level, `@import` in the group of its level. Rules: `design/kit/docs/architecture.md`.
+
 **"Залишаємо" (we keep it), said about a visual edit, means:** update the variable with its origin comment, or the class, in `design/system/`, sync `DESIGN.md`, run `python3 design/_system.py` and `python3 design/_stand.py`, sign the attribute in `concept.md` or change it and say so, then check in the browser that the coloured screens followed.
 
 ## Tech stack hypothesis

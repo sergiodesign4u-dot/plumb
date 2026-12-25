@@ -1,7 +1,7 @@
 /* Connection. Molecule. Page: design/kit/connection.html.
    Reads: fill-drawing, line-control, bg-inverse, text-on-inverse, bg-surface, text-primary, bg-band. A drawing: aria-hidden, the words beside it say the same. */
 .connection{display:grid;grid-template-columns:auto 1fr auto;align-items:center}
-.connection b{padding:var(--space-12) var(--space-16);border:var(--border-control) solid var(--line-control);border-radius:var(--radius-card);background:var(--bg-inverse);color:var(--text-on-inverse);font:800 var(--size-name)/1 var(--font-display)}
+.connection b{padding:var(--space-12) var(--space-16);border:var(--border-control) solid var(--line-control);border-radius:var(--radius-card);background:var(--bg-inverse);color:var(--text-on-inverse);font:800 min(var(--size-name),9vw)/1 var(--font-display)}   /* 9vw: at text of 200% the drawing still fits a phone. The words beside it grow */
 .connection b:last-child{background:var(--bg-surface);color:var(--text-primary)}
 
 /* state: the line. It comes from the test, never from a designer */
@@ -12,7 +12,7 @@
 .connection[data-line=off] i{height:30px;background:linear-gradient(var(--fill-drawing),var(--fill-drawing)) 0 50%/40% 6px no-repeat,linear-gradient(var(--fill-drawing),var(--fill-drawing)) 100% 50%/40% 6px no-repeat,linear-gradient(var(--fill-drawing),var(--fill-drawing)) 40% 0/6px 100% no-repeat,linear-gradient(var(--fill-drawing),var(--fill-drawing)) 60% 0/6px 100% no-repeat}
 
 /* the far end is a slot for the number */
-.connection .connection__value{display:flex;align-items:baseline;gap:var(--space-12);font-weight:900;font-size:var(--size-title)}
+.connection .connection__value{display:flex;align-items:baseline;gap:var(--space-12);font-weight:900;font-size:min(var(--size-title),9vw)}
 .connection__value .skeleton{width:3.1em}   /* a fixed width: in a column that fits its content 100% is nothing */
 .connection__value>span:not(.skeleton){font:500 var(--size-small)/1 var(--font-text)}
 .connection:not([data-line=try]) .skeleton{animation:none}

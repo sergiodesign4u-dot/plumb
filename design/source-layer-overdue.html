@@ -10,7 +10,8 @@
 <script src="_panel.js"></script>
 </head>
 <body data-state="overdue">
-<main class="page">
+<div class="page">
+      <main id="main" tabindex="-1">
       <nav class="crumb" aria-label="Breadcrumb" data-wf-when="analyst" hidden>
         <a href="metric-registry.html">Metrics</a> › Weekly active accounts
       </nav>
@@ -52,8 +53,9 @@
         </p>
 
       </article>
+      </main>
       <footer class="footer footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span><span class="footer__links"><a href="product-page.html">What Plumb is</a><a href="privacy.html">Privacy</a><a href="../wireframes/terms.html">Terms</a></span></footer>
-    </main>
+</div>
 <script src="_ctx.js"></script>
 <script src="_nav.js"></script>
 </body>

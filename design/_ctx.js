@@ -6,7 +6,7 @@
   if (!FAMILY.hasOwnProperty(ctx)) ctx = '';
   document.querySelectorAll('[data-wf-when]').forEach(function (e) { var w = e.getAttribute('data-wf-when'); e.hidden = w === 'new' ? ctx === 'edit' : w !== ctx; });
   if (!ctx) return;
-  document.querySelectorAll('main a[href]').forEach(function (a) {
+  document.querySelectorAll('.page a[href]').forEach(function (a) {
     var h = a.getAttribute('href');
     if (FAMILY[ctx].test(h) && h.indexOf('?') === -1) a.setAttribute('href', h + '?ctx=' + ctx);
   });
@@ -47,7 +47,7 @@ document.addEventListener('click', function (e) {
   }
   var links = [].slice.call(d.querySelectorAll('a[href]'));
   var close = links[links.length - 1];
-  document.querySelectorAll('.behind, .crumb, .header, .footer').forEach(function (e) { e.inert = true; });
+  document.querySelectorAll('.behind, .crumb, .skip, .header, .footer').forEach(function (e) { e.inert = true; });
   /* a deletion starts on Cancel */
   (d.querySelector('.btn--danger-main') ? close : links[0]).focus({ preventScroll: true });
   document.addEventListener('keydown', function (e) {

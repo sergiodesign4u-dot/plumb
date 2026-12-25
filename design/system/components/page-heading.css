@@ -1,6 +1,6 @@
 /* Page heading. Molecule. Page: design/kit/page-heading.html.
    Reads: bg-band. */
-.page-heading h1{font:900 var(--size-head)/.9 var(--font-display);text-wrap:balance}
+.page-heading h1{font:900 min(var(--size-head),28vw)/.9 var(--font-display);text-wrap:balance}
 .page-heading>.lede,.page-heading>.page-heading__date{margin-top:var(--space-16)}
 .page-heading__date{font-size:var(--size-small)}
 .page-heading--band{padding:0 var(--space-gutter) var(--space-24);background:var(--bg-band)}

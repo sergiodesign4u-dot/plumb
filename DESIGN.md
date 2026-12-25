@@ -160,6 +160,7 @@ Every role of colour has a pair in the dark theme, and the pair is counted again
 | `--line-delete` | page | 5.6 | 7.8 | 3 |
 | `--line-disabled` | surface | 7.2 | 6.1 | 3 |
 | `--line-disabled` | page | 5.6 | 6.9 | 3 |
+| `--line-control-on-inverse` | inverse | 17.8 | 20.4 | 3 |
 | `--tape-line` | tape-fill | 11.5 | 11.5 | 3 |
 | `--fill-drawing` | surface | 17.8 | 12.9 | 3 |
 | `--fill-drawing` | band | 11.5 | 8.3 | 3 |

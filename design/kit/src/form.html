@@ -19,11 +19,14 @@ In one line | <code>form--line</code> | No sheet of its own. Inviting a person, 
 Connecting a source | {{frame 1200 | 0 | #k | plain | Connecting a source, #k theme | <main class="page page--wide page--form"><header class="header"><a class="wordmark" href="#">Plumb</a><nav class="header__nav" aria-label="Main"><a href="#" aria-current="page">Metrics</a><a href="#">Sources</a></nav><a class="header__route" href="#">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="#">Sign out</a></div></details></header><header class="page-heading page-heading--band"><p class="crumb crumb--flush kit-pad-top"><a href="#">Metrics</a> › Connect a source</p><h1>Connect a source</h1></header><div class="connection connection--band" data-line="none" aria-hidden="true"><b>Snowflake</b><i></i><b>Plumb</b></div><form class="form"><div class="form__grid"><div class="form__top"><fieldset class="field-row"><legend class="label">Source</legend><div class="choice"><label class="radio"><input type="radio" name="wh" checked> Snowflake</label><label class="radio"><input type="radio" name="wh"> BigQuery</label><label class="radio"><input type="radio" name="wh"> Postgres</label></div></fieldset></div><aside class="panel"><h2>What you will need</h2><p>An account identifier, a user with read access, and a key or password.</p></aside><div class="form__body"><div class="field-row"><label class="label" for="u">User name</label><input class="field" id="u" type="text" value="plumb_reader"></div><div class="field-row"><span class="label">Private key</span><div class="secret"><span>Set, not shown</span><button type="button" class="btn btn--small">Replace</button></div><p class="hint">Nobody can read this key back. Plumb never shows it again.</p></div><div class="field-row"><label class="label" for="ac">Account identifier</label><input class="field" id="ac" type="text" value="xy12345.us-east-1"></div><div class="field-row"><label class="label" for="dbn">Database</label><input class="field" id="dbn" type="text" value="ANALYTICS"></div></div></div><div class="actions actions--sticky"><button type="button" class="btn btn--compact-phone">Test the connection</button><button type="button" class="btn btn--main btn--compact-phone">Save source</button></div></form><footer class="footer footer--app"><span>Plumb</span><span>2026</span></footer></main>}}
 }}
 <!-- section code | Code -->
-<pre class="kit-pre"><code>&lt;main class="page page--wide page--form"&gt;
-  ...
-  &lt;form class="form"&gt;
-    &lt;div class="field-row"&gt;...&lt;/div&gt;
-    &lt;div class="actions actions--sticky"&gt;...&lt;/div&gt;
-  &lt;/form&gt;
-&lt;/main&gt;</code></pre>
+<pre class="kit-pre"><code>&lt;div class="page page--wide page--form"&gt;
+  &lt;main id="main" tabindex="-1"&gt;
+    ...
+    &lt;form class="form"&gt;
+      &lt;div class="field-row"&gt;...&lt;/div&gt;
+      &lt;div class="actions actions--sticky"&gt;...&lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;
+  &lt;footer class="footer"&gt;...&lt;/footer&gt;
+&lt;/div&gt;</code></pre>
 {{tech}}

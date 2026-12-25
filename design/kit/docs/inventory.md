@@ -61,7 +61,7 @@ The first eight hold no other organism. The last three do, and load after them.
 | **Analyst header** | Wordmark, Link, account menu | one form | current item; account menu closed, open | 7 / 24: 3.1, 3.2, 4.1, 4.4, 5.1, 5.2, 7.1 | no |
 | **Dialog** | Toast, Action row | send, confirm deletion | ordinary, copied, no clipboard | 2 / 10: 2.8, 4.4 | no |
 | **Footer** | Disclosure, Link | full (13 pages), app (24), minimal (31) | ordinary | 20 / 68: 1.1, 2.1, 2.7, 2.8, 3.1, 3.2, 4.1, 4.4, 5.1, 5.2, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7.1, 7.2, 7.4 | no |
-| **Form** | Field row, Action row, Panel | page form, short form in a line, form in a panel | ordinary, error, running, passed, saved value | 7 / 22: 1.1, 3.2, 4.4, 5.1, 6.2, 6.7, 7.4 | no |
+| **Form** | Field row, Action row, Panel | page form, short form in a line, form in a panel | ordinary, error, running, passed, saved value | 6 / 22: 3.2, 4.4, 5.1, 6.2, 6.7, 7.4 | no |
 | **Listing** | List row, Empty list message | metrics, sources | filled, found, not found, empty | 2 / 6: 3.1, 4.1 | no |
 | **Number card** | Value, State line, Definition block, Attribution, Source line, Action row, Key and value rows | reader, analyst, public (no send), source section open | every state of the State line and two combinations | 5 / 31: 2.1, 2.7, 2.8, 6.1, 7.4 | no |
 | **Public bar** | Wordmark, Button | guest, signed in (name, no button) | ordinary | 8 / 13: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7.4 | no |
@@ -236,7 +236,7 @@ Stage 08, step 2, 2026-12-24. **Accepted by the owner, 2026-12-24.** No code was
 
 | Control | Screen | Decision |
 | --- | --- | --- |
-| Main button across a narrow column; signing in | Sign-in | Main, large, full width. While signing in: disabled, the label says so, as "Running" does |
+| Main button across a narrow column; signing in | Sign-in | Main, large, full width. While signing in it stays live, because it is the way to try again; a banner says what is happening, wireframe `sign-in-loading`. Corrected at step 9 |
 | Two equal buttons of the cookie notice | Cookie notice | Two outline buttons of 52px. Neither is main, because the choices are equal |
 | Small button in a row of a table | People | Outline, 44px |
 | Form in one line | People, Plan and seats | Form, one line; its button is 56px, the height of the field |

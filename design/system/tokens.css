@@ -145,6 +145,7 @@
   --line-delete:var(--color-danger);  /* edge of both deletion buttons: 2 screens. On surface, page: light 7.1/5.6, dark 6.8/7.8, limit 3. */
   --line-disabled:var(--color-soft);  /* dashed edge of a disabled button: 3 screens. On surface, page: light 7.2/5.6, dark 6.1/6.9, limit 3. */
   --line-hair:var(--color-rule);  /* divides rows: 4 screens, 4 places. Never the edge of a control. On surface: light 1.6, dark 1.5, no limit. */
+  --line-control-on-inverse:var(--color-paper);  /* the same edge on black: 1 screen, 1 place (button). Same value as text-on-inverse, another surface. Stage 08, step 9. On inverse: light 17.8, dark 20.4, limit 3. */
   --line-hair-on-inverse:var(--color-rule-ink);  /* the same on black: 3 screens. On inverse: light 1.7, dark 1.9, no limit. */
   --line-hair-on-page:var(--color-soft);  /* divides rows straight on the ground of a page, where the light rule would not be seen: 1 screen, 1 place (side list). On page: light 5.6, dark 6.9, no limit. */
 
@@ -211,6 +212,7 @@
   --line-delete:var(--color-rose);
   --line-disabled:var(--color-ash);
   --line-hair:var(--color-rule-ink);
+  --line-control-on-inverse:var(--color-paper);
   --line-hair-on-inverse:var(--color-rule-ink);
   --line-hair-on-page:var(--color-ash);
 

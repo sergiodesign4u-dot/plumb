@@ -58,7 +58,7 @@ The order of files in `index.css` follows the level: atoms, molecules, organisms
 
 1. `design/system/components/<name>.css`
 2. `design/kit/src/<name>.html`, the words of its page. The page itself is built by `python3 design/_system.py`
-3. An entry in the registry of the showcase, in the group of its level
+3. An entry in `design/kit/_nav.js`, the registry of the showcase, in the group of its level
 4. A row in `design/kit/docs/inventory.md`
 5. An `@import` in the group of its level in `index.css`, not at the end of the file
 
@@ -70,3 +70,8 @@ The order of files in `index.css` follows the level: atoms, molecules, organisms
 | A look of one component | Its file in `design/system/components/` |
 | Words | `voice/docs/microcopy.md` |
 | A screen in `design/` | Never by hand, it is generated |
+| A new screen in colour | Its name in the list `files` of `design/_build.py`, then `python3 design/_build.py` |
+
+## Frame of a page
+
+`<div class="page">` holds three neighbours: the header or the public bar, `<main id="main">`, the footer. A page with a header starts with the link `skip`, "Skip to content": it is seen only when the keyboard reaches it. A card for a reader has no header and no such link.

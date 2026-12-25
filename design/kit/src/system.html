@@ -20,12 +20,15 @@ Maintenance | <code>system</code> | Until when, in the heading. No footer: every
 Not found | {{frame 1200 | 0 | #k | plain | Not found, #k theme | <main class="page page--bands"><section class="system"><h1>There is no number at this link</h1><p class="lede">This link pointed to a number card.</p><div class="connection connection--lost" data-line="off" aria-hidden="true"><b>plumb.app/m/8f2c41</b><i></i><b></b></div><div class="banner banner--large"><p><strong>Dana Reyes deleted this metric on August 11.</strong></p><p>Links to this metric no longer work.</p></div><div class="panel panel--large panel--gone"><p class="caption">The metric that was here</p><p class="caption caption--display">Weekly active accounts</p><p>Owner: Dana Reyes, Analytics.</p><p class="muted">If somebody sent you this link, you can ask them about it.</p></div></section><footer class="footer footer--minimal footer--wide"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span><span class="footer__links"><a href="#">What Plumb is</a><a href="#">Privacy</a><a href="#">Terms</a></span></footer></main>}}
 }}
 <!-- section code | Code -->
-<pre class="kit-pre"><code>&lt;main class="page page--bands"&gt;
-  &lt;section class="system"&gt;
-    &lt;h1&gt;There is no number at this link&lt;/h1&gt;
-    &lt;p class="lede"&gt;...&lt;/p&gt;
-    &lt;div class="banner banner--large"&gt;...&lt;/div&gt;
-    &lt;div class="panel panel--large panel--gone"&gt;...&lt;/div&gt;
-  &lt;/section&gt;
-&lt;/main&gt;</code></pre>
+<pre class="kit-pre"><code>&lt;div class="page page--bands"&gt;
+  &lt;main id="main" tabindex="-1"&gt;
+    &lt;section class="system"&gt;
+      &lt;h1&gt;There is no number at this link&lt;/h1&gt;
+      &lt;p class="lede"&gt;...&lt;/p&gt;
+      &lt;div class="banner banner--large"&gt;...&lt;/div&gt;
+      &lt;div class="panel panel--large panel--gone"&gt;...&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer class="footer"&gt;...&lt;/footer&gt;
+&lt;/div&gt;</code></pre>
 {{tech}}

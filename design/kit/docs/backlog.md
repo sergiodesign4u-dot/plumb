@@ -6,6 +6,8 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | --- | --- | --- | --- |
 | Row of a member: a role to choose and "Remove" | 5.1, 4 grey pages | One screen, not coloured yet. The settings are accepted with plain rows | Stage 12 |
 | Bar of the cookie notice | 7.4, 1 grey page | After the MVP. The two buttons exist | Stage 12 |
-| Narrow page with one field | 1.1, 3 grey pages | A composition of field, button and banner, not a component | Stage 09 looks at it as a pattern, stage 12 builds it |
+| Narrow page with one field | 1.1, 3 grey pages | A composition of field, button and banner, not a component. It has no sheet, so it is not a Form | Stage 09 looks at it as a pattern, stage 12 builds it |
 | Two plans side by side | 6.2, 1 grey page | One place. The paper panel is the nearest relative | Stage 12 |
 | Two short statements, such as "SOC 2 Type II: not held yet" | 6.3, 2 grey pages | One place | Stage 12 |
+| Look of a value that is not set yet, such as "Price not set yet" | 5.2, 1 grey page | Found by the dry run of step 9. One screen, and it goes when the price is set | Stage 12 |
+| One stylesheet instead of 53 requests for a page | Every page | The parts are separate on purpose while the system is built; the product joins them in its build | Stage 13, a line of the handoff |

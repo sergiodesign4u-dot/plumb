@@ -4,7 +4,7 @@
 .state b{display:block;font-size:var(--size-state);font-weight:600;line-height:1.3}
 .state span{display:block;font-size:var(--size-small);color:var(--text-secondary)}
 
-/* a strip of its own: it says one more thing about the number and stands over the state with the time */
+/* a strip of its own: it says one more thing about the number. Late stands over the state with the time, changed under the tape */
 .state[data-kind]{padding-block:var(--space-12)}
 .state[data-kind=changed]{background:var(--bg-changed);color:var(--text-on-changed)}.state[data-kind=changed] span{color:inherit}
 .state[data-kind=late]{background:var(--bg-late);color:var(--text-on-late)}.state[data-kind=late] span{color:inherit}

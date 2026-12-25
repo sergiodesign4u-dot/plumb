@@ -13,7 +13,8 @@
 - IA Structure (node hub, block bank, audit): https://sergiodesign4u-dot.github.io/plumb/ia/structure.html
 - Wireframes (all screens, coverage, state matrix): https://sergiodesign4u-dot.github.io/plumb/wireframes/overview.html
 - Voice (principles, vocabulary, every string): https://sergiodesign4u-dot.github.io/plumb/voice/voice.html
-- UI + Visual (kit, screens in colour, coverage): https://sergiodesign4u-dot.github.io/plumb/design/overview.html
+- UI + Visual (screens in colour, coverage): https://sergiodesign4u-dot.github.io/plumb/design/overview.html
+- Tokens + Components (the system): https://sergiodesign4u-dot.github.io/plumb/design/kit/overview.html
 - Concept (the visual language, live states, palette): https://sergiodesign4u-dot.github.io/plumb/design/concept/concept.html
 
 Metric trust tool for B2B teams. One place holds the canonical definition of every metric, and the provenance, freshness and breakage of a number are shown right where the number is read.
@@ -69,15 +70,15 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Wireframes | Done. A grey clickable prototype of the whole product: 21 screens on 69 pages after the repair round of 2026-12-24, every state its own page, the card as the reference screen and flow 1 assembled end to end. Styles consolidated into one stylesheet with six collisions caught, critique in five instruments with 30 findings repaired, and every page measured at 360 |
 | Voice | Done. An own voice from scratch: four principles, tone by phase, one word per thing, microcopy rules. Text of all 21 screens on 53 pages rewritten, every string with its was and became, SEO strings synced back to the IA, critique in two instruments with a second pass, page published. Not tested on a real reader |
 | Concept | Done. The visual language is a measuring tape that shows the age of a number, proved on the card family and the registry: 27 pages in colour with no structural difference from the wireframes, critique in two instruments, page published. Not tested on a real reader |
-| UI + Visual | Done. Ready: the language, a kit of 43 components for the whole product, and a sample of 9 screens of 21 in colour, 48 pages with their states: the card, its source section, the send dialog, the registry, the product page, connecting a source, defining a metric, the privacy policy and the 404. The other 12 screens stay grey until Rollout. Not tested on a real reader or a real iPhone |
-| Tokens + Components | In progress. Step 8 of 9: the foundations are accepted, all 50 components have a file, a page and their states. The 14 atoms, the 23 molecules and the 13 organisms are accepted. The system was tried on all 48 coloured pages; the three lists of step 6 are accepted, and what waits is in `design/kit/docs/backlog.md`. Step 7 tried the dark theme on everything at once: two repairs are accepted, and the product does not ship it in the MVP, `design/kit/dark-test.html`. Step 8 moved all 48 coloured pages to the system; the old kit is deleted. Every difference is accepted, `design/kit/move.html`. Next is step 9, the audit and the close |
+| UI + Visual | Done. Ready: the language, a kit of components that stage 08 turned into the system, and a sample of 9 screens of 21 in colour, 48 pages with their states: the card, its source section, the send dialog, the registry, the product page, connecting a source, defining a metric, the privacy policy and the 404. The other 12 screens stay grey until Rollout. Not tested on a real reader or a real iPhone |
+| Tokens + Components | Done. Two levels of tokens, 75 raw values and 50 roles of colour in two themes; 50 components, each with its file, page and states; the 48 coloured pages stand on the system. The other 12 screens stay grey until Rollout, and what they still need is in `design/kit/docs/backlog.md`. The dark theme stays in the system and is not in the MVP. Audit: `design/kit/audit.html`. Not tested on a real iPhone or with a screen reader |
 | Design System | Not started |
 | Responsive | Not started |
 | Animation | Not started |
 | Rollout | Not started |
 | Handoff | Not started |
 
-**Where we are, 2026-12-24.** Seven stages of thirteen are closed, 01 to 07. A full audit of the first five was read on 2026-12-24 ([report, in Russian](docs/audit-2026-12-24.html)) and its repairs are done. Concept closed the same day with the tape as the language. Stage 07 closed the same day with the kit and nine screens in colour, after a second audit read the whole project, stages 01 to 07 ([report, in Russian](docs/audit-2026-12-24-full.html)). Next is 08 Tokens + Components.
+**Where we are, 2026-12-25.** Eight stages of thirteen are closed, 01 to 08. A full audit of the first five was read on 2026-12-24 ([report, in Russian](docs/audit-2026-12-24.html)) and its repairs are done. Concept closed the same day with the tape as the language. Stage 07 closed the same day with the kit and nine screens in colour, after a second audit read the whole project, stages 01 to 07 ([report, in Russian](docs/audit-2026-12-24-full.html)). Stage 08 closed on 2026-12-25: the kit became a system of tokens and components, and the screens moved to it. Next is 09 Design System.
 
 - **Waiting for the owner:** what a free reader sees when the source's own permissions restrict the number (question 7 in `research/docs/research.md`).
 - **Open in the look:** whether readers see age in the tape and whether the orange reads as an error; seen in Safari of the iPhone simulator, not on a real iPhone.

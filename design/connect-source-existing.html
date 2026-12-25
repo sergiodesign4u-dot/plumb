@@ -10,8 +10,10 @@
 <script src="_panel.js"></script>
 </head>
 <body data-state="plain" data-wf-ctx="edit">
-<main class="page page--wide page--form">
+<div class="page page--wide page--form">
+      <a class="skip" href="#main">Skip to content</a>
       <header class="header"><a href="metric-registry.html" class="wordmark">Plumb</a><nav class="header__nav" aria-label="Main"><a href="metric-registry.html">Metrics</a><a href="../wireframes/sources.html" aria-current="true">Sources</a></nav><a href="metric-registry.html" class="header__route">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="../wireframes/sign-in.html">Sign out</a></div></details></header>
+      <main id="main" tabindex="-1">
       <header class="page-heading page-heading--band"><p class="crumb crumb--flush"><a href="../wireframes/sources.html">Sources</a> › Snowflake, ANALYTICS.PROD</p>
       <h1>Edit source</h1></header><div class="connection connection--band" data-line="on" aria-hidden="true"><b>Snowflake</b><i></i><b>Plumb</b></div>
       <p class="banner banner--sheet banner--info">
@@ -62,18 +64,18 @@
 
           <div class="field-row">
             <label class="label" for="name">Name</label>
-            <input class="field" id="name" name="name" type="text" value="Snowflake, ANALYTICS.PROD">
-            <p class="hint">Readers see this name in the source section. Choose one your team will recognize.</p>
+            <input aria-describedby="name-hint" class="field" id="name" name="name" type="text" value="Snowflake, ANALYTICS.PROD">
+            <p class="hint" id="name-hint">Readers see this name in the source section. Choose one your team will recognize.</p>
           </div>
           <div class="field-row">
             <label class="label" for="cadence">Expected update</label>
-            <select class="field select" id="cadence" name="cadence">
+            <select aria-describedby="cadence-hint" class="field select" id="cadence" name="cadence">
               <option selected>Hourly</option>
               <option>Every 15 minutes</option>
               <option>Daily</option>
               <option>Weekly</option>
             </select>
-            <p class="hint">Readers see this beside the number. Choose how often this source actually updates. Cards say "Later than expected" when data is more than twice this old.</p>
+            <p class="hint" id="cadence-hint">Readers see this beside the number. Choose how often this source actually updates. Cards say "Later than expected" when data is more than twice this old.</p>
           </div>
         </div>
 
@@ -89,8 +91,9 @@
         <p>8 metrics read from it. Delete them or move them to another source first.</p>
       </div>
       <p class="actions"><button class="btn btn--danger" type="button" disabled aria-describedby="source-in-use">Delete source</button></p>
+      </main>
       <footer class="footer footer--app"><span>Plumb</span><span>2026</span></footer>
-    </main>
+</div>
 <script src="_ctx.js"></script>
 <script src="_nav.js"></script>
 </body>

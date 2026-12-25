@@ -45,3 +45,44 @@ Nine more claims of the instruments were taken off before they became rows, list
 
 - D7 landmarks and a skip link, D8 fonts from the project, D9 eleven sizes without a name.
 - Both forms overflow by 41 to 82px at 360px when text is set to 200%.
+
+## Stage 08, 2026-12-25
+
+Instruments: Codex over the files (read only), a reader with a clean context, own measurements in the browser, a technical audit. The page a person reads is `design/kit/audit.html`.
+
+### Defects by class
+
+| Class | Found by | Found | Repaired | Left for later | Taken off |
+| --- | --- | --- | --- | --- | --- |
+| Accessibility: landmarks and skip link, hints, error field | Technical audit | 3 | 2 | 0 | 1: the field with an error was announced already, and the other error stands on a button |
+| Text at 200% | Measured | 1 | 1 | 0 | 0 |
+| Understood wrongly, could not understand | Reader | 4 | 4 | 0 | 0 |
+| Surface of a role | Script | 3 | 3 | 0 | 0 |
+| Raw colour in a component | Script | 2 | 0 | 0 | 2: one place, one job, written in the file |
+| Old paths | Codex | 3 | 1 | 0 | 2: history |
+| Two roles that met in dark | Codex | 1 | 0 | 0 | 1: decided at step 7 |
+| Folders mixed | Codex | 3 | 0 | 0 | 3: they place a sample, the look is the same as on a screen |
+| Requests of a page | Technical audit | 1 | 0 | 1: stage 13 | 0 |
+| Grey screens, dry run on four | Paper | 4 | 0 | 4: stage 12 | 0 |
+
+**Found while repairing.** Moving the header out of `main` broke the side margins of both forms, because a rule asked for a direct child. The comparison of 48 pages at three widths caught it before the commit.
+
+**Second pass.** 48 pages at 320, 360 and 1280px, before and after the repairs: no visible difference. The one difference in code is the edge of the "We keep" sheet, now transparent over the same yellow.
+
+### The contract of the stage
+
+| Line | Answer |
+| --- | --- |
+| Two documents of facts, both measures of the forms | Done, `tokens-audit.md` and `census.md` |
+| Foundations accepted before the components | Done, step 4 |
+| Five things for each of 50 components | Done |
+| Three lists of the reconciliation, dead classes included | Done, no dead class |
+| Every difference of the moved screens explained | Done, four of them only after the move, accepted by the owner |
+| Dry run on grey screens | Done, 4 screens, 4 gaps |
+| `kit.html` frozen on the system | **Done differently.** It leads to the hub |
+| `icons.html` | **Done differently.** `signs.html`, the product has no icons |
+| Pictures of states, retaken by a check | **Done differently.** A script draws them from the css of the component |
+| Contrast "done by eye on all pages" in dark | Done by script, six pages also by eye |
+| One group for stages 08 to 11 in the project menu | **Skipped,** the menu keeps its 13 stages |
+| Theme switch in the product | **Skipped** by the owner's decision |
+| A real iPhone, a screen reader | **Not done** |

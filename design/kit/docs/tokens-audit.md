@@ -1,6 +1,6 @@
 # Token audit
 
-Stage 08, step 1, 2026-12-24. Facts, not decisions: nothing was renamed or repaired. Source: `design/kit/kit.css`, 48 coloured pages, `kit.html`, `shell.html`. `wireframes/` was used only to count components over the whole product. The visible summary is `design/kit/pixel-proof.html`.
+Stage 08, step 1, 2026-12-24. Facts, not decisions: nothing was renamed or repaired. Source: `design/kit/kit.css`, 48 coloured pages, `kit.html`, `shell.html`. `wireframes/` was used only to count components over the whole product. The visible summary is `design/kit/pixel-proof.html`. These files were deleted at step 8, git keeps them (`9c665a4`).
 
 Two instruments counted the uses separately: a parser of the stylesheet, and Codex, read-only. **They disagreed once:** ink, 70 against 88. Both are right: 70 declarations hold 88 `var()` calls, because gradients name ink several times. Counted the same way, all 33 variables agree. The table counts declarations.
 
@@ -245,7 +245,7 @@ All 43 rows of the inventory have a level. One row, one pair of files. Step 2 ma
 
 **Kept as a role by exception:** `--bg-delete` with `--text-on-delete`, one place on one screen. Red on a dark sheet measures 2.3:1, so it needs a pair.
 
-**Used once, stays a primitive.** Step 9 looks at these again:
+**Used once, stays a primitive.** Step 9 looked again. Four became roles or took one: the overdue line, the time on the tape, the side list, the button on black. The veil, the plumb bob and the selected text stay raw, one place each:
 
 | Where | Colour |
 | --- | --- |

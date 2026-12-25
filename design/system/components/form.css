@@ -23,6 +23,6 @@
 @media(min-width:700px){.form--line{display:flex}.form--line>.field-row{flex:1}}
 
 /* the page of a form: the heading and the connection on the yellow band, sheets on concrete */
-.page--form>:is(.banner,.form,.actions),.page--form>.behind>.form{width:min(1200px,calc(100% - 32px));margin:var(--space-24) auto 0}
-.page--form>.banner+.actions{margin-top:var(--space-16)}
+.page--form>:is(.banner,.form,.actions),.page--form>main>:is(.banner,.form,.actions),.page--form .behind>.form{width:min(1200px,calc(100% - 32px));margin:var(--space-24) auto 0}
+.page--form>.banner+.actions,.page--form>main>.banner+.actions{margin-top:var(--space-16)}
 .page--form>.footer{margin-top:var(--space-24)}

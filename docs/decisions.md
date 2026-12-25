@@ -358,3 +358,5 @@ The owner asked for one more audit of the whole project in several rounds and an
 **The old kit is gone, and `kit.html` only leads to the system.** 2026-12-25, step 8. The pipeline keeps `kit.html` as a frozen page on the new stylesheet. Here the showcase of the system already shows all 50 components, and a frozen second one would go stale, so the address stays and forwards. `kit.css`, `shell.html`, `_kit.py` and the trial stylesheet are deleted; git keeps them.
 
 **The screens stand on the system, with four small differences.** Accepted by the owner, 2026-12-25. The black part of the tape on a tile is at the right end, as in the registry; the breadcrumb of a document, the first line of a banner and the previous definition in a form look as they do everywhere else.
+
+**Stage 08 is closed.** By the owner, 2026-12-25, with the audit accepted as recommended: ten rows to repair, two for later. One of the ten was wrong and was taken off. A page in colour now holds its header, `main` and footer side by side, and "Skip to content" is a new string of the interface.

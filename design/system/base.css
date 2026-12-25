@@ -1,5 +1,5 @@
 /* Plumb, base: what belongs to no component. Needs tokens.css before it.
-   The focus ring is not here yet: it is a state and arrives at step 5 with --color-focus. */
+   The focus ring and the way past a header are here too: every page has them. */
 
 /* fonts, served from the project: no reader's address goes to a third party. Licence: fonts/OFL-*.txt */
 @font-face{font-family:"Big Shoulders Display";font-weight:800 900;font-display:swap;src:url(fonts/big-shoulders-display-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -17,6 +17,12 @@ body{margin:0;min-height:100vh;background:var(--bg-page-value);color:var(--text-
 body[data-state=down],body[data-state=empty],body[data-state=loading],body[data-state=registry],body[data-state=plain]{background:var(--bg-page)}
 .page{max-width:var(--width-card);margin:0 auto;padding:var(--space-12) var(--space-12) var(--space-32)}
 .page--wide{max-width:none;padding:0}
+
+/* the way past a header: first stop of the keyboard, out of sight until then */
+.skip{position:absolute;z-index:6;top:var(--space-8);left:var(--space-8);padding:var(--space-12) var(--space-16);border-radius:var(--radius-card);background:var(--bg-inverse);color:var(--text-on-inverse);font-weight:600}
+.skip:not(:focus-visible){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden}
+.skip:focus-visible{outline-color:var(--line-focus-on-inverse);box-shadow:none;outline-offset:calc(-1*var(--space-4))}
+main:focus{outline:0}   /* it takes the focus only from that link */
 
 /* text */
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}

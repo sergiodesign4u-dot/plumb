@@ -775,6 +775,12 @@ Hidden from assistive technology. The rest of their words repeat strings above.
 | (nothing) | Your source | names the side where the rows stay | `product-page` in `design/` |
 | (nothing) | Definitions, Owners, Connection settings | the three things Plumb keeps, as a list | `product-page` in `design/` |
 
+### The way past a header, stage 08
+
+| Was | Became | Why | Where |
+| --- | --- | --- | --- |
+| (nothing) | Skip to content | first stop of the keyboard on a page with a header, seen only then | every page in `design/` with a header or the public bar |
+
 ### States with no screen yet
 
 Written at step 8 for states the IA names and stage 04 did not draw. No page carries them, so whoever draws the state takes the words from here. Names and addresses are examples.

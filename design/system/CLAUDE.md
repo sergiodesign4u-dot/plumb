@@ -1,0 +1,8 @@
+# Rules inside design/system/
+
+1. Two levels of tokens, not three: a raw value, and a role of colour that points at it.
+2. A component reads colour only through a role. Space, size and radius it reads directly.
+3. Two purposes are two roles, even with one value today. One single use is not a role yet.
+4. Every role and every state has its pair in `[data-theme="dark"]`, or it does not exist.
+5. A new component is five things: css here, words in `design/kit/src/`, an entry in `design/kit/_nav.js`, a row with its level in `design/kit/docs/inventory.md`, an `@import` in the group of its level.
+6. Details: `design/kit/docs/architecture.md`. After any change: `python3 design/_build.py`, then `python3 design/_system.py`.

@@ -282,10 +282,21 @@ def words(t):   # the initials of an owner are drawn, so they are not words of t
     t = re.sub(r'<span class="owner-mark[^>]*>\w+</span>', '', re.search(r'<main.*?</main>', t, re.S)[0])
     return collections.Counter(re.sub(r'<[^>]*>', ' ', t).split())
 RULES = set(re.findall(r'\.([a-zA-Z][\w-]*)', ''.join(open(f).read() for f in glob.glob(f'{D}/system/**/*.css', recursive=True))))
+def tie(row):   # a hint is read out together with its field
+    c = re.search(r'<(?:input|select|textarea)(?![^>]*type="radio")[^>]*\bid="([\w-]+)"[^>]*>', row)
+    if not c or 'aria-describedby' in c[0] or row.count('<p class="hint">') != 1: return row
+    row = row.replace(c[0], re.sub(r'^<(\w+)', rf'<\1 aria-describedby="{c[1]}-hint"', c[0]), 1)
+    return row.replace('<p class="hint">', f'<p class="hint" id="{c[1]}-hint">')
+def shell(t):   # the header and the footer stand beside main, not in it; a page with a header gets a way past it
+    rows = t.split('<div class="field-row">'); t = '<div class="field-row">'.join([rows[0]] + [tie(r) for r in rows[1:]])
+    m = re.search(r'<main class="([^"]*)">(\s*<header class="(?:header|bar)".*?</header>)?(.*?)(<footer.*?</footer>)\s*</main>', t, re.S)
+    top = f'\n      <a class="skip" href="#main">Skip to content</a>{m[2]}' if m[2] else ''
+    return t[:m.start()] + f'<div class="{m[1]}">{top}\n      <main id="main" tabindex="-1">{m[3].rstrip()}\n      </main>\n      {m[4]}\n</div>' + t[m.end():]
 PAGES, bad, lost = {}, [], {}   # rows: the name of a list, its look is in the rows
 for f in files:   # compared with the wireframe under the old names, then written under the names of the system
     old = build(f); PAGES[f] = to_system(old)
     if skeleton(open(f'{W}/{f}').read(), 0, f) != skeleton(old, 1) or words(old) != words(PAGES[f]): bad.append(f)
+    PAGES[f] = shell(PAGES[f])
     for c in {c for m in re.findall(r'class="([^"]*)"', PAGES[f]) for c in m.split()} - RULES - {'rows'}: lost.setdefault(c, []).append(f)
     open(f'{D}/{f}', 'w').write(PAGES[f])
 for f in files:   # a disabled Save says why

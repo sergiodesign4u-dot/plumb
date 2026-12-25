@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="../system/index.css">
 <link rel="stylesheet" href="_page.css">
 <style>/* states drawn from the css of the system */
+.skip:not([data-show~=focus]){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden}
+.skip[data-show~=focus]{outline-color:var(--line-focus-on-inverse);box-shadow:none;outline-offset:calc(-1*var(--space-4))}
 [data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
 a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
 </style>
@@ -26,14 +28,17 @@ a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4
 <p>When the source is down but Plumb works, the <b>Number card</b> says so itself.</p></section>
 <section class="kit-sheet" id="states"><h2>States</h2><p>It has no states of its own. What stands inside brings its own, on its own page.</p>
 <div class="kit-theme-box" data-theme="light"><h3>Light</h3><p class="kit-name"><small>Not found</small></p><div class="kit-box"><div class="kit-frame" tabindex="0"><iframe title="Not found, light theme" width="1200" height="400" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Not found, light theme&lt;/title&gt;&lt;base target=&quot;_self&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../system/index.css&quot;&gt;&lt;style&gt;body{min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body data-state=&quot;plain&quot;&gt;&lt;main class=&quot;page page--bands&quot;&gt;&lt;section class=&quot;system&quot;&gt;&lt;h1&gt;There is no number at this link&lt;/h1&gt;&lt;p class=&quot;lede&quot;&gt;This link pointed to a number card.&lt;/p&gt;&lt;div class=&quot;connection connection--lost&quot; data-line=&quot;off&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;plumb.app/m/8f2c41&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;b&gt;&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;banner banner--large&quot;&gt;&lt;p&gt;&lt;strong&gt;Dana Reyes deleted this metric on August 11.&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Links to this metric no longer work.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;panel panel--large panel--gone&quot;&gt;&lt;p class=&quot;caption&quot;&gt;The metric that was here&lt;/p&gt;&lt;p class=&quot;caption caption--display&quot;&gt;Weekly active accounts&lt;/p&gt;&lt;p&gt;Owner: Dana Reyes, Analytics.&lt;/p&gt;&lt;p class=&quot;muted&quot;&gt;If somebody sent you this link, you can ask them about it.&lt;/p&gt;&lt;/div&gt;&lt;/section&gt;&lt;footer class=&quot;footer footer--minimal footer--wide&quot;&gt;&lt;span&gt;Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.&lt;/span&gt;&lt;span class=&quot;footer__links&quot;&gt;&lt;a href=&quot;#&quot;&gt;What Plumb is&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Privacy&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Terms&lt;/a&gt;&lt;/span&gt;&lt;/footer&gt;&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div></div><div class="kit-theme-box" data-theme="dark"><h3>Dark</h3><p class="kit-name"><small>Not found</small></p><div class="kit-box"><div class="kit-frame" tabindex="0"><iframe title="Not found, dark theme" width="1200" height="400" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot; data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Not found, dark theme&lt;/title&gt;&lt;base target=&quot;_self&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../system/index.css&quot;&gt;&lt;style&gt;body{min-height:0}&lt;/style&gt;&lt;/head&gt;&lt;body data-state=&quot;plain&quot;&gt;&lt;main class=&quot;page page--bands&quot;&gt;&lt;section class=&quot;system&quot;&gt;&lt;h1&gt;There is no number at this link&lt;/h1&gt;&lt;p class=&quot;lede&quot;&gt;This link pointed to a number card.&lt;/p&gt;&lt;div class=&quot;connection connection--lost&quot; data-line=&quot;off&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;plumb.app/m/8f2c41&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;b&gt;&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;banner banner--large&quot;&gt;&lt;p&gt;&lt;strong&gt;Dana Reyes deleted this metric on August 11.&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Links to this metric no longer work.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;panel panel--large panel--gone&quot;&gt;&lt;p class=&quot;caption&quot;&gt;The metric that was here&lt;/p&gt;&lt;p class=&quot;caption caption--display&quot;&gt;Weekly active accounts&lt;/p&gt;&lt;p&gt;Owner: Dana Reyes, Analytics.&lt;/p&gt;&lt;p class=&quot;muted&quot;&gt;If somebody sent you this link, you can ask them about it.&lt;/p&gt;&lt;/div&gt;&lt;/section&gt;&lt;footer class=&quot;footer footer--minimal footer--wide&quot;&gt;&lt;span&gt;Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.&lt;/span&gt;&lt;span class=&quot;footer__links&quot;&gt;&lt;a href=&quot;#&quot;&gt;What Plumb is&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Privacy&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Terms&lt;/a&gt;&lt;/span&gt;&lt;/footer&gt;&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div></div></section>
-<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;main class="page page--bands"&gt;
-  &lt;section class="system"&gt;
-    &lt;h1&gt;There is no number at this link&lt;/h1&gt;
-    &lt;p class="lede"&gt;...&lt;/p&gt;
-    &lt;div class="banner banner--large"&gt;...&lt;/div&gt;
-    &lt;div class="panel panel--large panel--gone"&gt;...&lt;/div&gt;
-  &lt;/section&gt;
-&lt;/main&gt;</code></pre>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre"><code>&lt;div class="page page--bands"&gt;
+  &lt;main id="main" tabindex="-1"&gt;
+    &lt;section class="system"&gt;
+      &lt;h1&gt;There is no number at this link&lt;/h1&gt;
+      &lt;p class="lede"&gt;...&lt;/p&gt;
+      &lt;div class="banner banner--large"&gt;...&lt;/div&gt;
+      &lt;div class="panel panel--large panel--gone"&gt;...&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer class="footer"&gt;...&lt;/footer&gt;
+&lt;/div&gt;</code></pre>
 <h3>File</h3><p><code>design/system/components/system.css</code></p><h3>Roles it reads</h3><p>None. It takes the colour of the text around it.</p><p><small>Read directly: <code>--space-16</code>, <code>--space-40</code>, <code>--space-gutter</code>, <code>--size-head</code>, <code>--font-display</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>2 coloured pages</summary><ul><li><a href="../error-404-signed-in.html">error-404-signed-in</a></li><li><a href="../error-404.html">error-404</a></li></ul></details></section>
 </main>
 <script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
