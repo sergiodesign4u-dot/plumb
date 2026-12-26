@@ -139,7 +139,7 @@ Rules from stage 03a, not a retelling of the map. The map itself is `ia/docs/sit
 
 Rules in `voice/docs/voice.md`, every string in `voice/docs/microcopy.md`. Say what is known about a number and never give a verdict on it; put a name and a date on every claim; answer first, in words that need no knowledge of the stack; keep a "no" only where it is a promise. *Forbids:* "trusted", "verified" and their kind, and any new interface string written outside `microcopy.md`.
 
-**`wireframes/` is frozen since stage 05 closed.** The owner opened it once, on 2026-12-24, for the repair round after the audit, and it is frozen again; opening it is their decision only. Later stages work on copies in `design/` and take the words from `microcopy.md`, including the states that have words and no screen yet.
+**`wireframes/` is frozen since stage 05 closed.** The owner opened it twice, on 2026-12-24 for the repair round after the audit and on 2026-12-26 for its notes only, and it is frozen again; opening it is their decision only. Later stages work on copies in `design/` and take the words from `microcopy.md`, including the states that have words and no screen yet.
 
 ## Concept
 
@@ -147,13 +147,17 @@ Rules in `voice/docs/voice.md`, every string in `voice/docs/microcopy.md`. Say w
 
 **The tape measures age and never grades.** Under the card, yellow ground means the value is on the page and concrete means there is none, or none yet while the query runs. On every other page yellow is the brand band of the header and says nothing about a number. The string orange marks a changed definition only, with one exception the owner accepted: two drawings of the product page. The words always say the same. **Red deletes and does nothing else.** *Forbids:* using orange for errors or buttons, red for an error or a state, and a tape without its times in words.
 
-**Colour copies are generated.** `python3 design/_build.py` rebuilds them from `wireframes/` with the classes of the system and must report no structural differences and no class without a rule. `python3 design/_system.py` rebuilds the showcase and stops when a pair of colours fails its contrast; the words of a component page live in `design/kit/src/`. `python3 design/_hub.py` rebuilds `design/overview.html` and the registry of the panel, after a new screen. *Forbids:* editing `design/*.html` or `design/kit/*.html` by hand, and a rule that restyles any component through its container: a variant is a named modifier. Words the owner changed after the wireframes froze live in `edits()` of `_build.py`.
+**Colour copies are generated.** `python3 design/_build.py` rebuilds them from `wireframes/` with the classes of the system and must report no structural differences and no class without a rule. `python3 design/_system.py` rebuilds the showcase and stops when a pair of colours fails its contrast. `python3 design/_hub.py` rebuilds `design/overview.html` and the registry of the panel, after a new screen. *Forbids:* editing `design/*.html` or `design/kit/*.html` by hand, and a rule that restyles any component through its container: a variant is a named modifier.
+
+**A new screen follows the steps in `design/kit/docs/architecture.md`, "A new screen in colour",** and is then checked against the eleven rules of use there, one by one.
 
 **The system has two levels of tokens, not three,** a raw value and a role of colour, and a role lives in both themes or does not exist. The dark theme stays in the system and is not in the product for the MVP, the owner's decision of 2026-12-25. Rules: `design/kit/docs/architecture.md`.
 
 ## Adding to the system
 
 **A new thing appears in `design/system/` first and on the screen second.** A component is five things: css, page, registry entry, row of the inventory with its level, `@import` in the group of its level. A composition on three grey screens becomes a pattern in `design/system/patterns/`; on two it stays markup. A rule of use needs a source. Steps for each: `design/kit/docs/architecture.md`, "Adding to the system". *Forbids:* a style that lives on a screen only, and a gap patched on the screen instead of written into `design/kit/docs/backlog.md`.
+
+**A guide is tested by somebody who follows it on a copy, not by reading.** *Forbids:* calling a written procedure done because it agrees with the code.
 
 **"Залишаємо" (we keep it), said about a visual edit, puts it into the system.** A value: `tokens.css` at its level with an origin comment, a role in both themes. A component: its file in `components/` and the words of its page. A composition: its file in `patterns/` and its page. Then sync `DESIGN.md`, sign the attribute in `concept.md` or change it and say so, run `_build.py`, `_system.py` and `_stand.py`, and check in the browser that the coloured screens followed.
 

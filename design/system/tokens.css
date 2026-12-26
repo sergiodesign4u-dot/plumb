@@ -46,6 +46,9 @@
   /* type: sizes that had a name */
   --size-value:clamp(6.75rem,26vw,15rem);  /* tape direction, enlarged for the card alone */
   --size-figure:clamp(6rem,11cqi,9rem);  /* tape direction: the value on a card that shares its row, and on a slip */
+  --fit-narrow:.86;  /* technical, 2026-12-26: 118,432 fits a card in a window of 320px */
+  --fit-long:.66;  /* technical, 2026-12-26: 1,284,300 fits a card in a window of 320px */
+  --fit-longest:.5;  /* technical, 2026-12-26: $128,284,300 fits a card in a window of 360px */
   --size-head:clamp(3.5rem,8cqi,6rem);  /* stage 07: every page heading */
   --size-absent:clamp(2.5rem,9vw,4.5rem);  /* technical: the words must fit a 360px card */
   --size-title:clamp(1.75rem,5vw,2.5rem);  /* technical, stage 06 */

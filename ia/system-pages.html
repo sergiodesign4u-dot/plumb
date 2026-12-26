@@ -76,6 +76,7 @@
           <div class="p">A number card was expected here.</div>
           <div class="two"><strong>What happened.</strong><br>Dana Reyes deleted this metric on August 11.</div>
           <div class="p"><strong>Weekly active accounts</strong> was here. Owner: Dana Reyes, Analytics.</div>
+          <div class="p">If somebody sent you this link, you can ask them about it.</div>
           <div class="foot">Plumb &middot; What this is &middot; Privacy &middot; Terms</div>
         </div>
       </div>
@@ -142,6 +143,21 @@
     <p><strong>7.3's sentence is specific to this product rather than generic.</strong> In a metadata-only product a maintenance window means the definitions are unreachable and the customer's warehouse is fine. <strong>It is the one moment the architecture is visible to the reader</strong>, whose mental model is that we hold the numbers.</p>
 
     <p><strong>Status codes are part of the specification:</strong> a real 404, a real 500, and 503 with <code>Retry-After</code> on 7.3. <strong>A soft 404 returning 200 is refused by name</strong>, because it is the version of this page that gets indexed and then competes with real pages.</p>
+
+    <div class="tw">
+      <table>
+        <caption>URLs and indexation</caption>
+        <thead><tr><th>Node</th><th>URL</th><th>Breadcrumbs</th><th>Indexation and status</th></tr></thead>
+        <tbody>
+          <tr><td>7.1</td><td>No URL of its own, rendered at whatever address failed</td><td>None for the reader. The signed-in rendering keeps the analyst's trail</td><td><code>noindex, follow</code>, HTTP 404</td></tr>
+          <tr><td>7.2</td><td>The same, rendered at the address that failed</td><td>None</td><td><code>noindex</code>, HTTP 500</td></tr>
+          <tr><td>7.3</td><td><code>/maintenance</code>, and every address redirects to it while it is on</td><td>None</td><td><code>noindex</code>, HTTP 503 with <code>Retry-After</code></td></tr>
+          <tr><td>7.4</td><td>No URL, a section on cluster 6 pages</td><td>None</td><td>Not indexed as a page</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>One call to action per page, and each names its destination.</strong> 7.1 signed out has none, because the honest act is to ask the sender. 7.1 signed in goes back to the registry. 7.2 and 7.3 retry, which reloads the same address rather than sending anybody home.</p>
   </section>
 
   <section id="cookie">
@@ -178,6 +194,7 @@
         <tbody>
           <tr><th>Nothing that identifies a reader is stored</th><td>No cookie, no device identifier, no per-reader log, no name, no address. Unchanged, and it is what the trust page sells</td></tr>
           <tr><th>An anonymous counter on the metric is allowed</th><td>Server side, holding no identity. <strong>It is what makes the activation metric measurable at all:</strong> activation is defined as a card opened at least once outside the author's signed-in session, and a product that counted nothing could not observe its own activation</td></tr>
+          <tr><th>It counts three things, decided 2026-12-26</th><td>Opens of the card, the same opens split by the state the card showed, and openings of the source section. Nothing about the reader in any of them. An open is marked when it comes from outside the author&#39;s signed-in session</td></tr>
           <tr><th>No count is ever shown in the product</th><td>Node 4.7's banner still names no number, <strong>for a better reason than "we cannot":</strong> a count of links minted is not a count of people who will see the change, and putting it in front of the analyst invites them to read it as people</td></tr>
         </tbody>
       </table>

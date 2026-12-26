@@ -131,7 +131,7 @@ window.WF_FLOWS = [
     note:'The same card again, entered from a link that carries the moment it was read.',
     nodes:['2.1'] },
   { n:4, label:"Flow 4. R5: the definition stops living in somebody's head",
-    note:'The analyst. Six screens, four loadings and four recoverable errors. Step 8 round.',
+    note:'The analyst. Six screens, three loadings and three recoverable errors. Step 8 round.',
     nodes:['1.1','3.2','3.1','4.1','4.4','2.8'] }
 ];
 

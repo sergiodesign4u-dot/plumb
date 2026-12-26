@@ -107,11 +107,11 @@ A definition in words does not compute anything. Something has to make the metri
 
 ### 4.7, and the consequence we state without a number
 
-**Editing a definition puts state 2.5 on cards that were already sent.** That has to be visible **before** saving, which is exactly the shape of the info banner taken from R8 in the bank: *"changing these details will require a reconnect"* becomes *"cards already sent will show that this definition changed"*.
+**Editing a definition puts state 2.5 on cards that were already sent.** That has to be visible **before** saving, which is exactly the shape of the info banner taken from R8 in the bank: *"changing these details will require a reconnect"* becomes *"If you save, cards already sent will show that this definition changed"*.
 
 **A changed query is a changed definition, decided 2026-12-24.** It makes a new version even when the text is the same, so cards already sent show state 2.5. The hint under Query says so: "A new query counts as a new definition. If you change it, run it once before you save." **When the query changed, Save waits for a run**, for the same reason as on a new metric: the analyst sees the number before their name goes on it.
 
-A changed source under the same query is treated the same way: a new version, and Save waits for a run. When the text did not change, the banner reads "Cards already sent will show that the query changed." and promises no previous text. The words for a changed source are written with its screen, at stage 12.
+A changed source under the same query is treated the same way: a new version, and Save waits for a run. When the text did not change, the banner reads "If you save, cards already sent will show that the query changed." and promises no previous text. The words for a changed source are written with its screen, at stage 12.
 
 **The consequence banner stays through running, ran and error while editing.** The consequence is true until the metric is saved, so the banner does not leave with the first press of Run.
 

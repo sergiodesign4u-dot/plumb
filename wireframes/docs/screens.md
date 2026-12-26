@@ -198,7 +198,7 @@ The prototype was walked by clicks along `ia/docs/flows.md`, and the link graph 
 | Candidate | Why |
 | --- | --- |
 | **Flow 1, the main job** | It is the flow the reference screen lives in, it closes the job the product exists for, and it is three screens deep with fifteen pages, so it is assembled end to end cheaply |
-| Flow 4, the analyst's setup | Six screens, four loading states and four errors. It is the largest flow in the product and it reuses nothing that exists yet |
+| Flow 4, the analyst's setup | Six screens, three loading states and three errors. It is the largest flow in the product and it reuses nothing that exists yet |
 
 ---
 

@@ -138,6 +138,7 @@ document.querySelectorAll('.kit-frame iframe').forEach(function (f) {
   function put() {
     fit();
     var d = f.contentDocument;
+    if (!d) return;   /* opened as a file, the browser keeps the window closed to this script */
     if (d.fonts) d.fonts.ready.then(fit);
     d.addEventListener('toggle', fit, true);
     d.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a) e.preventDefault(); });

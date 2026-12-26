@@ -33,7 +33,7 @@ Objects first, screens second. Screens only show objects, and objects grow out o
 ### Under question, because no job sits under them
 
 - **Workspace.** It lives in the `aarrr.md` metrics and is needed for tenancy and billing, and it closes no job. It is here rather than in the main list for exactly that reason.
-- **The link as an object.** The success signal for sending a metric as a link counts links that went outside, but that is either a property of the metric or an analytics event, not an object a person handles. `[?]` until step 2.
+- **The link as an object.** It is a property of the metric or an analytics event, not an object a person handles. Settled at step 4: the link carries the moment of reading and nothing is stored about it. Where a copied link goes is not visible to us, so its signal is the opens of the card (`research/docs/cjm-to-be.md`, item 8).
 
 ### Deliberately not entities, each with its reason
 
@@ -43,7 +43,7 @@ Objects first, screens second. Screens only show objects, and objects grow out o
 
 ### Relations
 
-A metric has one current definition version and a pointer to the previous one; nothing deeper is stored, because version history deeper than the previous definition is out of scope. A metric points to one source connection. A definition version points to one owner. A reading, if it turns out to be an object, points to a metric and a version. An analyst account belongs to a workspace.
+A metric has one current definition version and a pointer to the previous one; nothing deeper is stored, because version history deeper than the previous definition is out of scope. A metric points to one source connection. A definition version points to one owner. A reading is not an object: its moment travels in the link. An analyst account belongs to a workspace.
 
 ---
 
@@ -201,7 +201,7 @@ The scope label was assigned here, because there was nothing to inherit it from.
 
 ### One discrepancy, not corrected silently
 
-**7.4, the cookie notice, is labelled ПОТІМ** because the market is US B2B and GDPR was deliberately deferred. But the **public card with no account will almost certainly carry analytics**, and at that point the question stops being legal and becomes a product question on the very screen where we promise to store nothing about the reader. The label stays ПОТІМ, the discrepancy is named, and step 7 comes back to it.
+**7.4, the cookie notice, is labelled ПОТІМ** because the market is US B2B and GDPR was deliberately deferred. But the **public card with no account will almost certainly carry analytics**, and at that point the question stops being legal and becomes a product question on the very screen where we promise to store nothing about the reader. The label stays ПОТІМ. **Settled at step 7:** the card sets nothing on the device of the reader, so 7.4 applies only to the marketing pages of cluster 6 (`ia/docs/pages/system-pages.md`).
 
 ---
 

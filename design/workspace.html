@@ -69,13 +69,19 @@
                 <td role="cell" class="members__status">Active</td>
                 <td role="cell" class="members__act"><button class="btn btn--small" type="button">Remove</button></td>
               </tr>
+              <tr role="row" class="member-row" data-wf-when="freed" hidden>
+                <td role="cell" class="members__person"><span class="owner-mark owner-mark--small" aria-hidden="true">AF</span>Ana Ferreira</td>
+                <td role="cell" class="members__role"><select class="field field--small select" aria-label="Role"><option>Admin</option><option selected>Analyst</option></select></td>
+                <td role="cell" class="members__status">Active</td>
+                <td role="cell" class="members__act"><button class="btn btn--small" type="button">Remove</button></td>
+              </tr>
               </tbody>
             </table>
           </section>
           <section class="panel panel--paper panel--large panel--sheet">
             <h2>Seats</h2>
             <div class="seats">
-              <p class="seats__count">3 of 5 seats used</p>
+              <p class="seats__count" data-wf-when="new">3 of 5 seats used</p><p class="seats__count" data-wf-when="freed" hidden>4 of 5 seats used</p>
               <p class="muted">Readers do not need an account or a seat.</p>
               <p><a class="link" href="../wireframes/plan-and-seats.html">Plan and seats</a></p>
             </div>

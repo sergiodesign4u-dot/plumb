@@ -50,10 +50,10 @@
 | --- | --- | --- |
 | **Source** | Snowflake, `ANALYTICS.PROD` | Which system answered. A reader who cannot name the system cannot ask a specific question |
 | **Table or view** | `FACT_SESSIONS` | The most specific thing a reader can quote back to an analyst. **See the permission note below** |
-| **Last successful run** | 2:05 PM today | The freshness of the data, as distinct from the freshness of our reading of it |
+| **Data as of**, or **Last successful run** when the card has no number | 2:05 PM today | The freshness of the data, as distinct from the freshness of our reading of it. The name follows rule D6 of `voice/docs/voice.md`, since 2026-12-26: beside a fresh number "Last successful run" read as if later runs had failed |
 | **Expected update** | Hourly | Configured on the connection at node 3.2, not discovered. Without it, "as of 2:05 PM" has nothing to be measured against |
 | **The definition this ran against** | The text, who declared it and when | **The row that makes the state at 2.5 meaningful.** The card shows the current definition; this row shows the one this reading used |
-| **Queried at** | When you opened this page, and what came back when that was not a value: "The query returned nothing", "The source did not answer" | **We hold no copy.** This row is the one place the product's central constraint becomes visible to the reader, and it is a claim we can actually make |
+| **Queried at** | "2:25 PM ET, when you opened this page": the time with its zone, and what came back when that was not a value: "The query returned nothing", "The source did not answer" | **We hold no copy.** This row is the one place the product's central constraint becomes visible to the reader, and it is a claim we can actually make |
 
 **"Queried at" is not a technical detail.** Every competitor in this research either caches, imports or refreshes on a schedule. This row says the number in front of you was asked for a moment ago, and it is the difference between reading a number and reading a record of a number.
 

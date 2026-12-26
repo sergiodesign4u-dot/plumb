@@ -149,4 +149,4 @@ No dead class. `actions__apart` was not carried over.
 
 ### Rows "control without a form" of step 1
 
-Fourteen rows, 12 closed. **Open: 2.** Small button in a row of a table (members, 5.1). Two equal buttons of the cookie notice (7.4): the buttons are closed, the bar that holds them is not.
+Fourteen rows, 13 closed. **Open: 1.** The small button in a row of a table (members, 5.1) was closed at stage 09 by the Members table. Two equal buttons of the cookie notice (7.4): the buttons are closed, the bar that holds them is not.

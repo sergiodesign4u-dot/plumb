@@ -138,6 +138,19 @@ Members table (5.1), sign-in gate (1.1), cookie notice with two equal actions (7
 
 **Two drawings are not one-off:** Connection stands on three screens (3.2, 4.4, 7.1) and Transfer on two (6.1, 6.5). The wireframes hold no drawings, so they are counted apart from the 43, and stage 08 gives each a file of its own.
 
+**Screens of eight components that came after the tables above.** Read by stage 10: these are the pages to look at when one of them changes its width.
+
+| Component | Screens in colour | Grey, waits for stage 12 |
+| --- | --- | --- |
+| Connection | 3.2, 4.4, 7.1 | none |
+| Kept and not kept | 6.5 | 6.2 |
+| Seats used | 5.1 | 5.2 |
+| Slips, Tiles, Hero | 6.1 | none |
+| Transfer | 6.1, 6.5 | none |
+| Source section | 2.7 | none |
+
+**What each screen does at each width is already decided** in the section "Responsive" of 14 node pages in `ia/docs/pages/`: `connect-source`, `define-metric`, `legal-and-content`, `metric-registry`, `number-card`, `pricing`, `product-page`, `send`, `sign-in`, `source-layer`, `sources`, `system-pages`, `trust-security`, `workspace`.
+
 **Built at stage 07 for the product page (6.1) and used only there, except Transfer:** Hero (the claim beside a live card), Slips (one thing counted twice), Tiles (the four sentences, each with a drawing), Transfer (rows stay, words move). **For connecting a source (3.2):** Connection, the line from the source to Plumb: not tested, being tested, connected, broken. **For defining a metric (4.4):** the same line ends in a slot for the number; the definition field in the size the reader sees; the two definitions side by side. **For the privacy policy (6.5):** Kept and not kept, two lists as a full sheet and an empty outline; the document shell got its colour. **For the 404 (7.1):** Lost link, the line that leads to an empty outline, and the panel of what is gone. **For the registry:** the empty list with its labels on a phone, and the message as a strip under the header. They stand in the kit because a coloured screen carries no style of its own.
 
 ## Folded together, and by what

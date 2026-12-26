@@ -187,7 +187,8 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Where this number came from | unchanged | D3, same words as the button that leads here | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
 | Source | unchanged | D1 | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
 | Table or view | unchanged | fixed field name | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
-| Last successful run | unchanged | fixed field name, D6 | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
+| Last successful run | Data as of | D6: "Last successful run" only when there is no number now. Changed by the owner on 2026-12-26 after the full audit; the frozen wireframe keeps the old words | `source-layer`, `source-layer-bare-url`, `source-layer-overdue`, `source-layer-definition-changed` |
+| Last successful run | unchanged | D6: there is no number on these cards | `source-layer-source-down`, `source-layer-empty` and the two that also changed |
 | 14:05 today | 2:05 PM today | D18 time format | `source-layer`, `source-layer-bare-url` |
 | 14:05 yesterday | 2:05 PM yesterday | D18 time format | `source-layer-source-down` |
 | (nothing) | 9:05 AM today | D18 time format. Missing here until the technical audit of 2026-12-24 | `source-layer-overdue` |
@@ -197,8 +198,8 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Distinct accounts with at least one session in the last 7 days. Declared by Dana Reyes, 3 August | Distinct accounts with at least one session in the last 7 days, counted on the account, not the user. Owner: Dana Reyes. Defined on August 3. | D2, D18 | `source-layer`, `source-layer-source-down` |
 | The current definition. This address carries no earlier reading to compare with | The current definition. This link does not say when it was made, so there is nothing to compare it with | D5 link not address, D14, plain words | `source-layer-bare-url` |
 | Queried at | unchanged | D6 | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
-| 14:25, when you opened this page | 2:25 PM, when you opened this page | D18 time format | `source-layer`, `source-layer-bare-url` |
-| 14:25, when you opened this page. The source did not answer | 2:25 PM, when you opened this page. The source did not answer | D18 time format | `source-layer-source-down` |
+| 14:25, when you opened this page | 2:25 PM ET, when you opened this page | D18 time format | `source-layer`, `source-layer-bare-url` |
+| 14:25, when you opened this page. The source did not answer | 2:25 PM ET, when you opened this page. The source did not answer | D18 time format | `source-layer-source-down` |
 | Close | unchanged | fixed button | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
 | FACT_SESSIONS | not ours | customer content | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
 
@@ -359,7 +360,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | The definition did not run. The source answered with an error. Your definition is unchanged and nothing has been saved. | The query did not run. Snowflake answered with an error. Your definition is unchanged and nothing was saved. | Error the person can fix: what happened, what is still true | `define-metric-error` |
 | Table FACT_SESSION was not found in ANALYTICS.PROD. | Table FACT_SESSION was not found in ANALYTICS.PROD. Check the table name. | Field error names the fix | `define-metric-error` |
 | Save stays closed until the definition runs. | You can save this metric after the query runs. | Say what is there | `define-metric-error` |
-| Cards already sent will show that this definition changed. | unchanged | R3: names the consequence | `define-metric-editing` |
+| Cards already sent will show that this definition changed. | If you save, cards already sent will show that this definition changed. | R3: names the consequence, and says when it comes. Changed by the owner on 2026-12-26: beside a failed run the old words read as already done | `define-metric-editing`, and running, ran and error while editing |
 | Anyone who opens a link made before today will see what it used to say, next to what it says now. | Anyone who opens a link made before this change will see both the new definition and the previous one. | D14; links made earlier today are affected too | `define-metric-editing` |
 | Previous, declared by Dana Reyes on 3 August | Definition before August 3 | D2, D14; same label as the card | `define-metric-editing` |
 | select count(distinct account_id) from fact_sessions where ts > dateadd(day, -7, current_date) | not ours | customer content | `define-metric`, `define-metric-editing`, `define-metric-running` |
@@ -729,7 +730,7 @@ Strings added when the owner opened the wireframes for one round after the audit
 | (nothing) | Contact for questions | field label is a noun | `define-metric`, `define-metric-running`, `define-metric-ran`, `define-metric-error`, `define-metric-editing` |
 | (nothing) | optional | marks the one field that may stay empty | `define-metric` |
 | (nothing) | Anyone who opens the card sees this. Use an address your team shares. | hint: who will see it, then how to fill it | `define-metric`, `define-metric-editing` |
-| (nothing) | 2:25 PM, when you opened this page. The query returned nothing | what came back, beside when | `source-layer-empty`, `source-layer-empty-and-changed` |
+| (nothing) | 2:25 PM ET, when you opened this page. The query returned nothing | what came back, beside when | `source-layer-empty`, `source-layer-empty-and-changed` |
 | (nothing) | The query returned nothing right now. The card shows its state at the moment it is opened. | what the recipient will meet | `send-empty`, `send-empty-and-changed` |
 | (nothing) | The query returned 18,432. | the number before a name goes on it | `define-metric-ran` |
 | (nothing) | Queried at 2:25 PM. Check the number, then save the metric. | principle 1 in a preview, then the next step | `define-metric-ran` |
@@ -795,4 +796,4 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 | The query returned more than one value, node 4.6 | The query returned more than one value. Change it to return one. | what happened, then the fix | not drawn |
 | The query returned nothing in the form, node 4.6 | The query ran and returned nothing. Check it before you save. | a warning, saving stays possible | not drawn |
 | (nothing), a changed query with the same text, node 2.5 | Dana Reyes changed the query on August 3. The text is the same. | the second line of the changed state; no previous text is shown | not drawn |
-| (nothing), editing a metric when only the query changed, node 4.7 | Cards already sent will show that the query changed. | the consequence, without a promise of a previous text. Owner, 2026-12-24 | not drawn |
+| (nothing), editing a metric when only the query changed, node 4.7 | If you save, cards already sent will show that the query changed. | the consequence, without a promise of a previous text. Owner, 2026-12-24 | not drawn |

@@ -1,6 +1,6 @@
 """Builds design/overview.html, the door to stage 07, and the registry inside design/_nav.js.
 Screens and states come from wireframes/_nav.js, "in colour" means the file exists in design/. Run: python3 design/_hub.py"""
-import html, json, os, re, subprocess
+import glob, html, json, os, re, subprocess
 wf = json.loads(subprocess.run(['node', '-e', 'global.window={};const s=require("fs").readFileSync("wireframes/_nav.js","utf8");eval(s.slice(0,s.indexOf("window.WF_GLOBALS")));console.log(JSON.stringify(window.WF_NAV))'], capture_output=True, text=True, check=True).stdout)
 SAMPLE = {'3.2', '4.4', '6.1', '6.5', '7.1'}   # approved by the owner 2026-12-24, with the empty registry
 done = lambda f: bool(f) and os.path.exists('design/' + f)
@@ -80,7 +80,7 @@ page = f'''<!doctype html>
   <p class="standfirst lede">A yellow card is ready and opens the product in colour, with the list of screens beside it. A dashed one is still grey, opens its wireframe and waits for stage 12, Rollout.</p>
   <div class="dateline"><span>{len(col)} of {len(every)} screens ready</span><span>{pages} pages with their states</span><span>Stage closed December 24, 2026</span></div></header>
 {chr(10).join(map(group, reg))}
-<section id="kit"><div class="sec-head"><h2>Kit and tokens</h2></div><ul class="o-cards"><li class="o-card is-colour"><p class="o-top"><span>System</span><span>Ready</span></p><h3><a href="kit/overview.html">Tokens and components</a></h3><p class="o-meta">50 components with their states, colours, sizes and spaces, in one system</p></li></ul></section>
+<section id="kit"><div class="sec-head"><h2>Kit and tokens</h2></div><ul class="o-cards"><li class="o-card is-colour"><p class="o-top"><span>System</span><span>Ready</span></p><h3><a href="kit/overview.html">Tokens and components</a></h3><p class="o-meta">{len(glob.glob("design/system/components/*.css"))} components with their states, colours, sizes and spaces, in one system</p></li></ul></section>
 {became()}
   </main>
 </div>

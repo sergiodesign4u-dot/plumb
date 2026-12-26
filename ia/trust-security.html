@@ -102,6 +102,24 @@
       </table>
     </div>
 
+    <div class="tw">
+      <table>
+        <caption>Blocks, mobile-first priority</caption>
+        <thead><tr><th>#</th><th>Block</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>The claim</strong>, not the badges</td><td>An architecture claim that is true today</td></tr>
+          <tr><td>2</td><td>What we store and what we do not</td><td>The architecture, in a table</td></tr>
+          <tr><td>3</td><td>Access and identity</td><td>SSO through a provider, no passwords held</td></tr>
+          <tr><td>4</td><td>Certifications, stated honestly</td><td>Including the one we do not have yet</td></tr>
+          <tr><td>5</td><td>Subprocessors</td><td>Named</td></tr>
+          <tr><td>6</td><td>Policy links row</td><td>To 6.5 and 6.6</td></tr>
+          <tr><td>7</td><td>Report a vulnerability</td><td>One route, always open</td></tr>
+          <tr><td>8</td><td>Documents</td><td>The only gate on the page</td></tr>
+          <tr><td>9</td><td>Footer</td><td>Node 0.2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <p><strong>The last row is worth reading twice</strong>, because it is also why node 4.7 names no number when a definition changes. <strong>The same architecture produces the compliance argument and the product limitation</strong>, and this is where the customer meets both. The counter exists so the product can observe its own activation; <strong>it names nobody and it is never rendered.</strong></p>
 
     <p><strong>Block 4 carries the sentence most companies would not write.</strong> The page says what we do not have yet. A trust page that lists two certifications and stays silent about the third is answering by omission, and a reviewer who finds that out later has learned something worse than the absence.</p>
@@ -118,7 +136,7 @@
           </div>
           <div class="badges"><span>SSO, OIDC and SAML</span><span class="not">SOC 2 Type II, not yet</span></div>
           <div class="pol">Privacy policy &middot; Terms of service &middot; Subprocessors &middot; <a>Report a vulnerability</a></div>
-          <div class="gate">Documents for your review. Two of these need an NDA and ask for your details. Everything above does not.</div>
+          <div class="gate">Documents for your review. Those that need an NDA ask for your details. Everything above does not.</div>
         </div>
       </div>
 
@@ -151,12 +169,18 @@
           <tr><th>title (57)</th><td><code>Trust and security at Plumb: we never copy your data rows</code></td></tr>
           <tr><th>description (151)</th><td><code>Plumb keeps definitions, owners and connection settings. A number is queried from your source when a card is opened. We keep no copy of your data rows.</code></td></tr>
           <tr><th>canonical</th><td>absolute form of <code>/trust</code></td></tr>
+          <tr><th>hreflang</th><td>none, deliberately</td></tr>
+          <tr><th>Open Graph, Twitter</th><td>title and description as above, <code>og:type</code> website</td></tr>
           <tr><th>robots</th><td><code>index, follow</code></td></tr>
           <tr><th>H1</th><td>What Plumb keeps, and what it does not</td></tr>
           <tr><th>H2</th><td>No copy of your data rows &middot; What we keep and what we do not &middot; How people sign in &middot; Certifications &middot; Subprocessors &middot; Policies &middot; Reporting a vulnerability &middot; Documents for your review</td></tr>
         </tbody>
       </table>
     </div>
+
+    <p><strong>Finished SEO text:</strong></p>
+
+    <blockquote>Plumb keeps the definition of a metric, the name of its owner, the date it was defined and the settings needed to reach your source. It does not keep your data rows. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was queried.<br><br>You sign in through your identity provider over OIDC or SAML. Plumb keeps no passwords. Nobody can read back the credentials for your source, including us on our own screens.<br><br>We do not have SOC 2 Type II yet. It is a goal. What is true today is described above.</blockquote>
 
     <p><strong>Structured data: <code>Organization</code></strong> at the page root, carrying the legal name and the security contact route. <strong>No certification markup until a certification exists</strong>, because marking up an intention is the machine-readable version of the omission this page refuses.</p>
 

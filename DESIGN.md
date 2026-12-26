@@ -110,7 +110,7 @@ Saturated ground, black and white content, one colour kept for one meaning.
 | Rule on ink | `--color-rule-ink` | `#3b3e42` | Hairline in the source section | Tape direction |
 | Veil | `--color-veil` | ink at 62% | Behind the send dialog | Derived from ink |
 
-Measured contrast: ink on tape 11.5, on paper 17.8, on concrete 14.0, on string 5.1. Soft on paper 7.2, on concrete 5.7, on tape 4.6. On-ink on ink 10.5.
+Measured contrast: ink on tape 11.5, on paper 17.8, on concrete 14.0, on string 5.1. Soft on paper 7.2, on concrete 5.6, on tape 4.6. On-ink on ink 10.5.
 
 **The Ground Rule.** Only under the card does the ground say whether there is a value. While the query runs there is none yet, so the ground is concrete. On every other page yellow is the brand band of the header.
 
@@ -190,7 +190,7 @@ Every role of colour has a pair in the dark theme, and the pair is counted again
 | Body | `--size-body` | 17px / 400 | 17px / 400 | Everything read, the owner line included; buttons at 600 |
 | Small | `--size-small` | 14px / 400 | 14px / 400 | Captions, hints, the second line of a state, footer |
 
-Three more have names: `--size-head` (page heading, 56 to 96px), `--size-name` (metric name in a row, 28px), `--size-lede` (lede and card name). Sizes set in rules and not yet named, for stage 08: wordmark 32px, marks on the tape 26px, initials 52, 22 and 16px, state line 17 to 19px, text of a tile 18px.
+Three more have names: `--size-head` (page heading, 56 to 96px), `--size-name` (metric name in a row, 28px), `--size-lede` (lede and card name). Stage 08 named the rest: `--size-wordmark` 32px, `--size-tape` 26px, `--size-initials-large`, `--size-initials` and `--size-initials-small` 52, 22 and 16px, `--size-state` 17 to 19px, `--size-strong` 18px, `--size-tile` 30 to 48px. **A number is never cut:** from 8 characters it takes `value--long`, from 10 `value--longest`, by `--fit-long` and `--fit-longest`.
 
 ## Layout
 
@@ -198,7 +198,7 @@ The card is one column, at most 760px, with 12px of ground around it on a phone.
 
 The registry is wide: a header band across the window, then a table of at most 1200px. Below 700px each row becomes a stacked block and keeps its table roles.
 
-Breakpoints in the code. Window: 520, 620, 700 and 900px. Container: 340, 480, 520, 700, 760, 900 and 1200px. Stage 10 decides which stay.
+Breakpoints in the code. Window: 520, 620 and 700px. Container: 340, 512 (32rem), 520, 640, 700, 760, 900, 960 and 1200px. Stage 10 decides which stay.
 
 ## Elevation & Depth
 
@@ -210,7 +210,7 @@ Flat inside, one lift outside. The card lies on the ground, and nothing inside i
 
 ## Shapes
 
-One radius, 6px (`--radius-card`), for the card, buttons, fields and inset panels. Four exceptions in the code: the send dialog on a phone is a bottom sheet with 12px upper corners, the owner's mark and the radio button are circles, and in the drawings of the product page a state is a 4px slip and the link is a pill. Borders and dividers are 2px ink; hairlines are 1px.
+One radius, 6px (`--radius-card`), for the card, buttons, fields and inset panels. Three exceptions in the code: the send dialog on a phone is a bottom sheet with 12px upper corners, the owner's mark and the radio button are circles, and in the drawings of the product page the link is a pill. Borders and dividers are 2px ink; hairlines are 1px.
 
 ## Components
 
@@ -218,7 +218,7 @@ One radius, 6px (`--radius-card`), for the card, buttons, fields and inset panel
 
 - **Outline:** 2px ink border, transparent, 600 weight, 52px high. 44px inside the definition block and the source section.
 - **Solid:** ink ground, paper text. The one main action of a zone: "Define a metric" in the registry at 56px, the full-width action of the send dialog at 52px.
-- **Hover:** outline fills with ink and its text turns yellow. The solid button turns yellow.
+- **Hover:** outline fills with ink and its text turns yellow. The solid button turns yellow. In the dark theme the outline fills with concrete and its text turns ink.
 - **Focus:** 3px ink outline, 3px offset, a paper ring inside it. On ink the outline is yellow, the strip of a saved message included.
 
 ### The tape

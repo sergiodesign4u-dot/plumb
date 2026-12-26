@@ -27,7 +27,7 @@
         <b>The query returned 18,432.</b> Queried at 2:25 PM. Check the number, then save the metric.
       </p>
       <p class="banner banner--sheet banner--info" data-wf-when="edit" hidden>
-        <b>Cards already sent will show that this definition changed.</b> Anyone who opens a link made before this change will see both the new definition and the previous one.
+        <b>If you save, cards already sent will show that this definition changed.</b> Anyone who opens a link made before this change will see both the new definition and the previous one.
       </p>
       <form class="form" action="metric-registry-saved.html" method="get">
         <div class="field-row">
@@ -37,7 +37,10 @@
 
         <div class="field-row">
           <label class="label" for="f-def"><b>Definition</b></label>
-          <textarea aria-describedby="f-def-hint" class="field field--text field--definition" id="f-def" name="definition" rows="4" required>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</textarea>
+          <div class="versions"><textarea aria-describedby="f-def-hint" class="field field--text field--definition" id="f-def" name="definition" rows="4" required>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</textarea><div class="definition definition--before" data-wf-when="edit" hidden>
+              <p class="caption">Definition before August 3</p>
+              <p class="definition__text">Distinct <mark class="mark">users</mark> with at least one session in the last 7 days.</p>
+            </div></div>
           <p class="hint" id="f-def-hint">This is what the reader sees. Write it for somebody who did not build it.</p>
         </div>
 
@@ -68,7 +71,7 @@
         <div class="actions actions--sticky">
           <a class="btn btn--compact-phone" href="define-metric-running.html">Run again</a>
           <button class="btn btn--main btn--compact-phone" type="submit">Save metric</button>
-          <span class="actions__gap"></span>
+          <span class="actions__gap"></span><a class="btn btn--danger btn--compact-phone" data-wf-when="edit" hidden href="define-metric-delete.html">Delete metric</a>
         </div>
       </form>
       </main>

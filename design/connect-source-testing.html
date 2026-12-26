@@ -17,15 +17,18 @@
       <header class="page-heading page-heading--band"><p class="crumb crumb--flush" data-wf-when="new"><a href="../wireframes/sources.html">Sources</a> › Connect a source</p>
       <p class="crumb crumb--flush" data-wf-when="edit" hidden><a href="../wireframes/sources.html">Sources</a> › Snowflake, ANALYTICS.PROD</p>
       <h1><span data-wf-when="new">Connect a source</span><span data-wf-when="edit" hidden>Edit source</span></h1></header><div class="connection connection--band" data-line="try" aria-hidden="true"><b>Snowflake</b><i></i><b>Plumb</b></div>
-        <div class="banner banner--info" role="status" aria-live="polite">
+        <div class="banner banner--sheet banner--info" role="status" aria-live="polite">
           <b>Testing the connection</b>
           <ol class="steps">
             <li aria-current="step">Reaching xy12345.us-east-1</li>
             <li>Signing in as plumb_reader</li>
             <li>Looking for ANALYTICS</li>
           </ol>
-          <p class="muted" id="save-note">You can save the source after the test passes.</p>
         </div>
+
+      <p class="banner banner--sheet banner--info" data-wf-when="edit" hidden>
+        <b>8 metrics read from this source.</b> They keep using the current details until you save new ones.
+      </p>
 
       <form class="form" action="connect-source-testing.html" method="get">
         <div class="form__grid">
@@ -71,7 +74,7 @@
 
           <div class="field-row">
             <label class="label" for="name">Name</label>
-            <input aria-describedby="name-hint" class="field" id="name" name="name" type="text" value="">
+            <input aria-describedby="name-hint" class="field" id="name" name="name" type="text" value="" data-wf-edit-value="Snowflake, ANALYTICS.PROD">
             <p class="hint" id="name-hint">Readers see this name in the source section. Choose one your team will recognize.</p>
           </div>
           <div class="field-row">
@@ -88,10 +91,16 @@
 
         </div>
       <p class="actions actions--sticky">
+          <span class="hint actions__why" id="save-note">You can save the source after the test passes.</span>
         <button class="btn btn--compact-phone" type="button" disabled>Test the connection</button>
         <button class="btn btn--main btn--compact-phone" type="submit" aria-describedby="save-note" disabled>Save source</button>
       </p>
       </form>
+      <div class="banner banner--blocked" id="source-in-use" data-wf-when="edit" hidden>
+        <p><b>This source cannot be deleted.</b></p>
+        <p>8 metrics read from it. Delete them or move them to another source first.</p>
+      </div>
+      <p class="actions" data-wf-when="edit" hidden><button class="btn btn--danger" type="button" disabled aria-describedby="source-in-use">Delete source</button></p>
       </main>
       <footer class="footer footer--app"><span>Plumb</span><span>2026</span></footer>
 </div>

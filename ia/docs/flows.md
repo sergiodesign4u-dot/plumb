@@ -182,4 +182,4 @@ flowchart TD
 
 - **No new screen appeared.** Every screen node was already in the concept sitemap, which is a small confirmation that the map was derived from jobs rather than assembled loosely.
 - **One entity was resolved:** E6, the reading, is not an object. The reading moment travels in the link.
-- **One dead end is now explicit** and belongs to the reader: a card they may not see, with nowhere to go. It is carried into the critique at step 6 rather than treated as handled because it is drawn.
+- **Two dead ends are now explicit:** a card the reader may not see, with nowhere to go, and a number that nobody owns. The first is the reader's. It is carried into the critique at step 6 rather than treated as handled because it is drawn.

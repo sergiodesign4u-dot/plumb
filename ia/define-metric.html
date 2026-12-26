@@ -37,6 +37,7 @@
   .acts .sp{ flex:1; }
   .btn{ border:1px solid #14161a; padding:6px 10px; font-weight:600; }
   .btn.ghost{ border-style:dashed; color:#6b7076; }
+  .btn.dim{ border-color:#c9c6bf; color:#6b7076; }
   .run{ border:1px dashed #14161a; padding:8px 9px; margin-top:11px; color:#6b7076; }
   .prev{ border:1px solid var(--rule-strong); padding:8px 9px; margin-top:6px; background:#f6f5f1; }
   .prev em{ font-style:normal; font-size:10.5px; color:#6b7076; display:block; margin-bottom:3px; }
@@ -120,28 +121,30 @@
       <div class="frame">
         <div class="frame-cap">Desktop, new metric, single column and capped</div>
         <div class="bw wide">
-          <div class="crumb">Metrics &gt; New metric</div>
-          <div class="ttl">New metric</div>
+          <div class="crumb">Metrics &gt; Define a metric</div>
+          <div class="ttl">Define a metric</div>
           <div class="fld"><label><b>Name</b></label><div class="inp">Weekly active accounts</div></div>
           <div class="fld"><label><b>What this metric means</b></label><div class="inp big">Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</div><div class="hint">This is what the reader sees. Write it for somebody who did not build it.</div></div>
           <div class="fld"><label><b>Owner</b></label><div class="inp sel"><span>Dana Reyes</span><span>v</span></div><div class="hint">Their name and the date appear on every card for this metric.</div></div>
+          <div class="fld"><label><b>Contact for questions</b> <span>optional</span></label><div class="inp">analytics@northwind.com</div><div class="hint">Anyone who opens the card sees this. Use an address your team shares.</div></div>
           <div class="fld"><label><b>Source</b></label><div class="inp sel"><span>Snowflake, ANALYTICS.PROD</span><span>v</span></div></div>
           <div class="fld"><label><b>Query</b> <span>returns one value</span></label><div class="inp code">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</div><div class="hint">Where can I find this?</div></div>
           <div class="hint">Anyone with the link can open the card. They do not need an account.</div>
-          <div class="acts"><span class="btn ghost">Run it</span><span class="btn">Save</span><span class="sp"></span></div>
+          <div class="acts"><span class="btn ghost">Run it</span><span class="btn dim">Save</span><span class="sp"></span></div>
         </div>
       </div>
 
       <div class="frame">
         <div class="frame-cap">Phone, 360, 4.6, failed and still filled in</div>
         <div class="bw">
-          <div class="crumb">Metrics &gt; New metric</div>
+          <div class="crumb">Metrics &gt; Define a metric</div>
           <div class="banner"><b>The definition did not run.</b> The source answered with an error. Your definition is unchanged.</div>
           <div class="fld"><label><b>Name</b></label><div class="inp">Weekly active accounts</div></div>
           <div class="fld"><label><b>What this metric means</b></label><div class="inp big">Distinct accounts with at least one session in the last 7 days.</div></div>
           <div class="fld"><label><b>Owner</b></label><div class="inp sel"><span>Dana Reyes</span><span>v</span></div></div>
+          <div class="fld"><label><b>Contact for questions</b> <span>optional</span></label><div class="inp">analytics@northwind.com</div><div class="hint">Anyone who opens the card sees this. Use an address your team shares.</div></div>
           <div class="fld"><label><b>Query</b></label><div class="inp code err">select count(distinct account_id) from fact_session</div><div class="hint bad">Table FACT_SESSION was not found in ANALYTICS.PROD.</div></div>
-          <div class="acts"><span class="btn ghost">Run it</span><span class="btn">Save</span></div>
+          <div class="acts"><span class="btn ghost">Run it</span><span class="btn dim">Save</span></div>
         </div>
       </div>
     </div>
@@ -182,10 +185,10 @@
   <section id="edit">
     <div class="sec-head"><span class="sec-num">03</span><h2>4.7, the consequence we state without a number</h2></div>
 
-    <p><strong>Editing a definition puts state 2.5 on cards that were already sent.</strong> That has to be visible <strong>before</strong> saving, which is the shape of the info banner taken from Fingerprint in the block bank: their "changing these details will require a reconnect" becomes ours, "cards already sent will show that this definition changed".</p>
+    <p><strong>Editing a definition puts state 2.5 on cards that were already sent.</strong> That has to be visible <strong>before</strong> saving, which is the shape of the info banner taken from Fingerprint in the block bank: their "changing these details will require a reconnect" becomes ours, "If you save, cards already sent will show that this definition changed".</p>
 
     <p><strong>A changed query is a changed definition, decided 2026-12-24.</strong> It makes a new version even when the text is the same, so cards already sent show state 2.5. The hint under Query says so: "A new query counts as a new definition. If you change it, run it once before you save." <strong>When the query changed, Save waits for a run</strong>, for the same reason as on a new metric: the analyst sees the number before their name goes on it.</p>
-    <p>A changed source under the same query is treated the same way: a new version, and Save waits for a run. When the text did not change, the banner reads "Cards already sent will show that the query changed." and promises no previous text. The words for a changed source are written with its screen, at stage 12.</p>
+    <p>A changed source under the same query is treated the same way: a new version, and Save waits for a run. When the text did not change, the banner reads "If you save, cards already sent will show that the query changed." and promises no previous text. The words for a changed source are written with its screen, at stage 12.</p>
 
     <p><strong>The consequence banner stays through running, ran and error while editing.</strong> The consequence is true until the metric is saved, so the banner does not leave with the first press of Run.</p>
 
@@ -199,12 +202,13 @@
       <div class="frame">
         <div class="frame-cap">Desktop, 4.7, editing with the previous version retained</div>
         <div class="bw wide">
-          <div class="crumb">Metrics &gt; Weekly active accounts &gt; Edit</div>
-          <div class="banner info"><b>Cards already sent will show that this definition changed.</b> Anyone who opens a link made before today will see what it used to say, next to what it says now.</div>
+          <div class="crumb">Metrics &gt; Weekly active accounts &gt; Edit metric</div>
+          <div class="banner info"><b>If you save, cards already sent will show that this definition changed.</b> Anyone who opens a link made before this change will see both the new definition and the previous one.</div>
           <div class="fld"><label><b>What this metric means</b></label><div class="inp big">Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</div>
             <div class="prev"><em>Previous, defined by Dana Reyes on August 3</em>Distinct users with at least one session in the last 7 days.</div>
           </div>
           <div class="fld"><label><b>Owner</b></label><div class="inp sel"><span>Dana Reyes</span><span>v</span></div></div>
+          <div class="fld"><label><b>Contact for questions</b> <span>optional</span></label><div class="inp">analytics@northwind.com</div><div class="hint">Anyone who opens the card sees this. Use an address your team shares.</div></div>
           <div class="fld"><label><b>Query</b></label><div class="inp code">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</div><div class="hint">A new query counts as a new definition. If you change it, run it once before you save.</div></div>
           <div class="hint">Anyone with the link can open the card. They do not need an account.</div>
           <div class="acts"><span class="btn ghost">Run it</span><span class="btn">Save</span><span class="sp"></span><span class="btn ghost">Delete metric</span></div>
@@ -214,10 +218,10 @@
       <div class="frame">
         <div class="frame-cap">Phone, 360, 4.5, running in place</div>
         <div class="bw">
-          <div class="crumb">Metrics &gt; New metric</div>
+          <div class="crumb">Metrics &gt; Define a metric</div>
           <div class="fld"><label><b>Query</b></label><div class="inp code">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</div></div>
           <div class="run">Asking Snowflake, ANALYTICS.PROD, now.</div>
-          <div class="acts"><span class="btn ghost">Run it</span><span class="btn">Save</span></div>
+          <div class="acts"><span class="btn ghost">Run it</span><span class="btn dim">Save</span></div>
         </div>
       </div>
     </div>

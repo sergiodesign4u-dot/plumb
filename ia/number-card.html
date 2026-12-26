@@ -204,6 +204,7 @@
         <div class="tag">2.5 Definition changed</div>
         <div class="nm">Weekly active accounts</div>
         <div class="val">18,432</div>
+        <div class="stl"><b>Data as of 2:05 PM, 20 minutes ago</b><span>Expected hourly. Queried at 2:25 PM</span></div>
         <div class="stl"><b>The definition changed after this link was made</b><span>Dana Reyes changed it on August 3. The number above uses the new definition.</span></div>
         <div class="def"><em>Previously</em>Distinct users with a session in the last 7 days</div>
       </div>
@@ -309,12 +310,12 @@
     <div class="flag warn">
       <b>The sharpest decision on this page: what an unfurl may carry</b>
       <p>The card is sent as a link into Slack and email, so it <strong>will</strong> be unfurled, and an unfurl is a preview generated once and then frozen in a chat log.</p>
-      <p style="margin-top:8px"><strong>The preview carries the metric name and the state. It does not carry the value.</strong></p>
+      <p style="margin-top:8px"><strong>The preview carries the metric name and the definition. It does not carry the value, and it does not carry the state.</strong> Corrected 2026-12-24: a state freezes in a chat exactly as a value does.</p>
     </div>
 
     <div class="unfurl">
       <div class="t">Weekly active accounts &middot; Plumb</div>
-      <div class="d">Distinct accounts with at least one session in the last 7 days. Open to see the current value, when it was computed and who declared this definition.</div>
+      <div class="d">Distinct accounts with at least one session in the last 7 days. Open to see the current state of the number and where it came from.</div>
     </div>
 
     <p>Three reasons, each one a rule this project already holds.</p>
@@ -324,7 +325,7 @@
       <li><strong>It contradicts the product.</strong> We store no copy of a value. Baking one into a meta tag or an image is storing a copy in the least revocable place available.</li>
     </ol>
 
-    <p><strong>So:</strong> <code>og:title</code> is the metric name, <code>og:description</code> is the first line of the definition plus a line saying the current value and its provenance are one click away, and there is <strong>no <code>og:image</code> carrying a number</strong>. The unfurl's job is to make the link worth opening, not to answer instead of it.</p>
+    <p><strong>So:</strong> <code>og:title</code> is the metric name, <code>og:description</code> is the first line of the definition plus a line saying the current state and its provenance are one click away. <strong>It never promises a value</strong>, because on a card whose source is down there is none, and there is <strong>no <code>og:image</code> carrying a number</strong>. The unfurl's job is to make the link worth opening, not to answer instead of it.</p>
   </section>
 
   <p class="backlink"><a href="structure.html#2.1">&larr; Structure (2.1)</a></p>

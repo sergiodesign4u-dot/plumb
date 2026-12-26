@@ -31,6 +31,7 @@
             color:#6b7076; font-weight:600; border-bottom:1px solid #14161a; padding:0 8px 5px 0; }
   .grid td{ border-bottom:1px solid #e3e1dc; padding:7px 8px 7px 0; }
   .grid td.nm{ font-weight:600; }
+  .sel{ border:1px solid #14161a; padding:2px 6px; white-space:nowrap; }
   .block{ border:1px solid #14161a; padding:8px 9px; margin-top:9px; line-height:1.45; }
   .rows{ border-top:1px solid #14161a; }
   .row{ border-bottom:1px solid #e3e1dc; padding:8px 0; }
@@ -87,9 +88,9 @@
             <table class="grid">
               <thead><tr><th>Person</th><th>Role</th><th>Status</th></tr></thead>
               <tbody>
-                <tr><td class="nm">Dana Reyes</td><td>Admin</td><td>Active</td></tr>
-                <tr><td class="nm">Priya Raman</td><td>Analyst</td><td>Active</td></tr>
-                <tr><td class="nm">sam@northwind.com</td><td>Analyst</td><td>Invited</td></tr>
+                <tr><td class="nm">Dana Reyes</td><td><span class="sel">Admin v</span></td><td>Active</td></tr>
+                <tr><td class="nm">Priya Raman</td><td><span class="sel">Analyst v</span></td><td>Active</td></tr>
+                <tr><td class="nm">sam@northwind.com</td><td><span class="sel">Analyst v</span></td><td>Invited</td></tr>
               </tbody>
             </table>
             <div class="block"><strong>Dana Reyes has to stay an admin.</strong> A workspace needs at least one admin, and Dana Reyes is the only one. Make another person an admin first. Blocks removing and changing the role alike</div>
@@ -102,7 +103,7 @@
         <div class="bw">
           <div style="color:#6b7076; margin-bottom:9px">People &nbsp;&middot;&nbsp; <strong style="color:#14161a">Plan and seats</strong></div>
           <div class="h">Plan and seats</div>
-          <div class="seats">3 of 5 seats used.</div>
+          <div class="seats">3 of 5 seats used. Number of seats: <span class="sel">5 v</span></div>
           <div class="rows">
             <div class="row"><div class="nm">A seat</div><div class="ln">Price not decided yet. This node does not invent one</div></div>
             <div class="row"><div class="nm">Readers</div><div class="ln">Never charged for, and never counted</div></div>
@@ -138,6 +139,19 @@
           <tr><td><strong>A 2FA status column</strong></td><td><strong>We do not hold the identity.</strong> SSO means 2FA is the provider's business, and reporting a status we do not own is a claim we cannot stand behind</td></tr>
           <tr><td>A third settings section</td><td>Two intents, two items. A third would be invented from other people's menus</td></tr>
           <tr><td>Filters over the member list</td><td>A workspace of one to five analysts, per the persona, is a list nobody filters</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tw">
+      <table>
+        <caption>States</caption>
+        <thead><tr><th>State</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>Default</td><td>Members listed</td></tr>
+          <tr><td><strong>The last administrator</strong></td><td>Removal <strong>and a change of their own role</strong> are blocked inline, with the reason, before the action. The second half was added 2026-12-24: both end in a workspace nobody can run</td></tr>
+          <tr><td>Invitation pending</td><td>The row exists with its status, and it is not a second list</td></tr>
+          <tr><td>No seats left</td><td>Stated at the invite row, not at submission</td></tr>
         </tbody>
       </table>
     </div>

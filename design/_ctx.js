@@ -1,11 +1,12 @@
 /* Who opened the page. Same rule as wireframes/_nav.js: the card family is shared by the reader and the signed-in analyst,
    the running and error states by a new record and a saved one. The context travels in ?ctx=. */
 (function () {
-  var FAMILY = { analyst: /^(number-card|source-layer|send)(-|\.)/, edit: /^(define-metric-(running|ran|error|delete|editing)|connect-source-(testing|connected|error))\./ };
+  var FAMILY = { analyst: /^(number-card|source-layer|send)(-|\.)/, edit: /^(define-metric-(running|ran|error|delete|editing)|connect-source-(testing|connected|error))\./, freed: /^workspace\./ };
   var ctx = document.body.getAttribute('data-wf-ctx') || new URLSearchParams(location.search).get('ctx') || '';
   if (!FAMILY.hasOwnProperty(ctx)) ctx = '';
-  document.querySelectorAll('[data-wf-when]').forEach(function (e) { var w = e.getAttribute('data-wf-when'); e.hidden = w === 'new' ? ctx === 'edit' : w !== ctx; });
+  document.querySelectorAll('[data-wf-when]').forEach(function (e) { var w = e.getAttribute('data-wf-when'); e.hidden = w === 'new' ? ctx === 'edit' || ctx === 'freed' : w !== ctx; });
   if (!ctx) return;
+  if (ctx === 'edit') document.querySelectorAll('[data-wf-edit-value]').forEach(function (e) { e.value = e.getAttribute('data-wf-edit-value'); });
   document.querySelectorAll('.page a[href]').forEach(function (a) {
     var h = a.getAttribute('href');
     if (FAMILY[ctx].test(h) && h.indexOf('?') === -1) a.setAttribute('href', h + '?ctx=' + ctx);
@@ -40,7 +41,14 @@ var back = {
 /* Close returns to the state you came from. Same rule as wireframes/_nav.js. */
 document.addEventListener('click', function (e) {
   var a = e.target.closest ? e.target.closest('a[data-wf-back]') : null;
+  if (/\/(number-card-loading\.|send)/.test(document.referrer)) return;   /* the number has come by now, or the dialog has been here: the link itself leads to the right card */
   if (a && history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); back.keep(); history.back(); }
+});
+
+/* The dialog closes to the open source section when it was opened from there. */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a[href^=send]') : null;
+  if (a && !a.closest('.dialog')) try { sessionStorage.setItem('plumb.opener', /\/source-layer/.test(location.pathname) ? location.href : ''); } catch (x) {}
 });
 
 /* The send dialog, node 2.8: focus stays inside, Escape closes, focus returns to the button that opened it. */
@@ -51,11 +59,14 @@ document.addEventListener('click', function (e) {
     if (/\/send[^/]*$/.test(from)) b = document.querySelector('.card > .actions a');
     if (/\/source-layer[^/]*$/.test(from)) b = document.querySelector('.card .source-line a');
     if (/\/define-metric-delete[^/]*$/.test(from)) b = document.querySelector('.btn--danger');
-    if (b) b.focus({ preventScroll: true });
+    if (b) { b.focus({ preventScroll: true }); setTimeout(function () { var q = b.getBoundingClientRect(); if (q.top < 8 || q.bottom > innerHeight - 8) b.scrollIntoView({ block: 'center' }); }, 60); }   /* after the browser has put the page back */
     return;
   }
   var links = [].slice.call(d.querySelectorAll('a[href]'));
-  var close = links[links.length - 1];
+  var close = links[links.length - 1], opener = '';
+  try { opener = sessionStorage.getItem('plumb.opener') || ''; } catch (e) {}
+  if (opener && /\/send/.test(location.pathname)) close.href = opener;
+  window.addEventListener('hashchange', function () { links[0].focus({ preventScroll: true }); });   /* "Link copied" appears, the focus stays on Copy link */
   document.querySelectorAll('.behind, .crumb, .skip, .header, .footer').forEach(function (e) { e.inert = true; });
   /* a deletion starts on Cancel */
   (d.querySelector('.btn--danger-main') ? close : links[0]).focus({ preventScroll: true });

@@ -15,7 +15,7 @@ Stage 03b, step 4. **This file exists to stop the composition of a page being in
 
 **Refero was checked before any collection and works.** It also confirms what stage 01 recorded: this competitor set is not indexed there, so every Refero search here is by page type and job, never by industry. That is not a workaround, it is the point of the second source.
 
-**The domain half is unobtainable for three types, and they carry the MVP.** None of the fifteen competitors shows the product surface without an account, and we do not log in. For **T1 (the card), T2 (listings) and T3 (forms)**, which hold 21 of the MVP nodes, there is no competitor page of that type to open.
+**The domain half is unobtainable for three types, and they carry the MVP.** None of the fifteen competitors shows the product surface without an account, and we do not log in. For **T1 (the card), T2 (listings) and T3 (forms)**, which hold 20 of the MVP nodes, there is no competitor page of that type to open.
 
 **The named substitute, so nothing is silently taken from the model's head:** public documentation of the real product, which carries interface descriptions and embedded screenshots without an account, plus barriers from `cjm-as-is.md` and jobs from `jtbd.md`. Every documentation source below was **opened in this session** and is dated. This is second-hand next to using the product, and it is marked as such wherever the documentation describes rather than shows.
 
@@ -129,7 +129,7 @@ Order reasoned from 360, top to bottom.
 
 ## T2. Listing with search
 
-**Nodes:** 4.1 the metric registry, 4.2 empty with no metrics yet, 4.3 the search-result state, and 3.1 sources. Four nodes, all MVP, **all of them the analyst's**. The reader never sees a listing, by the rule in `CLAUDE.md`: a list with search is the rejected "catalog and search" pattern, and the moment it becomes the reader's entry point the chosen pattern has been changed without saying so.
+**Nodes:** 4.1 the metric registry, 4.2 empty with no metrics yet, 4.3 the search-result state, 3.1 sources and its 3.5 state. Five nodes, all MVP, **all of them the analyst's**. The reader never sees a listing, by the rule in `CLAUDE.md`: a list with search is the rejected "catalog and search" pattern, and the moment it becomes the reader's entry point the chosen pattern has been changed without saying so.
 
 ### Sources
 
@@ -237,7 +237,7 @@ Order reasoned from 360, top to bottom.
 
 ### The open question this type closed
 
-Node 0.4 handed forward "what does expected hourly say when no cadence is known". **D5 answers it from the domain side:** freshness is not something a warehouse announces. PowerMetrics gets it either from a webhook the customer calls when their data updates, or from a cache expiry TTL the customer picks, and the documentation says *"Automatically clearing the cache with a webhook is strongly recommended"*. **So cadence is configured, not discovered**, and the expected-cadence field the base layer already put in node 3.2 is now a requirement rather than an assumption. The other half of the question, how old is old, stays open.
+Node 0.4 handed forward "what does expected hourly say when no cadence is known". **D5 answers it from the domain side:** freshness is not something a warehouse announces. PowerMetrics gets it either from a webhook the customer calls when their data updates, or from a cache expiry TTL the customer picks, and the documentation says *"Automatically clearing the cache with a webhook is strongly recommended"*. **So cadence is configured, not discovered**, and the expected-cadence field the base layer already put in node 3.2 is now a requirement rather than an assumption. The other half of the question, how old is old, was answered later: a number is later than expected when it is more than twice as old as its interval. The threshold is a hypothesis.
 
 ### Blocks
 
@@ -590,6 +590,6 @@ The T6 sources above were opened for the landing. **6.2 and 6.3 are the same typ
 
 **Both deferred types were collected in the ПОТІМ round** and are recorded above: T5 (5.1, 5.2) with a barrier in place of its domain half, and T7 (6.4 to 6.7) with a template map rather than a composition.
 
-**The domain half was documentation rather than product for three types.** T1, T2 and T3 hold 21 of the MVP nodes, and for all three the product surface is behind a login that we do not pass. Documentation describes an interface and shows selected screenshots of it, which is not the same as using it. **Everything in those three types about density, behaviour under a narrow viewport, and what a screen feels like in the hand remains unknown**, and stage 04 should treat the compositions above as structure rather than as evidence about experience.
+**The domain half was documentation rather than product for three types.** T1, T2 and T3 hold 20 of the MVP nodes, and for all three the product surface is behind a login that we do not pass. Documentation describes an interface and shows selected screenshots of it, which is not the same as using it. **Everything in those three types about density, behaviour under a narrow viewport, and what a screen feels like in the hand remains unknown**, and stage 04 should treat the compositions above as structure rather than as evidence about experience.
 
 **Three types had a genuinely public domain half:** T4, T8 and T6, where the competitor page was opened live in this session. Those are also the three where the comparison column says "where we are better" rather than naming a barrier, and the difference in confidence between the two halves of this bank is worth carrying forward rather than smoothing over.

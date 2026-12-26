@@ -376,3 +376,25 @@ The owner asked for one more audit of the whole project in several rounds and an
 **Three rules of use are wider, after their first new screen.** Accepted by the owner, 2026-12-26. Rule 6 lets a section without a page stand in the path. Rule 7 asks for a reason beside every blocked control, not only a button. Rule 8 asks for room between a refusal and its control.
 
 **"Remove" is an ordinary button on the page and red in the question that follows.** Decided by the owner, 2026-12-26. Red still deletes and does nothing else.
+
+### The full audit of stages 01 to 09, 2026-12-26
+
+Asked for by the owner before stage 10. Three rounds, the report is `docs/audit-2026-12-26-full.html`. The owner accepted every recommendation.
+
+- **A number is never cut.** The size steps down by the count of characters. Every sample said 18,432, so nobody had seen that `$412,900` lost its last digit.
+- **The reason of a waiting button stands in its row,** and on a phone sticks to the bottom with it. No new words.
+- **A strip that says "saved" is white.** Black is for what needs attention.
+- **"Data as of" in the source section while there is a number,** "Last successful run" only when there is none.
+- **"If you save, cards already sent will show that this definition changed."** The old words read as already done. This banner is not counted by rule 9.
+- **The zone of the sample is ET,** because the market is the United States.
+- **The anonymous counter counts three things:** opens of a card, opens by the state shown, openings of the source section. Nothing about the reader. Node 7.
+- **Every row of the registry still opens one card.** Postponed to stage 12, which writes the definitions.
+- **`wireframes/` was opened for notes only:** the table of states in the overview, one note on the product page, one count of flow 4. No screen changed, and the folder is frozen again.
+
+### Stage 09 closed, 2026-12-26
+
+**Taken:** three patterns, page frame, heading with a way back, page with a side list. Each stood on three screens or more. **Not taken:** five compositions that stand on two screens or fewer; they stay markup until the third, listed on `design/kit/patterns.html`.
+
+**No third level of tokens.** Two levels answered every question of the stage.
+
+**A guide is tested by following it.** Codex compared the guide for a new screen with the code and called it true. A reader who followed it met two stops and three silent traps. This is now a rule in `CLAUDE.md`.

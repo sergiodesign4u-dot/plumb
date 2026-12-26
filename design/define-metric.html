@@ -49,9 +49,9 @@
           <label class="label" for="f-query"><b>Query</b> <span>returns one value</span></label>
           <textarea aria-describedby="f-query-hint" class="field field--text field--code" id="f-query" name="query" rows="3" spellcheck="false">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</textarea>
         </div>
-        <p class="hint" id="save-note">Run the query once to save this metric.</p>
         <p class="hint" id="f-query-hint">Anyone with the link can open the card. They do not need an account.</p>
         <div class="actions actions--sticky">
+          <span class="hint actions__why" id="save-note">Run the query once to save this metric.</span>
           <a class="btn btn--main btn--compact-phone" href="define-metric-running.html">Run</a>
           <button class="btn btn--main btn--compact-phone" type="submit" aria-describedby="save-note" disabled>Save metric</button>
           <span class="actions__gap"></span>

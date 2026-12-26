@@ -91,9 +91,26 @@ DECOR['lost'] = art('connection connection--plain connection--lost', '<b>plumb.a
 
 # Words and routes the owner changed after wireframes/ was frozen: the audit of 2026-12-24. The words live in voice/docs/microcopy.md.
 # They are applied to the wireframe text itself, so the check of differences below compares everything else.
-CHANGE_BANNER = ('<b>Cards already sent will show that this definition changed.</b> Anyone who opens a link made before this change will see both the new definition and the previous one.')
+SHOWN = '<b>Cards already sent will show that this definition changed.</b>'
+IF_SAVED = '<b>If you save, cards already sent will show that this definition changed.</b>'
+CHANGE_BANNER = ('<b>If you save, cards already sent will show that this definition changed.</b> Anyone who opens a link made before this change will see both the new definition and the previous one.')
 CADENCE = 'Choose how often this source actually updates.'
 AGAIN = 'The number is queried again when the card is opened, so it can differ from this one.'
+PREVIOUS = '''<div class="wf-prev"%s>
+              <p class="wf-caps">Definition before August 3</p>
+              <p>Distinct users with at least one session in the last 7 days.</p>
+            </div>'''
+EDIT = ' data-wf-when="edit" hidden'
+SOURCE_USED = '<p class="wf-banner wf-banner--info"' + EDIT + '>\n        <b>8 metrics read from this source.</b> They keep using the current details until you save new ones.\n      </p>\n\n      '
+SOURCE_KEPT = ('\n      <div class="wf-blocked" id="source-in-use"' + EDIT + '>\n        <p><b>This source cannot be deleted.</b></p>\n        <p>8 metrics read from it. Delete them or move them to another source first.</p>\n      </div>'
+               '\n      <p class="wf-actions"' + EDIT + '><button class="wf-btn wf-btn--quiet wf-btn--danger" type="button" disabled aria-describedby="source-in-use">Delete source</button></p>')
+ANA = '''<tr data-wf-when="freed" hidden>
+                <td class="wf-members__person">Ana Ferreira</td>
+                <td class="wf-members__role"><select class="wf-field" aria-label="Role"><option>Admin</option><option selected>Analyst</option></select></td>
+                <td class="wf-members__status">Active</td>
+                <td class="wf-members__act"><button class="wf-btn wf-btn--quiet" type="button">Remove</button></td>
+              </tr>
+              </tbody>'''
 def edits(name, t):
     has = lambda a: a in t
     def sub(a, b, n=1):
@@ -127,6 +144,25 @@ def edits(name, t):
         if saved: t = re.sub(r'(id="f-query".*?</textarea>)', r'\1\n          ' + note, t, count=1, flags=re.S)
         elif name != 'define-metric.html':   # the consequence stays through a run started from an existing metric
             t = re.sub(r'(<form class="wf-form")', '<p class="wf-banner wf-banner--info" data-wf-when="edit" hidden>\n        ' + CHANGE_BANNER + r'\n      </p>\n      \1', t, count=1)
+        if saved: sub(SHOWN, IF_SAVED)
+        elif name != 'define-metric.html':   # and so do the previous definition and the deletion, node 4.7
+            t, k = re.subn(r'(<textarea class="wf-field wf-field--big".*?</textarea>)', lambda x: '<div class="wf-versions">' + x[1] + PREVIOUS % EDIT + '</div>', t, count=1, flags=re.S); assert k == 1
+            sub('<span class="wf-formacts__gap"></span>', '<span class="wf-formacts__gap"></span><a class="wf-btn wf-btn--quiet wf-btn--danger"' + EDIT + ' href="define-metric-delete.html">Delete metric</a>')
+    if name in ('connect-source-testing.html', 'connect-source-connected.html', 'connect-source-error.html'):   # an edit keeps the facts of the source, node 3.4
+        t = t.replace('<form class="wf-form"', SOURCE_USED + '<form class="wf-form"', 1).replace('</form>', '</form>' + SOURCE_KEPT, 1)
+        t, k = re.subn(r'(id="name" name="name" type="text" value="")', r'\1 data-wf-edit-value="Snowflake, ANALYTICS.PROD"', t); assert k or 'value="Snowflake, ANALYTICS.PROD"' in t, name
+    if name.startswith('source-layer'):
+        t = re.sub(r'(<dt>Queried at</dt>\s*<dd>2:25 PM),', r'\1 ET,', t)
+        if not re.search('No value can be shown|returned nothing', t): t = t.replace('<dt>Last successful run</dt>', '<dt>Data as of</dt>')   # voice.md, D6: "Last successful run" only when there is no number now
+    if name == 'workspace.html':   # an invitation cancelled on the page with no free seat: Sam goes, Ana stays
+        sub('</tbody>', ANA)
+        sub('<p class="wf-seats__count">3 of 5 seats used</p>', '<p class="wf-seats__count" data-wf-when="new">3 of 5 seats used</p><p class="wf-seats__count" data-wf-when="freed" hidden>4 of 5 seats used</p>')
+    if name == 'workspace-no-seats.html': sub('href="workspace.html">Cancel', 'href="workspace.html?ctx=freed">Cancel')
+    if name in ('product-page-analyst.html', 'product-page-no-workspace.html'): sub('href="product-page.html">Plumb', f'href="{name}">Plumb')   # still signed in
+    if name.startswith(('connect-source', 'define-metric')) and 'id="save-note"' in t:   # the reason stands in the row of the button, rule of use 7
+        note = re.search(r'\s*<(p|span)[^>]*id="save-note"[^>]*>(.*?)</\1>', t, re.S)
+        t = t.replace(note[0], '', 1)
+        t, k = re.subn(r'(<(?:p|div) class="wf-(?:actions wf-form__actions|formacts)">)', lambda x: x[1] + '\n          <span class="wf-hint actions__why" id="save-note">' + note[2] + '</span>', t, count=1); assert k == 1, name
     if name.startswith(('connect-source', 'define-metric')) and 'id="save-note"' in t:
         t = re.sub(r'type="submit" disabled>Save', 'type="submit" aria-describedby="save-note" disabled>Save', t)
     if name == 'privacy.html':
@@ -146,7 +182,7 @@ def sheet(m):
 def define(name, m):   # the slot at the end of the line waits for the number the query returns; a saved metric runs nothing yet
     look = {'define-metric': 'none', 'define-metric-running': 'try', 'define-metric-ran': 'on', 'define-metric-error': 'off'}.get(name[:-5])
     if look: m = one(m, '</h1>', '</h1>' + DECOR[f'query {look}'])
-    else: m = one(m, '<p>Distinct users with', '<p>Distinct <mark>users</mark> with')
+    if 'Definition before August 3' in m: m = one(m, '<p>Distinct users with', '<p>Distinct <mark>users</mark> with')
     return sheet(one(m, '<main class="page">', '<main class="page page--wide page--form">').replace('<label for=', '<label class="label" for='))
 
 def connect(name, m):
@@ -313,7 +349,7 @@ PAGES, bad, lost = {}, [], {}   # rows: the name of a list, its look is in the r
 for f in files:   # compared with the wireframe under the old names, then written under the names of the system
     old = build(f); PAGES[f] = to_system(old)
     if skeleton(open(f'{W}/{f}').read(), 0, f) != skeleton(old, 1) or words(old) != words(PAGES[f]): bad.append(f)
-    PAGES[f] = shell(PAGES[f])
+    PAGES[f] = shell(PAGES[f]); assert '<div id="wf-' not in PAGES[f], (f, 'an empty place for a header or a footer: build() has no branch for this screen')
     for c in {c for m in re.findall(r'class="([^"]*)"', PAGES[f]) for c in m.split()} - RULES - {'rows'}: lost.setdefault(c, []).append(f)
     open(f'{D}/{f}', 'w').write(PAGES[f])
 for f in files:   # a disabled Save says why

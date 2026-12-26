@@ -67,6 +67,7 @@
           <tr><td><strong>Owner of the claim</strong></td><td>Name, role</td><td>Who is answerable. Asking a specific person needs a route. <strong>Decided 2026-12-24:</strong> the route is the optional contact for questions, held on the metric</td></tr>
           <tr><td><strong>Analyst account</strong></td><td>Name, email, SSO identity, workspace</td><td>Writing and owning definitions requires signing in</td></tr>
           <tr><td><strong>Reading</strong></td><td><strong>Not an object.</strong> The moment of reading travels encoded in the link, and nothing about the reader is stored</td><td>The old figure not travelling as a current one</td></tr>
+          <tr><td><strong>Tombstone of a removed metric</strong>, added at the detail layer</td><td>Four fields only: the name it had, its owner, who deleted it, and the date. No definition, no value, no history</td><td>The main job at its failure point: the reader's first contact when a link dies</td></tr>
         </tbody>
       </table>
     </div>
@@ -212,7 +213,7 @@ graph TD
 
     <div class="flag warn">
       <b>What the flattening cost, named rather than defended</b>
-      <p><strong>The reader can only reach a metric somebody sent them a link to.</strong> No browsing, no second metric, no way back to a first one. Giving them the registry would fix it and would cancel the chosen pattern, so the cost is accepted deliberately. Its consequence is the single red node in the flows: a reader who lands on a card they may not see has nowhere to go.</p>
+      <p><strong>The reader can only reach a metric somebody sent them a link to.</strong> No browsing, no second metric, no way back to a first one. Giving them the registry would fix it and would cancel the chosen pattern, so the cost is accepted deliberately. Its consequence is one of the two red nodes in the flows: a reader who lands on a card they may not see has nowhere to go. The other is an unowned number.</p>
     </div>
   </section>
 
@@ -262,7 +263,7 @@ graph TD
         <thead><tr><th>Orphan</th><th>Decision</th></tr></thead>
         <tbody>
           <tr class="orphan"><td><strong>D2. Workspace and people</strong></td><td><strong>Deliberately in the backlog, and the row stays empty.</strong> A workspace with more than one analyst has to be administrable, so it is not deleted; it serves tenancy rather than anybody's job, so it earns no MVP surface. An empty marked row is an honest state, and a tick added to tidy the table would be the defect this stage exists to catch</td></tr>
-          <tr class="orphan"><td><strong>D3. Plan and seats</strong></td><td><strong>Deliberately in the backlog.</strong> It hangs off the business model hypothesis, which is still open: this market has no reader-pricing norm to inherit, and we have not decided ours</td></tr>
+          <tr class="orphan"><td><strong>D3. Plan and seats</strong></td><td><strong>Deliberately in the backlog.</strong> It hangs off the business model hypothesis, of which half is still open: readers never pay, decided 2026-12-24, and what an analyst pays is not set</td></tr>
         </tbody>
       </table>
     </div>
@@ -351,7 +352,7 @@ graph TD
             <td>Claude, against Codex's verdict</td>
           </tr>
           <tr>
-            <td>A red dead end was drawn for a link carrying no reading moment, months after that option had been rejected</td>
+            <td>A red dead end was drawn for a link carrying no reading moment, after that option had already been rejected</td>
             <td>Gone from the route, kept as a decision in prose. <strong>A dead end drawn where none exists misleads exactly as much as one hidden</strong></td>
             <td>Claude, against Codex's verdict</td>
           </tr>

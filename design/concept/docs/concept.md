@@ -37,4 +37,4 @@ Refused: the slip, the record, the line (`design/concept/directions/`).
 
 - No reader has seen the look. That the tape reads as age is an assumption.
 - The string orange `#f4502a` is close to red. It marks a changed definition only, always with words. Whether readers take it for an error is untested.
-- The language is carried by nine screens of 21: the card family, the registry, two forms, the product page, a long text and the 404. The twelve others are grey until stage 12.
+- The language is carried by ten screens of 21: the card family, the registry, two forms, the product page, a long text, the 404 and People. The eleven others are grey until stage 12.

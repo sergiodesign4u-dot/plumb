@@ -117,7 +117,7 @@
 <div class="tw" role="region" aria-label="Table" tabindex="0"><table class="phases"><thead><tr><th>Job</th><th>Where</th><th>How it sounds</th></tr></thead><tbody>
 <tr><td><strong>R5.</strong> State once what it means and who owns it</td><td>3.2, 4.4 and the empty registry</td><td class=pos>"Write it for somebody who did not build it."</td></tr>
 <tr><td><strong>R2.</strong> Answer once and have the answer keep answering</td><td>2.8, 4.1</td><td class=pos>"Anyone with the link can read the definition. They do not need an account."</td></tr>
-<tr><td><strong>R3.</strong> People who used it find out it changed</td><td>4.7</td><td class=pos>"Cards already sent will show that this definition changed."</td></tr>
+<tr><td><strong>R3.</strong> People who used it find out it changed</td><td>4.7</td><td class=pos>"If you save, cards already sent will show that this definition changed."</td></tr>
 </tbody></table></div>
 <h3>What microcopy was ordered to carry</h3>
 <p>From "Emotional and social jobs" in <code>ia/docs/sitemap.md</code>. These are orders for the text, not moods.</p>
@@ -151,7 +151,7 @@
 </tbody></table></div>
 <h3>What states are called</h3>
 <div class="tw" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th>Code</th><th>We write</th><th>We do not write</th><th>Why this one</th></tr></thead><tbody>
-<tr><td>D6</td><td class=pos><strong>Data as of</strong> on the card, <strong>As of</strong> in a row: the time the number belongs to. <strong>Last successful run</strong>: only when there is no number now. <strong>Queried</strong>: when we asked the source</td><td class=neg>last run, ran at, read at, computed</td><td>Three facts, so three words, each with one meaning. "Last run" is dropped because it does not say whether that run worked</td></tr>
+<tr><td>D6</td><td class=pos><strong>Data as of</strong> on the card and in its source section, <strong>As of</strong> in a row: the time the number belongs to. <strong>Last successful run</strong>: only when there is no number now. <strong>Queried</strong>: when we asked the source</td><td class=neg>last run, ran at, read at, computed</td><td>Three facts, so three words, each with one meaning. "Last run" is dropped because it does not say whether that run worked</td></tr>
 <tr><td>D10</td><td class=pos><strong>The query ran and returned nothing</strong></td><td class=neg>The query returned nothing; Not a zero</td><td>It says the attempt happened and what came of it. "Not a zero" argues with a mistake the reader has not made</td></tr>
 <tr><td>new</td><td class=pos><strong>Last known state</strong>, the column in both lists</td><td class=neg>State at last run</td><td>The lists do not query the source when they open, so the word has to say that the state is the last one we know</td></tr>
 <tr><td>new</td><td class=pos><strong>The query did not run</strong></td><td class=neg>The definition did not run</td><td>The definition is a sentence. What runs is the query</td></tr>
@@ -508,12 +508,13 @@
 <tr><td class=neg>Distinct users with at least one session in the last 7 days.</td><td class=pos>not ours</td><td>customer content</td><td><code>number-card-definition-changed</code>, <code>number-card-down-and-changed</code>, <code>number-card-empty-and-changed</code>, <code>define-metric-editing</code></td></tr>
 </tbody></table></div>
 </details>
-<details class="inv"><summary>Where this number came from<span>17</span></summary>
+<details class="inv"><summary>Where this number came from<span>18</span></summary>
 <div class="tw" role="region" aria-label="Table" tabindex="0"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
 <tr><td class=neg>Where this number came from</td><td class=pos>unchanged</td><td>D3, same words as the button that leads here</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
 <tr><td class=neg>Source</td><td class=pos>unchanged</td><td>D1</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
 <tr><td class=neg>Table or view</td><td class=pos>unchanged</td><td>fixed field name</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
-<tr><td class=neg>Last successful run</td><td class=pos>unchanged</td><td>fixed field name, D6</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
+<tr><td class=neg>Last successful run</td><td class=pos>Data as of</td><td>D6: "Last successful run" only when there is no number now. Changed by the owner on 2026-12-26 after the full audit; the frozen wireframe keeps the old words</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-overdue</code>, <code>source-layer-definition-changed</code></td></tr>
+<tr><td class=neg>Last successful run</td><td class=pos>unchanged</td><td>D6: there is no number on these cards</td><td><code>source-layer-source-down</code>, <code>source-layer-empty</code> and the two that also changed</td></tr>
 <tr><td class=neg>14:05 today</td><td class=pos>2:05 PM today</td><td>D18 time format</td><td><code>source-layer</code>, <code>source-layer-bare-url</code></td></tr>
 <tr><td class=neg>14:05 yesterday</td><td class=pos>2:05 PM yesterday</td><td>D18 time format</td><td><code>source-layer-source-down</code></td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>9:05 AM today</td><td>D18 time format. Missing here until the technical audit of 2026-12-24</td><td><code>source-layer-overdue</code></td></tr>
@@ -523,8 +524,8 @@
 <tr><td class=neg>Distinct accounts with at least one session in the last 7 days. Declared by Dana Reyes, 3 August</td><td class=pos>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user. Owner: Dana Reyes. Defined on August 3.</td><td>D2, D18</td><td><code>source-layer</code>, <code>source-layer-source-down</code></td></tr>
 <tr><td class=neg>The current definition. This address carries no earlier reading to compare with</td><td class=pos>The current definition. This link does not say when it was made, so there is nothing to compare it with</td><td>D5 link not address, D14, plain words</td><td><code>source-layer-bare-url</code></td></tr>
 <tr><td class=neg>Queried at</td><td class=pos>unchanged</td><td>D6</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
-<tr><td class=neg>14:25, when you opened this page</td><td class=pos>2:25 PM, when you opened this page</td><td>D18 time format</td><td><code>source-layer</code>, <code>source-layer-bare-url</code></td></tr>
-<tr><td class=neg>14:25, when you opened this page. The source did not answer</td><td class=pos>2:25 PM, when you opened this page. The source did not answer</td><td>D18 time format</td><td><code>source-layer-source-down</code></td></tr>
+<tr><td class=neg>14:25, when you opened this page</td><td class=pos>2:25 PM ET, when you opened this page</td><td>D18 time format</td><td><code>source-layer</code>, <code>source-layer-bare-url</code></td></tr>
+<tr><td class=neg>14:25, when you opened this page. The source did not answer</td><td class=pos>2:25 PM ET, when you opened this page. The source did not answer</td><td>D18 time format</td><td><code>source-layer-source-down</code></td></tr>
 <tr><td class=neg>Close</td><td class=pos>unchanged</td><td>fixed button</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
 <tr><td class=neg>FACT_SESSIONS</td><td class=pos>not ours</td><td>customer content</td><td><code>source-layer</code>, <code>source-layer-bare-url</code>, <code>source-layer-source-down</code></td></tr>
 </tbody></table></div>
@@ -680,7 +681,7 @@
 <tr><td class=neg>The definition did not run. The source answered with an error. Your definition is unchanged and nothing has been saved.</td><td class=pos>The query did not run. Snowflake answered with an error. Your definition is unchanged and nothing was saved.</td><td>Error the person can fix: what happened, what is still true</td><td><code>define-metric-error</code></td></tr>
 <tr><td class=neg>Table FACT_SESSION was not found in ANALYTICS.PROD.</td><td class=pos>Table FACT_SESSION was not found in ANALYTICS.PROD. Check the table name.</td><td>Field error names the fix</td><td><code>define-metric-error</code></td></tr>
 <tr><td class=neg>Save stays closed until the definition runs.</td><td class=pos>You can save this metric after the query runs.</td><td>Say what is there</td><td><code>define-metric-error</code></td></tr>
-<tr><td class=neg>Cards already sent will show that this definition changed.</td><td class=pos>unchanged</td><td>R3: names the consequence</td><td><code>define-metric-editing</code></td></tr>
+<tr><td class=neg>Cards already sent will show that this definition changed.</td><td class=pos>If you save, cards already sent will show that this definition changed.</td><td>R3: names the consequence, and says when it comes. Changed by the owner on 2026-12-26: beside a failed run the old words read as already done</td><td><code>define-metric-editing</code>, and running, ran and error while editing</td></tr>
 <tr><td class=neg>Anyone who opens a link made before today will see what it used to say, next to what it says now.</td><td class=pos>Anyone who opens a link made before this change will see both the new definition and the previous one.</td><td>D14; links made earlier today are affected too</td><td><code>define-metric-editing</code></td></tr>
 <tr><td class=neg>Previous, declared by Dana Reyes on 3 August</td><td class=pos>Definition before August 3</td><td>D2, D14; same label as the card</td><td><code>define-metric-editing</code></td></tr>
 <tr><td class=neg>select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</td><td class=pos>not ours</td><td>customer content</td><td><code>define-metric</code>, <code>define-metric-editing</code>, <code>define-metric-running</code></td></tr>
@@ -1034,7 +1035,7 @@
 <tr><td class=neg>(nothing)</td><td class=pos>Contact for questions</td><td>field label is a noun</td><td><code>define-metric</code>, <code>define-metric-running</code>, <code>define-metric-ran</code>, <code>define-metric-error</code>, <code>define-metric-editing</code></td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>optional</td><td>marks the one field that may stay empty</td><td><code>define-metric</code></td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>Anyone who opens the card sees this. Use an address your team shares.</td><td>hint: who will see it, then how to fill it</td><td><code>define-metric</code>, <code>define-metric-editing</code></td></tr>
-<tr><td class=neg>(nothing)</td><td class=pos>2:25 PM, when you opened this page. The query returned nothing</td><td>what came back, beside when</td><td><code>source-layer-empty</code>, <code>source-layer-empty-and-changed</code></td></tr>
+<tr><td class=neg>(nothing)</td><td class=pos>2:25 PM ET, when you opened this page. The query returned nothing</td><td>what came back, beside when</td><td><code>source-layer-empty</code>, <code>source-layer-empty-and-changed</code></td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>The query returned nothing right now. The card shows its state at the moment it is opened.</td><td>what the recipient will meet</td><td><code>send-empty</code>, <code>send-empty-and-changed</code></td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>The query returned 18,432.</td><td>the number before a name goes on it</td><td><code>define-metric-ran</code></td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>Queried at 2:25 PM. Check the number, then save the metric.</td><td>principle 1 in a preview, then the next step</td><td><code>define-metric-ran</code></td></tr>
@@ -1093,7 +1094,7 @@
 <tr><td class=neg>The query returned more than one value, node 4.6</td><td class=pos>The query returned more than one value. Change it to return one.</td><td>what happened, then the fix</td><td>not drawn</td></tr>
 <tr><td class=neg>The query returned nothing in the form, node 4.6</td><td class=pos>The query ran and returned nothing. Check it before you save.</td><td>a warning, saving stays possible</td><td>not drawn</td></tr>
 <tr><td class=neg>(nothing), a changed query with the same text, node 2.5</td><td class=pos>Dana Reyes changed the query on August 3. The text is the same.</td><td>the second line of the changed state; no previous text is shown</td><td>not drawn</td></tr>
-<tr><td class=neg>(nothing), editing a metric when only the query changed, node 4.7</td><td class=pos>Cards already sent will show that the query changed.</td><td>the consequence, without a promise of a previous text. Owner, 2026-12-24</td><td>not drawn</td></tr>
+<tr><td class=neg>(nothing), editing a metric when only the query changed, node 4.7</td><td class=pos>If you save, cards already sent will show that the query changed.</td><td>the consequence, without a promise of a previous text. Owner, 2026-12-24</td><td>not drawn</td></tr>
 </tbody></table></div>
 </details>
   </section>

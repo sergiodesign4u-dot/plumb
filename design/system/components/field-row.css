@@ -4,7 +4,7 @@
 
 /* a group of radios */
 .choice{display:grid;gap:var(--space-8)}
-@container(min-width:480px){.choice{grid-template-columns:repeat(3,1fr)}}
+@container(min-width:32rem){.choice{grid-template-columns:repeat(3,1fr)}}
 
 /* a key that is saved and never shown */
 .secret{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);min-height:var(--control-large);padding:var(--space-4) var(--space-8) var(--space-4) var(--space-16);border-radius:var(--radius-card);background:var(--bg-quiet)}

@@ -46,7 +46,7 @@ def to_system(t):
     # list
     t = re.sub(r'(<td role="cell" class="list__state") data-age="(\w+)">(.*?)</td>', lambda x: f'{x[1]}>{x[3]}' + tape('tape tape--small', state=STATE.get(x[2])) + '</td>', t, flags=re.S)
     t = re.sub(r'(<td role="cell" class="list__owner") data-initials="(\w+)">', lambda x: x[1] + '>' + mark(x[2], ' owner-mark--small'), t)
-    t = re.sub(r'<tr role="row">(?=\s*<td)', '<tr role="row" class="list-row">', t)
+    t = re.sub(r'<tr role="row"( data-wf-when="\w+" hidden)?>(?=\s*<td)', r'<tr role="row" class="list-row"\1>', t)
     ghost = re.search(r'<tr role="row" class="list__ghost" aria-hidden="true">(.*?)</tr>\s*', t, re.S)
     if ghost:
         names = ''.join(f'<span>{n}</span>' for n in re.findall(r'<td[^>]*>(.*?)</td>', ghost[1]))

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6.3 Pricing - Plumb</title>
-<meta name="description" content="Node 6.3: the one page that argues with itself, since the business model is still a hypothesis. Prices in the open, a block naming what is never charged for, and two decisions left open.">
+<meta name="description" content="Node 6.3: the one page that argues with itself, since half of the business model is still a hypothesis. Prices in the open, a block naming what is never charged for, and two decisions left open.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fcfcfa'/%3E%3Cpath d='M9 7h6a5 5 0 0 1 0 10H9V7zm0 12h14' stroke='%231f5c4e' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../_nav.css">
 <link rel="stylesheet" href="../research/_page.css">
@@ -47,7 +47,7 @@
   <header class="masthead">
     <p class="kicker">Plumb &middot; Stage 03b &middot; Node 6.3 &middot; pages &middot; ПОТІМ</p>
     <h1>The one page in this product that argues with itself</h1>
-    <p class="standfirst lede">The business model is still a hypothesis in the rules file and in the research, and this is the page that would have to state it as a fact. So the node specifies the structure and names the two things that are not decided, rather than inventing numbers to fill a card.</p>
+    <p class="standfirst lede">Half of the business model is decided and half is a hypothesis: readers never pay, by the owner's decision of 2026-12-24, and what an analyst pays is not set. This is the page that has to state it as a fact. So the node specifies the structure and names the two things that are not decided, rather than inventing numbers to fill a card.</p>
     <div class="dateline">
       <span>Type: page</span>
       <span>Scope: ПОТІМ</span>
@@ -65,7 +65,7 @@
       <p style="margin-top:8px"><strong>We take dbt's version outright.</strong> For a product selling defensibility, a price you have to ask for is off-brand in a way that is hard to argue out of: the whole claim is that a person should be able to check a thing without asking anybody's permission.</p>
     </div>
 
-    <p><strong>Block 3 exists because no source has it.</strong> Every pricing page in the bank says what a plan includes. <strong>None says what it will never charge for.</strong> Ours does, and it is the business hypothesis stated as a promise: readers are free and the metric count is not capped, because charging per reader kills the growth mechanism and charging per metric penalises the exact behaviour activation is defined as.</p>
+    <p><strong>Block 3 exists because no source has it.</strong> Every pricing page in the bank says what a plan includes. <strong>None says what it will never charge for.</strong> Ours does, and it is the business hypothesis stated as a promise: readers are free and the metric count is not capped, because charging per reader kills the growth mechanism and charging per metric penalises filling the registry, which activation depends on.</p>
 
     <p><strong>Block 4 is one axis instead of six groups.</strong> Secoda's comparison runs six feature groups and dozens of rows across three tiers. Ours has the one axis that matters: <strong>what a person can do without paying.</strong> Read a card, open its source layer, send it on. That is the whole free tier, and it is also the product's argument.</p>
 
@@ -77,7 +77,7 @@
           <div class="sub">Seats for the people who write definitions. Everyone who reads a number is free.</div>
           <div class="cards">
             <div class="card"><div class="nm">Team</div><div class="pr">$ per analyst / month</div><div class="li">Unlimited metrics<br>Unlimited readers<br>SSO<br>One workspace</div></div>
-            <div class="card"><div class="nm">Enterprise</div><div class="pr">Custom</div><div class="li">Everything in Team<br>SOC 2 report<br>Invoicing<br>Named support</div></div>
+            <div class="card"><div class="nm">Enterprise</div><div class="pr">Custom</div><div class="li">Everything in Team<br>SOC 2 Type II report after certification, not certified yet<br>Named support</div></div>
           </div>
           <div class="free"><b>Never charged for</b>Readers. The number of metrics. The number of times a card is opened.</div>
           <div class="faq"><div><span>Does Plumb store my data?</span><span>+</span></div><div><span>What counts as a seat?</span><span>+</span></div></div>
@@ -91,7 +91,7 @@
           <div class="sub">Seats for the people who write definitions.</div>
           <div class="cards" style="flex-direction:column">
             <div class="card"><div class="nm">Team</div><div class="pr">$ per analyst / month</div><div class="li">Unlimited metrics, unlimited readers, SSO</div></div>
-            <div class="card"><div class="nm">Enterprise</div><div class="pr">Custom</div><div class="li">SOC 2 report, invoicing, named support</div></div>
+            <div class="card"><div class="nm">Enterprise</div><div class="pr">Custom</div><div class="li">SOC 2 Type II report after certification, not certified yet. Named support</div></div>
           </div>
           <div class="free"><b>Never charged for</b>Readers. The number of metrics. The number of times a card is opened.</div>
         </div>
@@ -130,10 +130,15 @@
           <tr><th>hreflang</th><td>none, deliberately. One language</td></tr>
           <tr><th>robots</th><td><code>index, follow</code></td></tr>
           <tr><th>H1</th><td>What Plumb costs, and what it never charges for</td></tr>
+          <tr><th>Open Graph, Twitter</th><td>title and description as above, <code>og:type</code> website, the shared card image</td></tr>
           <tr><th>H2</th><td>The plans &middot; What we never charge for &middot; What you can do without an account &middot; Questions about billing and what we keep</td></tr>
         </tbody>
       </table>
     </div>
+
+    <p><strong>Finished SEO text:</strong></p>
+
+    <blockquote>A seat is for somebody who connects a source, defines a metric or owns one. Anyone with the link can open the card, read the definition, see where the number came from and send it on. They do not need an account or a license.<br><br>More people reading a number does not change what you pay. Neither does defining more metrics.</blockquote>
 
     <p><strong>Structured data: <code>FAQPage</code> on the FAQ block.</strong> Neither competitor ships it. Secoda's pricing page carries one <code>ld+json</code> of type <code>CreativeWork</code>, and dbt's carries none at all, both with FAQs on the page. <strong><code>Product</code> with <code>Offer</code> is deferred until the numbers exist</strong>, because marking up a price we have not decided would publish the decision by accident.</p>
 

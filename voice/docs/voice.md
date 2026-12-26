@@ -83,7 +83,7 @@ Why this and not warmer or wittier: the reader is about to repeat this number in
 | --- | --- | --- |
 | **R5.** State once what it means and who owns it | 3.2, 4.4 and the empty registry | "Write it for somebody who did not build it." |
 | **R2.** Answer once and have the answer keep answering | 2.8, 4.1 | "Anyone with the link can read the definition. They do not need an account." |
-| **R3.** People who used it find out it changed | 4.7 | "Cards already sent will show that this definition changed." |
+| **R3.** People who used it find out it changed | 4.7 | "If you save, cards already sent will show that this definition changed." |
 
 ### What microcopy was ordered to carry
 
@@ -127,7 +127,7 @@ One thing, one word. Each row settles a divergence marked in `microcopy.md` at s
 
 | Code | We write | We do not write | Why this one |
 | --- | --- | --- | --- |
-| D6 | **Data as of** on the card, **As of** in a row: the time the number belongs to. **Last successful run**: only when there is no number now. **Queried**: when we asked the source | last run, ran at, read at, computed | Three facts, so three words, each with one meaning. "Last run" is dropped because it does not say whether that run worked |
+| D6 | **Data as of** on the card and in its source section, **As of** in a row: the time the number belongs to. **Last successful run**: only when there is no number now. **Queried**: when we asked the source | last run, ran at, read at, computed | Three facts, so three words, each with one meaning. "Last run" is dropped because it does not say whether that run worked |
 | D10 | **The query ran and returned nothing** | The query returned nothing; Not a zero | It says the attempt happened and what came of it. "Not a zero" argues with a mistake the reader has not made |
 | new | **Last known state**, the column in both lists | State at last run | The lists do not query the source when they open, so the word has to say that the state is the last one we know |
 | new | **The query did not run** | The definition did not run | The definition is a sentence. What runs is the query |

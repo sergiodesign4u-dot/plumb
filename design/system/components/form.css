@@ -6,6 +6,7 @@
 
 /* fields, and beside them what they ask for */
 .form__grid{display:grid;gap:var(--space-24)}
+.form__top{container-type:inline-size}   /* the tiles of the sources answer to their own column, not to the sheet */
 .form__top>.field-row{margin:0}
 
 /* the new definition beside the previous one */
@@ -14,7 +15,7 @@
 @container(min-width:760px){
   .form__grid{grid-template-columns:minmax(0,1fr) minmax(260px,340px);column-gap:clamp(32px,6cqi,72px);align-items:start}
   .form__top,.form__body{grid-column:1}.form__grid>.panel{grid-column:2;grid-row:1/span 2}
-  .versions{grid-template-columns:3fr 2fr}
+  .versions:not(:has(>[hidden])){grid-template-columns:3fr 2fr}
 }
 
 /* one line: one or two fields and a button. No sheet of its own */
@@ -24,6 +25,6 @@
 @media(min-width:700px){.form--line{display:flex}.form--line>.field-row{flex:1}}
 
 /* the page of a form: the heading and the connection on the yellow band, sheets on concrete */
-.page--form>:is(.banner,.form,.actions),.page--form>main>:is(.banner,.form,.actions),.page--form .behind>.form{width:min(1200px,calc(100% - 32px));margin:var(--space-24) auto 0}
+.page--form>:is(.banner,.form,.actions),.page--form>main>:is(.banner,.form,.actions),.page--form .behind>.form{--sheet:min(1200px,calc(100% - 32px));width:var(--sheet);margin:var(--space-24) auto 0}
 .page--form>.banner+.actions,.page--form>main>.banner+.actions{margin-top:var(--space-16)}
 .page--form>.footer{margin-top:var(--space-24)}

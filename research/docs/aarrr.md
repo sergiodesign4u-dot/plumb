@@ -106,7 +106,7 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 - Whether a link pasted into a deck is ever clicked again by anyone, `[?]`.
 - Whether the absence of notifications is a retention hole or the reason the product stays welcome, `[?]`. Both are plausible and we should not decide it from the armchair.
 
-**One metric:** the share of metrics opened by somebody other than the author in week 1 that are opened again in week 4.
+**One metric:** the share of metrics opened outside the author's signed-in session in week 1 that are opened again in week 4.
 **Target:** to be reset [hypothesis]. The earlier 35% was set for returning readers and says nothing about reopened metrics.
 **Replaced 2026-12-24.** The metric was 4-week reader return, the share of readers coming back. It needs a reader we can recognise, and we store none. What the new one cannot say is whether the week 4 open came from the same person.
 **Instrument caveat, named because it will bite:** a week 4 open may be a return or a link that was sent again, and the counter does not tell them apart. The link carries the time it was sent (`t` in `ia/docs/pages/send.md`), so the split is possible without identifying anybody, but no node asks for it yet. Until one does, part of this metric measures the sender's behaviour instead of the reader's.

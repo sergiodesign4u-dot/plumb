@@ -7,7 +7,7 @@
 .side-page__main{margin:var(--space-24) var(--space-16)}
 
 /* where there is room the list stands beside the content: before it, or after it with --end */
-@container(min-width:900px){
+@container(min-width:960px){
   .side-page{grid-template-columns:var(--space-gutter) 220px minmax(0,1fr) var(--space-gutter)}
   .side-page>.page-heading{grid-area:1/1/2/-1;padding-top:var(--space-24)}
   .side-page>.side-list{grid-area:2/2;margin:var(--space-40) var(--space-40) 0 0}

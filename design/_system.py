@@ -56,6 +56,7 @@ def md(t):
     return ''.join(out)
 def page(f, title, lead, secs, head=''):
     b = ''.join(f'<section class="kit-sheet" id="{i}"><h2>{h}</h2>{t}</section>\n' for i, h, t in secs)
+    b = b.replace('<pre class="kit-pre">', '<pre class="kit-pre" tabindex="0">')   # a long line is scrolled from the keyboard too
     nav = ','.join(f'["{i}","{h}"]' for i, h, _ in secs)
     open(f'design/kit/{f}.html', 'w').write(f'''<!doctype html>
 <html lang="en">
@@ -267,13 +268,14 @@ for f, label in PMADE.items():
 s = open('design/kit/src/why.html').read()
 bl = open('design/kit/docs/backlog.md').read(); s = s.replace('{{backlog}}', md(bl[bl.index('| What'):]))
 s = re.sub(r'\{\{screen (.*?)\}\}', screen, s); assert '{{' not in s
-assert f'{len({n for n in WF if WF[n][1][0] in DONE})} screens of {len(WF)} are in colour' in s, 'the guide counts the screens wrong'
+assert f'{len({n for n in WF if WF[n][1][0] in DONE})} screens of {len(WF)} are in colour' in s, 'design/kit/src/why.html counts the coloured screens wrong'
 lead, *secs = re.split(r'<!-- section ', s.replace('<!-- lead -->', ''))
 page('why', 'System guide', lead.strip(), [(x.split(' | ')[0], x.split(' | ')[1].split(' -->')[0], x.split(' -->', 1)[1].strip()) for x in secs])
 
 # hub
 inv = open('design/kit/docs/inventory.md').read(); inv = inv[inv.index('## Consolidation'):]
 COMP = re.findall(r'^\| (atoms|molecules|organisms) \| \*\*(.+?)\*\* \|', inv, re.M); assert len(COMP) == 51, len(COMP)
+assert [str(sum(l == x for l, _ in COMP)) for x in ('atoms', 'molecules', 'organisms')] == re.findall(r'^\| (?:Atoms|Molecules|Organisms) \|.*\| (\d+) \|$', open('design/kit/docs/architecture.md').read(), re.M), 'the ladder in architecture.md counts wrong'
 reg = [(g, re.findall(r"file: '(.*?)', label: '(.*?)', blurb: '(.*?)'", b)) for g, b in re.findall(r"group: '(\w+)', pages: \[(.*?)\n  \]", open('design/kit/_nav.js').read(), re.S)]
 card = lambda f, l, b, cls='is-colour': f'<li class="o-card {cls}"><h3><a href="{f}">{l}</a></h3><p class="o-meta">{b}</p></li>'
 css = re.search(r'<style>.*?</style>', open('design/overview.html').read(), re.S)[0]

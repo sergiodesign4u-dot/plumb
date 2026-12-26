@@ -86,3 +86,39 @@ Instruments: Codex over the files (read only), a reader with a clean context, ow
 | One group for stages 08 to 11 in the project menu | **Skipped,** the menu keeps its 13 stages |
 | Theme switch in the product | **Skipped** by the owner's decision |
 | A real iPhone, a screen reader | **Not done** |
+
+## Stage 09, 2026-12-26
+
+Instruments: Codex over the files (read only, two passes), a reader with a clean context (two passes; the second built a screen on a copy by the guide), own measurements in the browser, a technical audit with axe. The page a person reads is `design/kit/pixel-proof.html`, "Stage 09".
+
+### Defects by class
+
+| Class | Found by | Found | Repaired | Left for later | Taken off | Note |
+| --- | --- | --- | --- | --- | --- | --- |
+| A guide that does not work when somebody follows it | Reader, both passes | 7 | 6 | 1 | 0 | One waits for stage 12: names of columns over an empty list |
+| Questions with an answer already written | Reader | 2 | 0 | 0 | 2 | The backlog and rule 1 answer them |
+| Text at 200% | Browser | 1 | 1 | 0 | 0 | The form of a source |
+| Long code out of reach of the keyboard | axe | 1 | 1 | 0 | 0 | Showcase only |
+| Documents behind the code: variants, counts, notes | Codex, script, Claude | 7 | 7 | 0 | 0 | Three of them came at the second pass |
+| A wrong count of roles | Codex | 1 | 0 | 0 | 1 | It counted 48. The script counts 50, each with a dark pair |
+| Raw numbers in a state | Codex | 10 | 0 | 0 | 10 | They repeat the line of the control at rest. No raw colour |
+| A class without a rule, a class of the prototype | Codex | 2 | 0 | 0 | 2 | Both are explained in the code |
+| Flat type, stripes, foreign colours, dashes | Detector | 20 | 0 | 0 | 20 | The tape and the names of classes |
+| Weak contrast in dark | axe | 1 | 0 | 0 | 1 | Read while the colour was changing. At rest: none |
+| Pages that move under the pointer | Browser | 1 | 0 | 0 | 1 | Hidden parts of zero size |
+| **Total** | | **53** | **15** | **1** | **37** | |
+
+**What the second reader taught.** Codex compared the new guide with the code line by line and called it true. A reader who followed it met two stops and three silent traps. A guide is tested by following it.
+
+### The contract of the stage
+
+| Line | Answer |
+| --- | --- |
+| Patterns named on three screens, no look of their own, in colour | Done, 3 of 3 |
+| Rules of use with a source, shown on the pages of components | Done, 11 of 11 |
+| Next screen built from the system alone, nothing added on the way | **Done differently.** Gaps went into the backlog first. Six were then closed in the system by the decision of the owner |
+| Guide, page of patterns, rule for additions in four files | Done |
+| Codex read only, a reader, own measurements, a technical audit | Done, two passes of Codex and of a reader |
+| Stages 08 to 11 as one group in the project menu | **Skipped,** decided at stage 08 |
+| Wireframes untouched | Done, 0 files |
+| A real iPhone, a screen reader, a reader from the market | **Not done.** The contract does not ask for them, the risk stays |
