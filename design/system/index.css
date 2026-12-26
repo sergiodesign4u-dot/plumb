@@ -59,3 +59,8 @@
 @import url("components/document.css");
 @import url("components/settings.css");
 @import url("components/hero.css");
+
+/* patterns: compositions that stand on three screens or more. They place parts and add no look of their own */
+@import url("patterns/page-frame.css");
+@import url("patterns/way-back.css");
+@import url("patterns/side-page.css");

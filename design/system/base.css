@@ -12,11 +12,9 @@
 [hidden]{display:none!important}
 p,h1,h2,dl,dd{margin:0}
 
-/* page: the ground says whether there is a value */
+/* page: the ground says whether there is a value. Its width and sides: patterns/page-frame.css */
 body{margin:0;min-height:100vh;background:var(--bg-page-value);color:var(--text-primary);font:400 var(--size-body)/1.5 var(--font-text)}
 body[data-state=down],body[data-state=empty],body[data-state=loading],body[data-state=registry],body[data-state=plain]{background:var(--bg-page)}
-.page{max-width:var(--width-card);margin:0 auto;padding:var(--space-12) var(--space-12) var(--space-32)}
-.page--wide{max-width:none;padding:0}
 
 /* the way past a header: first stop of the keyboard, out of sight until then */
 .skip{position:absolute;z-index:6;top:var(--space-8);left:var(--space-8);padding:var(--space-12) var(--space-16);border-radius:var(--radius-card);background:var(--bg-inverse);color:var(--text-on-inverse);font-weight:600}

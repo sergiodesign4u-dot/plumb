@@ -360,3 +360,11 @@ The owner asked for one more audit of the whole project in several rounds and an
 **The screens stand on the system, with four small differences.** Accepted by the owner, 2026-12-25. The black part of the tape on a tile is at the right end, as in the registry; the breadcrumb of a document, the first line of a banner and the previous definition in a form look as they do everywhere else.
 
 **Stage 08 is closed.** By the owner, 2026-12-25, with the audit accepted as recommended: ten rows to repair, two for later. One of the ten was wrong and was taken off. A page in colour now holds its header, `main` and footer side by side, and "Skip to content" is a new string of the interface.
+
+## 2026-12-26, stage 09 Design System opened
+
+**Three patterns, accepted by the owner:** the frame of a page, a heading with a way back, a page with a side list. Each already stood on three screens or more of the grey product. Their rules moved out of the components, so nothing is written twice. The third replaced two copies of one grid. *Waiting for a third screen:* the page of a list, the page of a form, a dialog over its page, a refusal beside its control, questions under a heading. *Rejected:* facts with a note under them, because there is no layout to take out.
+
+**Eleven rules of use, accepted by the owner.** They say what never happens on a screen. The table in `design/kit/docs/architecture.md` is the only author, and the pages of the components repeat it by script.
+
+**Sign-in while loading will show its message above the field,** by rule 8, when stage 12 colours it. The wireframe stays frozen.

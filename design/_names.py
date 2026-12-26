@@ -78,7 +78,7 @@ def to_system(t):
     # documents
     def document(b):
         rail = re.search(r'<nav class="side-list".*?</nav>', b, re.S)[0]
-        b = b.replace(rail, '').replace('<div class="document__body">', '<div class="document__grid">' + rail.replace('class="side-list"', 'class="side-list side-list--line"'))
+        b = b.replace(rail, '').replace('<div class="document__body">', '<div class="side-page side-page--end">' + rail.replace('class="side-list"', 'class="side-list side-list--line"'))
         head = re.search(r'<header class="page-heading">.*?</header>', b, re.S)[0]
         return b.replace(head, head.replace('page-heading"', 'page-heading page-heading--band"').replace('class="crumb"', 'class="crumb crumb--flush"').replace('class="caption"', 'class="page-heading__date"'))
     t = inside(t, r'<div class="document"', 'div', document)
@@ -86,7 +86,7 @@ def to_system(t):
     t = inside(t, r'<div class="panel[^"]*panel--gone', 'div', lambda b: re.sub(r'<p><strong>(.*?)</strong></p>', r'<p class="caption caption--display">\1</p>', b))
 
     # public pages
-    t = t.replace('class="section prose"', 'class="prose"').replace('class="section band', 'class="band').replace('class="section"', 'class="band"')
+    t = t.replace('class="section prose"', 'class="prose side-page__main"').replace('class="section band', 'class="band').replace('class="section"', 'class="band"')
     t = t.replace('class="hero__claim"', 'class="page-heading hero__claim"')
     if '<section class="system"' in t: t = re.sub(r'class="footer footer--(\w+)"', r'class="footer footer--\1 footer--wide"', t)
 

@@ -11,3 +11,4 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | Two short statements, such as "SOC 2 Type II: not held yet" | 6.3, 2 grey pages | One place | Stage 12 |
 | Look of a value that is not set yet, such as "Price not set yet" | 5.2, 1 grey page | Found by the dry run of step 9. One screen, and it goes when the price is set | Stage 12 |
 | One stylesheet instead of 53 requests for a page | Every page | The parts are separate on purpose while the system is built; the product joins them in its build | Stage 13, a line of the handoff |
+| Message above the field on sign-in while loading, by rule 8 of the rules of use | 1.1, 1 grey page | The wireframe is frozen and has it under the button. Decided by the owner, 2026-12-26 | Stage 12 |

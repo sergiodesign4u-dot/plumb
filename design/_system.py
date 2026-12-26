@@ -202,6 +202,12 @@ def frame(m):
     w, hgt, th, st, title, body = [y.strip() for y in m[1].split(' | ', 5)]
     doc = f'<!doctype html><html lang="en" data-theme="{th}"><head><meta charset="utf-8"><title>{title}</title><base target="_self"><link rel="stylesheet" href="../system/index.css"><style>body{{min-height:0}}</style></head><body data-state="{st}">{body}</body></html>'
     return f'<div class="kit-frame" tabindex="0"><iframe title="{title}" width="{w}" height="{hgt if hgt != "0" else 400}"{" data-fixed" if hgt != "0" else ""} srcdoc="{html.escape(doc)}"></iframe></div>'
+def limits(label):
+    """The rules of use that name this component. Their only author is the table in architecture.md."""
+    li = ''.join(f'<li>{md1(r[1])}</li>' for r in USE if label in r[4].split(', '))
+    return f'<h3>Limits</h3><ul>{li}</ul><p><a href="architecture.html#rules-of-use">All rules of use</a>, with where each one comes from</p>\n' if li else ''
+USE = [[c.strip() for c in l.strip('|').split('|')] for l in next(s for s in a if s.startswith('Rules of use')).split('\n') if re.match(r'\| \d+ \|', l)]
+assert len(USE) == 11 and all(all(r) for r in USE) and {n for r in USE for n in r[4].split(', ')} <= set(MADE.values()), 'a rule without a source or with an unknown component'
 for f, label in MADE.items():
     css = open(f'design/system/components/{f}.css').read()
     s = open(f'design/kit/src/{f}.html').read()
@@ -211,6 +217,7 @@ for f, label in MADE.items():
     s = re.sub(r'\{\{frame (.*?)\}\}', frame, s)
     if '{{radio}}' in s: s = s.replace('{{radio}}', radios())
     s = s.replace('{{tech}}', tech(f, css, OLD.get(f, f))); assert '{{' not in s, f
+    s = re.sub(r'(<!-- section rule .*?)(?=<!-- section )', lambda x: x[1] + limits(label), s, count=1, flags=re.S)
     lead, *secs = re.split(r'<!-- section ', s.replace('<!-- lead -->', ''))
     secs = [(x.split(' | ')[0], x.split(' | ')[1].split(' -->')[0], x.split(' -->', 1)[1].strip()) for x in secs]
     page(f, label, lead.strip(), secs, f'<style>/* states drawn from the css of the system */\n{drawn(BASE + open("design/system/components/link.css").read() + (css if f != "link" else "") + (open("design/system/components/field.css").read() if f == "select" else ""))}\n</style>\n')

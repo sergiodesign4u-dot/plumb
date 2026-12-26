@@ -1,6 +1,5 @@
 /* Page section. Organism. Page: design/kit/section.html.
    Reads: bg-surface, bg-page, bg-accent, bg-inverse, text-on-inverse, text-label-on-inverse, line-focus-on-inverse. */
-.page--bands{container-type:inline-size;max-width:none;padding:0;overflow-x:clip}   /* answers to its own width, not to the window */
 .band{padding:var(--space-band) var(--space-gutter);background:var(--bg-surface)}
 .band h2{margin-bottom:var(--space-16);font:900 var(--size-absent)/1 var(--font-display);text-wrap:balance}
 .band>p{max-width:62ch}.band>p+p{margin-top:var(--space-16)}

@@ -1,0 +1,5 @@
+/* Heading with a way back. Pattern: where I came from, then where I am, one block.
+   Built from: Breadcrumb inside Page heading.
+   Moved here: .crumb--flush from components/breadcrumb.css.
+   Stands on: 3.2, 4.4, 5.1, 5.2, 6.5, 6.6. */
+.crumb--flush{padding:0 0 var(--space-12)}   /* the heading has its own sides */

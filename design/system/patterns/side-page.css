@@ -1,0 +1,18 @@
+/* Page with a side list. Pattern: a heading across, a list of neighbours, the content.
+   Built from: Page heading, Side list, and the text of a Document shell or the sheets of a Settings shell. The shell is the container it answers to.
+   Moved here: .document__grid from components/document.css and .settings__grid from components/settings.css, two copies of one grid.
+   Stands on: 5.1, 5.2, 6.4, 6.5, 6.6. In colour today: 6.5 only. */
+.side-page{display:grid;grid-template-columns:minmax(0,1fr)}
+.side-page__main{margin:var(--space-24) var(--space-16)}
+
+/* where there is room the list stands beside the content: before it, or after it with --end */
+@container(min-width:900px){
+  .side-page{grid-template-columns:var(--space-gutter) 220px minmax(0,1fr) var(--space-gutter)}
+  .side-page>.page-heading{grid-area:1/1/2/-1;padding-top:var(--space-24)}
+  .side-page>.side-list{grid-area:2/2;margin:var(--space-40) var(--space-40) 0 0}
+  .side-page__main{grid-area:2/3;margin:var(--space-40) 0}
+
+  .side-page--end{grid-template-columns:var(--space-gutter) minmax(0,1fr) 220px var(--space-gutter)}
+  .side-page--end>.side-list{grid-area:2/3;margin:var(--space-40) 0 0 var(--space-40)}
+  .side-page--end>.side-page__main{grid-area:2/2}
+}

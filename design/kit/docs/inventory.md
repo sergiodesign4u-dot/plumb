@@ -280,7 +280,7 @@ Step 6 carries it out in the generator, stage 12 reads the last column. Pages ar
 | `.dialog .muted`, `.dialog>p` | `.dialog__note`, `.dialog__text` | dialogs | 2.8, 4.4 |
 | `.section.band` | `.band`; the class `section` goes | product page | 6.1 |
 | `.section.prose` | `.prose` | privacy policy | 6.4 to 6.7 |
-| `.document>*`, `.document__body` | `.document` > `.document__grid` > the parts | privacy policy | 6.4 to 6.7 |
+| `.document>*`, `.document__body` | `.document` > `.side-page.side-page--end` > the parts (the grid became a pattern at stage 09) | privacy policy | 6.4 to 6.7 |
 | `.system~.footer` | `.footer--wide` | 404 | 7.1 to 7.3 |
 | `.hero__claim` | `.page-heading.hero__claim` | product page | 6.1 |
 | `.list__empty`, `tr.list__ghost` | `tr.list__blank` with `.list__ghost` and `.empty` inside | empty registry | 3.1, 4.1 |

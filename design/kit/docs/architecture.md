@@ -19,7 +19,7 @@ There is no third level. A token of one component appears only when one of its s
 | Molecules | Contain atoms | 23 |
 | Organisms | Contain molecules, or frame a page. This is the ceiling | 13 |
 
-Patterns stand above them from stage 09.
+Patterns stand above them: see "Patterns" below.
 
 ## Names of roles
 
@@ -52,7 +52,37 @@ Every role has a value in the light theme and one in the dark theme, written in 
 | `design/system/` | The code that the product connects | Nothing of the showcase |
 | `design/kit/` | The pages that show the system to a person | No class of the product is drawn here |
 
-The order of files in `index.css` follows the level: atoms, molecules, organisms. The alphabet would put a dialog before the button inside it.
+The order of files in `index.css` follows the level: atoms, molecules, organisms, patterns. The alphabet would put a dialog before the button inside it.
+
+## Rules of use
+
+What never happens on a screen, although it could. Accepted by the owner, 2026-12-26. The counter read the 69 grey pages, because they hold the whole product. **Composition** is how many and next to what. **Context** is where a thing never stands. "Take another component" is not here: that is the counter-rule on the page of the component.
+
+This table is the only author. The page of each component named here repeats its rules under "Limits", built from this table.
+
+| # | Rule | Class | Taken from | Components | How to check a new screen |
+| --- | --- | --- | --- | --- | --- |
+| 1 | No more than one `.btn--main` that can be pressed. A second one waits disabled | Composition | Counter: 52 main buttons, 10 disabled, never two live at once. `wireframes/docs/conventions.md`, one main action on a screen | Button | Count the filled buttons |
+| 2 | No `.btn--main` on the card or in the source section. A dialog over the card has its own | Context | Counter: none on 17 pages. Node 2.1. `wireframes/docs/critique.md`, row 5: nine card pages had one | Button, Number card, Source section | Do both actions of the card look equal? |
+| 3 | `.value` never stands without `.state` right after it | Composition | Counter: 31 of 31. Principle 1 in `CLAUDE.md` | Value, State line | What is under the number? |
+| 4 | One `.card` on a page | Composition | Counter: 31 pages, never two. Principle 3: not another dashboard | Number card | Two numbers side by side are a dashboard |
+| 5 | `.header` never stands over a `.card`, and never together with `.bar` | Context | Counter: none of 69. The reader has no menu, `ia/docs/sitemap.md` | Analyst header, Public bar, Number card | Which of the three frames is it? |
+| 6 | `.crumb` stands over a card only for the analyst, and never on a page of the first level or on a system page | Context | Counter: 8 screens of 21 have it. `ia/docs/sitemap.md` | Breadcrumb, Number card, System page | Is there a page above this one for this person? |
+| 7 | A disabled `.btn` never stands without words that say why | Composition | 15 disabled buttons on 4 screens. Critique of stage 07, row A7: both forms broke it, repaired in colour | Button | Read what stands beside the grey button |
+| 8 | `.banner` stands between the heading and the thing it speaks about. `.banner--blocked` stands beside the control it blocks, never on top | Composition | Counter: 15 pages of 16, and 4 of 4 for the refusal. The exception, sign-in while loading, is repaired when stage 12 colours it | Banner | Heading, banner, thing |
+| 9 | One `.banner` and one `.toast` at most, and never both. A refusal is not counted | Composition | Counter: none of 69 has both | Banner, Toast | Is there one message? |
+| 10 | One `.dialog`, and never over an open `.source-section` | Composition | Counter: none of 69 | Dialog, Source section | One layer over the page |
+| 11 | `.btn--danger-main` stands only inside a `.dialog`. On the page `.btn--danger` only opens the question | Context | Decision of the owner, 2026-12-24: red deletes and does nothing else. The counter has one case, so it proves little | Button, Dialog | A full red button outside a dialog is a mistake |
+
+## Patterns
+
+A pattern is a composition that already stands on three screens or more. Its file in `design/system/patterns/` only places parts: no colour, no new look. If it needs a look, a component or a variant is missing, and that comes first.
+
+| Pattern | File | Classes | Screens | In colour |
+| --- | --- | --- | --- | --- |
+| Frame of a page | `page-frame.css` | `.page`, `.page--wide`, `.page--bands` | All but 7.3 | 9 screens, 48 pages |
+| Heading with a way back | `way-back.css` | `.crumb--flush` in a `.page-heading` | 3.2, 4.4, 5.1, 5.2, 6.5, 6.6 | 3 screens |
+| Page with a side list | `side-page.css` | `.side-page`, `.side-page--end`, `.side-page__main` | 5.1, 5.2, 6.4, 6.5, 6.6 | 1 screen, privacy. The side with the list before the content has no coloured page yet |
 
 ## Adding a component
 
