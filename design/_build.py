@@ -1,12 +1,13 @@
 """Builds the colour copies of the number card (2.1), its source section (2.7), the send dialog (2.8),
-connecting a source (3.2), defining a metric (4.4), the metric registry (4.1), the product page (6.1), the privacy policy (6.5) and the 404 (7.1) from the frozen wireframes. Run from the repository root: python3 design/_build.py
+connecting a source (3.2), defining a metric (4.4), the metric registry (4.1), the product page (6.1), the privacy policy (6.5), the 404 (7.1) and the people of the workspace (5.1) from the frozen wireframes. Run from the repository root: python3 design/_build.py
 The copy owns the visual layer only. It takes its classes from the system (design/system/), adds data attributes
 for the tape, one element, <mark>, and the drawings of DECOR, which are hidden from assistive technology."""
 import collections, glob, html, os, re
 from _names import to_system
 
 W, D = 'wireframes', 'design'
-files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send', 'product-page', 'connect-source', 'define-metric') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html', 'metric-registry-empty.html', 'metric-registry-saved.html', 'privacy.html', 'error-404.html', 'error-404-signed-in.html']
+files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send', 'product-page', 'connect-source', 'define-metric') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html', 'metric-registry-empty.html', 'metric-registry-saved.html', 'privacy.html', 'error-404.html', 'error-404-signed-in.html',
+    'workspace.html', 'workspace-invitation-pending.html', 'workspace-last-admin.html', 'workspace-no-seats.html']
 STATE = [('down', 'Source is down'), ('empty', 'The query ran and returned nothing'), ('loading', 'wf-skeleton'), ('overdue', '<b>Later than expected</b>')]
 FOOT = ('<footer class="wf-footer wf-footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span>'
         '<span class="wf-footer__links"><a href="product-page.html">What Plumb is</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></footer>')
@@ -31,6 +32,8 @@ KIT = {'sys__lead': 'lede', 'sys__said': 'banner', 'sys__tomb': 'panel panel--go
        'wf-choice__list': 'choice', 'wf-choice__item': 'choice__item', 'wf-choice': 'field-row', 'wf-form-grid__top': 'form__top', 'wf-form-grid__body': 'form__body', 'wf-form-grid': 'form__grid',
        'wf-form__actions': '', 'wf-form': 'form', 'wf-crumbs': 'crumb', 'wf-aside': 'panel', 'wf-field-row': 'field-row', 'wf-field--flagged': 'field--error', 'wf-label': 'label',
        'wf-help': 'hint', 'wf-hint': 'hint', 'wf-inline': 'hint hint--error', 'wf-pending': '', 'wf-secret': 'secret', 'wf-banner': 'banner', 'wf-steps': 'steps', 'wf-blocked': 'banner banner--blocked',
+       'wf-members__person': 'list__owner', 'wf-members__role': '', 'wf-members__status': '', 'wf-members__act': '', 'wf-members__reason': '', 'wf-members': 'list', 'wf-invite': 'form form--line',
+       'wf-set-block': 'panel panel--paper panel--large', 'wf-seats': 'seats', 'wf-settings__rail': 'side-list side-list--line', 'wf-settings__item': '', 'wf-settings__panel': 'settings__body side-page__main', 'wf-settings': 'settings',
        'wf-screen': 'page', 'wf-crumb': 'crumb', 'wf-footer': 'footer', 'wf-card': 'card', 'wf-value': 'value', 'wf-skeleton': 'skeleton', 'wf-state': 'state',
        'wf-def': 'definition', 'wf-caps': 'caption', 'wf-att--ask': 'attribution--contact', 'wf-att': 'attribution', 'wf-actions': 'actions', 'wf-src': 'source-line',
        'wf-layer': 'source-section', 'wf-dialog': 'dialog', 'wf-rows': 'rows', 'wf-row': 'row', 'wf-behind': 'behind', 'wf-toast': 'toast', 'wf-muted': 'muted',
@@ -45,7 +48,7 @@ def kit_class(c):
     raise SystemExit(f'no kit class for {c}')
 
 # the container of a button sets its size and ground, its wireframe rank sets the emphasis
-PLACE = {'sys': 'btn--large', 'wf-card': 'btn--wide', 'wf-def': 'btn--small', 'wf-src': 'btn--wide-phone', 'wf-layer': 'btn--inverse btn--small', 'wf-dialog': 'btn--snug-phone', 'wf-listhead': 'btn--large btn--fit-desktop', 'pp-strip': 'btn--large', 'pp-bar': 'btn--small',
+PLACE = {'sys': 'btn--large', 'wf-invite': 'btn--large', 'wf-members': 'btn--small', 'wf-card': 'btn--wide', 'wf-def': 'btn--small', 'wf-src': 'btn--wide-phone', 'wf-layer': 'btn--inverse btn--small', 'wf-dialog': 'btn--snug-phone', 'wf-listhead': 'btn--large btn--fit-desktop', 'pp-strip': 'btn--large', 'pp-bar': 'btn--small',
          'wf-secret': 'btn--small', 'wf-form__actions': 'btn--compact-phone', 'wf-formacts': 'btn--compact-phone', 'wf-form': '', 'wf-screen': ''}
 VOID = {'input', 'br', 'img', 'hr', 'meta', 'link'}
 
@@ -159,6 +162,11 @@ def document(m):
     m = one(m, '<main class="page">', '<main class="page page--bands">').replace(' class="is-current"', '')
     return one(m, 'and it is not kept afterwards.</p>', 'and it is not kept afterwards.</p>' + DECOR['transfer'].replace('class="transfer"', 'class="transfer transfer--sheet"'))
 
+def settings(m):   # the sheets have headings of their own; a label holds its field
+    m = one(m, '<main class="page">', '<main class="page page--wide">').replace('<h2 class="caption">', '<h2>').replace(' class="caption" scope="col"', ' scope="col"')
+    m = re.sub(r'<p><a (href="[^"]*plan-and-seats.html">)', r'<p><a class="link" \1', m)   # a link on a line of its own
+    return re.sub(r'<label>(\s*)<span class="caption">', r'<label class="field-row">\1<span class="label">', m)
+
 def product(m):
     m = re.sub(r'<h3 class="card__name">(.*?)</h3>', r'<h2 class="card__name">\1</h2>', m)   # no level is skipped after the h1
     m = m.replace('class="value"', 'class="value value--figure"').replace('class="source-line"', 'class="source-line source-line--last"')
@@ -181,6 +189,11 @@ def one(t, a, b):
 # a question that leads nowhere; out of the colour copies by the owner on 2026-12-24 until the documentation exists
 NOWHERE = r'\s*<p class="wf-(?:help|hint)"><span class="wf-pending">Where do I find this\?</span></p>'
 
+def roles(m):   # a phone lays the rows out as blocks, which drops table semantics unless the roles are explicit
+    for tag, role in (('table', 'table'), ('thead', 'rowgroup'), ('tbody', 'rowgroup'), ('tr', 'row'), ('th', 'columnheader'), ('td', 'cell')):
+        m = re.sub(rf'<{tag}(?=[ >])', f'<{tag} role="{role}"', m)
+    return m
+
 def build(name):
     src = open(f'{W}/{name}').read()
     m = re.sub(r'\n\s*<!--.*?-->', '', re.search(r'<main.*?</main>', src, re.S)[0], flags=re.S)
@@ -197,9 +210,7 @@ def build(name):
             return f'<td class="wf-list__state" data-age="{age}">{s}</td>'
         m = re.sub(r'<td class="wf-list__state">([^<]*)</td>', row, m)
         m = re.sub(r'<td class="wf-list__owner">((\w)\w* (\w)\w*)</td>', r'<td class="wf-list__owner" data-initials="\2\3">\1</td>', m)
-        # a phone lays the rows out as blocks, which drops table semantics unless the roles are explicit
-        for tag, role in (('table', 'table'), ('thead', 'rowgroup'), ('tbody', 'rowgroup'), ('tr', 'row'), ('th', 'columnheader'), ('td', 'cell')):
-            m = re.sub(rf'<{tag}(?=[ >])', f'<{tag} role="{role}"', m)
+        m = roles(m)
         state = 'registry'
     elif name.startswith('error-404'):
         m = m.replace('<div id="wf-header"></div>', head(None))
@@ -209,6 +220,11 @@ def build(name):
         m = one(m, '<div id="wf-publicbar"></div>', BAR)
         m = re.sub(r'<div id="wf-footer"[^>]*></div>', FULLFOOT, m)
         state = 'plain'
+    elif name.startswith('workspace'):
+        m = one(m, '<div id="wf-header"></div>', head(None))
+        m = re.sub(r'<div id="wf-footer"[^>]*></div>', APPFOOT, m)
+        m = re.sub(r'<td class="wf-members__person">((\w)\w* (\w)\w*)</td>', r'<td class="wf-members__person" data-initials="\2\3">\1</td>', m)
+        m = roles(m); state = 'plain'
     elif name.startswith(('connect-source', 'define-metric')):
         m = one(m, '<div id="wf-header"></div>', head('Sources' if name[0] == 'c' else 'Metrics', 'true'))
         m = re.sub(r'<div id="wf-footer"[^>]*></div>', APPFOOT, m)
@@ -232,6 +248,7 @@ def build(name):
     m = to_kit(m)
     if name.startswith('product-page'): m = product(m)
     if name == 'privacy.html': m = document(m)
+    if name.startswith('workspace'): m = settings(m)
     if name.startswith('error-404'):
         m = one(m, '<main class="page">', '<main class="page page--bands">')
         m = one(m, 'pointed to a number card.</p>', 'pointed to a number card.</p>' + DECOR['lost'])

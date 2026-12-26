@@ -368,3 +368,5 @@ The owner asked for one more audit of the whole project in several rounds and an
 **Eleven rules of use, accepted by the owner.** They say what never happens on a screen. The table in `design/kit/docs/architecture.md` is the only author, and the pages of the components repeat it by script.
 
 **Sign-in while loading will show its message above the field,** by rule 8, when stage 12 colours it. The wireframe stays frozen.
+
+**The People screen, 5.1, tests the system.** Chosen by the owner, 2026-12-26. Its four grey pages were dressed in what the system already has, with no new style. What was missing went into the backlog and was not drawn by hand. The screen stays after the MVP: only its colour came early.

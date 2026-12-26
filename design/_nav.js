@@ -300,23 +300,23 @@ window.DESIGN_NAV = [
     "label": "Workspace and people",
     "node": "5.1",
     "file": "workspace.html",
-    "done": false,
+    "done": true,
     "later": true,
     "states": [
      {
       "label": "The last administrator",
       "file": "workspace-last-admin.html",
-      "done": false
+      "done": true
      },
      {
       "label": "Invitation pending",
       "file": "workspace-invitation-pending.html",
-      "done": false
+      "done": true
      },
      {
       "label": "No seats left",
       "file": "workspace-no-seats.html",
-      "done": false
+      "done": true
      }
     ]
    },

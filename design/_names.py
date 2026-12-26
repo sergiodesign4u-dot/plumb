@@ -75,6 +75,13 @@ def to_system(t):
         t = re.sub(r'((?:<(p|nav) class="crumb".*?</\2>\s*)+)(<h1>.*?</h1>)', lambda x: '<header class="page-heading page-heading--band">' + x[1].replace('class="crumb"', 'class="crumb crumb--flush"') + x[3] + '</header>', t, count=1, flags=re.S)
         t = t.replace('class="connection"', 'class="connection connection--band"')
 
+    # settings: the heading across, then the list and the sheets
+    if '<div class="settings">' in t:
+        crumb = re.search(r'<nav class="crumb".*?</nav>\s*', t, re.S)[0]; h1 = re.search(r'<h1>.*?</h1>\s*', t)[0]
+        t = t.replace(crumb, '').replace(h1, '')
+        t = inside(t, r'<div class="settings">', 'div', lambda b: b[:-6] + '</div></div>')
+        t = re.sub(r'(<div class="settings">\s*)(<nav class="side-list.*?</nav>)', lambda x: x[1] + '<div class="side-page">' + x[2] + '<header class="page-heading page-heading--band">' + crumb.strip().replace('class="crumb"', 'class="crumb crumb--flush"') + h1.strip() + '</header>', t, flags=re.S)
+
     # documents
     def document(b):
         rail = re.search(r'<nav class="side-list".*?</nav>', b, re.S)[0]

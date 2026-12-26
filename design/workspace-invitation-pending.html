@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People - Plumb</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="system/index.css">
+<link rel="stylesheet" href="_nav.css">
+<script src="_panel.js"></script>
+</head>
+<body data-state="plain">
+<div class="page page--wide">
+      <a class="skip" href="#main">Skip to content</a>
+      <header class="header"><a href="metric-registry.html" class="wordmark">Plumb</a><nav class="header__nav" aria-label="Main"><a href="metric-registry.html">Metrics</a><a href="../wireframes/sources.html">Sources</a></nav><a href="metric-registry.html" class="header__route">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="../wireframes/sign-in.html">Sign out</a></div></details></header>
+      <main id="main" tabindex="-1">
+
+      <div class="settings">
+        <div class="side-page"><nav class="side-list side-list--line" aria-label="Settings sections">
+          <a aria-current="page" href="workspace.html">People</a>
+          <a href="../wireframes/plan-and-seats.html">Plan and seats</a>
+        </nav><header class="page-heading page-heading--band"><nav class="crumb crumb--flush" aria-label="Breadcrumb">Settings <span aria-hidden="true">&rsaquo;</span> <b>People</b></nav><h1>People</h1></header>
+
+        <section class="settings__body side-page__main">
+          <section class="panel panel--paper panel--large">
+            <h2>Invite someone</h2>
+            <form class="form form--line" action="workspace-invitation-pending.html" method="get">
+              <label class="field-row">
+                <span class="label">Work email</span>
+                <input class="field" type="email" name="email" placeholder="name@company.com" autocomplete="off">
+              </label>
+              <label class="field-row">
+                <span class="label">Role</span>
+                <select class="field select" name="role">
+                  <option>Analyst</option>
+                  <option>Admin</option>
+                </select>
+              </label>
+              <button class="btn btn--main btn--large" type="submit">Send invitation</button>
+            </form>
+          </section>
+          <section class="panel panel--paper panel--large">
+            <h2>Members</h2>
+            <table role="table" class="list">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col">Person</th>
+                  <th role="columnheader" scope="col">Role</th>
+                  <th role="columnheader" scope="col">Status</th>
+                  <th role="columnheader" scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+              <tr role="row" class="list-row">
+                <td role="cell" class="list__owner"><span class="owner-mark owner-mark--small" aria-hidden="true">DR</span>Dana Reyes</td>
+                <td role="cell"><select class="field select" aria-label="Role"><option selected>Admin</option><option>Analyst</option></select></td>
+                <td role="cell">Active</td>
+                <td role="cell"><button class="btn btn--small" type="button">Remove</button></td>
+              </tr>
+              <tr role="row" class="list-row">
+                <td role="cell" class="list__owner"><span class="owner-mark owner-mark--small" aria-hidden="true">PR</span>Priya Raman</td>
+                <td role="cell"><select class="field select" aria-label="Role"><option selected>Admin</option><option>Analyst</option></select></td>
+                <td role="cell">Active</td>
+                <td role="cell"><button class="btn btn--small" type="button">Remove</button></td>
+              </tr>
+              <tr role="row" class="list-row">
+                <td role="cell" class="list__owner"><span class="owner-mark owner-mark--small" aria-hidden="true">MH</span>Marcus Hale</td>
+                <td role="cell"><select class="field select" aria-label="Role"><option>Admin</option><option selected>Analyst</option></select></td>
+                <td role="cell">Active</td>
+                <td role="cell"><button class="btn btn--small" type="button">Remove</button></td>
+              </tr>
+              <tr role="row" class="list-row">
+                <td role="cell" class="list__owner">sam@northwind.com</td>
+                <td role="cell"><select class="field select" aria-label="Role"><option>Admin</option><option selected>Analyst</option></select></td>
+                <td role="cell">Invited August 12</td>
+                <td role="cell"><a class="btn btn--small" href="workspace.html">Cancel</a></td>
+              </tr>
+              </tbody>
+            </table>
+          </section>
+          <section class="panel panel--paper panel--large">
+            <h2>Seats</h2>
+            <div class="seats">
+              <p class="seats__count">4 of 5 seats used</p>
+              <p class="muted">Readers do not need an account or a seat.</p>
+              <p class="muted">An invitation holds a seat until it is accepted.</p>
+              <p><a class="link" href="../wireframes/plan-and-seats.html">Plan and seats</a></p>
+            </div>
+          </section>
+        </section>
+      </div></div>
+      </main>
+      <footer class="footer footer--app"><span>Plumb</span><span>2026</span></footer>
+</div>
+<script src="_ctx.js"></script>
+<script src="_nav.js"></script>
+</body>
+</html>
