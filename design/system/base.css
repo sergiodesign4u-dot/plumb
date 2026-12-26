@@ -13,7 +13,7 @@
 p,h1,h2,dl,dd{margin:0}
 
 /* page: the ground says whether there is a value. Its width and sides: patterns/page-frame.css */
-body{margin:0;min-height:100vh;background:var(--bg-page-value);color:var(--text-primary);font:400 var(--size-body)/1.5 var(--font-text)}
+body{margin:0;min-height:100vh;background:var(--bg-page-value);color:var(--text-primary);font:400 var(--size-body)/1.5 var(--font-text);overflow-wrap:break-word}   /* the longest word breaks instead of leaving the page, at text of 200% */
 body[data-state=down],body[data-state=empty],body[data-state=loading],body[data-state=registry],body[data-state=plain]{background:var(--bg-page)}
 
 /* the way past a header: first stop of the keyboard, out of sight until then */
@@ -25,8 +25,8 @@ main:focus{outline:0}   /* it takes the focus only from that link */
 /* text */
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
 .muted{color:var(--text-secondary)}
-.lede{max-width:46ch;font-size:var(--size-lede);line-height:1.4;text-wrap:pretty}
-.bullets{max-width:62ch;margin:var(--space-12) 0;padding-left:var(--space-20)}   /* a list inside a text */
+.lede{max-width:var(--container-lede);font-size:var(--size-lede);line-height:1.4;text-wrap:pretty}
+.bullets{max-width:var(--container-text);margin:var(--space-12) 0;padding-left:var(--space-20)}   /* a list inside a text */
 .bullets li+li{margin-top:var(--space-8)}
 ::selection{background:var(--color-ink);color:var(--color-tape)}  /* one place, the same in both themes: primitive on purpose */
 

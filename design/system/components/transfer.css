@@ -8,5 +8,5 @@
 .transfer__words{padding:var(--space-20);border-radius:var(--radius-card);background:var(--bg-accent);color:var(--text-primary);font-weight:500}
 
 /* a black sheet of its own, on a page that is not black */
-.transfer--sheet{padding:var(--space-inset);border-radius:var(--radius-card);background:var(--bg-inverse)}
-@container(max-width:519px){.transfer--sheet{grid-template-columns:1fr 28px 1.5fr;padding:var(--space-16)}.transfer--sheet .transfer__words{padding:var(--space-16) var(--space-12);font-size:var(--size-small)}}
+.transfer--sheet{padding:var(--space-inset);border-radius:var(--radius-card);background:var(--bg-inverse)}.transfer--sheet .transfer__words{font-size:var(--size-tight)}
+@container(width<32rem){.transfer--sheet{grid-template-columns:1fr 28px 1.5fr;padding:var(--space-16)}.transfer--sheet .transfer__words{padding:var(--space-16) var(--space-12)}}

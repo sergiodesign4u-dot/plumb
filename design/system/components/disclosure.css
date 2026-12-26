@@ -6,7 +6,7 @@
 .disclosure summary::-webkit-details-marker{display:none}
 .disclosure summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) 50%/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 100% no-repeat}
 .disclosure[open] summary::after{background-size:100% 2px,0 0}
-.disclosure p{max-width:62ch;padding-bottom:var(--space-20)}
+.disclosure p{max-width:var(--container-text);padding-bottom:var(--space-20)}
 
 /* column of the footer: on black, open on a computer */
 .disclosure--column,.disclosure--column:last-child{border-width:var(--border-hair) 0 0;border-color:var(--line-hair-on-inverse)}

@@ -7,6 +7,6 @@
 .dialog__note{margin:var(--space-12) 0 var(--space-16);font-size:var(--size-small);color:var(--text-secondary)}
 .dialog>.toast{margin-bottom:var(--space-12)}
 
-/* a phone: a sheet from the bottom; the page can be scrolled out from under it. Wider: in the middle */
-@media(max-width:699px){.page:has(.dialog){padding-bottom:70vh}}
-@media(min-width:700px){.dialog{inset:50% auto auto 50%;width:520px;padding:var(--space-32);border-radius:var(--radius-card);translate:-50% -50%}}
+/* a narrow window: a sheet from the bottom; the page can be scrolled out from under it. Wider: in the middle */
+@media(width<43.75rem){.page:has(.dialog){padding-bottom:70vh}}
+@media(width>=43.75rem){.dialog{inset:50% auto auto 50%;width:32.5rem;padding:var(--space-32);border-radius:var(--radius-card);translate:-50% -50%}}

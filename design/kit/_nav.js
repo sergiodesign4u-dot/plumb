@@ -8,6 +8,7 @@ window.KIT_NAV = [
     { file: 'color.html', label: 'Colour', blurb: 'Both themes on real screens, every role, every contrast' },
     { file: 'typography.html', label: 'Typography', blurb: 'Two fonts and the scale of sizes' },
     { file: 'geometry.html', label: 'Geometry', blurb: 'Spaces, corners, controls, the frame of a page' },
+    { file: 'responsive.html', label: 'Responsive', blurb: 'Two points, thresholds, what each component does at width' },
     { file: 'signs.html', label: 'Drawn signs', blurb: 'The tape and the signs. Plumb has no icons' }
   ] },
   { group: 'Atoms', pages: [
@@ -27,7 +28,7 @@ window.KIT_NAV = [
     { file: 'wordmark.html', label: 'Wordmark', blurb: 'Plumb' }
   ] },
   { group: 'Molecules', pages: [
-    { file: 'actions.html', label: 'Action row', blurb: 'In a form, in a dialog, stuck on a phone' },
+    { file: 'actions.html', label: 'Action row', blurb: 'In a form, in a dialog, held at the bottom of a window' },
     { file: 'attribution.html', label: 'Attribution', blurb: 'Who declared it, when, whom to ask' },
     { file: 'banner.html', label: 'Banner', blurb: 'A fact and the next step' },
     { file: 'breadcrumb.html', label: 'Breadcrumb', blurb: 'One step back' },

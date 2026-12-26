@@ -11,7 +11,7 @@
 .field--text{min-height:calc(3lh + var(--space-32));padding-block:var(--space-12);line-height:1.5;resize:vertical;field-sizing:content}
 .field--definition{font-size:var(--size-def);font-weight:500;line-height:1.32}   /* the size the reader will see */
 .field--code{font-family:var(--font-code)}
-@media(max-width:699px){.field--definition,.field--code{min-height:calc(6lh + var(--space-32))}}
+@container(width<40rem){.field--definition,.field--code{min-height:calc(6lh + var(--space-32))}}
 .field--number{max-width:8rem;font-variant-numeric:tabular-nums}
 
 /* states */

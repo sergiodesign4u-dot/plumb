@@ -149,6 +149,12 @@ Rules in `voice/docs/voice.md`, every string in `voice/docs/microcopy.md`. Say w
 
 **The system has two levels of tokens, not three,** a raw value and a role of colour, and a role lives in both themes or does not exist. The dark theme stays in the system and is not in the product for the MVP. Rules: `design/kit/docs/architecture.md`.
 
+## Responsive
+
+**One layout that breathes, not three versions.** First a value that follows the width, then a cap or an `@container` in the component, and a point of the window last. Audit of every screen, thresholds and reasons: `design/kit/docs/responsive.md`. *Forbids:* `@media`, `@container` or `style` in the file of a screen, a third point without the owner, a point or a class named by a device, a size of text switched at a width.
+
+**The header stays when the page is scrolled and is the only carrier of the navigation at every width.** *Forbids:* a bar at the bottom, a menu behind a button, a card shown beside the registry.
+
 ## Adding to the system
 
 **A new thing appears in `design/system/` first and on the screen second.** Steps for a component, a pattern, a value and a rule: `design/kit/docs/architecture.md`, "Adding to the system". *Forbids:* a style that lives on a screen only, and a gap patched on the screen instead of written into `design/kit/docs/backlog.md`.

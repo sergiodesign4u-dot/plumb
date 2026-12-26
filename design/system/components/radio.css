@@ -1,6 +1,6 @@
 /* Radio. Atom: a label that holds its input. Page: design/kit/radio.html. The group is part of the field row.
    Reads: line-control, bg-field, bg-highlight, bg-hover-quiet, line-focus, line-focus-gap, shadow-press. */
-.radio{display:flex;align-items:center;gap:var(--space-12);min-height:var(--control);padding:0 var(--space-16);border:var(--border-control) solid var(--line-control);border-radius:var(--radius-card);font-weight:600;cursor:pointer;transition:background-color .2s}
+.radio{display:flex;align-items:center;gap:var(--space-12);min-height:var(--control);padding:0 var(--space-16);border:var(--border-control) solid var(--line-control);border-radius:var(--radius-card);font-weight:600;overflow-wrap:anywhere;cursor:pointer;transition:background-color .2s}
 .radio input{appearance:none;flex:none;width:20px;height:20px;margin:0;border:var(--border-control) solid var(--line-control);border-radius:var(--radius-round);background:var(--bg-field);cursor:inherit}
 .radio input:checked{border-width:6px}
 

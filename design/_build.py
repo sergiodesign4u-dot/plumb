@@ -48,8 +48,8 @@ def kit_class(c):
     raise SystemExit(f'no kit class for {c}')
 
 # the container of a button sets its size and ground, its wireframe rank sets the emphasis
-PLACE = {'sys': 'btn--large', 'wf-invite': 'btn--large', 'wf-members': 'btn--small', 'wf-card': 'btn--wide', 'wf-def': 'btn--small', 'wf-src': 'btn--wide-phone', 'wf-layer': 'btn--inverse btn--small', 'wf-dialog': 'btn--snug-phone', 'wf-listhead': 'btn--large btn--fit-desktop', 'pp-strip': 'btn--large', 'pp-bar': 'btn--small',
-         'wf-secret': 'btn--small', 'wf-form__actions': 'btn--compact-phone', 'wf-formacts': 'btn--compact-phone', 'wf-form': '', 'wf-screen': ''}
+PLACE = {'sys': 'btn--large', 'wf-invite': 'btn--large', 'wf-members': 'btn--small', 'wf-card': 'btn--wide', 'wf-def': 'btn--small', 'wf-src': 'btn--wide', 'wf-layer': 'btn--inverse btn--small', 'wf-dialog': 'btn--snug', 'wf-listhead': 'btn--large', 'pp-strip': 'btn--large', 'pp-bar': 'btn--small',
+         'wf-secret': 'btn--small', 'wf-form__actions': 'btn--row', 'wf-formacts': 'btn--row', 'wf-form': '', 'wf-screen': ''}
 VOID = {'input', 'br', 'img', 'hr', 'meta', 'link'}
 
 def to_kit(m):
@@ -201,7 +201,7 @@ def define(name, m):   # the slot at the end of the line waits for the number th
     look = {'define-metric': 'none', 'define-metric-running': 'try', 'define-metric-ran': 'on', 'define-metric-error': 'off'}.get(name[:-5])
     if look: m = one(m, '</h1>', '</h1>' + DECOR[f'query {look}'])
     if 'Definition before August 3' in m: m = one(m, '<p>Distinct users with', '<p>Distinct <mark>users</mark> with')
-    return sheet(one(m, '<main class="page">', '<main class="page page--wide page--form">').replace('<label for=', '<label class="label" for='))
+    return sheet(one(m, '<main class="page">', '<main class="page page--wide page--form page--column">').replace('<label for=', '<label class="label" for='))
 
 def connect(name, m):
     look = {'connect-source': 'none', 'connect-source-testing': 'try', 'connect-source-connected': 'on', 'connect-source-existing': 'on'}.get(name[:-5], 'off')

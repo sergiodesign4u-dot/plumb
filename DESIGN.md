@@ -16,18 +16,18 @@ colors:
 typography:
   display:
     fontFamily: "Big Shoulders Display, sans-serif"
-    fontSize: "clamp(6.75rem, 26vw, 15rem)"
+    fontSize: "clamp(6.75rem, 1.475rem + 23.45vw, 15rem)"
     fontWeight: 900
     lineHeight: 0.86
     letterSpacing: "-0.01em"
   headline:
     fontFamily: "Big Shoulders Display, sans-serif"
-    fontSize: "clamp(1.75rem, 5vw, 2.5rem)"
+    fontSize: "clamp(1.75rem, 1.136rem + 2.727vw, 2.5rem)"
     fontWeight: 900
     lineHeight: 1
   title:
     fontFamily: "Work Sans, sans-serif"
-    fontSize: "clamp(1.25rem, 3.2vw, 1.625rem)"
+    fontSize: "clamp(1.25rem, 0.951rem + 1.327vw, 1.625rem)"
     fontWeight: 500
     lineHeight: 1.32
   body:
@@ -43,8 +43,8 @@ typography:
 rounded:
   card: "6px"
 spacing:
-  card: "clamp(20px, 5vw, 48px)"
-  tape: "78px"
+  card: "min(clamp(1.25rem, 5vw, 3rem), 6.25vw)"
+  tape: "4.875rem"
 components:
   button-outline:
     backgroundColor: "transparent"
@@ -196,9 +196,21 @@ On the product page the number is `--size-figure-card`, counted from its card, a
 
 The card is one column, at most 736px, with 12px of ground at its sides. Inner inset is `--space-card`, 20 to 48px. Order is fixed: name, value, age, tape, definition, owner, source, actions.
 
-The registry is wide: a header band across the window, then a table of at most 1200px. Below 700px each row becomes a stacked block and keeps its table roles.
+The registry is wide: a header band across the window, then a table of at most 1200px. Below 760px each row becomes a stacked block and keeps its table roles.
 
-Breakpoints in the code. Window: 520, 620 and 700px. Container: 340, 512 (32rem), 520, 640, 700, 760, 900, 960 and 1200px. Stage 10 decides which stay.
+A form with nothing beside it is one column of at most 928px, in line with its heading.
+
+## Responsive
+
+One layout that breathes, not a phone version and a computer version. First a value that follows the width, then a cap or a component that asks its container, and a point of the window last.
+
+- **Two points:** `--bp-row-sticks` 22.5rem, from which the row of a form holds to the bottom of the window, and `--bp-shell-wide` 43.75rem, from which the header takes one line and the dialog stands in the middle. A third is a decision of the owner.
+- **Containers:** components change at 14, 32, 40, 47.5, 56.25, 62.5 and 75rem of the room they were given.
+- **Navigation is the same at every width:** one header with two places. It stays when the page is scrolled. A reader has none.
+- **A line of text** is at most 75 letters.
+- **A screen has no width rules of its own.**
+
+Audit of every screen, thresholds and reasons: `design/kit/docs/responsive.md`.
 
 ## Elevation & Depth
 
@@ -246,7 +258,7 @@ The line is set at 17px (`--size-body`), and the contact address is a 44px targe
 
 ### Send dialog
 
-A bottom sheet on a phone, a centred 520px dialog from 700px. The link stands on yellow and is selected whole.
+A bottom sheet on a phone, a centred 520px dialog from `--bp-shell-wide`. The link stands on yellow and is selected whole.
 
 ### Field
 

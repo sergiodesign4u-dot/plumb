@@ -5,17 +5,17 @@
 .tape{--run:8%;--age:28.6%;--at:11.2%;--major:14.286%;position:relative;display:block;height:var(--space-tape);overflow:hidden;border-block:var(--border-control) solid var(--line-strong);color:var(--text-on-tape);font:800 var(--size-tape)/1 var(--font-display);
   background-color:var(--tape-fill);background-repeat:no-repeat;
   background-image:linear-gradient(var(--tape-line),var(--tape-line)),repeating-linear-gradient(90deg,var(--tape-line) 0 2px,transparent 2px var(--major)),repeating-linear-gradient(90deg,var(--tape-line) 0 1px,transparent 1px calc(var(--major)/5));
-  background-position:var(--at) 0,0 0,0 0;background-size:var(--age) 100%,100% 24px,100% 13px}   /* 70 minutes across: 20 minutes of age is 28.6 percent */
+  background-position:var(--at) 0,0 0,0 0;background-size:var(--age) 100%,100% 1.5rem,100% .8125rem}   /* 70 minutes across: 20 minutes of age is 28.6 percent */
 .tape::before,.tape::after{position:absolute;white-space:nowrap}
-.tape::before{content:attr(data-run) / "";bottom:8px;left:calc(var(--run) + 10px);color:var(--text-label-on-inverse)}
-.tape::after{content:attr(data-now) / "";top:42px;left:calc(var(--run) + var(--age) + 8px)}
+.tape::before{content:attr(data-run) / "";bottom:.5rem;left:calc(var(--run) + 10px);color:var(--text-label-on-inverse)}
+.tape::after{content:attr(data-now) / "";top:2.625rem;left:calc(var(--run) + var(--age) + 8px)}
 
 /* state: it comes from the data, never from a designer */
 .tape[data-state=late]{--run:2%;--age:76.2%;--at:8.4%}   /* 7 hours across: 5 hours 20 minutes of age is 76.2 percent */
 .tape[data-state=down]{background:repeating-linear-gradient(-45deg,var(--line-strong) 0 10px,var(--bg-surface) 10px 26px)}
-.tape[data-state=down]::before{bottom:19px;left:var(--space-card);padding:var(--space-8) var(--space-12);border:var(--border-control) solid var(--line-strong);background:var(--bg-surface);color:var(--text-primary)}
+.tape[data-state=down]::before{bottom:1.1875rem;left:var(--space-card);padding:var(--space-8) var(--space-12);border:var(--border-control) solid var(--line-strong);background:var(--bg-surface);color:var(--text-primary)}
 .tape[data-state=empty],.tape--blank{--run:36.6%;--age:0%;color:var(--text-primary);background-color:transparent;
-  background-image:repeating-linear-gradient(90deg,var(--line-strong) 0 2px,transparent 2px var(--major)),repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px calc(var(--major)/5));background-position:0 0;background-size:100% 24px,100% 13px}
+  background-image:repeating-linear-gradient(90deg,var(--line-strong) 0 2px,transparent 2px var(--major)),repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px calc(var(--major)/5));background-position:0 0;background-size:100% 1.5rem,100% .8125rem}
 .tape[data-state=loading]{--run:0%;--age:18%;--at:0%;animation:tape-run 1.8s cubic-bezier(.65,0,.35,1) infinite alternate}
 @keyframes tape-run{to{background-position:100% 0,0 0,0 0}}
 

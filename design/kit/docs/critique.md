@@ -122,3 +122,43 @@ Instruments: Codex over the files (read only, two passes), a reader with a clean
 | Stages 08 to 11 as one group in the project menu | **Skipped,** decided at stage 08 |
 | Wireframes untouched | Done, 0 files |
 | A real iPhone, a screen reader, a reader from the market | **Not done.** The contract does not ask for them, the risk stays |
+
+## Stage 10, 2026-12-27
+
+Five readings. **Own** measurements after every step: 55 widths from 320 to 1600px, pixels against the version of the morning, focus from the keyboard, letters in a line, text of 125 and 200%. **An independent reviewer** of the css with a browser. **A reader** with no context, who planned three grey screens from the documents alone. **A technical audit** by `impeccable`: 18 of 20, no P0 and no P1. **Codex did not take part:** its limit was used up. Its mechanical classes are now checks inside `_system.py`, and a browser script looked for a container above every component that asks for one.
+
+### Defects
+
+| # | Defect | Found by | What became of it |
+| --- | --- | --- | --- |
+| 1 | The row of a form covered the field in focus at 320px, and at 360px with larger text | Third full audit, own | Repaired, point `--bp-row-sticks` |
+| 2 | The registry between 700 and 760px: names and states in two and three lines | Own | Repaired, table from 47.5rem |
+| 3 | The product page between 900 and 990px: the address and the button in two lines | Own | Repaired, two columns from 62.5rem |
+| 4 | Text of 200%: sideways scroll of the form of a source, the role of a member under the button "Remove" | Own | Repaired |
+| 5 | Columns of the footer, two and one under it, between 440 and 700px, made on the way | Own | Taken back |
+| 6 | The held header showed a slice of the name Plumb at text of 200%, made on the way | Reviewer | Repaired |
+| 7 | The held header cut the focus ring of the path, made on the way | Reviewer | Repaired, checked in Chromium |
+| 8 | The number on a slip was up to 7% smaller around 1300px, made on the way | Reviewer | Repaired |
+| 9 | "Without a container a component always looks as in a wide place" was false for half of them | Reader | Repaired |
+| 10 | The row of the audit for Pricing named a token where a component is missing | Reader | Repaired, stage 12 makes it |
+| 11 | Whose 40rem a form in one line asks about, which panels are containers, how a query is written, what happens after a third point is allowed | Reader | Repaired |
+| 12 | `impeccable`: "black text outside the palette" on six pages | Detector | False, it does not follow the stylesheet |
+| 13 | A tall field, the definition or the query, reached by the keyboard can have its lower part under the row of the form or below the window: 18 of 1310 stops, on narrow windows and at larger text. Its beginning is always in sight | Own | Left: the field grows with its text and the cursor starts at its beginning |
+
+### The contract of the stage
+
+| Line | Answer |
+| --- | --- |
+| Census over four places, a decision for each of the 21 screens, behaviour for each of the 51 components | Done |
+| Two points at most, in `rem`, each with a reason, named by the change | Done, two |
+| Sizes of text fluid with a part in `rem`, none switched at a width | Done |
+| No width rules in the file of a screen, the ban in two places | Done, and the script stops at one |
+| One carrier of the navigation at each width | Done, 55 widths |
+| Roll-call of components, N = M + K | Done: atoms 14 = 5 + 9, molecules 23 = 17 + 6, organisms 14 = 12 + 2 |
+| Nothing different at 360px | **Done differently.** 40 of 55 views are the same to a pixel. Fifteen carry repairs that the backlog had sent to this stage |
+| Every difference on a wide window has a row | Done: `responsive.md` and `tokens-audit.md` |
+| New behaviour only with a job behind it | Done, none was needed |
+| Review by the owner at step 2 | **Skipped,** the owner asked for the stage to run without stops |
+| Codex | **Not done,** see above |
+| A real iPhone, a screen reader | **Not done** |
+| Wireframes untouched | Done, 0 files |

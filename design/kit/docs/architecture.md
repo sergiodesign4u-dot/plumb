@@ -68,7 +68,7 @@ This table is the only author. The page of each component named here repeats its
 | 4 | One `.card` on a page | Composition | Counter: 31 pages, never two. Principle 3: not another dashboard | Number card | Two numbers side by side are a dashboard |
 | 5 | `.header` never stands over a `.card`, and never together with `.bar` | Context | Counter: none of 69. The reader has no menu, `ia/docs/sitemap.md` | Analyst header, Public bar, Number card | Which of the three frames is it? |
 | 6 | `.crumb` stands over a card only for the analyst, and never on a page of the first level or on a system page. A section with no page of its own stands in the path as a word, not as a link | Context | Counter: 8 screens of 21 have it. `ia/docs/sitemap.md` | Breadcrumb, Number card, System page | Is there a page or a section above this one for this person? |
-| 7 | A blocked control, `.btn`, `.field` or `.select`, never stands without words that say why | Composition | 15 disabled buttons on 4 screens. Critique of stage 07, row A7: both forms broke it, repaired in colour. Widened from buttons to every control by the People screen, step 5. In a row that sticks to the bottom of a phone the reason sticks with it, `actions__why`: the full audit, 2026-12-26 | Button, Field, Select | Read what stands beside the grey control |
+| 7 | A blocked control, `.btn`, `.field` or `.select`, never stands without words that say why | Composition | 15 disabled buttons on 4 screens. Critique of stage 07, row A7: both forms broke it, repaired in colour. Widened from buttons to every control by the People screen, step 5. In a row held at the bottom of the window the reason stays with it, `actions__why`: the full audit, 2026-12-26 | Button, Field, Select | Read what stands beside the grey control |
 | 8 | `.banner` stands between the heading and the thing it speaks about. `.banner--blocked` stands beside the control it blocks, with room between them, never on top | Composition | Counter: 15 pages of 16, and 4 of 4 for the refusal. The exception, sign-in while loading, is repaired when stage 12 colours it. The room was added by the People screen, step 5: a refusal touched its button | Banner | Heading, banner, thing |
 | 9 | One `.banner` and one `.toast` at most, and never both. A refusal is not counted, and neither is the banner that names the consequence of saving a metric or a source | Composition | Counter: none of 69 has both. The consequence was added by the owner, 2026-12-26: while a metric is edited it stays beside the answer of the run, node 4.7, and while a source is edited beside the answer of the test, node 3.4 | Banner, Toast | Is there one message? |
 | 10 | One `.dialog`, and never over an open `.source-section` | Composition | Counter: none of 69 | Dialog, Source section | One layer over the page |
@@ -95,7 +95,7 @@ In colour the page with a side list has both forms since step 5: the list before
 1. `design/system/components/<name>.css`, with its states in both themes
 2. `design/kit/src/<name>.html`, the words of its page: anatomy, variants, when to use it, rule and counter-rule, states. The page itself is built by `python3 design/_system.py`
 3. An entry in `design/kit/_nav.js`, the registry of the showcase, in the group of its level
-4. A row in the table "Consolidation" of `design/kit/docs/inventory.md`, with its level, and the new count of that level in "Ladder of components" above
+4. A row in the table "Consolidation" of `design/kit/docs/inventory.md`, with its level and its behaviour at width, and the new count of that level in "Ladder of components" above
 5. An `@import` in the group of its level in `index.css`, not at the end of the file
 
 Two cases the script asks about by name: a class that is not called like its file goes into `CLS` of `design/_system.py`, a component that stands on no coloured page yet into `NOT_YET`.
@@ -106,6 +106,12 @@ Two cases the script asks about by name: a class that is not called like its fil
 
 **A value** goes into `design/system/tokens.css` at its level, a raw value or a role, with its origin in a comment. A role has a value in both themes. A role of text or of a line also says in its comment on which grounds it stands and what its limit is, for example `On surface, page: light 0, dark 0, limit 4.5.` The script fills in the measured figures and stops without this sentence. One value stands on one line, with two spaces before its comment: the script stops at a line it cannot read. A size of text shows itself on the page Typography with a sample of its own if `TXT` in `design/_system.py` has one.
 
+**Behaviour at a width** goes from the first to the last: a fluid value, then a cap or an `@container` in the file of the component, then a point. An `@container` asks about one of the thresholds listed in `design/kit/docs/responsive.md`; a new one is a row there first. Whoever places the component declares `container-type`, and never around a dialog. The component gets its words in the column "Behaviour at width" of `inventory.md`.
+
+**A new point** is a decision of the owner. There are two, two is the ceiling, and they are only for what is fastened to the window. A point is named by what changes, never by a device.
+
+**A screen never has `@media`, `@container` or `style`.** If a screen behaves badly at some width, the repair is in its component, its pattern or a token. The script stops when it finds one.
+
 **A rule of use** is a row in "Rules of use" above with "Taken from" filled in: counted on screens, decided by the owner, or caught by a critique. The pages of its components show it by themselves.
 
 ## Where a change goes
@@ -115,6 +121,7 @@ Two cases the script asks about by name: a class that is not called like its fil
 | A value | `design/system/tokens.css`, then `python3 design/_system.py` |
 | A look of one component | Its file in `design/system/components/` |
 | A composition | Its file in `design/system/patterns/` |
+| Behaviour at a width | The file of the component, then its row in `inventory.md`. Points and thresholds: `design/kit/docs/responsive.md` |
 | Words | `voice/docs/microcopy.md`, then `edits()` of `design/_build.py` if the grey page keeps the old ones, then `python3 voice/build.py` |
 | A screen in `design/` | Never by hand, it is generated |
 | A new screen in colour | `design/_build.py` and `design/_names.py`, the steps are below |

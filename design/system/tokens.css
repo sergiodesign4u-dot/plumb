@@ -44,17 +44,17 @@
   --font-code:monospace;  /* DESIGN.md: only the query and an address one copies */
 
   /* type: sizes that had a name */
-  --size-value:clamp(6.75rem,26vw,15rem);  /* tape direction, enlarged for the card alone */
-  --size-figure:clamp(6rem,11cqi,9rem);  /* tape direction: a number on a slip */
-  --size-figure-card:clamp(6rem,28cqi,9rem);  /* technical, 2026-12-26: the same figure, counted from the width of its card */
+  --size-value:clamp(6.75rem,1.475rem + 23.45vw,15rem);  /* tape direction, enlarged for the card alone. The width of the card is its ceiling. Stage 10: a straight line between the same ends */
+  --size-figure:clamp(6rem,.68rem + 13.46cqi,11.7rem);  /* tape direction: a number on a slip. Stage 10: grows by itself, was enlarged by 1.3 at 900px */
+  --size-figure-card:clamp(6rem,.708rem + 25.8cqi,9rem);  /* technical, 2026-12-26: the same figure, counted from the width of its card. Stage 10: a straight line between the same ends */
   --fit:2.9;  /* technical, 2026-12-26: width in em of the widest number of up to 6 characters. Four numbers, one for each length */
   --fit-long:4.3;  /* technical: 7 to 9 characters, up to -$888,888 */
   --fit-longest:5.6;  /* technical: 10 to 12 characters, up to $888,888,888 */
   --fit-most:8.1;  /* technical: 13 to 18 characters, up to -$8,888,888,888.88 */
-  --size-head:clamp(3.5rem,8cqi,6rem);  /* stage 07: every page heading */
-  --size-absent:clamp(2.5rem,9vw,4.5rem);  /* technical: the words must fit a 360px card */
-  --size-title:clamp(1.75rem,5vw,2.5rem);  /* technical, stage 06 */
-  --size-def:clamp(1.25rem,3.2vw,1.625rem);  /* tape direction */
+  --size-head:clamp(3.5rem,2.429rem + 4.762cqi,6rem);  /* stage 07: every page heading. Stage 10: a straight line between the same ends */
+  --size-absent:clamp(2.5rem,.864rem + 7.27vw,4.5rem);  /* technical: the words must fit a 360px card. Stage 10: a straight line between the same ends */
+  --size-title:clamp(1.75rem,1.136rem + 2.727vw,2.5rem);  /* technical, stage 06. Stage 10: a straight line between the same ends */
+  --size-def:clamp(1.25rem,.951rem + 1.327vw,1.625rem);  /* tape direction. Stage 10: a straight line between the same ends */
   --size-name:1.75rem;  /* stage 07: wordmark-sized names */
   --size-lede:1.25rem;  /* stage 07: the sentence under a heading */
   --size-body:1.0625rem;  /* tape direction */
@@ -62,42 +62,44 @@
 
   /* type: sizes that were numbers inside a rule, values unchanged */
   --size-initials-large:3.25rem;  /* owner's mark, 104px */
-  --size-tile:clamp(1.875rem,3.6cqi,3rem);  /* words drawn on a tile */
+  --size-tile:clamp(1.875rem,1.459rem + 1.85cqi,3rem);  /* words drawn on a tile. Stage 10: a straight line between the same ends */
   --size-wordmark:2rem;  /* Plumb */
   --size-tape:1.625rem;  /* the time on the tape */
   --size-initials:1.375rem;  /* owner's mark, 48px */
-  --size-state:clamp(1.0625rem,3vw,1.1875rem);  /* main line of a state; at a flat 18px it wraps at 360px */
+  --size-state:clamp(1.0625rem,.897rem + .733vw,1.1875rem);  /* main line of a state; at a flat 18px it wraps at 360px. Stage 10: a straight line between the same ends */
+  --size-tight:clamp(.875rem,.453rem + 1.875vw,1.0625rem);  /* stage 10: words where the row is short, small on a narrow window and body size from 520px. Was a switch of the size at 520 and 700px */
   --size-strong:1.125rem;  /* question, sentence of a tile */
   --size-initials-small:1rem;  /* owner's mark, 36px */
 
   /* space: the number is the size in pixels. 11 steps, folded from 22 at step 4 of stage 08 */
-  --space-4:4px;
-  --space-8:8px;  /* was --space-1 */
-  --space-12:12px;
-  --space-16:16px;  /* was --space-2 */
-  --space-20:20px;
-  --space-24:24px;  /* was --space-3 */
-  --space-32:32px;
-  --space-40:40px;  /* was --space-4 */
-  --space-48:48px;
-  --space-64:64px;
-  --space-80:80px;
+  --space-4:.25rem;
+  --space-8:.5rem;  /* was --space-1 */
+  --space-12:.75rem;
+  --space-16:1rem;  /* was --space-2 */
+  --space-20:1.25rem;
+  --space-24:1.5rem;  /* was --space-3 */
+  --space-32:2rem;
+  --space-40:2.5rem;  /* was --space-4 */
+  --space-48:3rem;
+  --space-64:4rem;
+  --space-80:5rem;
 
   /* space that grows with its container */
-  --space-card:clamp(20px,5vw,48px);  /* technical, stage 06 */
-  --space-inset:clamp(20px,3cqi,32px);  /* large inset: banner, panel, kept, tile, transfer. Merged from three formulas, tokens-audit.md */
-  --space-band:clamp(56px,9cqi,120px);  /* tape direction: air above and below a band of a public page */
-  --space-gutter:max(16px,calc(50% - 600px));  /* side of a wide page: 1200px of content; was written by hand 14 times */
-  --space-tape:78px;  /* technical: two rows of marks and a time */
+  --space-card:min(clamp(1.25rem,5vw,3rem),6.25vw);  /* technical, stage 06. 6.25vw: larger text in the browser does not eat the line */
+  --space-inset:clamp(1.25rem,3cqi,2rem);  /* large inset: banner, panel, kept, tile, transfer. Merged from three formulas, tokens-audit.md */
+  --space-band:clamp(3.5rem,9cqi,7.5rem);  /* tape direction: air above and below a band of a public page */
+  --space-side:min(1rem,5vw);  /* stage 10: the least side of a page and of a sheet on it, 16px */
+  --space-gutter:max(var(--space-side),calc(50% - var(--container-page)/2));  /* side of a wide page: --container-page of content; was written by hand 14 times */
+  --space-tape:4.875rem;  /* technical: two rows of marks and a time */
 
   /* controls, corners, borders */
   --control-small:44px;  /* smallest target */
   --control:52px;  /* button */
   --control-large:56px;  /* field, and the button beside it */
   --control-question:60px;  /* question that opens */
-  --mark-small:36px;  /* owner's mark in a row */
-  --mark:48px;  /* owner's mark on the card */
-  --mark-large:104px;  /* owner's mark on a tile */
+  --mark-small:2.25rem;  /* owner's mark in a row */
+  --mark:3rem;  /* owner's mark on the card */
+  --mark-large:6.5rem;  /* owner's mark on a tile */
   --radius-card:6px;  /* tape direction */
   --radius-sheet:12px;  /* a sheet that rises from the bottom of a phone */
   --radius-pill:99px;  /* the link drawn on a tile */
@@ -105,7 +107,19 @@
   --border-hair:1px;  /* divides */
   --border-control:2px;  /* edge of a control, strong rule */
   --border-focus:3px;  /* ring around what the keyboard is on, and the gap inside it */
-  --width-card:760px;  /* the page of a card: 760px with its sides, so the card is 736px */
+
+  /* width. Stage 10. Geometry, so there is no pair in the dark theme. Why each: design/kit/docs/responsive.md
+     REGISTRY OF POINTS. @media is computed before var(), so the query holds the same number written out. No other number may stand in an @media of the product.
+     Only what is fastened to the window asks about the window: the header, the dialog, the row of a form. Everything else asks its container. */
+  --bp-row-sticks:22.5rem;  /* 360px. Audit, 3.2 and 4.4: narrower, or with larger text, the row wraps to 188px and more and covers the field in focus, so it stays in its place */
+  --bp-shell-wide:43.75rem;  /* 700px. Audit, 2.8, 3.2, 4.1: the header takes one line, the dialog leaves the bottom edge, the row of a form lets go of it */
+  --container-page:75rem;  /* 1200px: content of a wide page */
+  --container-card:47.5rem;  /* 760px with its sides, so the card is 736px. Was --width-card */
+  --container-form:58rem;  /* a form with nothing beside it: 928px. Node 4.4: one column, capped */
+  --container-text:49ch;  /* length of a line of text: up to 75 letters */
+  --container-lede:42ch;  /* a sentence under a heading, larger type */
+  --grid-gap:1rem;  /* between equal sheets */
+  --grid-col-min:17.5rem;  /* narrowest sheet in a grid of equals. The count of columns is not a token: auto-fit counts them */
 }
 
 /* ---------- SEMANTIC ---------- */

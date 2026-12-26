@@ -53,7 +53,7 @@ window.NAV = [
   { label:'UI + Visual',         page:'design/overview.html', done:true },
   { label:'Tokens + Components', page:'design/kit/overview.html',    done:true },
   { label:'Design System',       page:'design/kit/why.html',    done:true },
-  { label:'Responsive',          page:null, done:false },
+  { label:'Responsive',          page:'design/kit/responsive.html', done:true },
   { label:'Animation',           page:null, done:false },
   { label:'Rollout',             page:null, done:false },
   { label:'Handoff',             page:null, done:false },

@@ -148,4 +148,14 @@ document.querySelectorAll('.header__route').forEach(function (a) {
 });
 
 /* Footer columns are closed on a phone and stay in the document, node 0.2. */
-if (!window.matchMedia('(min-width:700px)').matches) document.querySelectorAll('.footer .disclosure').forEach(function (d) { d.open = false; });
+(function () {
+  var wide = window.matchMedia('(min-width:43.75rem)');   /* --bp-shell-wide */
+  function fold() { document.querySelectorAll('.footer .disclosure').forEach(function (d) { d.open = wide.matches; }); }
+  fold(); wide.addEventListener('change', fold);
+})();
+
+/* Escape closes the account menu and gives the focus back to its button, node 0.1. */
+document.addEventListener('keydown', function (e) {
+  var m = e.key === 'Escape' && document.querySelector('.header__account[open]');
+  if (m) { m.open = false; m.querySelector('summary').focus(); }
+});

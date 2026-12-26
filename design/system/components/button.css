@@ -13,11 +13,10 @@
 .btn--small{min-height:var(--control-small);padding-inline:var(--space-16)}
 .btn--large{min-height:var(--control-large)}
 
-/* width: layout, stage 10 decides which stay */
+/* width: set by the place. Stage 10 left three of five */
 .btn--wide{width:100%;padding-inline:var(--space-8)}
-@media(min-width:700px){.btn--fit-desktop{width:auto;padding-inline:var(--space-24)}}
-@media(max-width:519px){.btn--wide-phone{width:100%;padding-inline:var(--space-8)}.btn--snug-phone{padding-inline:var(--space-8)}}
-@media(max-width:699px){.btn--compact-phone{flex:1 1 auto;padding-inline:var(--space-8);font-size:var(--size-small)}}
+.btn--snug{padding-inline:var(--space-8)}   /* in a dialog the column sets the width */
+.btn--row{font-size:var(--size-tight)}   /* in the row of a form, where three stand on one line */
 
 /* states: pressed keeps the ground of hover and adds a ring inside the edge, so nothing moves */
 .btn:hover,.btn:active{background:var(--bg-hover);color:var(--text-on-hover)}

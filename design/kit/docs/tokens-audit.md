@@ -201,3 +201,29 @@ The new names are written in `design/_names.py` and put on by `_build.py`. The p
 | `.definition__text` before the change, in a form from 520px up | line 1.5 | 1.32 | One definition |
 
 The dark theme was walked on the 96 moved views: no text under its limit, no pair moved apart.
+
+## Stage 10, 2026-12-27: values that follow the width
+
+The first column of numbers is what a person saw at 360, 700 and 1440px before, the second what they see now. "Place" is the width of the container for a size counted from it.
+
+| Token | Was | Became | Before | After | Why |
+| --- | --- | --- | --- | --- | --- |
+| `--size-value` | `clamp(6.75rem,26vw,15rem)` | `clamp(6.75rem,1.475rem + 23.45vw,15rem)` | 108 / 182 / 240 | 108 / 188 / 240 | A part in `rem`: it grows with the text of the browser |
+| `--size-figure-card` | `clamp(6rem,28cqi,9rem)` | `clamp(6rem,.708rem + 25.8cqi,9rem)` | 101 / 144 / 144 | 104 / 144 / 144 | A part in `rem`: it grows with the text of the browser |
+| `--size-figure` | `clamp(6rem,11cqi,9rem)`, times 1.3 from 900px | `clamp(6rem,.68rem + 13.46cqi,11.7rem)` | 96 / 96 / 187 | 96 / 105 / 187 | The switch at 900px became growth |
+| `--size-head` | `clamp(3.5rem,8cqi,6rem)` | `clamp(3.5rem,2.429rem + 4.762cqi,6rem)` | 56 / 56 / 96 | 56 / 72 / 96 | A part in `rem`: it grows with the text of the browser |
+| `--size-absent` | `clamp(2.5rem,9vw,4.5rem)` | `clamp(2.5rem,.864rem + 7.27vw,4.5rem)` | 40 / 63 / 72 | 40 / 65 / 72 | A part in `rem`: it grows with the text of the browser |
+| `--size-title` | `clamp(1.75rem,5vw,2.5rem)` | `clamp(1.75rem,1.136rem + 2.727vw,2.5rem)` | 28 / 35 / 40 | 28 / 37 / 40 | A part in `rem`: it grows with the text of the browser |
+| `--size-tile` | `clamp(1.875rem,3.6cqi,3rem)` | `clamp(1.875rem,1.459rem + 1.85cqi,3rem)` | 30 / 30 / 48 | 30 / 36 / 48 | A part in `rem`: it grows with the text of the browser |
+| `--size-def` | `clamp(1.25rem,3.2vw,1.625rem)` | `clamp(1.25rem,.951rem + 1.327vw,1.625rem)` | 20 / 22 / 26 | 20 / 25 / 26 | A part in `rem`: it grows with the text of the browser |
+| `--size-state` | `clamp(1.0625rem,3vw,1.1875rem)` | `clamp(1.0625rem,.897rem + .733vw,1.1875rem)` | 17 / 19 / 19 | 17 / 19 / 19 | A part in `rem`: it grows with the text of the browser |
+| `--size-tight` | 14px, 17px from 520 or 700px | `clamp(.875rem,.453rem + 1.875vw,1.0625rem)` | 14 / 17 / 17 | 14 / 17 / 17 | One fluid size instead of two switches |
+| `--space-4` to `--space-80`, `--space-tape`, the marks of an owner | pixels | the same in `rem` | same | same | Room grows with the text |
+| `--width-card` | 760px | `--container-card`, 47.5rem | same | same | One family of names |
+| `--space-side` | 16px by hand, 6 times | `min(1rem,5vw)` | 16 | 16 | At text of 200% the sides do not eat a phone |
+| `--space-card` | `clamp(20px,5vw,48px)` | in `rem`, at most 6.25vw | 20 / 35 / 48 | 20 / 35 / 48 | The same |
+| `--container-page`, `--container-form`, `--container-text`, `--container-lede` | 1200px by hand; none; 56, 62 and 70ch; 46ch | 75rem, 58rem, 49ch, 42ch | up to 91 letters in a line | up to 75 | Measured letter by letter on 52 pages |
+| `--grid-gap`, `--grid-col-min` | columns by hand | 1rem, 17.5rem | same | same | The count of columns comes from the room |
+| `--bp-row-sticks`, `--bp-shell-wide` | 520, 620, 700px | 22.5rem, 43.75rem | | | `responsive.md`, "Points" |
+
+Heights of controls stay in pixels: a finger does not grow with the text.

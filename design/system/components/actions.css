@@ -5,10 +5,11 @@
 .actions__why{flex:none;width:100%;max-width:none;margin:0}   /* why the main button waits. It travels with the row, so the reason is on the screen whenever the button is */
 .actions--dialog{display:grid;grid-template-columns:1fr 1fr}.actions--dialog>.btn--wide{grid-column:1/-1}
 
-/* a long form on a phone: the row stays at the bottom of the window. It stands last inside the sheet of the form */
-@media(max-width:699px){
+/* a long form in a narrow window: the row stays at the bottom of the window. It stands last inside the sheet of the form */
+@media(22.5rem<=width<43.75rem){
   .actions--sticky{position:sticky;bottom:0;z-index:1;flex-wrap:nowrap;gap:var(--space-8);margin:0 calc(var(--space-card)*-1) calc(var(--space-card)*-1);padding:var(--space-12);border-top:var(--border-control) solid var(--line-strong);border-radius:0 0 var(--radius-card) var(--radius-card);background:var(--bg-surface)}
+  .actions--sticky>.btn{flex:1 1 auto;padding-inline:var(--space-8)}.actions--sticky>.btn--danger{margin-left:var(--space-8)}   /* a deletion keeps its distance */
   .actions--sticky:has(.actions__why:not([hidden])){flex-wrap:wrap}.actions--sticky:has(.actions__why:not([hidden])) .actions__gap{display:none}
   .actions--sticky:has(.actions__why:not([hidden])):has(>.btn--danger:not([hidden]))>.btn{flex-basis:0}   /* three buttons stay on one line */
-  html:has(.actions--sticky){scroll-padding-bottom:132px}   /* a field in focus stops above the row */
+  html:has(.actions--sticky){scroll-padding-bottom:8.25rem}   /* a field in focus stops above the row */
 }

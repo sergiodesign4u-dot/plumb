@@ -1,5 +1,6 @@
 /* Footer. Organism. Page: design/kit/footer.html.
    Reads: text of its ground; full bg-inverse, text-on-inverse, line-focus-on-inverse. */
+.footer>span{max-width:var(--container-text)}
 .footer{display:flex;flex-direction:column;gap:var(--space-8);font-size:var(--size-small)}
 
 /* under a card or a page of the system: a sentence and three links */
@@ -16,4 +17,6 @@
 .footer--full{gap:var(--space-24);padding:var(--space-40) var(--space-gutter);background:var(--bg-inverse);color:var(--text-on-inverse);--line-focus:var(--line-focus-on-inverse);--line-focus-gap:var(--bg-inverse)}
 .footer__columns{display:grid;gap:0 var(--space-40)}
 .footer__columns a{display:flex;align-items:center;min-height:var(--control-small)}
-@media(min-width:700px){.footer__columns{grid-template-columns:repeat(3,1fr)}}
+
+/* --bp-shell-wide. The script that opens the columns asks about the same width, so both change together */
+@media(width>=43.75rem){.footer__columns{grid-template-columns:repeat(3,1fr)}}

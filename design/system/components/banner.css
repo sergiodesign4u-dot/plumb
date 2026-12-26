@@ -1,8 +1,8 @@
 /* Banner. Molecule. Page: design/kit/banner.html.
    Reads: line-strong, bg-inverse, text-on-inverse; news bg-surface, refusal bg-quiet, both text-primary; steps line-hair, text-secondary. */
 .banner{padding:var(--space-16) var(--space-20);border:var(--border-control) solid var(--line-strong);border-radius:var(--radius-card);background:var(--bg-inverse);color:var(--text-on-inverse);overflow-wrap:anywhere}
-.banner b,.banner strong{display:block;font-weight:600}.banner p{max-width:56ch}
-p.banner{padding-right:max(var(--space-20),calc(var(--sheet,100%) - 70ch))}   /* --sheet: the width of the banner where it is not the width of its parent, see form.css */
+.banner b,.banner strong{display:block;font-weight:600}.banner p{max-width:var(--container-text)}
+p.banner{padding-right:max(var(--space-20),calc(var(--sheet,100%) - 56ch))}   /* --sheet: the width of the banner where it is not the width of its parent, see form.css */
 
 /* emphasis */
 .banner:not(.banner--info,.banner--blocked){--line-focus:var(--line-focus-on-inverse);--line-focus-gap:var(--bg-inverse)}   /* on black the ring is yellow */

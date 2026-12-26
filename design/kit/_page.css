@@ -84,18 +84,18 @@ body{min-height:100vh}
 /* page of a molecule: samples as wide as the sheet, one under another */
 .kit-box{container-type:inline-size;margin-bottom:var(--space-16);padding:var(--space-20) 0}.kit-rule .kit-box,#anatomy .kit-box{padding:var(--space-20);border:var(--border-hair) solid var(--line-hair);border-radius:var(--radius-card)}
 .kit-case{margin-bottom:var(--space-24)}.kit-case+.kit-case{padding-top:var(--space-8);border-top:var(--border-hair) solid var(--line-hair)}.kit-case .kit-box{padding:var(--space-12) 0}.kit-theme-box .kit-box{padding:var(--space-8) 0 var(--space-16)}
-.kit-flush{overflow:hidden;max-width:var(--width-card);border:var(--border-hair) solid var(--line-hair);padding-top:var(--space-16)}.kit-flush:has(>[data-kind]:first-child){padding-top:0}.kit-pad-top{padding-top:var(--space-16)}
+.kit-flush{overflow:hidden;max-width:var(--container-card);border:var(--border-hair) solid var(--line-hair);padding-top:var(--space-16)}.kit-flush:has(>[data-kind]:first-child){padding-top:0}.kit-pad-top{padding-top:var(--space-16)}
 .kit-inkbox{padding:var(--space-20);border-radius:var(--radius-card);background:var(--bg-inverse);color:var(--text-on-inverse)}.kit-greybox{padding:var(--space-20);background:var(--bg-page)}
 .kit-list{width:100%;border-collapse:collapse}.kit-air{padding:var(--space-16);overflow:hidden}.kit-phone{container-type:inline-size;width:min(100%,360px)}.kit-gap-top{margin-top:var(--space-16)}
-@media(max-width:699px){.kit-list,.kit-list tbody{display:block}}
+@container(width<47.5rem){.kit-list,.kit-list tbody{display:block}}
 .kit-rule:has(.list-head,.kit-list,.compare,.connection,.transfer){grid-template-columns:minmax(0,1fr)}
 @media(max-width:699px){.kit-sheet{padding:var(--space-16) var(--space-12)}.kit-theme-box{padding:var(--space-16) var(--space-8)}.kit-rule .kit-box,#anatomy .kit-box{padding:var(--space-16) var(--space-8)}.kit-inkbox{padding:var(--space-12)}.kit-theme-box{margin-inline:calc(var(--space-12)*-1)}.kit-sides{padding:0 var(--space-card) var(--space-card)}}
 /* a window inside the page: a wide one is drawn smaller, a phone in its own size. _nav.js measures it */
 .kit-frame{overflow:auto hidden;margin-bottom:var(--space-16);border:var(--border-hair) solid var(--line-strong)}
 .kit .kit-frame iframe{width:auto;height:auto;max-width:none;border:0;transform-origin:0 0}
 .kit-frame:has([width="360"]){width:362px;max-width:100%}
-.kit-frames{display:flex;flex-wrap:wrap;gap:var(--space-16);align-items:flex-start}
-.kit-card{display:block;overflow:hidden;padding:var(--space-12) var(--space-12) var(--space-32)}.kit-card>.card{max-width:var(--width-card);margin:0 auto}.kit-menu.is-open{padding-bottom:var(--space-64)}
+.kit-frames{display:flex;flex-wrap:wrap;gap:var(--space-16);align-items:flex-start}.kit-frames>*{min-width:0;max-width:100%}
+.kit-card{display:block;overflow:hidden;padding:var(--space-12) var(--space-12) var(--space-32)}.kit-card>.card{max-width:var(--container-card);margin:0 auto}.kit-menu.is-open{padding-bottom:var(--space-64)}
 .kit-rule:has(.kit-frame){grid-template-columns:minmax(0,1fr)}
 /* guide */
 .kit-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--space-16);margin-bottom:var(--space-24)}.kit-shots figure{margin:0;max-width:300px}.kit-shots img{display:block;width:100%;height:auto;margin-top:var(--space-8);border:var(--border-hair) solid var(--line-strong)}

@@ -29,13 +29,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
-| Which breakpoints stay: three of the window and nine of the container today | `design/system/`, the list in `DESIGN.md`, "Breakpoints in the code" | Stage 10 |
-| Which width variants of a button stay: `wide`, `fit-desktop`, `wide-phone`, `snug-phone`, `compact-phone` | `button.css` | Stage 10 |
-| Headings grow with the text of the browser only up to a part of the width of the window. The number on a card is settled: it is as large as the card lets it be, 2026-12-26 | `--size-head` | Stage 10 |
-| Empty room to the right of the fields on a wide window | Both forms at 1440px | Stage 10 |
-| Rows of the registry are 167 to 193px high on a phone, and the header of a form takes 375 of 800px | 4.1, 3.2, 4.4 | Stage 10 |
-| Lines of text up to 91 characters | Long texts and hints on a wide window | Stage 10 |
-| The link of the path is 38px high | Breadcrumb | Stage 10 |
 | The yellow tape of a loading card looks like a measured age | 2.2 | Stage 11 |
 | Durations and curves have no names yet | `transition` in `design/system/components/` | Stage 11 |
 | Each row of the registry opens its own card. Today every row opens Weekly active accounts, so a person who tries the prototype gets lost. Needs a definition for each metric | 4.1 | Stage 12 |
@@ -54,9 +47,7 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
-| The header of the analyst leaves with the page, `ia/docs/pages/navigation.md` wants it to stay. The account menu does not close on Escape | Pages with a header | Stage 10 |
-| The side list is cut on the right when the text of the browser is 200% in a window of 1280px: "Documentat", "Privacy pol". The column keeps its width while the words grow. Found on 2026-12-26 after the audit | 6.5, look at 5.1 too | Stage 10 |
-| A person who widens the space between letters by a browser extension loses a part of the last digit: 25px at 360, 52px at 1280. The size cannot know about it | Value | Stage 10 |
+| A person who widens the space between letters by a browser extension loses a part of the last digit: 25px at 360, 52px at 1280. The size cannot know about it | Value | Stage 13, a line of the handoff: css cannot read this setting, the product measures the number with a script. Looked at by stage 10 |
 | The short number field of the seats and its button stand 570px apart in a form of one line | 5.2 | Stage 12 |
 | The path over an edited metric leads to the ordinary card, not to the card of the analyst | 4.7 | Stage 12 |
 | A row of a source says "Last successful run", the words are in `microcopy.md` | 3.1 | Stage 12 |
@@ -69,10 +60,7 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
-| The sticky row of a form covers the field the keyboard has reached: at 320px, and at 360px with browser text of 125%. The room kept for it is 132px, the row is 188 to 333px high | 3.2, 4.4 | Stage 10 |
-| On a wide card "Send this number" is 640px and "Where this number came from" 308px. Rule 2 asks for equal actions | 2.1, 2.7 | Stage 10 |
-| The drawing over a form shows the number without its time below 520px | 4.4 | Stage 10 |
-| A deletion stands inside the sheet for a metric and under it for a source, a refusal above its button there and below it on People. With a reason in the row, the gap between Save and Delete is gone on a phone | 3.2, 4.4, 5.1 | Stage 10 |
+| A deletion stands inside the sheet for a metric and under it for a source, and a refusal is above its button there and below it on People. Moving a block is a decision of the owner. Recommended: under the sheet in both forms, because a deletion is not a step of the form | 3.2, 4.4, 5.1 | The owner, before stage 12 |
 | Testing the BigQuery source opens the pages of the Snowflake one | 3.5, with the fields of BigQuery | Stage 12 |
 | When only the query changed, the banner still says that the definition changed. The words are in `microcopy.md` | 4.7 | Stage 12 |
 | A row of an empty metric, "Queried at" beside "Later than expected", and the date of a change on the card of the analyst. The words are in `microcopy.md` | 4.1, 2.1 | Stage 12 |

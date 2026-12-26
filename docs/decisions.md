@@ -431,3 +431,17 @@ Asked for by the owner. Three rounds, the report is `docs/audit-2026-12-27.html`
 - **A form goes stale after a return too.** The browser puts the typed text back, so Save compares the fields with what was run. While Save waits, Run or Test is the main button.
 - **The scripts stop at a line of `tokens.css` they cannot read,** a component or a pattern without a page, and a colour written as a word. The number of the rules of use is no longer written in the code.
 - **Shortened:** the census, the inventory, `DESIGN.md` and `voice.md` lost lists that live elsewhere. Git keeps them at `2c84142`.
+
+### Stage 10, Responsive, 2026-12-27
+
+The owner asked for the stage to run without stops between its steps, so the decisions below were made by Claude and wait for the owner's eye. The whole reasoning is in `design/kit/docs/responsive.md`.
+
+- **Two points, `--bp-row-sticks` 360px and `--bp-shell-wide` 700px, both in `rem`.** *Rejected:* 520 and 620px, which fluid values replaced, and one point only: at 320px the row of a form covered the field in focus.
+- **The navigation keeps its form, branch C.** Two places fit one line everywhere, so a bar at the bottom and a menu behind a button were not needed. The header now stays when the page is scrolled, as node 0.1 asked.
+- **No list with a card beside it.** The card is a page with an address, and numbers side by side are the first step to a dashboard.
+- **A form with nothing beside it is one column of 928px,** in line with its heading, not a sheet of 1200px with empty room. *Why:* node 4.4 says "single column, capped".
+- **The registry becomes a table at 760px, not at 700, and the product page gets two columns at 1000px, not at 900.** Between the two its words broke in two and three lines.
+- **Both actions of a card are of full width at every width,** by rule 2 of the rules of use.
+- **At 360px three things changed on purpose:** rows of the registry are 16px shorter, the yellow band of a form is 16px lower and its drawing shows the time again, and Delete keeps its distance from Save.
+- **Two width variants of a button are gone, three stay** without the name of a device.
+- **The place of a deletion was not touched:** moving a block is a decision of the owner.
