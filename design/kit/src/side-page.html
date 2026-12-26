@@ -1,0 +1,27 @@
+<!-- lead -->A heading across the page, a list of neighbours, and the content beside it.
+<!-- section anatomy | Anatomy -->
+{{screen privacy | 1200 | 760 | light | Page with a side list}}
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Component</th><th scope="col">Its work</th></tr></thead><tbody><tr><td>Heading across</td><td><a href="way-back.html">Heading with a way back</a></td><td>A pattern inside a pattern: the name of this page and the way out</td></tr><tr><td>Neighbours</td><td><a href="side-list.html">Side list</a>, <code>side-list--line</code></td><td>The other pages of the set. A column from 900px, one line that scrolls below that</td></tr><tr><td>Content</td><td><code>side-page__main</code></td><td>The sheet of a document or the sheets of the settings</td></tr><tr><td>Around them</td><td><a href="document.html">Document shell</a> or <a href="settings.html">Settings shell</a></td><td>The ground, and the width the layout answers to</td></tr></tbody></table></div>
+<!-- section variants | Variants -->
+<h3>The list after the content</h3><p><small><code>side-page side-page--end</code>. The text is what the person came for. Documents.</small></p>
+<div class="kit-frames">{{screen privacy | 360 | 760 | light | A document, on a phone}}</div>
+<h3>The list before the content</h3><p><small><code>side-page</code>. The person first chooses a section. Settings. No coloured screen has it yet, so this is a sample; stage 12 proves it.</small></p>
+{{from settings | People, on a computer}}{{from settings | People, on a phone}}
+<!-- section use | When to use it -->
+<p>For a set of two pages or more on one level, where a person may have landed on the wrong one. An analyst meets it in the settings, a visitor among the legal documents.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-box">{{frame 1000 | 0 | light | plain | Right example | <main class="page page--bands"><div class="document"><div class="side-page side-page--end"><nav class="side-list side-list--line" aria-label="Documents"><p class="caption">Legal and content</p><a href="#">Documentation</a><a href="#" aria-current="page">Privacy policy</a><a href="#">Terms of service</a><a href="#">Support and contact</a></nav><header class="page-heading page-heading--band"><p class="crumb crumb--flush"><span>Legal</span> › Privacy policy</p><h1>Privacy policy</h1><p class="page-heading__date">Last updated August 12, 2026</p></header><section class="prose side-page__main"><h2>What does Plumb keep about your data?</h2><p>Definitions, owners and connection settings. We keep no copy of your data rows. A number is queried from your source when somebody opens the card, and it is not kept afterwards.</p></section></div></div></main>}}</div><p>Neighbours of one set, with this page among them.</p></div><div><h3>Do not</h3><div class="kit-box">{{frame 1000 | 0 | light | plain | Wrong example | <main class="page page--bands"><div class="document"><div class="side-page side-page--end"><nav class="side-list side-list--line" aria-label="Documents"><p class="caption">Legal and content</p><a href="#" aria-current="page">Privacy policy</a></nav><header class="page-heading page-heading--band"><p class="crumb crumb--flush"><span>Legal</span> › Privacy policy</p><h1>Privacy policy</h1><p class="page-heading__date">Last updated August 12, 2026</p></header><section class="prose side-page__main"><h2>What does Plumb keep about your data?</h2><p>Definitions, owners and connection settings. We keep no copy of your data rows. A number is queried from your source when somebody opens the card, and it is not kept afterwards.</p></section></div></div></main>}}</div><p>A list of one page leads nowhere and takes a quarter of the width.</p></div></div>
+<p>A page without neighbours takes the shell with a <a href="page-heading.html">Page heading</a> and no list. Metrics and Sources are places of the product: they stand in the <a href="header.html">Analyst header</a>.</p>
+<!-- section where | Where it stands -->
+{{where}}
+<!-- section themes | Both themes -->
+{{screen privacy | 1200 | 760 | light | Privacy policy, light}}{{screen privacy | 1200 | 760 | dark | Privacy policy, dark}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;div class="document"&gt;
+  &lt;div class="side-page side-page--end"&gt;
+    &lt;nav class="side-list side-list--line" aria-label="Documents"&gt;...&lt;/nav&gt;
+    &lt;header class="page-heading page-heading--band"&gt;...&lt;/header&gt;
+    &lt;section class="prose side-page__main"&gt;...&lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+{{tech}}

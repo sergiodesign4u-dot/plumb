@@ -355,3 +355,13 @@ Added at step 6, 2026-12-25: `.definition p` to `.definition__text`; `.tile mark
 | Settings shell | organisms | `design/system/components/settings.css` | `design/kit/settings.html` | none, the side list keeps its own |
 | Source section | organisms | `design/system/components/source-section.css` | `design/kit/source-section.html` | none, the button keeps its own |
 | System page | organisms | `design/system/components/system.css` | `design/kit/system.html` | none |
+
+## Patterns (stage 09)
+
+A level above the components: compositions that stand on three screens or more. The screens and the counts are in `design/kit/docs/architecture.md`, "Patterns".
+
+| Pattern | File | Page | Built from |
+| --- | --- | --- | --- |
+| Frame of a page | `design/system/patterns/page-frame.css` | `design/kit/page-frame.html` | Analyst header or Public bar, Footer |
+| Heading with a way back | `design/system/patterns/way-back.css` | `design/kit/way-back.html` | Breadcrumb, Page heading |
+| Page with a side list | `design/system/patterns/side-page.css` | `design/kit/side-page.html` | Page heading, Side list, Document shell or Settings shell |

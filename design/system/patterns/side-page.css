@@ -1,4 +1,5 @@
-/* Page with a side list. Pattern: a heading across, a list of neighbours, the content.
+/* Page with a side list. Pattern. Page: design/kit/side-page.html.
+   A heading across, a list of neighbours, the content.
    Built from: Page heading, Side list, and the text of a Document shell or the sheets of a Settings shell. The shell is the container it answers to.
    Moved here: .document__grid from components/document.css and .settings__grid from components/settings.css, two copies of one grid.
    Stands on: 5.1, 5.2, 6.4, 6.5, 6.6. In colour today: 6.5 only. */

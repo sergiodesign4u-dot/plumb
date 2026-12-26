@@ -222,6 +222,47 @@ for f, label in MADE.items():
     secs = [(x.split(' | ')[0], x.split(' | ')[1].split(' -->')[0], x.split(' -->', 1)[1].strip()) for x in secs]
     page(f, label, lead.strip(), secs, f'<style>/* states drawn from the css of the system */\n{drawn(BASE + open("design/system/components/link.css").read() + (css if f != "link" else "") + (open("design/system/components/field.css").read() if f == "select" else ""))}\n</style>\n')
 
+# patterns: the table in architecture.md names the screens, the registry of the wireframes gives their pages, the colour is counted
+WF = {}
+for l in open('wireframes/_nav.js').read().split('{ cluster:')[1:]:
+    m = re.search(r"label:'([^']*)', node:'([\d.]+)'", l); fs = re.findall(r"file:'([^']+)'", l)
+    if fs: WF[m[2]] = (m[1], fs)
+DONE = {f[7:] for f in glob.glob('design/*.html')}
+PAT = {r[0]: r for r in ([c.strip() for c in l.strip('|').split('|')] for l in next(s for s in a if s.startswith('Patterns')).split('\n') if re.search(r'`[\w-]+\.css`', l) and l.startswith('|'))}
+def screens(r):
+    ns = re.findall(r'\d\.\d', r[4]); ns = [n for n in WF if n not in ns] if r[4].startswith('All but') else ns
+    c = [n for n in ns if WF[n][1][0] in DONE]
+    assert len(ns) >= 3 and len(c) == int(r[5]), (r[0], len(ns), len(c)); return ns, c
+node = lambda n: f'<a href="../../wireframes/{WF[n][1][0]}">{n} {WF[n][0]}</a>'
+def screen(m):
+    """A page of the product in a window: name | width | height | theme | title."""
+    n, w, hgt, th, title = [x.strip() for x in m[1].split('|')]; assert n + '.html' in DONE, n
+    return f'<div class="kit-frame" tabindex="0"><iframe src="../{n}.html" title="{title}" width="{w}" height="{hgt}" data-fixed{" data-dark" if th == "dark" else ""}></iframe></div>'
+def borrowed(m):   # a sample that already stands on the page of a component
+    f, title = [x.strip() for x in m[1].split('|')]
+    return frame(next(x for x in re.finditer(r'\{\{frame (.*?)\}\}', open(f'design/kit/src/{f}.html').read()) if x[1].split(' | ')[4] == title))
+def pattern_cards():
+    look = {'Frame of a page': 'number-card | 360 | 420', 'Heading with a way back': 'define-metric | 360 | 420', 'Page with a side list': 'privacy | 1200 | 560'}
+    out = ''
+    for n, r in PAT.items():
+        ns, c = screens(r)
+        out += f'<div class="kit-case"><h3><a href="{r[1].strip("`")[:-4]}.html">{n}</a></h3><p><small>Built from: {r[3]}. On {len(ns)} grey screens, {len(c)} of them in colour.</small></p><div class="kit-frames kit-gap-top">' + screen(['', f'{look[n]} | light | {n}']) + '</div></div>'
+    return out
+PMADE = {f[:-5]: l for g, b in REG if g == 'Patterns' for f, l in re.findall(r"file: '(.*?)', label: '(.*?)'", b)}
+assert {l for l in PMADE.values()} == {'Patterns', *PAT}, 'the registry and the table name different patterns'
+for f, label in PMADE.items():
+    s = open(f'design/kit/src/{f}.html').read()
+    if label in PAT:
+        r = PAT[label]; ns, c = screens(r); css = open(f'design/system/patterns/{f}.css').read()
+        assert not re.search(r'--(?:bg|text|line|fill|color)-|#[0-9a-f]{3}', re.sub(r'/\*.*?\*/', '', css, flags=re.S)), f'{f}: a pattern has no colour'
+        s = s.replace('{{where}}', f'<p>{len(ns)} screens of the grey product. In colour already: {len(c)}. The rest wait for stage 12.</p>' + table(['Screen', 'In colour'], [(node(n), f'<a href="../{WF[n][1][0]}">Open</a>' if n in c else 'Not yet') for n in ns]))
+        s = s.replace('{{tech}}', f'<h3>File</h3><p><code>design/system/patterns/{f}.css</code></p><p><small>It reads no colour. Read directly: ' + ', '.join(f'<code>--{x}</code>' for x in dict.fromkeys(re.findall(r'var\(--([\w-]+)\)', css))) + '.</small></p>')
+    s = s.replace('{{patterns}}', pattern_cards())
+    s = re.sub(r'\{\{node ([\d.]+)\}\}', lambda m: node(m[1]), s); s = re.sub(r'\{\{screen (.*?)\}\}', screen, s); s = re.sub(r'\{\{from (.*?)\}\}', borrowed, s); s = re.sub(r'\{\{frame (.*?)\}\}', frame, s, flags=re.S)
+    assert '{{' not in s, f
+    lead, *secs = re.split(r'<!-- section ', s.replace('<!-- lead -->', ''))
+    page(f, label, lead.strip(), [(x.split(' | ')[0], x.split(' | ')[1].split(' -->')[0], x.split(' -->', 1)[1].strip()) for x in secs])
+
 # hub
 inv = open('design/kit/docs/inventory.md').read(); inv = inv[inv.index('## Consolidation'):]
 COMP = re.findall(r'^\| (atoms|molecules|organisms) \| \*\*(.+?)\*\* \|', inv, re.M); assert len(COMP) == 50, len(COMP)
@@ -232,6 +273,7 @@ sec = [('foundations', 'Foundations', '<p>What everything else is made of. Accep
 for l in ('atoms', 'molecules', 'organisms'):
     c = [n for x, n in COMP if x == l]; made = dict(reg).get(l.capitalize(), []); n0 = len(c); c = [n for n in c if n not in [x[1].replace('&rsquo;', "'") for x in made]]
     sec.append((l, l.capitalize(), f'<p>{len(made)} of {n0} have their own file and page.</p>' + ('<ul class="o-cards">' + ''.join(card(*x) for x in made) + '</ul>' if made else '') + '<p class="o-chips">' + ''.join(f'<span class="o-chip is-grey">{n}</span>' for n in c) + '</p>'))
+sec.append(('patterns', 'Patterns', f'<p>{len(PAT)} compositions that stand on three screens or more.</p><ul class="o-cards">' + ''.join(card(*x) for x in dict(reg)['Patterns']) + '</ul>'))
 sec.append(('checks', 'Checks', '<ul class="o-cards">' + ''.join(card(*x, 'is-plain') for x in dict(reg)['Checks']) + '</ul>'))
 open('design/kit/overview.html', 'w').write(f'''<!doctype html>
 <html lang="en">
@@ -250,7 +292,7 @@ open('design/kit/overview.html', 'w').write(f'''<!doctype html>
   <details class="nav-shell" id="navshell" open><summary>Contents</summary><aside id="sidebar"></aside></details>
   <main class="main">
   <header class="masthead"><p class="kicker">Plumb &middot; Stage 08</p><h1>Tokens + Components</h1>
-  <p class="standfirst lede">The kit of stage 07, split into a system: values with roles, two themes, one file for each of 50 components. The coloured screens stand on it.</p></header>
+  <p class="standfirst lede">The kit of stage 07, split into a system: values with roles, two themes, one file for each of 50 components. The coloured screens stand on it. Stage 09 adds patterns and rules of use.</p></header>
 ''' + ''.join(f'<section id="{i}"><div class="sec-head"><h2>{h}</h2></div>{b}</section>\n' for i, h, b in sec) + '''</main>
 </div>
 <script>

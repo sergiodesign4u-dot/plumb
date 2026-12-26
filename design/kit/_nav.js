@@ -65,13 +65,20 @@ window.KIT_NAV = [
     { file: 'settings.html', label: 'Settings shell', blurb: 'People, plan and seats' },
     { file: 'hero.html', label: 'Hero', blurb: 'The promise and a real card' }
   ] },
+  { group: 'Patterns', pages: [
+    { file: 'patterns.html', label: 'Patterns', blurb: 'When a pattern, when components, and what waits' },
+    { file: 'page-frame.html', label: 'Frame of a page', blurb: 'Reader, analyst, public' },
+    { file: 'way-back.html', label: 'Heading with a way back', blurb: 'Where I came from, where I am' },
+    { file: 'side-page.html', label: 'Page with a side list', blurb: 'Neighbours beside the content' }
+  ] },
   { group: 'Checks', pages: [
     { file: 'pixel-proof.html', label: 'The facts before', blurb: 'Step 1: what the kit held before it was split' },
     { file: 'consolidation.html', label: 'The family, folded', blurb: 'Step 2: 50 components and what was merged' },
     { file: 'reconcile.html', label: 'System and product', blurb: 'Step 6: what is missing, what is old, what nobody wears' },
     { file: 'dark-test.html', label: 'The dark theme, tested', blurb: 'Step 7: two repairs, before and after' },
     { file: 'move.html', label: 'Screens on the system', blurb: 'Step 8: every screen before and after' },
-    { file: 'audit.html', label: 'The system, audited', blurb: 'Step 9: findings, four grey screens, the contract' }
+    { file: 'audit.html', label: 'The system, audited', blurb: 'Step 9: findings, four grey screens, the contract' },
+    { file: 'candidates.html', label: 'Patterns and rules, chosen', blurb: 'Stage 09, step 1: what was proposed and what was taken' }
   ] }
 ];
 (function () {

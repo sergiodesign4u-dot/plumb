@@ -1,0 +1,24 @@
+<!-- lead -->Where I came from, then where I am, in one block.
+<!-- section anatomy | Anatomy -->
+{{screen connect-source | 1200 | 420 | light | Heading with a way back}}
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Component</th><th scope="col">Its work</th></tr></thead><tbody><tr><td>First line</td><td><a href="breadcrumb.html">Breadcrumb</a>, <code>crumb--flush</code></td><td>One step back. The heading has sides of its own, so the line drops its own</td></tr><tr><td>Name of the page</td><td><a href="page-heading.html">Page heading</a></td><td>The only first-level heading on the page</td></tr><tr><td>Ground</td><td><code>page-heading--band</code></td><td>The yellow band under the header</td></tr></tbody></table></div>
+<!-- section variants | Variants -->
+<h3>The parent is a list</h3><p><small>A link. Connecting a source.</small></p>
+<div class="kit-frames">{{screen connect-source | 360 | 420 | light | The parent is a list, on a phone}}</div>
+<h3>The parent has no page</h3><p><small>Plain text, because "Legal" is only the name of a group. Privacy policy.</small></p>
+<div class="kit-frames">{{screen privacy | 360 | 420 | light | The parent has no page, on a phone}}</div>
+<!-- section use | When to use it -->
+<p>On a page one level below another. The analyst meets it on the way from Metrics or Sources into a form, and in the settings. A visitor meets it on legal documents.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-box">{{frame 1000 | 0 | light | plain | Right example | <main class="page page--wide"><header class="header"><a class="wordmark" href="#">Plumb</a><nav class="header__nav" aria-label="Main"><a href="#">Metrics</a><a href="#" aria-current="page">Sources</a></nav><a class="header__route" href="#">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="#">Sign out</a></div></details></header><header class="page-heading page-heading--band"><p class="crumb crumb--flush kit-pad-top"><a href="#">Sources</a> › Connect a source</p><h1>Connect a source</h1></header></main>}}</div><p>There is a page above this one.</p></div><div><h3>Do not</h3><div class="kit-box">{{frame 1000 | 0 | light | plain | Wrong example | <main class="page page--wide"><header class="header"><a class="wordmark" href="#">Plumb</a><nav class="header__nav" aria-label="Main"><a href="#">Metrics</a><a href="#" aria-current="page">Sources</a></nav><a class="header__route" href="#">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="#">Sign out</a></div></details></header><header class="page-heading page-heading--band"><p class="crumb crumb--flush kit-pad-top"><a href="#">Home</a> › Sources</p><h1>Sources</h1></header></main>}}</div><p>Sources is a page of the first level. The product has no Home.</p></div></div>
+<p>A page of the first level takes a <a href="list-head.html">List head</a>. A card opened by the analyst takes a <a href="breadcrumb.html">Breadcrumb</a> alone, because the name of the metric stands inside the card. Rule 6 of the <a href="architecture.html">Rules</a> says where a breadcrumb never stands.</p>
+<!-- section where | Where it stands -->
+{{where}}
+<!-- section themes | Both themes -->
+{{screen connect-source | 1200 | 420 | light | Connecting a source, light}}{{screen connect-source | 1200 | 420 | dark | Connecting a source, dark}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;header class="page-heading page-heading--band"&gt;
+  &lt;p class="crumb crumb--flush"&gt;&lt;a href="..."&gt;Sources&lt;/a&gt; › Connect a source&lt;/p&gt;
+  &lt;h1&gt;Connect a source&lt;/h1&gt;
+&lt;/header&gt;</code></pre>
+{{tech}}

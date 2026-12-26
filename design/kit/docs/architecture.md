@@ -76,13 +76,15 @@ This table is the only author. The page of each component named here repeats its
 
 ## Patterns
 
-A pattern is a composition that already stands on three screens or more. Its file in `design/system/patterns/` only places parts: no colour, no new look. If it needs a look, a component or a variant is missing, and that comes first.
+A pattern is a composition that already stands on three screens or more. Its file in `design/system/patterns/` only places parts: no colour, no new look. If it needs a look, a component or a variant is missing, and that comes first. When to take a pattern and when single components: the page Patterns, `design/kit/patterns.html`.
 
-| Pattern | File | Classes | Screens | In colour |
-| --- | --- | --- | --- | --- |
-| Frame of a page | `page-frame.css` | `.page`, `.page--wide`, `.page--bands` | All but 7.3 | 9 screens, 48 pages |
-| Heading with a way back | `way-back.css` | `.crumb--flush` in a `.page-heading` | 3.2, 4.4, 5.1, 5.2, 6.5, 6.6 | 3 screens |
-| Page with a side list | `side-page.css` | `.side-page`, `.side-page--end`, `.side-page__main` | 5.1, 5.2, 6.4, 6.5, 6.6 | 1 screen, privacy. The side with the list before the content has no coloured page yet |
+| Pattern | File | Classes | Built from | Screens | In colour |
+| --- | --- | --- | --- | --- | --- |
+| Frame of a page | `page-frame.css` | `.page`, `.page--wide`, `.page--bands` | Analyst header or Public bar, Footer | All but 7.3 | 9 |
+| Heading with a way back | `way-back.css` | `.crumb--flush` in a `.page-heading` | Breadcrumb, Page heading | 3.2, 4.4, 5.1, 5.2, 6.5, 6.6 | 3 |
+| Page with a side list | `side-page.css` | `.side-page`, `.side-page--end`, `.side-page__main` | Page heading, Side list, Document shell or Settings shell | 5.1, 5.2, 6.4, 6.5, 6.6 | 1 |
+
+Page with a side list has no coloured page yet with the list before the content: the settings wait for stage 12.
 
 ## Adding a component
 
