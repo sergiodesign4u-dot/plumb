@@ -55,6 +55,7 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
 | The header of the analyst leaves with the page, `ia/docs/pages/navigation.md` wants it to stay. The account menu does not close on Escape | Pages with a header | Stage 10 |
+| The side list is cut on the right when the text of the browser is 200% in a window of 1280px: "Documentat", "Privacy pol". The column keeps its width while the words grow. Found on 2026-12-26 after the audit | 6.5, look at 5.1 too | Stage 10 |
 | A person who widens the space between letters by a browser extension loses a part of the last digit: 25px at 360, 52px at 1280. The size cannot know about it | Value | Stage 10 |
 | The short number field of the seats and its button stand 570px apart in a form of one line | 5.2 | Stage 12 |
 | The path over an edited metric leads to the ordinary card, not to the card of the analyst | 4.7 | Stage 12 |
