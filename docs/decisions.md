@@ -370,3 +370,9 @@ The owner asked for one more audit of the whole project in several rounds and an
 **Sign-in while loading will show its message above the field,** by rule 8, when stage 12 colours it. The wireframe stays frozen.
 
 **The People screen, 5.1, tests the system.** Chosen by the owner, 2026-12-26. Its four grey pages were dressed in what the system already has, with no new style. What was missing went into the backlog and was not drawn by hand. The screen stays after the MVP: only its colour came early.
+
+**Six of its twelve gaps are closed before the audit.** Accepted by the owner, 2026-12-26. New: the Members table, the 51st component. The rest is words, states and one dialog, and waits for stage 12.
+
+**Three rules of use are wider, after their first new screen.** Accepted by the owner, 2026-12-26. Rule 6 lets a section without a page stand in the path. Rule 7 asks for a reason beside every blocked control, not only a button. Rule 8 asks for room between a refusal and its control.
+
+**"Remove" is an ordinary button on the page and red in the question that follows.** Decided by the owner, 2026-12-26. Red still deletes and does nothing else.

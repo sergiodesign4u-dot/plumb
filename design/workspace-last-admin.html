@@ -22,7 +22,7 @@
         </nav><header class="page-heading page-heading--band"><nav class="crumb crumb--flush" aria-label="Breadcrumb">Settings <span aria-hidden="true">&rsaquo;</span> <b>People</b></nav><h1>People</h1></header>
 
         <section class="settings__body side-page__main">
-          <section class="panel panel--paper panel--large">
+          <section class="panel panel--paper panel--large panel--sheet">
             <h2>Invite someone</h2>
             <form class="form form--line" action="workspace-invitation-pending.html" method="get">
               <label class="field-row">
@@ -39,9 +39,9 @@
               <button class="btn btn--main btn--large" type="submit">Send invitation</button>
             </form>
           </section>
-          <section class="panel panel--paper panel--large">
+          <section class="panel panel--paper panel--large panel--sheet">
             <h2>Members</h2>
-            <table role="table" class="list">
+            <table role="table" class="members">
               <thead role="rowgroup">
                 <tr role="row">
                   <th role="columnheader" scope="col">Person</th>
@@ -51,13 +51,13 @@
                 </tr>
               </thead>
               <tbody role="rowgroup">
-              <tr role="row" class="list-row">
-                <td role="cell" class="list__owner"><span class="owner-mark owner-mark--small" aria-hidden="true">DR</span>Dana Reyes</td>
-                <td role="cell"><select class="field select" aria-label="Role" disabled aria-describedby="last-admin"><option selected>Admin</option><option>Analyst</option></select></td>
-                <td role="cell">Active</td>
-                <td role="cell"><button class="btn btn--small" type="button" disabled aria-describedby="last-admin">Remove</button></td>
+              <tr role="row" class="member-row member-row--refused">
+                <td role="cell" class="members__person"><span class="owner-mark owner-mark--small" aria-hidden="true">DR</span>Dana Reyes</td>
+                <td role="cell" class="members__role"><select class="field field--small select" aria-label="Role" aria-disabled="true" aria-describedby="last-admin"><option selected>Admin</option><option>Analyst</option></select></td>
+                <td role="cell" class="members__status">Active</td>
+                <td role="cell" class="members__act"><button class="btn btn--small" type="button" aria-disabled="true" aria-describedby="last-admin">Remove</button></td>
               </tr>
-              <tr role="row" class="list-row">
+              <tr role="row" class="member-row member-row--why">
                 <td role="cell" colspan="4">
                   <div class="banner banner--blocked" id="last-admin">
                     <p><b>Dana Reyes has to stay an admin.</b></p>
@@ -65,22 +65,22 @@
                   </div>
                 </td>
               </tr>
-              <tr role="row" class="list-row">
-                <td role="cell" class="list__owner"><span class="owner-mark owner-mark--small" aria-hidden="true">PR</span>Priya Raman</td>
-                <td role="cell"><select class="field select" aria-label="Role"><option>Admin</option><option selected>Analyst</option></select></td>
-                <td role="cell">Active</td>
-                <td role="cell"><button class="btn btn--small" type="button">Remove</button></td>
+              <tr role="row" class="member-row">
+                <td role="cell" class="members__person"><span class="owner-mark owner-mark--small" aria-hidden="true">PR</span>Priya Raman</td>
+                <td role="cell" class="members__role"><select class="field field--small select" aria-label="Role"><option>Admin</option><option selected>Analyst</option></select></td>
+                <td role="cell" class="members__status">Active</td>
+                <td role="cell" class="members__act"><button class="btn btn--small" type="button">Remove</button></td>
               </tr>
-              <tr role="row" class="list-row">
-                <td role="cell" class="list__owner"><span class="owner-mark owner-mark--small" aria-hidden="true">MH</span>Marcus Hale</td>
-                <td role="cell"><select class="field select" aria-label="Role"><option>Admin</option><option selected>Analyst</option></select></td>
-                <td role="cell">Active</td>
-                <td role="cell"><button class="btn btn--small" type="button">Remove</button></td>
+              <tr role="row" class="member-row">
+                <td role="cell" class="members__person"><span class="owner-mark owner-mark--small" aria-hidden="true">MH</span>Marcus Hale</td>
+                <td role="cell" class="members__role"><select class="field field--small select" aria-label="Role"><option>Admin</option><option selected>Analyst</option></select></td>
+                <td role="cell" class="members__status">Active</td>
+                <td role="cell" class="members__act"><button class="btn btn--small" type="button">Remove</button></td>
               </tr>
               </tbody>
             </table>
           </section>
-          <section class="panel panel--paper panel--large">
+          <section class="panel panel--paper panel--large panel--sheet">
             <h2>Seats</h2>
             <div class="seats">
               <p class="seats__count">3 of 5 seats used</p>

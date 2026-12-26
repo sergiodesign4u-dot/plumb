@@ -63,6 +63,7 @@ The first eight hold no other organism. The last three do, and load after them.
 | **Footer** | Disclosure, Link | full (13 pages), app (24), minimal (31) | ordinary | 20 / 68: 1.1, 2.1, 2.7, 2.8, 3.1, 3.2, 4.1, 4.4, 5.1, 5.2, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7.1, 7.2, 7.4 | no |
 | **Form** | Field row, Action row, Panel | page form, short form in a line, form in a panel | ordinary, error, running, passed, saved value | 6 / 22: 3.2, 4.4, 5.1, 6.2, 6.7, 7.4 | no |
 | **Listing** | List row, Empty list message | metrics, sources | filled, found, not found, empty | 2 / 6: 3.1, 4.1 | no |
+| **Members table** | Owner's mark, Select, Button, Banner | wide, two lines on a narrow sheet | ordinary, invited, refused with its reason | 1 / 4: 5.1 | no |
 | **Number card** | Value, State line, Definition block, Attribution, Source line, Action row, Key and value rows | reader, analyst, public (no send), source section open | every state of the State line and two combinations | 5 / 31: 2.1, 2.7, 2.8, 6.1, 7.4 | no |
 | **Public bar** | Wordmark, Button | guest, signed in (name, no button) | ordinary | 8 / 13: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7.4 | no |
 | **System page** | Page heading, Banner, Panel, Action row | not found, our failure, maintenance | ordinary | 3 / 4: 7.1, 7.2, 7.3 | no |
@@ -155,7 +156,7 @@ Members table (5.1), sign-in gate (1.1), cookie notice with two equal actions (7
 
 Stage 08, step 2, 2026-12-24. **Accepted by the owner, 2026-12-24.** No code was written at this step. The owner had already decided, at step 1: the six drawings get files of their own, "seats used" becomes a component.
 
-**50 components: 14 atoms, 23 molecules, 13 organisms.** Before: 43 rows, 6 drawings without a level and one block counted as one-off, which makes 50. Two moves cancel out: "Field, many lines" folds into Field, and the source section leaves the card. The list got no shorter, because stage 07 had already folded it; what goes down is the number of drawings of one thing: the tape from four to one, the owner's mark from three to one, the wordmark from two to one.
+**50 components: 14 atoms, 23 molecules, 13 organisms.** Since 2026-12-26 there are 51: the Members table joined the organisms. Before: 43 rows, 6 drawings without a level and one block counted as one-off, which makes 50. Two moves cancel out: "Field, many lines" folds into Field, and the source section leaves the card. The list got no shorter, because stage 07 had already folded it; what goes down is the number of drawings of one thing: the tape from four to one, the owner's mark from three to one, the wordmark from two to one.
 
 **Rule of division:** the zones and their order. A different look with the same zones is a variant.
 
@@ -200,6 +201,7 @@ Stage 08, step 2, 2026-12-24. **Accepted by the owner, 2026-12-24.** No code was
 | molecules | **Transfer** | on a band, on a sheet |
 | organisms | **Dialog** | send, confirm deletion |
 | organisms | **Listing** | metrics, sources |
+| organisms | **Members table** | a table, two lines a person on a narrow sheet. Added at stage 09, step 5 |
 | organisms | **Number card** | reader, analyst, public |
 | organisms | **Source section** | one form. Was a part of the card; its zones are its own: heading, rows, close |
 | organisms | **Analyst header** | one form |
@@ -349,6 +351,7 @@ Added at step 6, 2026-12-25: `.definition p` to `.definition__text`; `.tile mark
 | Form | organisms | `design/system/components/form.css` | `design/kit/form.html` | none, fields and buttons keep theirs |
 | Hero | organisms | `design/system/components/hero.css` | `design/kit/hero.html` | none |
 | Listing | organisms | `design/system/components/listing.css` | `design/kit/listing.html` | none of a control; an empty list |
+| Members table | organisms | `design/system/components/members.css` | `design/kit/members.html` | none, the select and the button keep theirs; invited, refused |
 | Number card | organisms | `design/system/components/card.css` | `design/kit/card.html` | none of a control; six states of the data |
 | Page section | organisms | `design/system/components/section.css` | `design/kit/section.html` | none |
 | Public bar | organisms | `design/system/components/bar.css` | `design/kit/bar.html` | none, the button keeps its own |

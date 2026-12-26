@@ -1,0 +1,30 @@
+/* Members table. Organism. Page: design/kit/members.html.
+   Reads: line-strong, line-hair. The sheet it stands in is the container it answers to. */
+.members{width:100%;border-collapse:collapse}
+.members th{padding:var(--space-12) var(--space-16) var(--space-12) 0;border-bottom:var(--border-control) solid var(--line-strong);font-size:var(--size-small);font-weight:600;text-align:left}
+.member-row td{padding:var(--space-12) var(--space-16) var(--space-12) 0;border-bottom:var(--border-hair) solid var(--line-hair);vertical-align:middle}
+.members :is(th,td):last-child{width:1%;padding-right:0}
+.members tbody tr:last-child td{border-bottom:0}
+
+/* cells */
+.members__person{font-weight:600;overflow-wrap:anywhere}
+.members__person .owner-mark{margin-right:var(--space-12)}
+.members__role{width:11rem}   /* the longest role is read whole */
+
+/* a refusal stands in the row under its person, with no line between them */
+.member-row--refused td{border-bottom:0}
+.member-row--why td{padding-top:0}
+
+/* a narrow sheet: a person is two lines, and the names of the columns are read out but not shown */
+@container(max-width:639px){
+  .members,.members tbody{display:block}
+  .members thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .member-row{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem;gap:var(--space-12);align-items:center;padding:var(--space-16) 0;border-bottom:var(--border-hair) solid var(--line-hair)}
+  .members .member-row td{width:auto;padding:0;border:0}
+  .members__status{grid-area:1/2}.members__role{grid-area:2/1}.members__act{grid-area:2/2}
+  .member-row--refused{padding-bottom:var(--space-12);border-bottom:0}
+  .member-row--why{padding-top:0}.members .member-row--why td{grid-column:1/-1}
+  .member-row--invited .members__person{grid-column:1/-1}.member-row--invited .members__status{grid-area:2/1/3/-1}   /* an email needs the whole line */
+  .member-row--invited .members__role{grid-area:3/1}.member-row--invited .members__act{grid-area:3/2}
+  .members tbody tr:first-child{padding-top:0}.members tbody tr:last-child{padding-bottom:0;border-bottom:0}
+}

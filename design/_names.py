@@ -77,6 +77,11 @@ def to_system(t):
 
     # settings: the heading across, then the list and the sheets
     if '<div class="settings">' in t:
+        t = re.sub(r'(<td role="cell" class="members__person") data-initials="(\w+)">', lambda x: x[1] + '>' + mark(x[2], ' owner-mark--small'), t)
+        t = inside(t, r'<table role="table" class="members"', 'table', lambda b: re.sub(r'list-row(">\s*<td role="cell" colspan)', r'member-row member-row--why\1', b).replace('"list-row"', '"member-row"').replace('class="field select"', 'class="field field--small select"'))
+        t = re.sub(r'"member-row"(>(?:(?!</tr>).)*</tr>\s*<tr role="row" class="member-row member-row--why")', r'"member-row member-row--refused"\1', t, flags=re.S)
+        t = re.sub(r'"member-row"(>\s*<td role="cell" class="members__person">[^<@]*@)', r'"member-row member-row--invited"\1', t)
+        t = re.sub(r' disabled (?=aria-describedby="(?:last-admin|no-seats)")', ' aria-disabled="true" ', t)   # the keyboard reaches it, so the reason is heard; design/_ctx.js holds it still
         crumb = re.search(r'<nav class="crumb".*?</nav>\s*', t, re.S)[0]; h1 = re.search(r'<h1>.*?</h1>\s*', t)[0]
         t = t.replace(crumb, '').replace(h1, '')
         t = inside(t, r'<div class="settings">', 'div', lambda b: b[:-6] + '</div></div>')

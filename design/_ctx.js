@@ -17,6 +17,15 @@
   });
 })();
 
+/* A control that is blocked but can be reached by the keyboard, so its reason is read out: it does nothing. */
+['click', 'mousedown', 'keydown'].forEach(function (k) {
+  document.addEventListener(k, function (e) {
+    var c = e.target.closest ? e.target.closest('[aria-disabled=true]') : null;
+    if (c && !(k === 'keydown' && e.key === 'Tab')) { e.preventDefault(); if (k === 'mousedown') c.focus(); }
+  });
+});
+document.addEventListener('submit', function (e) { if (e.target.querySelector('[type=submit][aria-disabled=true]')) e.preventDefault(); });
+
 /* The drawing over a form names the source that is chosen in it. */
 document.querySelectorAll('[name=warehouse]').forEach(function (r) {
   r.addEventListener('change', function () { document.querySelector('.connection b').textContent = r.parentNode.textContent.trim(); });

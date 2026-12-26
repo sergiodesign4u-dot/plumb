@@ -58,6 +58,7 @@ window.KIT_NAV = [
     { file: 'bar.html', label: 'Public bar', blurb: 'The name and one way in' },
     { file: 'dialog.html', label: 'Dialog', blurb: 'Send, confirm a deletion' },
     { file: 'listing.html', label: 'Listing', blurb: 'Metrics, sources, empty' },
+    { file: 'members.html', label: 'Members table', blurb: 'A person, a role, Remove' },
     { file: 'form.html', label: 'Form', blurb: 'On its own page, in one line' },
     { file: 'section.html', label: 'Page section', blurb: 'Paper, grey, black, yellow' },
     { file: 'system.html', label: 'System page', blurb: 'No number at this link' },

@@ -273,7 +273,7 @@ page('why', 'System guide', lead.strip(), [(x.split(' | ')[0], x.split(' | ')[1]
 
 # hub
 inv = open('design/kit/docs/inventory.md').read(); inv = inv[inv.index('## Consolidation'):]
-COMP = re.findall(r'^\| (atoms|molecules|organisms) \| \*\*(.+?)\*\* \|', inv, re.M); assert len(COMP) == 50, len(COMP)
+COMP = re.findall(r'^\| (atoms|molecules|organisms) \| \*\*(.+?)\*\* \|', inv, re.M); assert len(COMP) == 51, len(COMP)
 reg = [(g, re.findall(r"file: '(.*?)', label: '(.*?)', blurb: '(.*?)'", b)) for g, b in re.findall(r"group: '(\w+)', pages: \[(.*?)\n  \]", open('design/kit/_nav.js').read(), re.S)]
 card = lambda f, l, b, cls='is-colour': f'<li class="o-card {cls}"><h3><a href="{f}">{l}</a></h3><p class="o-meta">{b}</p></li>'
 css = re.search(r'<style>.*?</style>', open('design/overview.html').read(), re.S)[0]
@@ -300,7 +300,7 @@ open('design/kit/overview.html', 'w').write(f'''<!doctype html>
   <details class="nav-shell" id="navshell" open><summary>Contents</summary><aside id="sidebar"></aside></details>
   <main class="main">
   <header class="masthead"><p class="kicker">Plumb &middot; Stage 08</p><h1>Tokens + Components</h1>
-  <p class="standfirst lede">The kit of stage 07, split into a system: values with roles, two themes, one file for each of 50 components. The coloured screens stand on it. Stage 09 adds patterns and rules of use.</p></header>
+  <p class="standfirst lede">The kit of stage 07, split into a system: values with roles, two themes, one file for each of 51 components. The coloured screens stand on it. Stage 09 adds patterns and rules of use.</p></header>
 ''' + ''.join(f'<section id="{i}"><div class="sec-head"><h2>{h}</h2></div>{b}</section>\n' for i, h, b in sec) + '''</main>
 </div>
 <script>
