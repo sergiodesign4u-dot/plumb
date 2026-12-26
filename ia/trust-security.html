@@ -94,10 +94,10 @@
       <table>
         <thead><tr><th>We hold</th><th>We do not hold</th></tr></thead>
         <tbody>
-          <tr><td>Metric definitions, in words</td><td><strong>Any copy of a customer's data rows</strong></td></tr>
-          <tr><td>Owners, and the date on each claim. For a deleted metric: its name, its owner, who deleted it and the date</td><td>Values as history. One last-run timestamp per metric, overwritten</td></tr>
-          <tr><td>Connection settings, with secrets write-only</td><td>Any credential in readable form, including on our own screens</td></tr>
-          <tr><td>The name and work email of people who sign in, and how often a metric is opened, without who opened it</td><td><strong>Anything that identifies who opened it.</strong> No cookie, no device identifier, no per-reader log. <strong>One anonymous counter on the metric, naming nobody</strong>, and it is never shown in the product</td></tr>
+          <tr><td>Metric names and definitions, including the previous one, and the query behind each</td><td><strong>Any copy of a customer's data rows</strong></td></tr>
+          <tr><td>The owner and date of each definition, and a contact for questions if the owner gave one. For a deleted metric: its name, its owner, who deleted it and the date</td><td>Past values. There are two times per metric, the last successful run and the time of its data, both overwritten</td></tr>
+          <tr><td>Connection settings, with secrets nobody can read back, and the times of the last successful run and of its data</td><td>Any credential in readable form, including on our own screens</td></tr>
+          <tr><td>The name and work email of people who sign in. How often a metric is opened, the state it showed and how often its source was opened, without who opened it</td><td><strong>Anything that identifies who opened it.</strong> No cookie, no device identifier, no per-reader log. <strong>One anonymous counter on the metric, naming nobody</strong>, and it is never shown in the product</td></tr>
         </tbody>
       </table>
     </div>

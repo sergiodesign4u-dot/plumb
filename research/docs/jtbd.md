@@ -184,21 +184,9 @@ Different input from the matrix, as required: the inventory is the Solutions blo
 
 ## Assumptions and open risks
 
-Critique of `personas.md` and `jtbd.md` in two instruments, 2026-08-11. Codex ran first, blind and read-only, checking both files against `research.md`; the parallel pass covered the classes that need the product rather than the text. Neither set saw the other before merging. Nothing here is fixed yet: repairs happen at step 6, after the follow-up research, and each one is re-read in the file before it is touched.
+Critique of `personas.md` and `jtbd.md` in two instruments, 2026-08-11. Codex ran first, blind and read-only, checking both files against `research.md`; the parallel pass covered the classes that need the product rather than the text. Neither set saw the other before merging. All of it was repaired at step 6, after the follow-up research.
 
-**16 findings. Codex found 9 that the first pass missed, the first pass found 3 Codex could not see, 4 were found by both.**
-
-### Divergences first: lines called confirmed that the second instrument found unfooted
-
-This is the expensive part of the second instrument, and all five are the same mistake in different places: **market evidence for a gap was written up as market evidence for a person's behaviour.**
-
-| # | Where | Called | Codex found | Who |
-| --- | --- | --- | --- | --- |
-| 1 | `jtbd.md`, main job | Support: market | The market proves the gap exists, not that a person hires this job. The behaviour itself is the riskiest assumption | both |
-| 2 | `personas.md:48` | Market fact | "No public seat price" was widened into "an analyst cannot self-serve an evaluation". Our own file records Sifflet offering "Start for Free Now" | Codex |
-| 3 | `personas.md:49` | Market fact | One vendor's incident model carrying an assignee was widened into "trust today attaches to a person, not to a system" | Codex |
-| 4 | `jtbd.md:137`, `personas.md:141` | Market fact | "In all fifteen" where the source says shown for five, inferred for ten. The personas version is worse: it says catalogs exist in all fifteen, and Monte Carlo, Sifflet, Datadog, Grafana and Cube are not catalogs | both, different sentences, one cause |
-| 5 | `jtbd.md:114`, `:116` | Signal for an importance score | Our own MVP scope was used as the signal. That a mechanism is planned is evidence about us, not about how much a job matters to a person | Codex |
+**16 findings. Codex found 9 that the first pass missed, the first pass found 3 Codex could not see, 4 were found by both.** Rows 1 to 5 are one mistake in five places: market evidence for a gap was written up as market evidence for a person's behaviour.
 
 ### The full table
 

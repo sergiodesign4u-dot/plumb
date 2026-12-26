@@ -119,7 +119,9 @@ def edits(name, t):
     if name.startswith('send'):
         if has('It does not show the value.'): sub('It does not show the value.', 'It does not show the value. ' + AGAIN)
         if has('changed it on August 3'): t = re.sub(r'(<p class="wf-muted">The link preview shows.*?)</p>', r'\1 The recipient will not see this change notice.</p>', t)
-        if 'clipboard' in name: sub('href="send-copied.html">Share', 'href="send-clipboard-unavailable.html">Share')
+        if 'clipboard' in name:
+            sub('href="send-copied.html">Share', 'href="send-clipboard-unavailable.html">Share')
+            sub('<p class="wf-dialog__link">', '<p class="wf-dialog__link" role="textbox" aria-readonly="true" aria-labelledby="send-title" tabindex="0">')   # node 2.8: the link is selected and the keyboard reaches it
     if has('changed it on August 3</span>') and '18,432' in t: sub('changed it on August 3</span>', 'changed it on August 3</span>\n          <span>The number above uses the new definition.</span>')
     if name in ('source-layer.html', 'source-layer-source-down.html'):   # the analyst keeps Edit metric when the section opens
         t = edit_line(t)
@@ -136,6 +138,8 @@ def edits(name, t):
         t = t.replace(' You can save the source after the test passes.</p>', ' <span id="save-note">You can save the source after the test passes.</span></p>') if 'id="save-note"' not in t else t
     if name.startswith('define-metric'):
         if name == 'define-metric-delete.html': sub('its name, its owner and the date you deleted it', 'its name, its owner, your name and the date you deleted it')
+        if 'delete' in name: sub('href="define-metric-editing.html">Cancel', 'href="define-metric-editing.html" data-wf-back>Cancel')   # back to the form with what was typed in it
+        t, k = re.subn(r'(<(?:input|select|textarea)[^>]*id="f-(?:name|owner|source|query)")(?![^>]*required)', r'\1 required', t); assert k == 4, (name, k)   # node 4.4: all but the contact
         form = '<div class="wf-formacts">'
         sub(form, '<p class="wf-hint">Anyone with the link can open the card. They do not need an account.</p>\n        ' + form)
         t = re.sub(r'<p class="wf-hint">(Run the query once|You can save this metric)', r'<p class="wf-hint" id="save-note">\1', t)
@@ -165,9 +169,16 @@ def edits(name, t):
         t, k = re.subn(r'(<(?:p|div) class="wf-(?:actions wf-form__actions|formacts)">)', lambda x: x[1] + '\n          <span class="wf-hint actions__why" id="save-note">' + note[2] + '</span>', t, count=1); assert k == 1, name
     if name.startswith(('connect-source', 'define-metric')) and 'id="save-note"' in t:
         t = re.sub(r'type="submit" disabled>Save', 'type="submit" aria-describedby="save-note" disabled>Save', t)
+    if name in ('define-metric-editing.html', 'define-metric-delete.html', 'define-metric-ran.html', 'connect-source-connected.html'):   # Save is open and closes when what was tried changes, _ctx.js. The words are those of the closed one
+        why = 'Test the connection once to save this source.' if name[0] == 'c' else 'Run the query once to save this metric.'
+        t, k = re.subn(r'(<(?:p|div) class="wf-(?:actions wf-form__actions|formacts)">)', lambda x: x[1] + '\n          <span class="wf-hint actions__why" id="save-note" hidden>' + why + '</span>', t, count=1); assert k == 1 and t.count('id="save-note"') == 1, name
     if name == 'privacy.html':
         sub('and the query behind each metric</li>', 'and the query behind each</li>')
         sub('its name, owner and the date</li>', 'its name, its owner, who deleted it and the date</li>')
+        sub('We count how often a metric is opened, without who opened it.', 'We count how often a metric is opened, the state it showed and how often its source was opened, without who opened it.')   # the owner, 2026-12-26
+        sub('and the time of the last successful run</li>', 'and the times of the last successful run and of its data</li>')
+        sub('who sign in, and how often a metric is opened, without who opened it</li>', 'who sign in. How often a metric is opened, the state it showed and how often its source was opened, without who opened it</li>')
+        sub('We keep only the time of the last successful run for each metric, and the next one replaces it', 'We keep only two times for each metric, the last successful run and the time of its data, and the next ones replace them')
     return t
 
 def edit_line(t):   # the same line as on the other cards, after the definition
@@ -266,7 +277,9 @@ def build(name):
         m = re.sub(r'<div id="wf-footer"[^>]*></div>', APPFOOT, m)
         state = 'plain'
     else:
-        m = re.sub(r'<div id="wf-footer"[^>]*></div>', FULLFOOT if name.startswith('product-page') else FOOT, m)
+        foot = FULLFOOT if name.startswith('product-page') else FOOT
+        if name in ('product-page-analyst.html', 'product-page-no-workspace.html'): foot = foot.replace('href="product-page.html"', f'href="{name}"')   # still signed in
+        m = re.sub(r'<div id="wf-footer"[^>]*></div>', foot, m)
         state = next((s for s, k in STATE if k in m), 'asof')
         run, now = {'asof': ('2:05', '2:25'), 'overdue': ('9:05', '2:25'), 'down': ('2:05 PM yesterday', ''), 'empty': ('', '2:25'), 'loading': ('', '')}[state]
         m = m.replace('<p class="wf-state">', f'<p class="wf-state" data-kind="time" data-run="{run}" data-now="{now}">', 1)
@@ -369,3 +382,4 @@ open(f'{D}/index.html', 'w').write('''<!doctype html>
 ''')
 print(len(files), 'copies, structural differences from the wireframes:', bad or 'none')
 print('classes without a rule in the system:', lost or 'none')
+if bad or lost: raise SystemExit(1)

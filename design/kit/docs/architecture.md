@@ -70,7 +70,7 @@ This table is the only author. The page of each component named here repeats its
 | 6 | `.crumb` stands over a card only for the analyst, and never on a page of the first level or on a system page. A section with no page of its own stands in the path as a word, not as a link | Context | Counter: 8 screens of 21 have it. `ia/docs/sitemap.md` | Breadcrumb, Number card, System page | Is there a page or a section above this one for this person? |
 | 7 | A blocked control, `.btn`, `.field` or `.select`, never stands without words that say why | Composition | 15 disabled buttons on 4 screens. Critique of stage 07, row A7: both forms broke it, repaired in colour. Widened from buttons to every control by the People screen, step 5. In a row that sticks to the bottom of a phone the reason sticks with it, `actions__why`: the full audit, 2026-12-26 | Button, Field, Select | Read what stands beside the grey control |
 | 8 | `.banner` stands between the heading and the thing it speaks about. `.banner--blocked` stands beside the control it blocks, with room between them, never on top | Composition | Counter: 15 pages of 16, and 4 of 4 for the refusal. The exception, sign-in while loading, is repaired when stage 12 colours it. The room was added by the People screen, step 5: a refusal touched its button | Banner | Heading, banner, thing |
-| 9 | One `.banner` and one `.toast` at most, and never both. A refusal is not counted, and neither is the banner that names the consequence of saving | Composition | Counter: none of 69 has both. The consequence was added by the owner, 2026-12-26: while a metric is edited it stays beside the answer of the run, node 4.7 | Banner, Toast | Is there one message? |
+| 9 | One `.banner` and one `.toast` at most, and never both. A refusal is not counted, and neither is the banner that names the consequence of saving a metric or a source | Composition | Counter: none of 69 has both. The consequence was added by the owner, 2026-12-26: while a metric is edited it stays beside the answer of the run, node 4.7, and while a source is edited beside the answer of the test, node 3.4 | Banner, Toast | Is there one message? |
 | 10 | One `.dialog`, and never over an open `.source-section` | Composition | Counter: none of 69 | Dialog, Source section | One layer over the page |
 | 11 | `.btn--danger-main` stands only inside a `.dialog`. On the page `.btn--danger` only opens the question | Context | Decision of the owner, 2026-12-24: red deletes and does nothing else. The counter has one case, so it proves little | Button, Dialog | A full red button outside a dialog is a mistake |
 
@@ -95,14 +95,16 @@ In colour the page with a side list has both forms since step 5: the list before
 1. `design/system/components/<name>.css`, with its states in both themes
 2. `design/kit/src/<name>.html`, the words of its page: anatomy, variants, when to use it, rule and counter-rule, states. The page itself is built by `python3 design/_system.py`
 3. An entry in `design/kit/_nav.js`, the registry of the showcase, in the group of its level
-4. A row in `design/kit/docs/inventory.md`, with its level
+4. A row in the table "Consolidation" of `design/kit/docs/inventory.md`, with its level, and the new count of that level in "Ladder of components" above
 5. An `@import` in the group of its level in `index.css`, not at the end of the file
+
+Two cases the script asks about by name: a class that is not called like its file goes into `CLS` of `design/_system.py`, a component that stands on no coloured page yet into `NOT_YET`.
 
 **A variant** is a named modifier in the file of its component and a row on its page.
 
-**A pattern** is a composition that stands on three grey screens or more. It is the same five things one step higher: the file in `design/system/patterns/`, the group Patterns, the `@import` after the components, and a row in the table "Patterns" above. On two screens it stays markup and waits in the list on the page Patterns.
+**A pattern** is a composition that stands on three grey screens or more. It is the same five things one step higher: the file in `design/system/patterns/`, the group Patterns, the `@import` after the components, a row in the table "Patterns" above, and in `pattern_cards()` of `design/_system.py` the screen that shows it. On two screens it stays markup and waits in the list on the page Patterns.
 
-**A value** goes into `design/system/tokens.css` at its level, a raw value or a role, with its origin in a comment. A role has a value in both themes.
+**A value** goes into `design/system/tokens.css` at its level, a raw value or a role, with its origin in a comment. A role has a value in both themes. A role of text or of a line also says in its comment on which grounds it stands and what its limit is, for example `On surface, page: light 0, dark 0, limit 4.5.` The script fills in the measured figures and stops without this sentence.
 
 **A rule of use** is a row in "Rules of use" above with "Taken from" filled in: counted on screens, decided by the owner, or caught by a critique. The pages of its components show it by themselves.
 
@@ -122,18 +124,18 @@ In colour the page with a side list has both forms since step 5: the list before
 The build reads the grey page and writes the coloured one. A name in the list is only the first step: the build stops at a grey class it does not know, one at a time.
 
 1. Its states go into the list `files` of `design/_build.py`.
-2. Every grey class gets the class of the system beside it, in `KIT` of the same file, or `''` when nothing is needed. A name that begins like a known one passes by itself and shows up at the end, among the classes without a rule. A button takes its size from what it stands in, in `PLACE`. If a part has no class in the system, stop: see "Adding to the system".
-3. `build()` gets a branch for the screen: which header, which footer, what the frame of the page is, `roles()` for a table. Nothing compares the frame with the grey page, so look at it in the browser. `design/_names.py` puts parts together where one grey block is several components, and adds a wrapper if one is needed.
+2. Every grey class gets the class of the system beside it, in `KIT` of the same file, or `''` when nothing is needed. A name that begins like a known one passes by itself and shows up at the end, among the classes without a rule. A name with an ending stands in the list before the shorter name it begins with, `wf-field--big` before `wf-field`, because the first match wins. A button takes its size from what it stands in, in `PLACE`. If a part has no class in the system, stop: see "Adding to the system".
+3. `build()` gets a branch for the screen: which header, which footer, what the frame of the page is, `roles()` for a table, `settings()` for a page of the workspace. Nothing compares the frame with the grey page, so look at it in the browser. `design/_names.py` puts parts together where one grey block is several components, and adds a wrapper if one is needed.
 4. Words come from `voice/docs/microcopy.md`. Words the owner changed after the wireframes froze go through `edits()`.
 5. A block moves only by a decision of the owner, and the move is written in `edits()` too: the comparison applies the same edits to the grey page. Today one move is waiting: the message on sign-in while loading, by rule 8.
-6. Three places count or name the coloured screens, and a script cannot write them: the column "In colour" of the table "Patterns" above, the sentence in `design/kit/src/why.html`, and the words "not coloured yet" in `design/kit/src/`.
+6. These places count or name the coloured screens, and a script cannot write them: the column "In colour" of the table "Patterns" above, two numbers in one sentence of `design/kit/src/why.html`, the words "not coloured yet" in `design/kit/src/`, "Where we are" in `README.md`, and the comments that name screens in `design/system/patterns/`.
 
 Then three scripts, in this order:
 
 | Script | What it has to say |
 | --- | --- |
 | `python3 design/_build.py` | "structural differences from the wireframes: none" and "classes without a rule in the system: none" |
-| `python3 design/_system.py` | "all above their limit". It stops at a weak pair of colours, a missing page, or a count from step 6 that is behind |
+| `python3 design/_system.py` | "all above their limit". It stops at a weak pair of colours, a missing page or `@import`, a token nobody defined, a raw colour in a component, or a count of the first two places of step 6 that is behind |
 | `python3 design/_hub.py` | How many screens of 21 are in colour. The number has to grow by one |
 
 `python3 design/_stand.py` rebuilds the page of the concept. It is needed only after a change of a colour.

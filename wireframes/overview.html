@@ -138,7 +138,7 @@
           <tr><td>2</td><td class="why">The card has no transitional state of its own. Opening the source layer and opening the send dialog are transitions into the other two screens, and they are counted there.</td></tr>
           <tr><td>3</td><td class="why">Node 2.7 states it directly: loading is not a state here. The six rows are metadata we already hold. <strong>Only the value is ever queried at read time.</strong></td></tr>
           <tr><td>4</td><td class="why">The six rows are always present when the section can open at all.</td></tr>
-          <tr><td>5</td><td class="why">The analyst sees the same screen. A separate analyst view of the same number is how two people end up with two different numbers, which is the reconciliation this product exists to remove. The one difference, edit definition, sits on the card.</td></tr>
+          <tr><td>5</td><td class="why">The analyst sees the same screen. A separate analyst view of the same number is how two people end up with two different numbers, which is the reconciliation this product exists to remove. The one difference, Edit metric, sits on the card.</td></tr>
           <tr><td>6</td><td class="why">The link exists before the dialog opens, so there is nothing to wait for.</td></tr>
           <tr><td>7</td><td class="why">There is always a link to show.</td></tr>
           <tr><td>8</td><td class="why"><strong>Settled at node 2.8 and recorded at node 0.3:</strong> the reader never needs a failure toast. Their only action is copying, and the link is on screen and selectable, so the fallback is already visible.</td></tr>
@@ -176,7 +176,7 @@
           <tr><td><strong>Every state is its own page, with a way out</strong></td><td>A state drawn as a variant inside another page, and a state with no exit. No exceptions since 2.10 moved to ПОТІМ on 2026-12-24</td></tr>
           <tr><td><strong>At most one primary action, and the card has none</strong></td><td>Inventing a call to action for the card. The primary act there is reading and it is complete on arrival. The rule is a ceiling, not a quota</td></tr>
           <tr><td><strong>Inline CSS is transport, not a home</strong></td><td>A token value written inline, and a rule repeated on two screens staying inline. Every inline block carries a marker so the reconcile pass finds it by grep</td></tr>
-          <tr><td><strong>One canonical data set</strong></td><td>A screen inventing its own numbers. Weekly active accounts, 18,432, as of 14:05, declared by Dana Reyes on 3 August, from Snowflake ANALYTICS.PROD</td></tr>
+          <tr><td><strong>One canonical data set</strong></td><td>A screen inventing its own numbers. Weekly active accounts, 18,432, data as of 2:05 PM, defined by Dana Reyes on August 3, from Snowflake ANALYTICS.PROD</td></tr>
         </tbody>
       </table>
     </div>
@@ -187,17 +187,17 @@
   <section id="audit">
     <div class="sec-head"><span class="sec-num">05</span><h2>Was &rarr; became</h2></div>
 
-    <p>Step 9, in five instruments, because they have different radii. <strong>Codex read the source and found nothing at 360, three browser auditors found four defects there, and a grep settled the one class both models could have guessed wrong.</strong> Thirty findings stood after verification in the current file, six were withdrawn with their reason kept, and three turned out to be holes in the IA that may only be repaired upwards. Every line is in <code>wireframes/docs/critique.md</code>; this is the half-minute version.</p>
+    <p>Step 9, in five instruments, because they have different radii. <strong>Codex read the source and found nothing at 360, three browser auditors found three defects there, and a grep settled the one class both models could have guessed wrong.</strong> Thirty findings stood after verification in the current file, six were withdrawn with their reason kept, and three turned out to be holes in the IA that may only be repaired upwards. Two of the three are in the table below, the third, the seats, has no row among the thirty. Every line is in <code>wireframes/docs/critique.md</code>; this is the half-minute version.</p>
 
     <div class="tw">
       <table>
         <caption>By class</caption>
         <thead><tr><th>Class</th><th>Found</th><th>Who found it</th><th>Fixed</th><th>Withdrawn</th><th>Left to the IA</th></tr></thead>
         <tbody>
-          <tr><td><strong>Breaks at 360</strong></td><td>4</td><td>Browser auditors. <strong>Codex could not see this class at all</strong></td><td>4</td><td>0</td><td>0</td></tr>
-          <tr><td><strong>Zone with no role or no next action</strong></td><td>19</td><td>Browser auditors</td><td>17</td><td>1</td><td>2</td></tr>
+          <tr><td><strong>Breaks at 360</strong></td><td>3</td><td>Browser auditors. <strong>Codex could not see this class at all</strong></td><td>3</td><td>0</td><td>0</td></tr>
+          <tr><td><strong>Zone with no role or no next action</strong></td><td>21</td><td>Browser auditors</td><td>19</td><td>1</td><td>2</td></tr>
           <tr><td>Schema instead of a screen</td><td>2</td><td>Browser auditors</td><td>2</td><td>0</td><td>0</td></tr>
-          <tr><td>Appearance leaked, placeholders, dead ends, screens off the map, navigation</td><td>3</td><td>Codex</td><td>1</td><td>4</td><td>0</td></tr>
+          <tr><td>Appearance leaked, placeholders, dead ends, screens off the map, navigation</td><td>1</td><td>Codex</td><td>1</td><td>4</td><td>0</td></tr>
           <tr><td>Appearance living inline</td><td>2</td><td>Codex, and my own grep independently</td><td>2</td><td>1</td><td>0</td></tr>
           <tr><td>Canonical data out of sync</td><td>1</td><td>Browser auditor</td><td>1</td><td>0</td><td>0</td></tr>
           <tr><td><strong>Duplicate rule on two or more screens</strong></td><td>0</td><td>Codex and my grep, counted separately</td><td>n/a</td><td>0</td><td>0</td></tr>

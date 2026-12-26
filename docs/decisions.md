@@ -398,3 +398,20 @@ Asked for by the owner before stage 10. Three rounds, the report is `docs/audit-
 **No third level of tokens.** Two levels answered every question of the stage.
 
 **A guide is tested by following it.** Codex compared the guide for a new screen with the code and called it true. A reader who followed it met two stops and three silent traps. This is now a rule in `CLAUDE.md`.
+
+### The second full audit of stages 01 to 09, 2026-12-26
+
+Asked for by the owner after the first one. Three rounds, the report is `docs/audit-2026-12-26-second.html`. The owner accepted every recommendation.
+
+- **The time of the data comes from the query.** A query returns one value and may return the time of its data. Without it the card says only when it was queried and promises no age. *Why:* the documents described two origins, and by one of them the age was always near zero, so old data looked fresh.
+- **A link older than the previous definition says so.** Only one previous definition is kept, so the card says that the definition changed more than once, shows the current one and never writes "The text is the same".
+- **The privacy policy names the whole counter:** how often a metric is opened, the state it showed, how often its source was opened, without who opened it.
+- **"Definition changed" stays in the registry for 30 days.** A list has no link to compare with, so it needs a term. The number is ours and untested.
+- **In the MVP we create the first workspace on request.** Self-serve sign-up stays outside it. The words of the button change at stage 12.
+- **Two messages are allowed while a source is edited,** as with a metric: the consequence of saving and the answer of the test. Rule 9.
+- **The source section stands under the card at every width.** The place beside it is given up: the section belongs to the claim above it.
+- **The width of the card is the ceiling of its number.** The size used to follow the window, so `$18,432` was cut on a desktop and 18,432 at browser text of 125%. *Price:* the ordinary number is 229px on a desktop instead of 240. A number of 13 characters or more has a class of its own and never breaks in two.
+- **The scripts stop on what they used to pass over:** a file nobody imports, a token nobody defined, a raw colour in a component, a role with no limit, a component that is found on no page.
+- **Shortened:** `CLAUDE.md`, the token audit, the inventory and the lists of settled matters in the documents of the architecture and the wireframes. Deleted: the draft `DESIGN-artifacts.md` and 66 pictures nothing linked to. Git keeps them at `0fd5667`. `wireframes/` was opened for the texts of its documents only and is frozen again.
+- **A row of a source says "Last successful run".** "As of" now means the time of the data, and a source has none of its own. Drawn at stage 12.
+- **An address whose company is not in Plumb is sent to support@plumb.app,** not to a colleague: in the MVP we add the domain. Drawn at stage 12.

@@ -58,7 +58,7 @@ The bank wrote 3.1's columns by analogy with 4.1: name, reachability, last succe
 | Column | What it holds |
 | --- | --- |
 | **Name** | Warehouse type and the database or account. Snowflake, `ANALYTICS.PROD` |
-| **State** | "As of 2:05 PM, 20 minutes ago", or "Source is down. Last successful run: 7:40 AM". **The reader's exact words**, from node 0.4, never "unhealthy", "degraded" or "error" |
+| **State** | "Last successful run: 2:05 PM, 20 minutes ago", or "Source is down. Last successful run: 7:40 AM". **The reader's exact words**, from node 0.4, never "unhealthy", "degraded" or "error" |
 | **Metrics on it** | **How many metrics stop answering if this connection does.** A count from our own store, no warehouse query |
 
 **The third column is a block the bank did not have, so it is named out loud and entered into the bank with its tracing.** It traces to the inbound barrier: the analyst is asked "why is this number different", and when a source is down the difference between answering one person and answering five before they ask is knowing which metrics are affected. **It is a count and not a score**, so design principle 2 is intact: no aggregate, no health percentage, nothing to interpret.

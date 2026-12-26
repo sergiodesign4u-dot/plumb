@@ -59,7 +59,7 @@ Composition from `ia/docs/blocks.md`, type T6. Order reasoned from 360.
 | --- | --- |
 | **Guest** (the default) | Strip offers one step: open an example card at its own URL. **Not "sign up"**, because the thing to understand precedes the thing to buy |
 | **Signed in, analyst** | Strip becomes "go to your metrics", pointing at node 4.1. Somebody who already has a workspace should not be sold to |
-| **Signed in, no workspace yet** | Strip points at node 3.2, connect a source, which is where the first run actually starts |
+| **Signed in, a new workspace** | Strip points at node 3.2, connect a source, which is where the first run actually starts. In the MVP the workspace already exists by then: Plumb created it on request |
 | **The live card cannot load** | **The card renders its own "source is down" state, node 2.4, in public.** This is deliberate and it is the strongest version of the argument: the marketing page demonstrating honesty about a broken number is the product working, not the page failing |
 | Reduced motion, no JS | The card is server-rendered, so it is text either way. Nothing on this page requires script to be readable |
 

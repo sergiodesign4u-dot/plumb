@@ -70,7 +70,7 @@ Five in MVP and two in ПОТІМ, and every one of them is a node in the map. T
 | Node | State | The value | What else changes | Route out |
 | --- | --- | --- | --- | --- |
 | 2.2 | **Loading** | Not yet | **Blocks 1, 4, 5 and 6 are already there.** Only the value is waiting, because only the value is queried at read time | 2.3, 2.4 or 2.6 |
-| 2.3 | **As of**, the ordinary condition | Shown | Timestamp, relative age, expected cadence | Stays |
+| 2.3 | **As of**, the ordinary condition | Shown | The time of the data, relative age, expected cadence. If the query returned no time, only "Queried at 2:25 PM" | Stays |
 | 2.3 | **As of, later than expected** | Shown | The words "Later than expected" beside the age, and since when the data has not been updated. Variant of 2.3, added 2026-12-24, rule in node 0.4 | Stays |
 | 2.4 | **Source is down** | **None at all** | Definition, owner, contact and last successful run stay. We hold no copy, so there is no stale value to fall back on | 2.7. Stays, with somebody to ask |
 | 2.5 | **Definition changed after this was saved** | Current value shown | The change, the previous definition, who changed it and when. **When a value is shown, the band adds "The number above uses the new definition."** | 2.7 |
@@ -82,11 +82,13 @@ Five in MVP and two in ПОТІМ, and every one of them is a node in the map. T
 
 **2.9 moved to ПОТІМ at step 8, and 2.10 followed it on 2026-12-24, by the owner's decision.** Neither has an MVP trigger: restriction is a workspace policy, cluster 5 is entirely ПОТІМ, and in MVP every card is readable. Step 8 had kept 2.10 because 2.4 routed to it. The audit found that route wrong: 2.4 already shows the owner, plus the definition and the last successful run, so 2.10 was the same event told with less. **One cause, one screen.** The specification below waits for the policy that produces it.
 
-**Two times, and they are not the same time.** "Data as of" is this metric's last successful run. "Queried at" is when Plumb asked it. The card shows both, because "20 minutes ago" beside a footer that says the number is queried on opening read as a contradiction. Without a value, the empty card shows only "Queried at".
+**Two times, and they are not the same time.** "Data as of" is the time the data belongs to, and the query returns it beside the value. "Queried at" is when Plumb asked. The card shows both, because "20 minutes ago" beside a footer that says the number is queried on opening read as a contradiction. Without a value, the empty card shows only "Queried at". **If the query returns no time, decided 2026-12-26, the card says only "Queried at 2:25 PM"**: no age, no expected cadence, no "Later than expected". That card has no screen yet, it waits for stage 12.
 
 **2.9 and 2.10 are the reader's dead end, narrowed rather than accepted.** The base layer left a red node here: a reader who lands on a card they may not see has no home, no menu and no account. **2.10 is the narrowing:** showing who owns the claim closes R1 in its reduced form and costs no screen. Whether we may show the owner to somebody with **no access** is **open research**. The contact on a readable card is not that question: it is there only when the owner chose to publish it, and the branch in flow 1 asks it rather than assuming it. dbt's soft access controls, collected at T2, are a live precedent on the yes side.
 
 **2.5 also fires when only the query changed, decided 2026-12-24.** A changed query makes a new definition version even when the text is the same (E2). The second line then reads "Dana Reyes changed the query on August 3. The text is the same." and no previous text is shown, because it would repeat the current one. **This variant has no screen yet**, it waits for stage 12.
+
+**2.5 on a link older than the previous definition, decided 2026-12-26.** Only the previous definition is kept, so the card cannot show what this link was made with. It says "The definition changed more than once since this link was made", names who changed it last and when, and shows the current definition. It never says "The text is the same" and never shows the previous text as the one the link was made with. **No screen yet**, stage 12.
 
 **Combination rules, from node 0.4.** Source down and definition changed: both shown, source down first. Empty and definition changed: both, empty first. Source down and empty: impossible.
 
@@ -129,7 +131,7 @@ Three of the four mechanisms in the emotional and social table of `ia/docs/sitem
 
 **360 stack:** name, value, state line, definition, attribution, source line, send, footer. One column, in that order, with no exceptions.
 
-**Wide canvas:** the same order. The card keeps a maximum width and does not spread; a value that grows to fill a desktop is a dashboard tile, and this is not one. The source layer of node 2.7 may open beside the card instead of below it, which is the only difference the width buys.
+**Wide canvas:** the same order. The card keeps a maximum width and does not spread; a value that grows to fill a desktop is a dashboard tile, and this is not one. The source section of node 2.7 opens below the card at every width.
 
 **Design principles 1 and 4 are what make this survivable at 360**, and they work as a pair: the first demands the state be shown, the fourth stops it eating the screen.
 

@@ -63,7 +63,7 @@ The live privacy notice writes its sections as questions: "What personal data do
 
 ### 6.5, privacy policy
 
-**The one legal page that is also an argument.** Its content is the table from node 6.2: definitions, owners, connection settings and nothing about readers.
+**The one legal page that is also an argument.** Its content is the table from node 6.2: definitions, owners, connection settings, the name and work email of people who sign in, and three counts per metric that name nobody.
 
 **The row that matters is the absence.** A privacy policy that can say "we hold no copy of your data rows and nothing that identifies who read a number" is making the product's case in the document a reviewer trusts least to be making a case.
 
@@ -122,9 +122,9 @@ None.
 
 | Node | title | description |
 | --- | --- | --- |
-| **6.4** | `How Plumb definitions are written and read` (43) | `A definition in Plumb is a sentence, not a formula. This is how one is written, and what the states beside a number mean when you read it.` (144) |
+| **6.4** | `How Plumb definitions are written and read` (42) | `A definition in Plumb is a sentence, not a formula. This is how one is written, and what the states beside a number mean when you read it.` (138) |
 | **6.5** | `Privacy policy: what Plumb keeps and what it does not` (53) | `Plumb keeps definitions, owners and connection settings. It keeps no copy of your data rows and no record of who opens a card.` (126) |
-| **6.6** | `Terms of service for Plumb` (26) | `The terms that govern use of Plumb, including the clause that a prior agreement signed with us takes precedence over these.` (122) |
+| **6.6** | `Terms of service for Plumb` (26) | `The terms that govern use of Plumb, including the clause that a prior agreement signed with us takes precedence over these.` (123) |
 | **6.7** | `Support and contact at Plumb` (28) | `How to reach a person at Plumb, what to expect, and where to report a security issue.` (85) |
 
 **Canonical:** the absolute form of each URL. **hreflang:** none, one language. **robots:** `index, follow` on all four, because a legal page that cannot be found before a call is a legal page that generates one. **Open Graph:** title and description as above, `og:type` `website`.

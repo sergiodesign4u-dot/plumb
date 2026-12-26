@@ -82,7 +82,7 @@
           <tr><td>1</td><td><strong>Title with a count</strong></td><td>"Metrics, 12". The block that carries R5</td></tr>
           <tr><td>2</td><td>Search field, owned by this node, settled at stage 04</td><td>Placeholder names what is searched: names and definition text</td></tr>
           <tr><td>3</td><td><strong>The primary action</strong>: define a metric</td><td><strong>Third at 360</strong>, and the bank is corrected rather than ignored</td></tr>
-          <tr><td>4</td><td>The list: name, state with age, owner</td><td>Three columns at width, three lines per row at 360. The age is always present; "Definition changed" and "Later than expected" follow it</td></tr>
+          <tr><td>4</td><td>The list: name, state with age, owner</td><td>Three columns at width, three lines per row at 360. The age is present whenever the query returned a time; "Definition changed" and "Later than expected" follow it</td></tr>
           <tr><td>5</td><td>Result count line</td><td>The zero case is the one that needs saying out loud</td></tr>
         </tbody>
       </table>
@@ -113,12 +113,12 @@
           <div class="topline"><span class="ttl">Metrics</span><span class="cnt">12</span><span class="sp"></span><span class="btn">Define a metric</span></div>
           <div class="srch">Search names and definition text</div>
           <table class="grid">
-            <thead><tr><th>Name &darr;</th><th>At last run</th><th>Owner</th></tr></thead>
+            <thead><tr><th>Name &darr;</th><th>Last known state</th><th>Owner</th></tr></thead>
             <tbody>
               <tr><td class="nm">Activation rate</td><td>As of 2:05 PM, 20 minutes ago</td><td>Dana Reyes</td></tr>
               <tr><td class="nm">Gross margin</td><td>Source is down. Last successful run: 7:40 AM</td><td>Priya Raman</td></tr>
-              <tr><td class="nm">Net revenue retention</td><td>As of 06:00, 6 h ago</td><td>Dana Reyes</td></tr>
-              <tr><td class="nm">Weekly active accounts</td><td>As of 2:05 PM, 20 minutes ago. Definition changed 3 Aug</td><td>Dana Reyes</td></tr>
+              <tr><td class="nm">Net revenue retention</td><td>As of 9:05 AM, 5 hours ago. Later than expected</td><td>Dana Reyes</td></tr>
+              <tr><td class="nm">Weekly active accounts</td><td>As of 2:05 PM, 20 minutes ago. Definition changed August 3</td><td>Dana Reyes</td></tr>
             </tbody>
           </table>
           <div class="tail">12 of 12</div>
@@ -134,7 +134,7 @@
           <div class="rows">
             <div class="row"><div class="nm">Activation rate</div><div class="ln">As of 2:05 PM, 20 minutes ago</div><div class="ln">Dana Reyes</div></div>
             <div class="row"><div class="nm">Gross margin</div><div class="ln">Source is down. Last successful run: 7:40 AM</div><div class="ln">Priya Raman</div></div>
-            <div class="row"><div class="nm">Net revenue retention</div><div class="ln">As of 06:00, 6 h ago</div><div class="ln">Dana Reyes</div></div>
+            <div class="row"><div class="nm">Net revenue retention</div><div class="ln">As of 9:05 AM, 5 hours ago. Later than expected</div><div class="ln">Dana Reyes</div></div>
           </div>
           <div class="tail">12 of 12</div>
         </div>
@@ -158,7 +158,9 @@
       </table>
     </div>
 
-    <p><strong>So the row shows the state as it was at the last successful run, and the column heading says so.</strong> The compact form from node 0.4 is unchanged, the same words with fewer of them, and the heading is what stops it being read as a live reading.</p>
+    <p><strong>So the row shows the last known state, and the column says so.</strong> The time in it is the time of the data from the last run that worked, or "Queried at 2:25 PM" and nothing more when the query returns no time. When the source is down it is the last successful run. The compact form from node 0.4 is unchanged, the same words with fewer of them, and the heading is what stops it being read as a live reading.</p>
+
+    <p><strong>"Definition changed August 3" stays in the row for 30 days after the change</strong>, decided 2026-12-26. It is counted from the change itself, because a list has no link to compare with. The 30 days are ours and untested.</p>
 
     <div class="flag warn">
       <b>The honest cost, stated rather than buried</b>
@@ -167,7 +169,7 @@
 
     <div class="flag">
       <b>One line so this does not look like it contradicts node 4.7</b>
-      <p>A last-run timestamp on the metric is not a reading log. There is no who, no count and no history: one field, overwritten. That is why the registry can show a time and node 4.7 still names no number when a definition changes.</p>
+      <p>The two times on the metric, its last successful run and the time of its data, are not a reading log. There is no who, no count and no history: two fields, overwritten. That is why the registry can show a time and node 4.7 still names no number when a definition changes.</p>
     </div>
   </section>
 
@@ -202,10 +204,10 @@
           <div class="topline"><span class="ttl">Metrics</span><span class="cnt">12</span><span class="sp"></span><span class="btn">Define a metric</span></div>
           <div class="srch"><b>seven days</b></div>
           <table class="grid">
-            <thead><tr><th>Name &darr;</th><th>At last run</th><th>Owner</th></tr></thead>
+            <thead><tr><th>Name &darr;</th><th>Last known state</th><th>Owner</th></tr></thead>
             <tbody>
-              <tr><td class="nm">Seven day retention</td><td>As of 08:00, 4 h ago</td><td>Priya Raman</td></tr>
-              <tr><td class="nm">Weekly active accounts<span class="frag">Distinct accounts with a session in the last <u>seven days</u>, counted on the account</span></td><td>As of 2:05 PM, 20 minutes ago. Definition changed 3 Aug</td><td>Dana Reyes</td></tr>
+              <tr><td class="nm">Seven day retention</td><td>As of 2:05 PM, 20 minutes ago</td><td>Priya Raman</td></tr>
+              <tr><td class="nm">Weekly active accounts<span class="frag">Distinct accounts with a session in the last <u>seven days</u>, counted on the account</span></td><td>As of 2:05 PM, 20 minutes ago. Definition changed August 3</td><td>Dana Reyes</td></tr>
             </tbody>
           </table>
           <div class="tail">2 of 12</div>
@@ -254,7 +256,7 @@
           <div class="topline"><span class="ttl">Metrics</span><span class="cnt">0</span><span class="sp"></span><span class="btn">Define a metric</span></div>
           <div class="srch">Search names and definition text</div>
           <table class="grid">
-            <thead><tr><th>Name</th><th>At last run</th><th>Owner</th></tr></thead>
+            <thead><tr><th>Name</th><th>Last known state</th><th>Owner</th></tr></thead>
             <tbody>
               <tr><td colspan="3" style="color:#6b7076; padding:14px 0">Snowflake is connected and no metric is defined yet. The first one takes a name, a sentence saying what it means, and the query you already have.</td></tr>
             </tbody>

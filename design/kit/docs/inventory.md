@@ -1,6 +1,6 @@
 # Component inventory
 
-Stage 07, step 2. Read on 2026-12-24 from all 69 wireframe pages (21 screens) and `ia/docs/sitemap.md`. It covers the whole product, not only the coloured screens. **43 components: 15 atoms, 17 molecules, 11 organisms.**
+Stage 07, step 2. Read on 2026-12-24 from all 69 wireframe pages (21 screens) and `ia/docs/sitemap.md`. It covers the whole product, not only the coloured screens. **43 components on that day: 15 atoms, 17 molecules, 11 organisms.** Today there are 51, listed under "Consolidation"; their files and pages are in the showcase.
 
 **Entry rule:** two or more screens, where a state is not a separate screen. Form controls enter with one. **Level** = 1 + the highest level inside; three is the ceiling. Two readings of the rule: a block that composes several texts is a molecule even with no atom inside (Banner, Toast), and a frame of the screen is an organism whatever it holds (Analyst header, Public bar, Footer). The level sets the order in which stage 08 loads the files.
 
@@ -134,7 +134,7 @@ The critique found rules that changed a component because of where it stood. Eac
 
 Not components: they have no level and are not counted in the 43. Where one is already coloured, its classes stand in the system, because a coloured page has no styles of its own.
 
-Members table (5.1), sign-in gate (1.1), cookie notice with two equal actions (7.4), certification badges (6.2), kept and not kept lists (6.5), the permanent link box in the send dialog (2.8), seat price rows (5.2), plan price line (6.3), the steps of a connection test (3.3, inside Banner).
+Sign-in gate (1.1), cookie notice with two equal actions (7.4), certification badges (6.2), the permanent link box in the send dialog (2.8), seat price rows (5.2), plan price line (6.3), the steps of a connection test (3.3, inside Banner). The Members table and Kept and not kept left this list when they got files of their own.
 
 **Two drawings are not one-off:** Connection stands on three screens (3.2, 4.4, 7.1) and Transfer on two (6.1, 6.5). The wireframes hold no drawings, so they are counted apart from the 43, and stage 08 gives each a file of its own.
 
@@ -245,8 +245,6 @@ Stage 08, step 2, 2026-12-24. **Accepted by the owner, 2026-12-24.** No code was
 | Three colours of a hairline | By ground: paper, ink, yellow |
 | Line heights from .86 to 1.8 | From the largest numeral to a line of small text |
 
-**Not decided: the 23 values of space.** Folding them into a short scale would move almost every screen by 1 to 3px. They go into `tokens.css` as they are, and the owner sees them side by side on the page of geometry at step 4. The same for eleven sizes of text.
-
 ### Controls without a form, closed
 
 | Control | Screen | Decision |
@@ -315,62 +313,6 @@ Added at step 6, 2026-12-25: `.definition p` to `.definition__text`; `.tile mark
 | `compare` | 0 | 2 screens | Keep |
 | `empty` | 0 | 1 page | Keep, takes in `list__empty` |
 | `settings` | 0 | 2 screens | Keep |
-
-## Built (step 5)
-
-| Component | Level | File | Page | States |
-| --- | --- | --- | --- | --- |
-| Button | atoms | `design/system/components/button.css` | `design/kit/button.html` | pointed at, pressed, keyboard focus, disabled |
-| Caption | atoms | `design/system/components/caption.css` | `design/kit/caption.html` | none, not interactive |
-| Disclosure | atoms | `design/system/components/disclosure.css` | `design/kit/disclosure.html` | pointed at, pressed (the same), keyboard focus |
-| Field | atoms | `design/system/components/field.css` | `design/kit/field.html` | pointed at, keyboard focus, error, disabled |
-| Field label | atoms | `design/system/components/label.css` | `design/kit/label.html` | none, not interactive |
-| Hint | atoms | `design/system/components/hint.css` | `design/kit/hint.html` | none, not interactive |
-| Link | atoms | `design/system/components/link.css` | `design/kit/link.html` | pointed at, pressed (the same), keyboard focus |
-| Mark | atoms | `design/system/components/mark.css` | `design/kit/mark.html` | none, not interactive |
-| Owner's mark | atoms | `design/system/components/owner-mark.css` | `design/kit/owner-mark.html` | none, not interactive |
-| Radio | atoms | `design/system/components/radio.css` | `design/kit/radio.html` | pointed at, pressed, keyboard focus, chosen |
-| Select | atoms | `design/system/components/select.css` | `design/kit/select.html` | pointed at, keyboard focus, disabled |
-| Tape | atoms | `design/system/components/tape.css` | `design/kit/tape.html` | none of a control; five states of the data |
-| Value | atoms | `design/system/components/value.css` | `design/kit/value.html` | none, not interactive |
-| Wordmark | atoms | `design/system/components/wordmark.css` | `design/kit/wordmark.html` | pointed at, pressed (the same), keyboard focus |
-| Action row | molecules | `design/system/components/actions.css` | `design/kit/actions.html` | none, the buttons keep theirs |
-| Attribution | molecules | `design/system/components/attribution.css` | `design/kit/attribution.html` | none, the address is a Link |
-| Banner | molecules | `design/system/components/banner.css` | `design/kit/banner.html` | none, not interactive |
-| Breadcrumb | molecules | `design/system/components/breadcrumb.css` | `design/kit/breadcrumb.html` | none, the parent is a Link |
-| Comparison table | molecules | `design/system/components/compare.css` | `design/kit/compare.html` | none, not interactive |
-| Connection | molecules | `design/system/components/connection.css` | `design/kit/connection.html` | none of a control; four states of the test |
-| Definition block | molecules | `design/system/components/definition.css` | `design/kit/definition.html` | none, not interactive |
-| Empty list message | molecules | `design/system/components/empty.css` | `design/kit/empty.html` | none, not interactive |
-| Field row | molecules | `design/system/components/field-row.css` | `design/kit/field-row.html` | none, the control keeps its own; the secret has an error |
-| Kept and not kept | molecules | `design/system/components/holds.css` | `design/kit/holds.html` | none, not interactive |
-| Key and value rows | molecules | `design/system/components/rows.css` | `design/kit/rows.html` | none, not interactive |
-| List head | molecules | `design/system/components/list-head.css` | `design/kit/list-head.html` | none, the field and the button keep theirs |
-| List row | molecules | `design/system/components/list-row.css` | `design/kit/list-row.html` | pointed at (the whole row), pressed (the same), keyboard focus |
-| Page heading | molecules | `design/system/components/page-heading.css` | `design/kit/page-heading.html` | none, not interactive |
-| Panel | molecules | `design/system/components/panel.css` | `design/kit/panel.html` | none, not interactive |
-| Seats used | molecules | `design/system/components/seats.css` | `design/kit/seats.html` | none, the way out is a Link |
-| Side list | molecules | `design/system/components/side-list.css` | `design/kit/side-list.html` | pointed at, pressed (the same), keyboard focus, current page |
-| Slips | molecules | `design/system/components/slips.css` | `design/kit/slips.html` | none, a drawing |
-| Source line | molecules | `design/system/components/source-line.css` | `design/kit/source-line.html` | none, the button keeps its own |
-| State line | molecules | `design/system/components/state.css` | `design/kit/state.html` | none of a control; six states of the data |
-| Tiles | molecules | `design/system/components/tiles.css` | `design/kit/tiles.html` | none, not interactive |
-| Toast | molecules | `design/system/components/toast.css` | `design/kit/toast.html` | none, the link inside is a Link |
-| Transfer | molecules | `design/system/components/transfer.css` | `design/kit/transfer.html` | none, a drawing |
-| Analyst header | organisms | `design/system/components/header.css` | `design/kit/header.html` | pointed at, keyboard focus, current place, account open |
-| Dialog | organisms | `design/system/components/dialog.css` | `design/kit/dialog.html` | none, the buttons keep theirs |
-| Document shell | organisms | `design/system/components/document.css` | `design/kit/document.html` | none, the side list keeps its own |
-| Footer | organisms | `design/system/components/footer.css` | `design/kit/footer.html` | none, links and columns keep theirs |
-| Form | organisms | `design/system/components/form.css` | `design/kit/form.html` | none, fields and buttons keep theirs |
-| Hero | organisms | `design/system/components/hero.css` | `design/kit/hero.html` | none |
-| Listing | organisms | `design/system/components/listing.css` | `design/kit/listing.html` | none of a control; an empty list |
-| Members table | organisms | `design/system/components/members.css` | `design/kit/members.html` | none, the select and the button keep theirs; invited, refused |
-| Number card | organisms | `design/system/components/card.css` | `design/kit/card.html` | none of a control; six states of the data |
-| Page section | organisms | `design/system/components/section.css` | `design/kit/section.html` | none |
-| Public bar | organisms | `design/system/components/bar.css` | `design/kit/bar.html` | none, the button keeps its own |
-| Settings shell | organisms | `design/system/components/settings.css` | `design/kit/settings.html` | none, the side list keeps its own |
-| Source section | organisms | `design/system/components/source-section.css` | `design/kit/source-section.html` | none, the button keeps its own |
-| System page | organisms | `design/system/components/system.css` | `design/kit/system.html` | none |
 
 ## Patterns (stage 09)
 

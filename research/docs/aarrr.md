@@ -8,7 +8,7 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 
 **One structural note before the stages.** This funnel has two bodies and one wallet. The analyst pays and never spreads; the business reader spreads and never pays. They enter at different points, and any metric that averages them hides the exact thing we are trying to learn. That is why the stages below name whose funnel they are.
 
-**One limit on every reader metric, added 2026-12-24.** Nothing that identifies a reader is stored. The only instrument is an anonymous, server-side counter of opens per metric (`ia/docs/pages/system-pages.md`). **Opens are not people:** one reader opening a card five times and five readers opening it once look the same. The author's own opens can be left out only while the author is signed in. Two metrics below, Retention and Referral, counted distinct readers and could never have been computed; they are replaced, and their old targets do not carry over.
+**One limit on every reader metric, added 2026-12-24.** Nothing that identifies a reader is stored. The only instrument is an anonymous, server-side counter per metric, and it counts three things: opens of the card, opens by the state it showed, and openings of the source section (`ia/docs/pages/system-pages.md`). **Opens are not people:** one reader opening a card five times and five readers opening it once look the same. The author's own opens can be left out only while the author is signed in. Two metrics below, Retention and Referral, counted distinct readers and could never have been computed; they are replaced, and their old targets do not carry over.
 
 ---
 
@@ -22,7 +22,7 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 - **A public, real metric card as the artefact people land on.** Not a screenshot of one.
 - **Data practitioner communities.** dbt Slack, Locally Optimistic and similar. Whether these are still the live watering holes in 2026 is `[?]`, not checked on a page in this session.
 - **The vacated position.** `montecarlodata.com` now redirects to `montecarlo.ai` and the leader sells agent trust (`competitors.md`). Trust in a number read by a person is momentarily unclaimed, and that is a positioning line, not a channel.
-- **Not a channel for us:** paid search against Atlan, Secoda or Select Star keywords. Not because of what it costs, which we have not checked, `[?]`, but because a click bought against a contact-sales competitor lands on a self-serve product with no sales motion behind it.
+- **Not a channel for us:** paid search against Atlan, Secoda or Select Star keywords. Not because of what it costs, which we have not checked, `[?]`, but because a click bought against a contact-sales competitor lands on a product with no self-serve sign-up and no sales motion behind it: in the MVP Plumb creates the first workspace on request.
 
 **Hypotheses**
 

@@ -10,3 +10,8 @@ cover it.
 
 3. NAMES AND LOGOS of other companies and products belong to their owners. Plumb has
    no link with them.
+
+4. FONTS. Copies of two families stand in design/system/fonts/, each with its licence
+   beside it. SIL Open Font License 1.1.
+   Work Sans: Copyright 2019 The Work Sans Project Authors
+   Big Shoulders Display: Copyright 2019 The Big Shoulders Project Authors

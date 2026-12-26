@@ -1,5 +1,5 @@
 /* Toast. Molecule. Page: design/kit/toast.html.
    Reads: line-strong; the strip bg-surface, text-primary. */
-.toast{padding:var(--space-12) var(--space-16);border:var(--border-control) solid var(--line-strong);border-radius:var(--radius-card);font-weight:600}
+.toast{padding:var(--space-12) var(--space-16);border:var(--border-control) solid var(--line-strong);border-radius:var(--radius-card);font-weight:600;overflow-wrap:anywhere}
 .toast--strip{padding:var(--space-12) var(--space-gutter);border-width:var(--border-control) 0;border-radius:0;background:var(--bg-surface);color:var(--text-primary)}   /* across the page, under the header. White, because it is good news: black says that something needs attention */
 .toast--target{display:none}.toast--target:target{display:block}   /* prototype only: shown by a link, without a script */

@@ -25,7 +25,7 @@
 - **Not a page.** A section of node 2.1, opened from block 6 of the card
 - **Addressable:** `/m/<stable-id>#source`, or with the sent-link parameters preserved. **The back button works and the state can be linked to directly**
 - **Not a modal.** Design principle 4 forbids a modal as the only route to the source, and the reason is practical rather than stylistic: a modal has no URL, so it cannot be sent, cannot be returned to and disappears on a refresh
-- **On a phone it expands in place, below the card.** On a wide canvas it may open beside the card. That is the only difference width buys, and it is already stated at node 2.1
+- **It expands in place, below the card, at every width**
 
 **One H2 appears when this opens, and node 2.1 has been amended to say so.** The card in its default state carries one H1 and no H2. This section genuinely is a section, so it takes one. Two documents disagreeing about heading structure is exactly the kind of hole this stage repairs upwards rather than patching later.
 
@@ -50,9 +50,9 @@
 | --- | --- | --- |
 | **Source** | Snowflake, `ANALYTICS.PROD` | Which system answered. A reader who cannot name the system cannot ask a specific question |
 | **Table or view** | `FACT_SESSIONS` | The most specific thing a reader can quote back to an analyst. **See the permission note below** |
-| **Data as of**, or **Last successful run** when the card has no number | 2:05 PM today | The freshness of the data, as distinct from the freshness of our reading of it. The name follows rule D6 of `voice/docs/voice.md`, since 2026-12-26: beside a fresh number "Last successful run" read as if later runs had failed |
-| **Expected update** | Hourly | Configured on the connection at node 3.2, not discovered. Without it, "as of 2:05 PM" has nothing to be measured against |
-| **The definition this ran against** | The text, who declared it and when | **The row that makes the state at 2.5 meaningful.** The card shows the current definition; this row shows the one this reading used |
+| **Data as of**, or **Last successful run** when the card has no number | 2:05 PM today | The freshness of the data, as distinct from the freshness of our reading of it. The name follows rule D6 of `voice/docs/voice.md`, since 2026-12-26: beside a fresh number "Last successful run" read as if later runs had failed. If the query returned no time, there is no data time to show here; how the row looks then is drawn at stage 12 |
+| **Expected update** | Hourly | Configured on the connection at node 3.2, not discovered. Without it, "as of 2:05 PM" has nothing to be measured against. It goes with the time of the data: no time from the query, no cadence |
+| **The definition it ran against** | The text, who declared it and when | **The row that makes the state at 2.5 meaningful.** It shows the current definition, the one this reading used |
 | **Queried at** | "2:25 PM ET, when you opened this page": the time with its zone, and what came back when that was not a value: "The query returned nothing", "The source did not answer" | **We hold no copy.** This row is the one place the product's central constraint becomes visible to the reader, and it is a claim we can actually make |
 
 **"Queried at" is not a technical detail.** Every competitor in this research either caches, imports or refreshes on a schedule. This row says the number in front of you was asked for a moment ago, and it is the difference between reading a number and reading a record of a number.
@@ -84,7 +84,7 @@ Each refusal has a source, because each one is something a competitor does.
 | --- | --- |
 | **Open, ordinary** | All six rows |
 | **Open while the source is down** (from 2.4) | **All six rows still, and this is the state where they matter most.** The value is missing; the definition, the owner, the last successful run and what it ran against are all still true |
-| **Open on a bare URL** (no sent-link parameters) | **Six rows, the same six.** "The definition this ran against" is the current one and says so, because there is no earlier reading to compare with. **Corrected at stage 04 step 6:** this row said five rows and then described six, dropping none, and no row can be defended as absent on a bare address. The count was the error, not the description |
+| **Open on a bare URL** (no sent-link parameters) | **Six rows, the same six.** "The definition it ran against" is the current one and says so, because there is no earlier reading to compare with. **Corrected at stage 04 step 6:** this row said five rows and then described six, dropping none, and no row can be defended as absent on a bare address. The count was the error, not the description |
 | **Open with restricted visibility** | The table or view row is withheld with a stated reason, not silently dropped. Everything else stays |
 | Loading | Not a state. The six rows are metadata we already hold, so they render with the card. **Only the value is ever queried at read time** |
 
@@ -104,9 +104,9 @@ None. The action here is closing and going back to the number, which is where th
 
 ## Responsive
 
-**360:** the trigger line is one line and must stay one line; the six rows stack to a single column with the label above the value. **The section opens below the card and does not push the value off screen**, which means the card scrolls up rather than the section overlaying it.
+**360:** the trigger line is one line and must stay one line; the six rows stack to a single column with the label above the value. **The section does not push the value off screen**, which means the card scrolls up rather than the section overlaying it.
 
-**Wide:** rows become two columns, and the section may sit beside the card so the number stays visible while its provenance is read. **That is the argument for the side placement:** on a wide canvas the reader can hold both at once, which is the closest this product gets to the thing a dashboard does well.
+**Wide:** rows become two columns. The section still stands below the card.
 
 ---
 

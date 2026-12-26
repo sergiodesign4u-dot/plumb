@@ -50,7 +50,7 @@ The grey clickable prototype, and the last stop before the product has a visual 
 - `wireframes/<screen>.html` is the ordinary condition of a screen, `wireframes/<screen>-<state>.html` is one state. **Every state is its own page**, so the prototype navigates between them.
 - `wireframes/docs/screens.md` is the state matrix and the top line records the reference screen and the first flow. `conventions.md` is the contract, `critique.md` is the log of the critique.
 - `wireframes/_wf.css` is the single source of appearance and it stays grey. `wireframes/_nav.js` is the registry of screens and the global components.
-- **Frozen since stage 05 closed.** Voice was the last stage to edit it; the owner opened it once more on 2026-12-24 for the repair round after the audit. Concept and UI colour COPIES of these screens in `design/`, and stage 12 rolls out the rest of the product from the same structure.
+- **Frozen since stage 05 closed.** Voice was the last stage to edit it; the owner opened it on 2026-12-24 for the repair round after the audit and twice on 2026-12-26, for its notes and for the texts of its documents. Concept and UI colour COPIES of these screens in `design/`, and stage 12 rolls out the rest of the product from the same structure.
 
 ## Voice
 
@@ -72,14 +72,14 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Voice | Done. An own voice from scratch: four principles, tone by phase, one word per thing, microcopy rules. Text of all 21 screens on 53 pages rewritten, every string with its was and became, SEO strings synced back to the IA, critique in two instruments with a second pass, page published. Not tested on a real reader |
 | Concept | Done. The visual language is a measuring tape that shows the age of a number, proved on the card family and the registry: 27 pages in colour with no structural difference from the wireframes, critique in two instruments, page published. Not tested on a real reader |
 | UI + Visual | Done. Ready: the language, a kit of components that stage 08 turned into the system, and a sample of 9 screens of 21 in colour, 48 pages with their states: the card, its source section, the send dialog, the registry, the product page, connecting a source, defining a metric, the privacy policy and the 404. Not tested on a real reader or a real iPhone |
-| Tokens + Components | Done. Two levels of tokens, 78 raw values and 50 roles of colour in two themes; 51 components, each with its file, page and states; the coloured pages stand on the system. The grey screens wait for Rollout, and what they still need is in `design/kit/docs/backlog.md`. The dark theme stays in the system and is not in the MVP. Audit: `design/kit/audit.html`. Not tested on a real iPhone or with a screen reader |
+| Tokens + Components | Done. Two levels of tokens, 80 raw values and 50 roles of colour in two themes; 51 components, each with its file, page and states; the coloured pages stand on the system. The grey screens wait for Rollout, and what they still need is in `design/kit/docs/backlog.md`. The dark theme stays in the system and is not in the MVP. Audit: `design/kit/audit.html`. Not tested on a real iPhone or with a screen reader |
 | Design System | Done. The system has a guide, `design/kit/why.html`, three patterns with their pages, eleven rules of use and one rule for additions. The People screen was built from the system alone and showed 12 gaps: six are closed, the rest are in `design/kit/docs/backlog.md`. Audit in three instruments with a second pass: `design/kit/pixel-proof.html`. Not tested on a real iPhone or with a screen reader |
 | Responsive | Not started |
 | Animation | Not started |
 | Rollout | Not started |
 | Handoff | Not started |
 
-**Where we are, 2026-12-26.** Nine stages of thirteen are closed, 01 to 09. Next is 10, Responsive. Ten screens of 21 are in colour, 52 pages with their states; the other eleven wait for stage 12. Before stage 10 a full audit read the whole project, stages 01 to 09 ([report, in Russian](docs/audit-2026-12-26-full.html)), and its repairs are done: a long number is never cut, the reason of a waiting button stays beside it on a phone, an edit keeps its previous definition, and the pages of the architecture agree with their sources. Earlier audits: [stages 01 to 05](docs/audit-2026-12-24.html), [stages 01 to 07](docs/audit-2026-12-24-full.html). What stages 10, 11 and 12 have to close is in `design/kit/docs/backlog.md`.
+**Where we are, 2026-12-26.** Nine stages of thirteen are closed, 01 to 09. Next is 10, Responsive, and nothing blocks it. Ten screens of 21 are in colour, 52 pages with their states; the other eleven wait for stage 12. Before stage 10 two full audits read the whole project ([first](docs/audit-2026-12-26-full.html), [second](docs/audit-2026-12-26-second.html), both in Russian), and their repairs are done. After the second one a number of any length and at any size of browser text fits its card, a form does not save a query that was not run, the time of the data has one origin, and the steps for adding to the system work when somebody follows them. Earlier audits: [stages 01 to 05](docs/audit-2026-12-24.html), [stages 01 to 07](docs/audit-2026-12-24-full.html). What stages 10, 11 and 12 have to close is in `design/kit/docs/backlog.md`.
 
 - **Waiting for the owner:** what a free reader sees when the source's own permissions restrict the number (question 7 in `research/docs/research.md`).
 - **Open in the look:** whether readers see age in the tape and whether the orange reads as an error; seen in Safari of the iPhone simulator, not on a real iPhone.
@@ -91,7 +91,7 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 
 The visual language. **Open [Concept](https://sergiodesign4u-dot.github.io/plumb/design/concept/concept.html).**
 
-- `design/system/` is the only place where visual values and component classes live: `tokens.css`, `base.css`, a file for each component and, in `patterns/`, for each pattern. `design/kit/overview.html` shows them all and is built by `python3 design/_system.py`. `DESIGN.md` records their roles and origins; `DESIGN-artifacts.md` is its draft from stage 06.
+- `design/system/` is the only place where visual values and component classes live: `tokens.css`, `base.css`, a file for each component and, in `patterns/`, for each pattern. `design/kit/overview.html` shows them all and is built by `python3 design/_system.py`. `DESIGN.md` records their roles and origins.
 - `design/*.html` are colour copies of ten screens with their states, listed in `design/overview.html`. `python3 design/_build.py` builds them from `wireframes/`; do not edit them by hand.
 - `design/concept/docs/` holds the attributes, the references and the critique. `python3 design/_stand.py` builds the Concept page.
 

@@ -2,7 +2,7 @@
 
 Stage 04, step 1. Built from `ia/docs/sitemap.md`, `ia/docs/flows.md`, `ia/docs/pages/*.md` and `research/docs/jtbd.md`. **Nothing here is chosen by taste:** the screens are the ones flow 1 walks, the states are the ones each node's specification carries, and the scope labels are carried over from the IA rather than re-derived.
 
-**Reference screen: node 2.1, the number card. Contrast screen: node 4.1, the metric registry. First flow assembled end to end: flow 1, the main job.** Taken at step 1 on 2026-08-18, with the candidates and the arguments at the end of this file. The contrast screen was named by the owner on 2026-12-24: the same facts as the card, in dense rows for the other persona, so a language that works on both is not a language for one card. This line is the single place any of them is recorded: stages 05 and 06 read the reference screen from here rather than re-deriving it, and `CLAUDE.md` will carry the path to this file rather than a second copy of the name.
+**Reference screen: node 2.1, the number card. Contrast screen: node 4.1, the metric registry. First flow assembled end to end: flow 1, the main job.** Taken at step 1 on 2026-08-18, with the candidates and the arguments in `docs/decisions.md`, stage 04. The contrast screen was named by the owner on 2026-12-24: the same facts as the card, in dense rows for the other persona, so a language that works on both is not a language for one card. This line is the single place any of them is recorded: stages 05 and 06 read the reference screen from here rather than re-deriving it, and `CLAUDE.md` will carry the path to this file rather than a second copy of the name.
 
 ---
 
@@ -36,7 +36,7 @@ The analyst's three screens (3.1, 3.2, 4.1, 4.4 and their states) are what make 
 2. The card has no transitional state of its own. Opening the source layer and opening the send dialog are transitions **into the other two screens**, and they are counted there.
 3. Node 2.7 states it directly: loading is not a state here. The six rows are metadata we already hold, so they render with the card. **Only the value is ever queried at read time.**
 4. The six rows are always present when the section can open at all. There is no case where the section opens and has nothing in it.
-5. The analyst sees the same screen. Node 2.1 records why: a separate analyst view of the same number is how two people end up with two different numbers, which is the reconciliation this product exists to remove. The analyst's one difference, "edit definition", sits on the card and nowhere else.
+5. The analyst sees the same screen. Node 2.1 records why: a separate analyst view of the same number is how two people end up with two different numbers, which is the reconciliation this product exists to remove. The analyst's one difference, "Edit metric", sits on the card and nowhere else.
 6. The link exists before the dialog opens, so there is nothing to wait for.
 7. There is always a link to show.
 8. **Settled at node 2.8 and recorded at node 0.3:** the reader never needs a failure toast. Their only action is copying, and the link is on screen and selectable, so the fallback is already visible. The assertive announcement path is analyst-only.
@@ -57,7 +57,7 @@ Base file is the ordinary condition; every other state is its own page so the pr
 | `number-card-definition-changed.html` | 2.5 | Current value, the change, the previous definition, who changed it and when | 2.7 |
 | `number-card-empty.html` | 2.6 | **Never a zero.** The time it ran and the reason in words | 2.7 |
 | `number-card-overdue.html` | 2.3, overdue | The value, its age, and "Later than expected" beside it | 2.7 |
-| `number-card-analyst.html` | 2.1, role | The reader's card plus one affordance, "edit definition", beside the definition block | The definition editor, which is node 4.7 and is not in this round |
+| `number-card-analyst.html` | 2.1, role | The reader's card plus one affordance, "Edit metric", beside the definition block | The definition editor, which is node 4.7 and is not in this round |
 | `number-card-down-and-changed.html` | 2.4 + 2.5 | Both, source down first. From the combination rules at node 0.4 | 2.7 |
 | `number-card-empty-and-changed.html` | 2.6 + 2.5 | Both, empty first | 2.7 |
 
@@ -70,14 +70,14 @@ Base file is the ordinary condition; every other state is its own page so the pr
 | `source-layer.html` | Open, all six rows | Closes back to the card |
 | `source-layer-source-down.html` | All six rows, and this is where they matter most: the value is missing and everything else is still true | Back to 2.4 |
 | `source-layer-overdue.html`, `-definition-changed`, `-empty`, `-down-and-changed`, `-empty-and-changed` | The section over a card in that state. Six rows, each true for the state | Back to that same card |
-| `source-layer-bare-url.html` | Six rows. The definition this ran against is the current one and says so, because there is no earlier reading to compare with | Back to the card |
+| `source-layer-bare-url.html` | Six rows. The definition it ran against is the current one and says so, because there is no earlier reading to compare with | Back to the card |
 
 ### 2.8 Send this number
 
 | Page | What it shows | Route out |
 | --- | --- | --- |
 | `send.html` | The link, visible and selected on open | Copy, or close back to the card |
-| `send-copied.html` | The success message from node 0.3, auto-dismissing | Back to the card |
+| `send-copied.html` | The success message from node 0.3. It only confirms, so it may auto-dismiss | Back to the card |
 | `send-clipboard-unavailable.html` | **No error toast.** The link stays on screen and selectable | Back to the card |
 | `send-source-down.html` | Sending a card that is in the source-down state. Allowed, and the recipient gets the same honest state | Back to the card |
 | `send-overdue.html`, `-definition-changed`, `-empty`, `-down-and-changed`, `-empty-and-changed` | The dialog over a card in that state. "Link copied" appears in place | Back to that same card |
@@ -102,21 +102,13 @@ Listed 2026-12-24 after the full audit. The product needs them and no page carri
 | --- | --- | --- |
 | **The definition changed, only the query** | 2.5 | "Dana Reyes changed the query on August 3. The text is the same." No previous text |
 | **Editing a metric, only the query or the source changed** | 4.7 | "Cards already sent will show that the query changed." A changed source needs its own words, here and on the card |
+| **A value with no time from the query** | 2.3, 2.7, 4.1, 4.3 | "Queried at 2:25 PM" and nothing more: no age, no expected cadence, no "Later than expected". With it, a hint under Query at 4.4 about returning the time |
+| **A link older than the previous definition** | 2.5 | "The definition changed more than once since this link was made", who changed it last and when, and the current definition only |
 | **The registry cannot be reached** | 4.1, from 0.1 | The page renders and search says it cannot reach the registry, never an empty result |
 | **The registry after a metric was deleted** | 4.1, after 4.4 | The list without the metric, and a message that it was deleted |
 | **Confirming the deletion of a source with no metrics** | 3.2, then 3.5 or 3.1 | The confirmation dialog. A source with metrics has no dialog: Delete is disabled with the reason beside it |
 | **Testing a BigQuery source** | 3.3 and 3.4 | The same steps and failures in BigQuery's own field names. The drawn pages are Snowflake only |
 | **From a card whose source is down to that source** | 2.4, then 3.2 | A route for a signed-in analyst only. The reader's card does not change |
-
----
-
-## One divergence between two IA artefacts, found at this step
-
-**`ia/docs/flows.md` flow 4 carries a node the send specification does not have.** The flow draws "Error: the link could not be created, returns to B1" as one of the four recoverable errors of the analyst's setup path. Node 2.8's state table has four states and none of them is that one, and node 0.3 records the reader's side as settled: no failure toast, because the link is on screen before anything is copied.
-
-**Settled 2026-12-24: the node is removed from the flow.** The link exists as soon as the metric is saved. What follows is the reasoning of the time.
-
-**Not repaired here and not drawn here.** It sits in the analyst's flow, which is the step 8 round, and the two readings can both be right: the link is created when the metric is saved, not when the dialog opens. **It is written down now** so that the analyst round starts by settling it in the IA rather than by inventing a state at the wireframe.
 
 ---
 
@@ -138,7 +130,7 @@ Step 1 filled this file for the main flow only, and from here it is read as the 
 
 | Screen | Node | Job | Scope | States, one page each | Pages |
 | --- | --- | --- | --- | --- | --- |
-| **Product page** | 6.1 | Acquisition. The first of seven indexed pages | MVP | Signed in as an analyst; signed in with no workspace; **the live card cannot load and renders its own source-is-down state in public** | 4 |
+| **Product page** | 6.1 | Acquisition. The first of seven indexed pages | MVP | Signed in as an analyst; signed in to a new workspace; **the live card cannot load and renders its own source-is-down state in public** | 4 |
 | **Privacy policy** | 6.5 | Legal, and an argument for a metadata-only product | MVP | None. Default is the only state | 1 |
 | **Terms of service** | 6.6 | Legal | MVP | None | 1 |
 | Trust and security | 6.2 | The buyer, who has no product surface | ПОТІМ | A document is requested | 2 |
@@ -178,80 +170,13 @@ The prototype was walked by clicks along `ia/docs/flows.md`, and the link graph 
 - **Closing the provenance section returns to the card state you came from**, not to the ordinary card. Node 2.7 already required it: the open state is a real URL change and the back button works. Verified by clicks: empty card, open, close, and the empty card comes back.
 - **Closing the send dialog returns to its card explicitly**, without stepping through history. After a copy the previous page is the dialog itself, and a Close that lands on the dialog it just closed is not a close.
 
-### One finding for the matrix, not repaired here
+## The two choices and the style consolidation
 
-**State combinations across two screens are not in the matrix, and the walk makes them visible.** Opening the provenance section from the empty card shows the ordinary card above the six rows, and copying a link from the source-down card lands on the one "copied" page, whose card is the ordinary one. Neither is drawn wrongly: the matrix carries three states for node 2.7 and one copied state for node 2.8, and those are the states the IA specifies.
+The candidates, the arguments, the six collisions and the proof that the fold changed nothing are in `docs/decisions.md`, stage 04. Three facts are kept only here.
 
-**The question this raises is real and belongs to the IA rather than to a wireframe:** whether a state of the card is inherited by the section and the dialog opened on top of it, or whether they are independent. Node 2.7 answers it for one case only, the source being down, which suggests inheritance was intended and was written once rather than as a rule. Carried into the critique at step 9.
-
-## The two choices, as they were taken
-
-### Reference screen, the candidates
-
-| Candidate | What it feeds | The argument against |
-| --- | --- | --- |
-| **2.1 The number card** | Nine pages in this round come from its template. It is also rendered live inside node 6.1, and its compact form is the row of the registry and of search results, which the node records as three copies to walk | It carries no global navigation, so the analyst's header and the listing template are not established by it |
-| 4.1 The metric registry | The canonical listing feeds 3.1, 3.5, 4.2 and 4.3, and it does establish the global header and the account corner | It is the secondary persona's screen. Building the planet-setting screen for the persona the interface is deliberately not built around inverts the priority the IA spent a stage defending, and none of its five pages are in this round |
-
-### First flow, and it follows from the reference screen
-
-| Candidate | Why |
-| --- | --- |
-| **Flow 1, the main job** | It is the flow the reference screen lives in, it closes the job the product exists for, and it is three screens deep with fifteen pages, so it is assembled end to end cheaply |
-| Flow 4, the analyst's setup | Six screens, three loading states and three errors. It is the largest flow in the product and it reuses nothing that exists yet |
-
----
-
-## Style consolidation, step 8
-
-The fan-out wrote its CSS inline by design, one marked block per screen, because nine agents cannot write into one stylesheet without colliding. This is the pass that folds it back. **Rules were moved, not edited:** each declaration block was carried across byte for byte, and the two places where that was impossible are named below.
-
-| | Count |
-| --- | --- |
-| Screens in the fan-out | 18, on 36 pages |
-| Distinct rules across the inline blocks | 259 |
-| **Folded into `_wf.css`**, appearing on two or more screens | **233** |
-| Stayed inline, genuinely single use | 23 |
-| Inline blocks removed entirely | 30 of 36 |
-
-**What stayed inline, and why each one is genuinely single use.** The tombstone box and the role split on the 404, the consent banner and its host on the cookie notice, the plan cards and the FAQ on pricing, the progress block on the sign-in loading state, the error banner on the sign-in failure, and the gate form on the trust document request. One block stayed by explicit instruction from its author and is marked "prototype only, do not fold": the second title on the search results page, which exists because one file can only be one page.
-
-### Six collisions, which is what the fold exists to find
-
-Folding turned nine private stylesheets into one, and six selectors turned out to be defined twice with different bodies. **This is the defect the consolidation step exists to catch:** left alone it reaches stage 07 as three versions of a card and two grids, and it becomes visible two stages later as a fork in the tokens.
-
-| Selector | Defined by | Resolution |
-| --- | --- | --- |
-| `.wf-list` | Sources and the registry | One definition. The registry defines the canonical listing and sources reuses it, which is what the IA already says |
-| `.wf-list td`, `.wf-list th` | Both, in opposite directions | The registry's mobile-first blocks with a table restored at 700px, which both screens were already rendering |
-| `.wf-label` | Connect a source, define a metric | One. The earlier definition was already dead |
-| `.wf-banner`, `.wf-banner--info` | Connect a source, define a metric | One, carrying the properties the later rule did not set |
-| `.wf-btn[disabled]` | Three groups | One |
-| `.wf-crumb` | Workspace, the document shell | One. The earlier definition was already dead |
-
-**The merge is neutral by construction and was proved rather than asserted.** The surviving rule sits where the last definition sat, and an earlier declaration is carried over only where the later rule did not set that property. Computed styles were read from six pages before and after the merge, across eleven properties: identical everywhere.
-
-### Proof that the fold changed nothing
-
-Six screenshots before, six after, at a measured 360 and on a wide canvas: the registry, the number card and the workspace, chosen as the densest screen, the screen with the most states and one from the last batch of the fan-out.
-
-**Five of the six pairs are byte identical.** The sixth has no proof, and the reason is worth recording rather than hiding: **the registry's wide shot was taken with the viewport still narrow**, so it is a second 360 shot rather than a desktop one, and a before shot cannot be taken twice. It is kept under its honest name. For that one pair the evidence is the computed-style probe above, not pixels.
-
-### New variables the fan-out asked for, not yet added
-
-Every agent was told to use `var(--wf-...)` and to report anything missing rather than invent a token. Seven came back, and **44px came back from five independent screens**, which makes it a fact about the product rather than a request.
-
-| Variable | Value | Why | Asked for by |
-| --- | --- | --- | --- |
-| `--wf-target` | 44px | The tap target the IA fixes at AAA, already hard-coded twice inside `_wf.css` itself | Sign in, connect a source, the document rail, pricing, workspace |
-| `--wf-screen-max-wide` | 880 to 960px | A table with three columns, a form with a panel beside it and a two-column hero are not the reader's one-column card. **Three screens asked, with three different numbers**, which is a decision rather than a token | Sources, the registry, the product page |
-| `--wf-border-strong` | 2px | The heavier border that marks the field that caused a failure. In a grey prototype weight is the only non-hue way to say it | Define a metric, connect a source, the system pages |
-| `--wf-gate-max` | 380px | The sign-in column, narrower than a reading column | Sign in |
-| `--wf-rail-w` | 168px | The document rail | The document shell |
-| `--wf-aside-w` | 260px | The prerequisites panel beside the connection form | Connect a source |
-| `--wf-choice-basis` | 9rem | The flex basis of a warehouse option | Connect a source |
-
-**None has been added.** A token is a decision about the system, and the second row shows why: three screens want a wider canvas and none of them wants the same width, so adding a variable now would freeze a number nobody has argued for. They go to the critique at step 9 with the rest.
+- **Flow 4 was refused as the first flow** because it is the largest one and reuses nothing that existed then.
+- **The fold in numbers:** 259 distinct rules on 36 pages, 233 folded into `_wf.css`, 23 left inline.
+- **One pair of screenshots proves nothing:** the wide shot of the registry was taken with a narrow viewport. For that page the evidence is the computed styles.
 
 ## Who opened the page: one file, two contexts
 

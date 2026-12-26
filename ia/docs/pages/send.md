@@ -60,6 +60,8 @@ A copy-link button with a toast would be smaller, and it was the obvious first a
 
 **`t` is stamped when Send is pressed, not when the page was opened.** The sender is handing on what they are looking at now.
 
+**`v` can outlive what we keep.** Only the previous definition is stored, so a link older than that opens a card that says the definition changed more than once, node 0.4.
+
 ### The forwarding decision, which no earlier artefact had
 
 A reader who received a link and presses Send is not passing the link along untouched. **They mint a new one, stamped from their own reading.**
@@ -86,7 +88,7 @@ The alternative is to propagate the original stamp down the chain, and it fails 
 | --- | --- | --- |
 | **Dialog** | **This node defines it.** Canonical | First dialog in the product. Focus is trapped, Escape closes, focus returns to the trigger, targets are 44 by 44. Nodes that need a dialog later reference this rather than restating it |
 | Link display | Selectable text, wrapping, monospace-ish | Must wrap rather than truncate: a truncated URL cannot be checked by eye, which defeats block 2 |
-| Toast (node 0.3) | Success, "Link copied", auto-dismissing | **The reader's only toast in the entire product** |
+| Toast (node 0.3) | Success, "Link copied". It only confirms, so it may auto-dismiss | **The reader's only toast in the entire product** |
 | Button | Primary, one: copy |  |
 
 ## States
@@ -94,7 +96,7 @@ The alternative is to propagate the original stamp down the chain, and it fails 
 | State | What happens |
 | --- | --- |
 | **Open** | The link is visible, selected on open so a keyboard user can copy without hunting |
-| **Copied** | Toast from node 0.3, auto-dismissing because nothing is lost: the link is in the clipboard and still on screen |
+| **Copied** | Toast from node 0.3. It may auto-dismiss, because nothing is lost: the link is in the clipboard and still on screen |
 | **Clipboard unavailable** | **No error toast.** The link is on screen and selectable, so the fallback is already visible. See below |
 | **Sending a card in the source-down state** (2.4) | Allowed, and the link works. What the recipient gets is the same honest state. Nothing is blocked here on the grounds that the number is inconvenient |
 

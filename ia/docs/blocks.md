@@ -51,7 +51,7 @@ Nodes are grouped by page type, not one by one. States and dialogs inherit the t
 
 **Why a type with no MVP node was in the round anyway.** This was the reasoning at the step 4 gate, when T6 held nothing in the MVP. In the MVP subset there was **not one indexed page**: the card is public but noindex by the decision at node 0.2, and the registry, sources, sign-in and system pages are all noindex. The SEO layer belongs to this stage, and with T6 left out it would have no subject at all. **6.1 is taken in as the SEO reference**, and it shares the canonical card component with T1, so the two are cheaper together than apart.
 
-**Deferred, collected here so they are not lost:** T5 (2 nodes) and T7 (4 nodes). Both are entirely ПОТІМ and neither blocks anything in the MVP round.
+**Deferred, collected here so they are not lost:** T5 (2 nodes) and T7 (4 nodes). T5 is entirely ПОТІМ. In T7, 6.5 and 6.6 are MVP after the audit, and neither type blocks anything in the MVP round.
 
 ---
 
@@ -410,7 +410,7 @@ Node 0.4 handed forward "what does expected hourly say when no cadence is known"
 
 **7.4, the cookie notice:** ПОТІМ, with the discrepancy carried openly into step 7.
 
-**Checked against rule 3.** D9 has no route at all, D10 has twenty-five, R13 has one that does not say where it goes, R14 has a chat widget. **Naming two possible causes without choosing between them appears in none of them**, and it is the same rule the state vocabulary already runs on.
+**Checked against rule 3.** D9 has no route at all, D10 has twenty-five, R13 has one that does not say where it goes, R14 has a chat widget. **Saying what is known and naming no cause we cannot confirm appears in none of them**, and it is the same rule the state vocabulary already runs on.
 
 ---
 
@@ -552,7 +552,7 @@ The T6 sources above were opened for the landing. **6.2 and 6.3 are the same typ
 | R24 | **A 2FA status column** | DO NOT TAKE | Nothing | Out | We do not hold the identity. **SSO means 2FA is the provider's business**, and reporting a status we do not own would be a claim we cannot stand behind |
 | D19 | **Roles: viewer, editor, admin, with viewers unlimited** | TAKE the shape | The business hypothesis | ПОТІМ | Our version is narrower: **there is no reader role at all**, because a reader has no account. The roles here are the ones that write |
 
-**Composition, one shell and two sections.** Sidebar with two items. **People:** invite row, members table, the last-admin rule. **Plan and seats:** seats used and available, what a seat costs, what is not charged for, invoice route.
+**Composition, one shell and two sections.** Sidebar with two items. **People:** invite row, members table, the last-admin rule. **Plan and seats:** seats used and available, what a seat costs, what is not charged for, the number of seats.
 
 **Rule 3 check.** Every craft source shows an app whose settings live in a modal or a three-column shell with many sections. **Ours has two sections and no modal**, and the thing none of them has is a stated non-charge: the row saying readers are free is ours because our pricing hypothesis is ours.
 

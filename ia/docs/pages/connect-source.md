@@ -58,9 +58,9 @@ Snowflake, BigQuery and Postgres do not share a credential shape, so **there is 
 
 **We hold no cache, so there is nothing to expire.** PowerMetrics gets freshness from a webhook the customer calls or from a cache TTL they pick. What we need from the same place is the **expected cadence**, so that "as of 2:05 PM" has something to be measured against. Node 0.4 handed this question forward and the domain answered it: **cadence is configured, not discovered.**
 
-**So the expected cadence is a claim, not a measurement**, and it is one of the two values set on this page that the reader sees, with the display name. It appears in the state line on the card and as a row in node 2.7. That makes it the field on this form with the largest consequence per keystroke, and the helper content beside it has to say so. **The hint names the consequence:** Cards say "Later than expected" when data is more than twice this old.
+**So the expected cadence is a claim, not a measurement**, and it is one of the two values set on this page that the reader sees, with the display name. It appears in the state line on the card and as a row in node 2.7. That makes it the field on this form with the largest consequence per keystroke, and the helper content beside it has to say so. **The hint names the consequence:** Cards say "Later than expected" when data is more than twice this old. **It counts only for a metric whose query returns the time of its data.** Without that time the card shows no age and no cadence.
 
-**The open question this creates, named rather than hidden.** **Nothing checks the declared cadence against what the source actually does.** Verifying it would need a history of run times, and we keep one overwritten timestamp rather than a history, which is the same architectural choice that keeps deep version history out of scope. So a connection can declare hourly and answer daily, and the card will say "expected hourly" in good faith. This is a real hole in the main job's promise and it is carried as an open question, not repaired by inventing storage this stage has no authority to add.
+**The open question this creates, named rather than hidden.** **Nothing checks the declared cadence against what the source actually does.** Verifying it would need a history of data times, and we keep only two overwritten times for each metric, its last successful run and the time of its data, which is the same architectural choice that keeps deep version history out of scope. So a connection can declare hourly and answer daily, and the card will say "expected hourly" in good faith. This is a real hole in the main job's promise and it is carried as an open question, not repaired by inventing storage this stage has no authority to add.
 
 ### The constraint from the bank that turns out not to apply, and why saying so matters
 
@@ -116,7 +116,7 @@ The node map describes 3.4 as "which half failed, credentials or reachability". 
 
 ### Editing a connection, and the count we can name
 
-**The old connection keeps answering until the new details are tested and saved**, decided 2026-12-24, so metrics do not go blank while somebody edits. R8's banner shape carries it: *"changing these details will require a reconnect"* becomes *"8 metrics read from this source. They keep using the current details until you save new ones."* A test that fails changes nothing for the reader.
+**The old connection keeps answering until the new details are tested and saved**, decided 2026-12-24, so metrics do not go blank while somebody edits. R8's banner shape carries it: *"changing these details will require a reconnect"* becomes *"8 metrics read from this source. They keep using the current details until you save new ones."* A test that fails changes nothing for the reader. **This message may stand together with the one about the state or the test**, decided 2026-12-26: on this form rule 9 of the system allows two.
 
 **The number is nameable here, exactly as at 3.1 and unlike 4.7.** Metrics are our objects, readings are not.
 

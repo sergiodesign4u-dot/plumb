@@ -34,7 +34,7 @@
       <form class="form">
         <div class="field-row">
           <label class="label" for="f-name"><b>Name</b></label>
-          <input class="field" id="f-name" name="name" type="text" value="Weekly active accounts">
+          <input class="field" id="f-name" required name="name" type="text" value="Weekly active accounts">
         </div>
 
         <div class="field-row">
@@ -48,7 +48,7 @@
 
         <div class="field-row">
           <label class="label" for="f-owner"><b>Owner</b></label>
-          <input aria-describedby="f-owner-hint" class="field" id="f-owner" name="owner" type="text" value="Dana Reyes">
+          <input aria-describedby="f-owner-hint" class="field" id="f-owner" required name="owner" type="text" value="Dana Reyes">
           <p class="hint" id="f-owner-hint">Their name and the date appear on every card for this metric. It can be somebody other than you.</p>
         </div>
         <div class="field-row">
@@ -59,14 +59,14 @@
 
         <div class="field-row">
           <label class="label" for="f-source"><b>Source</b></label>
-          <select class="field select" id="f-source" name="source">
+          <select class="field select" id="f-source" required name="source">
             <option selected>Snowflake, ANALYTICS.PROD</option>
           </select>
         </div>
 
         <div class="field-row">
           <label class="label" for="f-query"><b>Query</b> <span>returns one value</span></label>
-          <textarea aria-describedby="f-query-hint" class="field field--text field--code" id="f-query" name="query" rows="3" spellcheck="false">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</textarea>
+          <textarea aria-describedby="f-query-hint" class="field field--text field--code" id="f-query" required name="query" rows="3" spellcheck="false">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</textarea>
         </div>
         <p class="hint" id="f-query-hint">Anyone with the link can open the card. They do not need an account.</p>
         <div class="actions actions--sticky">

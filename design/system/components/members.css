@@ -4,7 +4,7 @@
 .members th{padding:var(--space-12) var(--space-16) var(--space-12) 0;border-bottom:var(--border-control) solid var(--line-strong);font-size:var(--size-small);font-weight:600;text-align:left}
 .member-row td{padding:var(--space-12) var(--space-16) var(--space-12) 0;border-bottom:var(--border-hair) solid var(--line-hair);vertical-align:middle}
 .members :is(th,td):last-child{width:1%;padding-right:0}
-.members tbody tr:last-child td{border-bottom:0}
+.members tbody tr:not(:has(~tr:not([hidden]))) td{border-bottom:0}   /* the last one that is shown */
 
 /* cells */
 .members__person{font-weight:600;overflow-wrap:anywhere}

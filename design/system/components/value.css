@@ -1,13 +1,14 @@
 /* Value. Atom. Page: design/kit/value.html. The largest thing on the card, or the words that stand in its place.
    Reads: bg-quiet for the bars of the wait. The colour is the text of the page. */
-.value{margin-left:-.02em;padding:var(--space-8) var(--space-card) .15em;font:900 calc(var(--size)*var(--fit))/.86 var(--font-display);letter-spacing:-.01em;--size:var(--size-value);--fit:1}
-.value--figure{--size:var(--size-figure)}   /* the card shares its row */
+.value{margin-left:-.02em;padding:var(--space-8) var(--space-card) .15em;font:900 min(var(--size)*var(--fit)/var(--em),(100cqi - 1.5*var(--space-card))/var(--em))/.86 var(--font-display);letter-spacing:-.01em;--size:var(--size-value);--em:var(--fit)}
+.value--figure{--size:var(--size-figure-card)}   /* the card shares its row */
 .value--absent{padding-block:var(--space-12) var(--space-16);font-size:var(--size-absent);line-height:.95;text-wrap:balance}
 
-/* a number is never cut: a cut number reads as another number. The size steps down by the count of characters, signs and commas included */
-@media(max-width:339px){.value{--fit:var(--fit-narrow)}}   /* the smallest phones: 7 characters at full size would touch the edge */
-.value--long{--fit:var(--fit-long)}   /* 8 or 9 characters */
-.value--longest{--fit:var(--fit-longest);overflow-wrap:anywhere}   /* 10 to 12. Longer than that goes on to a second line */
+/* a number is never cut and never broken: either reads as another number. The class follows the count of characters, signs and commas included.
+   The width of the card is the ceiling, so larger text in the browser cannot push the last digit out */
+.value--long{--em:var(--fit-long)}   /* 7 to 9 characters */
+.value--longest{--em:var(--fit-longest)}   /* 10 to 12 */
+.value--most{--em:var(--fit-most)}   /* 13 to 18 */
 .value--sign{padding-top:.16em}   /* a currency sign is taller than a digit and needs room under the name */
 
 .skeleton{display:block;width:min(100%,3.1em);height:.74em;background:repeating-linear-gradient(90deg,var(--bg-quiet) 0 .5em,transparent .5em .62em);animation:value-wait 1.4s ease-in-out infinite alternate}

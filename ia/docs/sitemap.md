@@ -14,12 +14,12 @@ Objects first, screens second. Screens only show objects, and objects grow out o
 
 | # | Entity | What it is made of | The job that produces it |
 | --- | --- | --- | --- |
-| E1 | **Metric** | Name, a pointer to the current definition, a binding to a source, a permanent URL, an optional contact for questions, the time of its last successful run | R5 produces it as an object, the main job reads it |
-| E2 | **Definition version** | The text in words, **the query and the source it runs against**, who declared it, when it was declared, a pointer to the previous one | R5 to write it once, R1 for the name and date on the claim, R3 for the correction travelling, R4 for having something to compare against |
+| E1 | **Metric** | Name, a pointer to the current definition, a binding to a source, a permanent URL, an optional contact for questions, two overwritten times with no history (its last successful run and the time of its data), and three anonymous counts: opens of the card, opens by the state it showed, openings of the source section | R5 produces it as an object, the main job reads it |
+| E2 | **Definition version** | The text in words, **the query and the source it runs against**, who declared it, when it was declared, a pointer to the previous one, and nothing older | R5 to write it once, R1 for the name and date on the claim, R3 for the correction travelling, R4 for having something to compare against |
 | E3 | **Source connection** | Warehouse type, reachability, expected cadence. **The time of the last successful run belongs to the metric, E1**, and the source row shows the latest one among its metrics | The main job **as a precondition**: with no source a number has no age and no state. The wording is inherited from `jtbd.md`, which already calls this a precondition rather than a job of its own |
 | E4 | **Owner of the claim** | Name, role | R1. Asking a specific person requires a route. **Decided 2026-12-24:** the route is the optional contact for questions, and it is held on the metric, E1 |
 | E5 | **Analyst account** | Name, email, SSO identity, workspace | R5 and R2: writing and owning definitions requires signing in |
-| E6 | **Reading**, resolved at step 4 | Not an object. The moment of reading travels **encoded in the link**, and nothing about the reader is stored | R4 |
+| E6 | **Reading**, resolved at step 4 | Not an object. The moment of reading and the version of the definition travel **encoded in the link**, and nothing about the reader is stored. A version older than the previous definition can no longer be shown, node 0.4 | R4 |
 | E7 | **Tombstone of a removed metric**, added at 03b step 7 | Four fields only: the name it had, its owner, who deleted it, and the date. No definition, no value, no history | The main job at its failure point. Node 7.1 is the reader's first contact when a link dies, and without this object it can only shrug |
 
 **E7 is small on purpose and is added rather than assumed.** Node 4.4's delete confirmation already promises the reader will be told that the metric may have been removed, and node 7.1 is where that promise is either kept or broken. **A tombstone is the difference between "this is gone" and "this was *Weekly active accounts*, Dana Reyes deleted it on August 11, and its owner is who to ask."** The owner and the person who deleted it can be two people, which is why both are kept, set 2026-12-24. It stores nothing about the reader and nothing about the data, which is the only kind of object this product adds.
@@ -32,7 +32,7 @@ Objects first, screens second. Screens only show objects, and objects grow out o
 
 ### Under question, because no job sits under them
 
-- **Workspace.** It lives in the `aarrr.md` metrics and is needed for tenancy and billing, and it closes no job. It is here rather than in the main list for exactly that reason.
+- **Workspace.** It lives in the `aarrr.md` metrics and is needed for tenancy and billing, and it closes no job. It is here rather than in the main list for exactly that reason. **In the MVP Plumb creates the first workspace on request and adds its domain then**, decided 2026-12-26. Self-serve sign-up stays outside the MVP.
 - **The link as an object.** It is a property of the metric or an analytics event, not an object a person handles. Settled at step 4: the link carries the moment of reading and nothing is stored about it. Where a copied link goes is not visible to us, so its signal is the opens of the card (`research/docs/cjm-to-be.md`, item 8).
 
 ### Deliberately not entities, each with its reason
@@ -55,7 +55,7 @@ A metric has one current definition version and a pointer to the previous one; n
 
 **How to read a node.** `X.Y` where X is the cluster and Y is a step or a state inside it. Type is page, dialog, state, flow or section. Group is `global` or `pages` and is exactly the value in `ia/_nav.js`, which is what sorts the chips on the hub. Scope is carried over from the base layer, not re-derived; derived nodes inherit the label of the screen they belong to, and the six nodes with no parent are named below.
 
-**Eight clusters, 42 nodes, 32 of them MVP.** 33 until 2026-12-24, when 2.10 joined 2.9 in ПОТІМ. Four were added at step 3: three the footer promised, and the state vocabulary, which turned out to be a canonical list consumed by four surfaces rather than a paragraph inside the card. **3.5 was added at step 6** and the counts were revised at step 8. The number rose because states and dialogs are nodes now, not notes. Seven MVP screens in the base layer became 32 MVP nodes, and that is the honest count the two estimates in this stage depend on.
+**Eight clusters, 42 nodes, 32 of them MVP.** 33 until 2026-12-24, when 2.10 joined 2.9 in ПОТІМ. Four were added at step 3: three the footer promised, and the state vocabulary, which turned out to be a canonical list consumed by eight nodes rather than a paragraph inside the card. **3.5 was added at step 6** and the counts were revised at step 8. The number rose because states and dialogs are nodes now, not notes. Seven MVP screens in the base layer became 32 MVP nodes, and that is the honest count the two estimates in this stage depend on.
 
 ### Four scope labels changed at step 8, and the audit is why
 
@@ -85,7 +85,7 @@ That is what node 0.1 now does with the account corner, what node 0.2 does with 
 | 0.1 | Global navigation | section | global | Metrics, Sources, persistent search, account corner | 4.1, 3.1, 4.3, 5.1, 5.2 | P2. **The reader never sees this** | MVP |
 | 0.2 | Footer | section | global | Product identity, trust link, legal | 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7 | Both, minimally | MVP |
 | 0.3 | Toast and inline feedback | section | global | Sent, saved, failed, retry | Returns to the originating node | Both | MVP |
-| 0.4 | State vocabulary | section | global | The canonical wording and rules for as of, source is down, definition changed, empty | Consumed by 2.1, 4.1, 4.3, 4.7 | Both. **Discovered at step 3, label assigned here** | MVP |
+| 0.4 | State vocabulary | section | global | The canonical wording and rules for as of, source is down, definition changed, empty | Consumed by 2.1, 3.1, 3.2, 4.1, 4.3, 4.7, 6.1, 6.4 | Both. **Discovered at step 3, label assigned here** | MVP |
 
 ### Cluster 1. Sign in
 
@@ -105,12 +105,12 @@ The reader's whole product. **Every node here is MVP except two**, because the c
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2.1 | The number card | page | pages | Value, definition in words, named state, age with expected cadence, name and date on the claim | 2.7, 2.8 | P1, main job plus R1 and R4 | MVP |
 | 2.2 | Loading: value queried at read time | state | pages | The value only; definition and attribution are already there | 2.3, 2.4, 2.6 | P1 | MVP |
-| 2.3 | State: as of, fresh | state | pages | Timestamp, relative age, expected cadence | 2.1 | P1 | MVP |
+| 2.3 | State: as of, fresh | state | pages | The time of the data, relative age, expected cadence, or only when it was queried | 2.1 | P1 | MVP |
 | 2.4 | State: source is down | state | pages | No value at all, definition, owner, contact, last successful run | 2.7 | P1, and the node where the main job and R1 join | MVP |
-| 2.5 | State: definition changed after this was saved | state | pages | The change, the previous definition, who changed it and when | 2.7 | P1, R4, and R3 from the other side | MVP |
+| 2.5 | State: definition changed after this was saved | state | pages | The change, who changed it and when, and the previous definition when the link was made with it | 2.7 | P1, R4, and R3 from the other side | MVP |
 | 2.6 | Empty: the query returned nothing | state | pages | The reason in words. **Never a zero** | 2.7 | P1 | MVP |
-| 2.7 | Where this number came from | section | pages | Source, last run, what it ran against. One hop, in words | 2.1 | P1 | MVP |
-| 2.8 | Send this number | dialog | pages | The permanent link, one action, the moment of reading carried in it | 0.3 | Both. Delivery, not recruitment | MVP |
+| 2.7 | Where this number came from | section | pages | Source, the time of the data, the definition it ran against. One hop, in words | 2.1 | P1 | MVP |
+| 2.8 | Send this number | dialog | pages | The permanent link, one action, the moment of reading and the version of the definition carried in it | 0.3 | Both. Delivery, not recruitment | MVP |
 | 2.9 | State: not readable without an account | state | pages | What is missing and why, no login wall theatre | 2.10 or a dead end | P1 | **ПОТІМ, changed at step 8** |
 | 2.10 | State: the owner is named, the number is not shown | state | pages | The reason, name and date, no value | End, partial close | P1, R1 | **ПОТІМ, changed 2026-12-24** |
 
@@ -197,7 +197,7 @@ The scope label was assigned here, because there was nothing to inherit it from.
 - **0.3 Toast and inline feedback, MVP.** Sending a link, saving a definition and failing at either need somewhere to say what happened.
 - **7.1 404, MVP, and it matters more here than in most products.** The reader's only entrance is a link, so **a broken link is their first contact with us**, not a rare edge. It must not be a wall.
 - **7.2 500, MVP**, for the same reason.
-- **0.4 State vocabulary, MVP.** Found while looking for what else is global. Three states are consumed by the card, the registry rows, the search results and the definition editor, and a vocabulary that is not canonical drifts: the registry would say "stale", the card "out of date" and the editor "changed".
+- **0.4 State vocabulary, MVP.** Found while looking for what else is global. Three states are consumed by the card, the rows of the registry, the search results, the definition editor, the list of sources, the connection form, the product page and the documentation, and a vocabulary that is not canonical drifts: the registry would say "stale", the card "out of date" and the editor "changed".
 
 ### One discrepancy, not corrected silently
 
@@ -299,15 +299,9 @@ Rows are the **functional** jobs from `jtbd.md`. Emotional and social jobs are n
 
 **One MVP screen carries no X at all, and it is named rather than quietly ticked: D1, sign in.** It is not an orphan, because it is a precondition of three jobs. It is also the screen most likely to grow: **sign-in is a gate, not a place**, and if it ever acquires product surface, that is the moment to come back to this line.
 
-### Scope row and the estimate
+### The build order
 
-| | A1 | A2 | B1 | C1 | C2 | C3 | D1 | D2 | D3 | Public cluster |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Scope** | MVP | MVP | MVP | MVP | MVP | MVP | MVP | ПОТІМ | ПОТІМ | ПОТІМ, four screens |
-
-**Estimate: 7 screens MVP, 6 ПОТІМ, 13 in total.** This is the gate on the size of the product: 03b writes up the nodes, 04 draws the screens and 07 colours them, and all three start from the MVP subset rather than the whole map.
-
-**A narrower subset still, carried from the CJM backlog.** The first test of the riskiest assumption needs six capabilities: the card at a permanent URL, the value with its age and expected cadence, the named states, the visible definition with name and date, the source on request, and the link that sends it. No source connection, registry, search or snapshot. They touch **three screens: A1, A2 and B1**. The analyst's three MVP screens are what make those work with real data, not what the test needs. Recorded because it is the only place where the order of building is visible.
+**A narrower subset of the MVP, carried from the CJM backlog.** The first test of the riskiest assumption needs six capabilities: the card at a permanent URL, the value with its age and expected cadence, the named states, the visible definition with name and date, the source on request, and the link that sends it. No source connection, registry, search or snapshot. They touch **three screens: A1, A2 and B1**. The analyst's three MVP screens are what make those work with real data, not what the test needs. Recorded because it is the only place where the order of building is visible.
 
 ### Emotional and social jobs, and what actually supports them
 

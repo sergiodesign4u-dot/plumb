@@ -92,9 +92,9 @@
         <tbody>
           <tr><td><strong>Source</strong></td><td>Snowflake, <code>ANALYTICS.PROD</code></td><td>Which system answered. A reader who cannot name the system cannot ask a specific question</td></tr>
           <tr><td><strong>Table or view</strong></td><td><code>FACT_SESSIONS</code></td><td>The most specific thing a reader can quote back to an analyst. See the permission note below</td></tr>
-          <tr><td><strong>Data as of</strong>, or <strong>Last successful run</strong> when the card has no number</td><td>2:05 PM today</td><td>The freshness of the data, as distinct from the freshness of our reading of it. Beside a fresh number "Last successful run" read as if later runs had failed</td></tr>
-          <tr><td><strong>Expected update</strong></td><td>Hourly</td><td>Configured on the connection at node 3.2, not discovered. Without it, "as of 2:05 PM" has nothing to be measured against</td></tr>
-          <tr><td><strong>The definition this ran against</strong></td><td>Text, who, when</td><td><strong>The row that makes state 2.5 meaningful.</strong> The card shows the current definition; this row shows the one this reading used</td></tr>
+          <tr><td><strong>Data as of</strong>, or <strong>Last successful run</strong> when the card has no number</td><td>2:05 PM today</td><td>The freshness of the data, as distinct from the freshness of our reading of it. Beside a fresh number "Last successful run" read as if later runs had failed. If the query returned no time, there is no data time to show here; how the row looks then is drawn at stage 12</td></tr>
+          <tr><td><strong>Expected update</strong></td><td>Hourly</td><td>Configured on the connection at node 3.2, not discovered. Without it, "as of 2:05 PM" has nothing to be measured against. It goes with the time of the data: no time from the query, no cadence</td></tr>
+          <tr><td><strong>The definition it ran against</strong></td><td>Text, who, when</td><td><strong>The row that makes state 2.5 meaningful.</strong> It shows the current definition, the one this reading used</td></tr>
           <tr><td><strong>Queried at</strong></td><td>"2:25 PM ET, when you opened this page": the time with its zone, and what came back when that was not a value</td><td><strong>We hold no copy.</strong> The one place the product's central constraint becomes visible to the reader</td></tr>
         </tbody>
       </table>
@@ -106,7 +106,7 @@
 
     <div class="mocks">
       <div class="frame">
-        <div class="frame-cap">Desktop, open beside the number</div>
+        <div class="frame-cap">Desktop, open below the card</div>
         <div class="bw wide">
           <div class="nm">Weekly active accounts</div>
           <div class="val">18,432</div>
@@ -128,7 +128,7 @@
       </div>
 
       <div class="frame">
-        <div class="frame-cap">Phone, 360, expands below, one column</div>
+        <div class="frame-cap">Phone, 360, the same place, one column</div>
         <div class="bw">
           <div class="nm">Weekly active accounts</div>
           <div class="val">18,432</div>
@@ -150,7 +150,7 @@
       </div>
     </div>
 
-    <p><strong>At 360 the section opens below the card and does not overlay it</strong>, so the card scrolls up rather than the number being covered. On a wide canvas it may sit beside the card, and <strong>that is the whole argument for the side placement:</strong> the reader holds the number and its provenance at once, which is the closest this product comes to the one thing a dashboard does well.</p>
+    <p><strong>The section opens below the card at every width and does not overlay it</strong>, so the card scrolls up rather than the number being covered. On a wide canvas the rows become two columns.</p>
   </section>
 
   <!-- Refusals .......................................................... -->

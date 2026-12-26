@@ -3,7 +3,7 @@
    SEMANTIC   a role of colour, by var(). A component reads colour only from here.
    Every role paints one surface and says so in its name: bg- and fill- are fills, text- is ink, line- is a line, tape- is the tape.
    A number in a comment is where the role was seen in the 48 coloured pages, then the contrast measured in both themes.
-   Rules and their reasons: design/kit/docs/tokens-audit.md. States stand last among the roles. A disabled control has its roles beside the others: bg-, text- and line-disabled. */
+   Rules: design/kit/docs/architecture.md. Named changes of the look: design/kit/docs/tokens-audit.md. States stand last among the roles. A disabled control has its roles beside the others: bg-, text- and line-disabled. */
 
 /* ---------- PRIMITIVE ---------- */
 :root{
@@ -45,10 +45,12 @@
 
   /* type: sizes that had a name */
   --size-value:clamp(6.75rem,26vw,15rem);  /* tape direction, enlarged for the card alone */
-  --size-figure:clamp(6rem,11cqi,9rem);  /* tape direction: the value on a card that shares its row, and on a slip */
-  --fit-narrow:.86;  /* technical, 2026-12-26: 118,432 fits a card in a window of 320px */
-  --fit-long:.66;  /* technical, 2026-12-26: 1,284,300 fits a card in a window of 320px */
-  --fit-longest:.5;  /* technical, 2026-12-26: $128,284,300 fits a card in a window of 360px */
+  --size-figure:clamp(6rem,11cqi,9rem);  /* tape direction: a number on a slip */
+  --size-figure-card:clamp(6rem,28cqi,9rem);  /* technical, 2026-12-26: the same figure, counted from the width of its card */
+  --fit:2.9;  /* technical, 2026-12-26: width in em of the widest number of up to 6 characters. Four numbers, one for each length */
+  --fit-long:4.3;  /* technical: 7 to 9 characters, up to -$888,888 */
+  --fit-longest:5.6;  /* technical: 10 to 12 characters, up to $888,888,888 */
+  --fit-most:8.1;  /* technical: 13 to 18 characters, up to -$8,888,888,888.88 */
   --size-head:clamp(3.5rem,8cqi,6rem);  /* stage 07: every page heading */
   --size-absent:clamp(2.5rem,9vw,4.5rem);  /* technical: the words must fit a 360px card */
   --size-title:clamp(1.75rem,5vw,2.5rem);  /* technical, stage 06 */
@@ -103,7 +105,7 @@
   --border-hair:1px;  /* divides */
   --border-control:2px;  /* edge of a control, strong rule */
   --border-focus:3px;  /* ring around what the keyboard is on, and the gap inside it */
-  --width-card:760px;  /* the card and a form */
+  --width-card:760px;  /* the page of a card: 760px with its sides, so the card is 736px */
 }
 
 /* ---------- SEMANTIC ---------- */
@@ -117,15 +119,15 @@
   --bg-accent:var(--color-tape);  /* yellow sheet of a public page: 2 screens, 4 places (tiles, kept, transfer). Same value, another role. */
   --bg-surface:var(--color-paper);  /* sheet: 9 screens, 11 places (card, form, dialog, list, prose). Tape direction. */
   --bg-quiet:var(--color-concrete);  /* quiet area inside a sheet: 8 screens, 6 places (panel, previous definition, secret). Tape direction. */
-  --bg-field:var(--color-paper);  /* inside of a control one types in: 3 screens (forms, registry). Same value as bg-surface in light, apart in dark. */
+  --bg-field:var(--color-paper);  /* inside of a control one types in: 4 screens (forms, registry, people). Same value as bg-surface in light, apart in dark. */
   --bg-highlight:var(--color-tape);  /* chosen or found: 2 screens and the search (radio, link in the dialog, found words). */
-  --bg-inverse:var(--color-ink);  /* black area: 9 screens, 10 places (source section, footer, banner, strip). Stays black in both themes. Tape direction. */
+  --bg-inverse:var(--color-ink);  /* black area: 9 screens, 10 places (source section, footer, banner, late state). Stays black in both themes. Tape direction. */
   --bg-changed:var(--color-string);  /* a changed definition and nothing else: 6 screens, 3 places. Same in both themes, one colour for one meaning. Loud, not alarming. On surface: light 3.5, dark 4.7, limit 3. */
   --bg-late:var(--color-ink);  /* "Later than expected": the strip under a value and the words in a row, 2 screens. Apart from bg-inverse since step 7: in dark a black mark was lost on the sheet. On surface: light 17.8, dark 12.9, limit 3. */
-  --bg-initials:var(--color-ink);  /* owner's mark: 5 screens, 2 places (attribution, row of the registry). On surface: light 17.8, dark 12.9, limit 3. */
-  --bg-action:var(--color-ink);  /* main button: 5 screens. In dark it turns light, so that it stays the strongest thing in the row. On surface, page: light 17.8/14.0, dark 16.3/18.6, limit 3. */
+  --bg-initials:var(--color-ink);  /* owner's mark: 6 screens, 2 places (attribution, row of the registry). On surface: light 17.8, dark 12.9, limit 3. */
+  --bg-action:var(--color-ink);  /* main button: 6 screens. In dark it turns light, so that it stays the strongest thing in the row. On surface, page: light 17.8/14.0, dark 16.3/18.6, limit 3. */
   --bg-delete:var(--color-danger);  /* button that confirms a deletion: 1 screen, 1 place. Kept as a role by exception: red on a dark sheet gives 2.3:1. Owner, 2026-12-24. On surface: light 7.1, dark 6.8, limit 3. */
-  --bg-disabled:var(--color-concrete);  /* control that cannot be used: 3 screens (button, field). WCAG sets no limit for it. */
+  --bg-disabled:var(--color-concrete);  /* control that cannot be used: 4 screens (button, field). WCAG sets no limit for it. */
 
   /* TEXT. Ink. Limit 4.5:1 */
   --text-primary:var(--color-ink);  /* everything read: 9 screens. On surface, page, page-value, quiet, highlight: light 17.8/14.0/11.5/14.0/11.5, dark 12.9/14.7/8.3/10.8/8.3, limit 4.5. */

@@ -41,8 +41,18 @@ var back = {
 /* Close returns to the state you came from. Same rule as wireframes/_nav.js. */
 document.addEventListener('click', function (e) {
   var a = e.target.closest ? e.target.closest('a[data-wf-back]') : null;
-  if (/\/(number-card-loading\.|send)/.test(document.referrer)) return;   /* the number has come by now, or the dialog has been here: the link itself leads to the right card */
+  if (!a) return;
+  var from = '';
+  if (/\/send/.test(document.referrer)) try { from = sessionStorage.getItem('plumb.from') || ''; } catch (x) {}   /* the dialog has been here: back to the page that opened the section */
+  if (from) { e.preventDefault(); back.keep(); location.href = from; return; }
+  if (/\/(number-card-loading\.|send)/.test(document.referrer)) return;   /* the number has come by now: the link itself leads to the right card */
   if (a && history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); back.keep(); history.back(); }
+});
+
+/* The page that opened the source section, for the way back after the send dialog. Not the loading card: its number has come by then. */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a[href^=source-layer]') : null;
+  if (a) try { sessionStorage.setItem('plumb.from', /\/number-card-loading\./.test(location.pathname) ? '' : location.href); } catch (x) {}
 });
 
 /* The dialog closes to the open source section when it was opened from there. */
@@ -62,7 +72,7 @@ document.addEventListener('click', function (e) {
     if (b) { b.focus({ preventScroll: true }); setTimeout(function () { var q = b.getBoundingClientRect(); if (q.top < 8 || q.bottom > innerHeight - 8) b.scrollIntoView({ block: 'center' }); }, 60); }   /* after the browser has put the page back */
     return;
   }
-  var links = [].slice.call(d.querySelectorAll('a[href]'));
+  var links = [].slice.call(d.querySelectorAll('a[href], [tabindex="0"]'));
   var close = links[links.length - 1], opener = '';
   try { opener = sessionStorage.getItem('plumb.opener') || ''; } catch (e) {}
   if (opener && /\/send/.test(location.pathname)) close.href = opener;
@@ -70,6 +80,7 @@ document.addEventListener('click', function (e) {
   document.querySelectorAll('.behind, .crumb, .skip, .header, .footer').forEach(function (e) { e.inert = true; });
   /* a deletion starts on Cancel */
   (d.querySelector('.btn--danger-main') ? close : links[0]).focus({ preventScroll: true });
+  if (!links[0].href) getSelection().selectAllChildren(links[0]);   /* the button cannot copy: the link is selected, so one key copies it */
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { close.click(); return; }
     if (e.key !== 'Tab') return;
@@ -95,6 +106,26 @@ document.addEventListener('click', function (e) {
   var bad = document.querySelector('main [aria-invalid=true], main .secret--error .btn');
   if (bad && !document.querySelector('.dialog')) { bad.focus({ preventScroll: true }); (bad.closest('.field-row') || bad).scrollIntoView({ block: 'center' }); }
 })();
+
+/* A tried form goes stale when what was tried changes: Save waits for a new run or a new test, nodes 3.3 and 4.7. */
+(function () {
+  var f = document.querySelector('main form[action]'), why = document.querySelector('.actions__why[hidden]');
+  var save = why && why.parentNode.querySelector('[type=submit]');
+  if (!f || !save) return;
+  f.addEventListener('input', function (e) {
+    if (!/^(query|source|warehouse|user|account|database|key)$/.test(e.target.name) || !why.hidden) return;
+    why.hidden = false; save.setAttribute('aria-disabled', 'true'); save.setAttribute('aria-describedby', why.id);
+    document.querySelectorAll('main .banner[role=status]').forEach(function (b) { b.hidden = true; });   /* the answer belonged to the old query */
+    var line = document.querySelector('.connection[data-line=on]'), slot = line && line.querySelector('.connection__value');
+    if (line) line.setAttribute('data-line', 'none');
+    if (slot) slot.innerHTML = '<span class="skeleton"></span>';
+  });
+})();
+
+/* A field of spaces is an empty field: the browser then asks for it by itself. */
+document.querySelectorAll('main [required]').forEach(function (i) {
+  i.addEventListener('change', function () { if (!i.value.trim()) i.value = ''; });
+});
 
 /* Search in the header leads to the field of the registry and puts the cursor in it. */
 document.querySelectorAll('.header__route').forEach(function (a) {

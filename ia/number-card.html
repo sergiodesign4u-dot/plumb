@@ -165,7 +165,7 @@
         <thead><tr><th>Node</th><th>State</th><th>The value</th><th>What else changes</th><th>Route out</th></tr></thead>
         <tbody>
           <tr><td>2.2</td><td><strong>Loading</strong></td><td>Not yet</td><td><strong>Blocks 1, 4, 5 and 6 are already there.</strong> Only the value is waiting, because only the value is queried at read time</td><td>2.3, 2.4, 2.6</td></tr>
-          <tr><td>2.3</td><td><strong>As of</strong>, the ordinary condition</td><td>Shown</td><td>Timestamp, relative age, expected cadence</td><td>Stays</td></tr>
+          <tr><td>2.3</td><td><strong>As of</strong>, the ordinary condition</td><td>Shown</td><td>The time of the data, relative age, expected cadence. If the query returned no time, only "Queried at 2:25 PM"</td><td>Stays</td></tr>
           <tr><td>2.3</td><td><strong>As of, later than expected</strong></td><td>Shown</td><td>The words "Later than expected" beside the age, and since when the data has not been updated. A variant of 2.3, not a node of its own</td><td>Stays</td></tr>
           <tr><td>2.4</td><td><strong>Source is down</strong></td><td><strong>None at all</strong></td><td>Definition, owner, contact and last successful run stay. We hold no copy, so there is no stale value to fall back on</td><td>2.7. Stays, with somebody to ask</td></tr>
           <tr><td>2.5</td><td><strong>Definition changed</strong></td><td>Current value shown</td><td>The change, the previous definition, who changed it and when. <strong>When a value is shown, the band adds "The number above uses the new definition."</strong></td><td>2.7</td></tr>
@@ -241,7 +241,7 @@
 
     <div class="flag">
       <b>Two times on one card, and they are not the same time</b>
-      <p><strong>"Data as of" is this metric's last successful run. "Queried at" is when Plumb asked it.</strong> The card shows both, because "20 minutes ago" beside a footer saying the number is queried on opening read as a contradiction. The empty card shows only "Queried at".</p>
+      <p><strong>"Data as of" is the time the data belongs to, and the query returns it beside the value. "Queried at" is when Plumb asked.</strong> The card shows both, because "20 minutes ago" beside a footer saying the number is queried on opening read as a contradiction. The empty card shows only "Queried at". <strong>If the query returns no time, decided 2026-12-26, the card says only "Queried at 2:25 PM"</strong>: no age, no expected cadence, no "Later than expected". That card has no screen yet, it waits for stage 12.</p>
     </div>
 
     <div class="flag">
@@ -250,6 +250,8 @@
     </div>
 
     <p><strong>2.5 also fires when only the query changed, decided 2026-12-24.</strong> A changed query makes a new definition version even when the text is the same. The second line then reads "Dana Reyes changed the query on August 3. The text is the same." and no previous text is shown, because it would repeat the current one. <strong>This variant has no screen yet</strong>, it waits for stage 12.</p>
+
+    <p><strong>2.5 on a link older than the previous definition, decided 2026-12-26.</strong> Only the previous definition is kept, so the card cannot show what this link was made with. It says "The definition changed more than once since this link was made", names who changed it last and when, and shows the current definition. It never says "The text is the same" and never shows the previous text as the one the link was made with. <strong>No screen yet</strong>, stage 12.</p>
 
     <p><strong>Combination rules, from node 0.4.</strong> Source down and definition changed: both shown, source down first. Empty and definition changed: both, empty first. Source down and empty: impossible.</p>
 

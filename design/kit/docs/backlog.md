@@ -31,7 +31,7 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | --- | --- | --- |
 | Which breakpoints stay: three of the window and nine of the container today | `design/system/`, the list in `DESIGN.md`, "Breakpoints in the code" | Stage 10 |
 | Which width variants of a button stay: `wide`, `fit-desktop`, `wide-phone`, `snug-phone`, `compact-phone` | `button.css` | Stage 10 |
-| Sizes of type that follow only the width of the window and do not grow with the text of the browser | `--size-value`, `--size-head` | Stage 10 |
+| Headings grow with the text of the browser only up to a part of the width of the window. The number on a card is settled: it is as large as the card lets it be, 2026-12-26 | `--size-head` | Stage 10 |
 | Empty room to the right of the fields on a wide window | Both forms at 1440px | Stage 10 |
 | Rows of the registry are 167 to 193px high on a phone, and the header of a form takes 375 of 800px | 4.1, 3.2, 4.4 | Stage 10 |
 | Lines of text up to 91 characters | Long texts and hints on a wide window | Stage 10 |
@@ -49,3 +49,19 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | An empty registry has no button inside its sheet | 4.2 | Stage 12 |
 | One sentence that says an invitation takes a seat | 5.1 | Stage 12 |
 | Whether "The query ran and returned nothing" is read as zero, and whether "Send this number" makes sense on a card with no number | 2.4, 2.6 | The test with people |
+
+**Found by the second full audit, 2026-12-26.** The report, in Russian: `docs/audit-2026-12-26-second.html`. What had an answer was repaired the same day.
+
+| What is missing | Where it shows | Who closes it |
+| --- | --- | --- |
+| The header of the analyst leaves with the page, `ia/docs/pages/navigation.md` wants it to stay. The account menu does not close on Escape | Pages with a header | Stage 10 |
+| A person who widens the space between letters by a browser extension loses a part of the last digit: 25px at 360, 52px at 1280. The size cannot know about it | Value | Stage 10 |
+| The short number field of the seats and its button stand 570px apart in a form of one line | 5.2 | Stage 12 |
+| The path over an edited metric leads to the ordinary card, not to the card of the analyst | 4.7 | Stage 12 |
+| A card whose query returns no time: it says "Queried at" and draws no age. Its hint under Query as well | 2.1, 4.1, 4.4 | Stage 12 |
+| A row of a source says "Last successful run", the words are in `microcopy.md` | 3.1 | Stage 12 |
+| What the rows "Data as of" and "Expected update" say when the query returned no time | 2.7 | Stage 12, with the owner |
+| The error of an address with no workspace: it leads to support, the words are in `microcopy.md` | 1.3 | Stage 12 |
+| A link older than the previous definition: the words are in `microcopy.md` | 2.5 | Stage 12 |
+| The words of the button "Sign in to start a workspace": in the MVP we create the first workspace on request | 6.3 | Stage 12 |
+| A class for the length of a number is chosen by the count of characters. The product has to do it by itself | Value | Stage 12 |

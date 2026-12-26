@@ -76,7 +76,7 @@ None.
 
 ## Primary call to action
 
-**One**, and it goes to sign-in rather than to a sign-up that does not exist yet.
+**One**, and it goes to sign-in rather than to a sign-up that does not exist yet. The button says "Sign in to start a workspace", and in the MVP nobody can: Plumb creates the first workspace on request. **Its words change at stage 12.**
 
 ## Emotional support
 

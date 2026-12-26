@@ -27,10 +27,10 @@ flowchart TD
     Src -->|yes| Ret{"Did the query return a value?"}
     Ret -->|no| Emptyv["Empty: the query ran and returned nothing. The reason, never a zero"]
     Emptyv --> Enough{"Enough to stand behind it?"}
-    Ret -->|yes| Fresh["The value, as of, age, expected cadence"]
+    Ret -->|yes| Fresh["The value and when it was queried. As of, age and cadence if the query returned a time"]
     Fresh --> Chg{"Definition changed since the link?"}
     Chg -->|no| Enough
-    Chg -->|yes| Changed["State: definition changed since saved, with the previous one"]
+    Chg -->|yes| Changed["State: definition changed since saved, with the previous one if the link was made with it"]
     Changed --> Enough
     Enough -->|no| A2["A2. Where this number came from"]
     A2 --> Enough
@@ -50,7 +50,7 @@ flowchart TD
 
 **Decisions.** Whether the card is readable without an account. Whether the source answers. Whether the definition changed after the link was made. Whether what is shown is enough to stand behind.
 
-**States.** Loading while the value is queried, because we store no rows and the number is pulled at read time. "Source is down", which still shows the definition, the owner and the last successful run. **"Empty", added at the critique: the query ran and returned nothing.** That is a different event from a source being down and it must never be rendered as a zero, which would be a bare figure of the worst kind. "Definition changed after this was saved", carrying the previous definition as a line. **A changed query counts as a changed definition even when the text is the same**, decided 2026-12-24. Then the state says so and shows no previous text.
+**States.** Loading while the value is queried, because we store no rows and the number is pulled at read time. "Source is down", which still shows the definition, the owner and the last successful run. **"Empty", added at the critique: the query ran and returned nothing.** That is a different event from a source being down and it must never be rendered as a zero, which would be a bare figure of the worst kind. "Definition changed after this was saved", carrying the previous definition as a line. **A changed query counts as a changed definition even when the text is the same**, decided 2026-12-24. Then the state says so and shows no previous text. A link older than the previous definition gets a third wording, that the definition changed more than once, and no previous text either.
 
 **The dead end was narrowed at the first critique and corrected again at the second.** A reader who lands on a card they may not see still has nowhere to go, but naming a price is not the same as paying the smallest one. The route now asks a question first: **may the owner be shown on a card this reader cannot open?** If yes, the reader gets a name to ask. **That end is deliberately not the green one:** knowing who owns a card you cannot open is not knowing how far a number can be trusted, and the first repair routed it into the closed-job node, which overclaimed. It now ends at a partial close, somebody to ask and no number to use. If no, the dead end stands, red, and it is the direct price of flattening the reader's navigation to nothing. The question itself is open research, `research.md` OQ7, what a data lead considers safe to show.
 
@@ -102,8 +102,8 @@ Traces T5. **This flow settles the fork left open in the entity inventory.**
 flowchart TD
     S3(["I come back to a number I saved weeks ago"]) --> L3["Loading: the value is queried again"]
     L3 --> Cmp{"Definition changed since the moment the link carries?"}
-    Cmp -->|yes| Ch3["State: definition changed since saved, with the previous one"]
-    Cmp -->|no| Ok3["State: as of, age, expected cadence"]
+    Cmp -->|yes| Ch3["State: definition changed since saved, with the previous one if the link was made with it"]
+    Cmp -->|no| Ok3["State: as of, age and cadence, or only when it was queried"]
     Ch3 --> W3(["Job closed: an old figure does not travel as a current one"])
     Ok3 --> W3
 
@@ -123,7 +123,7 @@ flowchart TD
 
 **Decisions.** One: whether the definition, its text or its query, changed since the moment the link carries.
 
-**States.** Loading, "definition changed after this was saved" with the previous definition, or with none when only the query changed, and the ordinary "as of".
+**States.** Loading, "definition changed after this was saved" with the previous definition, or with none when only the query changed or when the link is older than the previous definition, and the ordinary "as of".
 
 ---
 
@@ -175,11 +175,3 @@ flowchart TD
 **Decisions.** Whether authentication succeeded. Whether this is the first run for the workspace. Whether the source answers. Whether the definition returns a value.
 
 **States.** Three loadings (identity provider, connection test, definition run), an empty registry on the first run and a populated one afterwards, and three recoverable errors.
-
----
-
-## What the flows changed in the concept map
-
-- **No new screen appeared.** Every screen node was already in the concept sitemap, which is a small confirmation that the map was derived from jobs rather than assembled loosely.
-- **One entity was resolved:** E6, the reading, is not an object. The reading moment travels in the link.
-- **Two dead ends are now explicit:** a card the reader may not see, with nowhere to go, and a number that nobody owns. The first is the reader's. It is carried into the critique at step 6 rather than treated as handled because it is drawn.

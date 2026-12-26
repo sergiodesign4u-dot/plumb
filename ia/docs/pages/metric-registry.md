@@ -37,7 +37,7 @@
 | 1 | **Title with a count** | "Metrics, 12". The count is the block that carries R5 |
 | 2 | **Search field.** This node OWNS it, settled at stage 04 | Placeholder names what is searched: names and definition text. Node 0.1 carries a route to this field, never a second one |
 | 3 | **The primary action**: define a metric | **Third at 360.** See the note below |
-| 4 | **The list**: name, state with age, owner. The age is always present; "Definition changed" and "Later than expected" follow it | Three columns at width, three lines per row at 360 |
+| 4 | **The list**: name, state with age, owner. The age is present whenever the query returned a time; "Definition changed" and "Later than expected" follow it | Three columns at width, three lines per row at 360 |
 | 5 | **Result count line** | "12 of 12" and, in 4.3, the honest zero |
 
 ### The order deviates from the bank, and the bank is corrected rather than ignored
@@ -64,11 +64,13 @@ The card queries the source at read time. **The registry does not, and must not.
 | A registry that queries every source on load fires one warehouse query per row, which makes the analyst's own page the slowest thing in the product | The list renders from our own store, so there is no per-row spinner and no loading state for the table |
 | That cost grows with the number of metrics defined, which is exactly the behaviour activation depends on | **It would also fight the pricing hypothesis**, which puts no cap on metric count. A page whose cost scales with the registry punishes filling the registry |
 
-**So the row shows the state as it was at the last successful run, and the column says so.** The compact form from node 0.4 is unchanged, the same words with fewer of them, and the column heading is what stops it being read as a live reading.
+**So the row shows the last known state, and the column says so.** The time in it is the time of the data from the last run that worked, or "Queried at 2:25 PM" and nothing more when the query returns no time. When the source is down it is the last successful run. The compact form from node 0.4 is unchanged, the same words with fewer of them, and the column heading is what stops it being read as a live reading.
+
+**"Definition changed August 3" stays in the row for 30 days after the change**, decided 2026-12-26. It is counted from the change itself, because a list has no link to compare with. The 30 days are ours and untested.
 
 **The honest cost, stated rather than buried.** The registry can be out of date about a source that went down five minutes ago. What mitigates it is the shape of the product rather than a patch: **opening the card queries live, so the truth is always one tap away**, and the time in the row says when it was last established.
 
-**One line so this does not look like it contradicts node 4.7.** A last-run timestamp on the metric is not a reading log. There is no who, no count and no history: one field, overwritten. That is why the registry can show a time and node 4.7 still names no number when a definition changes.
+**One line so this does not look like it contradicts node 4.7.** The two times on the metric, its last successful run and the time of its data, are not a reading log. There is no who, no count and no history: two fields, overwritten. That is why the registry can show a time and node 4.7 still names no number when a definition changes.
 
 ## Search
 

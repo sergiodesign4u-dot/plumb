@@ -101,7 +101,7 @@ From "Emotional and social jobs" in `ia/docs/sitemap.md`. These are orders for t
 ## Conflicts, named and settled
 
 1. **The reader wants a verdict and principle 1 refuses to give one.** The main job asks "how far it can be trusted". We answer with facts and leave the conclusion to the reader. The proposal: keep the refusal, and pay for it by always saying **what is different**, not only that something is. "The definition changed" leaves the reader stuck; "It used to count users. Now it counts accounts" lets them decide. **Accepted by the owner on 2026-12-24.** **Corrected at step 6:** the product cannot write that sentence. A definition is free text, nothing compares two of them in words, and the edit form has no field for it. So the card shows both definitions, the current one and the one before, and the reader sees the difference in the owner's own words.
-2. **"The question has an addressee" against open question 7.** The target of phase D wants a person to ask, and we may not yet show how to reach them. The proposal: name the person and the date, and do not write "Contact Dana" until question 7 is answered. **Accepted by the owner on 2026-12-24.**
+2. **"The question has an addressee" against open question 7.** The target of phase D wants a person to ask. The answer: name the person and the date, and show a contact only when the owner gave one. We do not promise that anybody will answer. **Decided by the owner on 2026-12-24.** Question 7 stays open for cards a reader cannot open.
 
 ---
 
@@ -127,7 +127,7 @@ One thing, one word. Each row settles a divergence marked in `microcopy.md` at s
 
 | Code | We write | We do not write | Why this one |
 | --- | --- | --- | --- |
-| D6 | **Data as of** on the card and in its source section, **As of** in a row: the time the number belongs to. **Last successful run**: only when there is no number now. **Queried**: when we asked the source | last run, ran at, read at, computed | Three facts, so three words, each with one meaning. "Last run" is dropped because it does not say whether that run worked |
+| D6 | **Data as of** on the card and in its source section, **As of** in a row: the time the number belongs to, returned by the query. **Last successful run**: only when there is no number now, and for a source, which has no number of its own. **Queried**: when we asked the source, and the only time shown when the query returns none | last run, ran at, read at, computed | Three facts, so three words, each with one meaning. "Last run" is dropped because it does not say whether that run worked |
 | D10 | **The query ran and returned nothing** | The query returned nothing; Not a zero | It says the attempt happened and what came of it. "Not a zero" argues with a mistake the reader has not made |
 | new | **Last known state**, the column in both lists | State at last run | The lists do not query the source when they open, so the word has to say that the state is the last one we know |
 | new | **The query did not run** | The definition did not run | The definition is a sentence. What runs is the query |
@@ -235,9 +235,11 @@ Rules by type of element. They apply the principles, they do not add new ones. T
 | State | Rule | Example | Not this |
 | --- | --- | --- | --- |
 | **Ordinary, a number is there** | Its age and when to expect the next one. No praise, no badge | "Data as of 2:05 PM, 20 minutes ago. Expected hourly. Queried at 2:25 PM." | "Up to date" |
+| **A number, and no time from the query** | When it was queried, and nothing else. No age and no expected cadence | "Queried at 2:25 PM." | "Data as of 2:25 PM" |
 | **A number older than expected** | The age first, then that it is late, then since when. Never that it is wrong | "Data as of 9:05 AM, 5 hours ago. Later than expected." | "Stale", "Outdated" |
 | **Source is down** | What happened, the last time it worked, and what is still true | "Source is down. Last successful run: 2:05 PM yesterday." | "Unable to load data" |
 | **Definition changed** | That it changed, who and when, and **what was different** | "The definition changed after this link was made. Dana Reyes changed it on August 3.", then both definitions in full | "This metric was updated" |
+| **Definition changed more than once** | That it changed more than once, and who changed it last and when. Then the current definition only, because we do not keep the one the link was made with | "The definition changed more than once since this link was made. Dana Reyes changed it last on August 3." | "The text is the same." |
 | **The query returned nothing** | That it ran, when, and that nothing came back. Never a zero, never a dash | "The query ran and returned nothing. Queried at 2:25 PM. Expected hourly." | "0", "No data" |
 | **Empty list** | What is missing, then the one next step | "No metrics yet. Define the first one: you need a name, a sentence and a query." | "Nothing here yet" |
 | **Nothing found** | What was searched, then two ways out | "No metric matches "pipeline coverage". Try a shorter phrase, or define it." | "No results" |
@@ -245,7 +247,7 @@ Rules by type of element. They apply the principles, they do not add new ones. T
 | **Error the person can fix** | What happened, then the fix | "Snowflake refused the sign-in. Check the user name and the key." | "Authentication error" |
 | **Error only we can fix** | That it is on our side, whether their source was touched, and "Try again" | "Plumb failed to load this page. Your source is not the cause." | "Oops, something went wrong" |
 | **Success** | The fact. A next step only when there is one | "Weekly active accounts is saved. Open the card" | "Successfully saved!" |
-| **Dangerous action** | Before pressing: what disappears, for whom, and that it cannot be undone. The button repeats the act | "Every link to this metric will stop working. Readers will see its name, its owner and the date you deleted it. This cannot be undone." Button: "Delete metric" | "Are you sure?" with "Yes" and "No" |
+| **Dangerous action** | Before pressing: what disappears, for whom, and that it cannot be undone. The button repeats the act | "Every link to this metric will stop working. Readers will see its name, its owner, your name and the date you deleted it. This cannot be undone." Button: "Delete metric" | "Are you sure?" with "Yes" and "No" |
 
 ### Order inside one message
 
@@ -282,12 +284,12 @@ The card has no main action at all, by the decision at node 2.1. "Where this num
 
 ### Strings that are needed and have no screen
 
-The nodes ask for them and no wireframe shows them. They are written into `microcopy.md` at step 7, and none of them invents a screen.
+The nodes ask for them, and no wireframe showed them when this list was made. They are written into `microcopy.md` at step 7, and none of them invents a screen.
 
 | String | Who asks for it |
 | --- | --- |
-| The confirmation before deleting a metric | Node 4.4, which says stage 05 writes it. **Neither the dialog nor its place is drawn** |
-| Toast after a metric is saved | Nodes 0.3 and 4.4 |
+| The confirmation before deleting a metric | Node 4.4, which says stage 05 writes it. **Drawn 2026-12-24**, `define-metric-delete` |
+| Toast after a metric is saved | Nodes 0.3 and 4.4. **Drawn 2026-12-24**, `metric-registry-saved` |
 | Toast after signing out | Node 0.3 |
 
 ---

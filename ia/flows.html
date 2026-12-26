@@ -85,10 +85,10 @@ flowchart TD
     Src -->|yes| Ret{"Did the query return a value?"}
     Ret -->|no| Emptyv["Empty: the query ran and returned nothing. The reason, never a zero"]
     Emptyv --> Enough{"Enough to stand behind it?"}
-    Ret -->|yes| Fresh["The value, as of, age, expected cadence"]
+    Ret -->|yes| Fresh["The value and when it was queried. As of, age and cadence if the query returned a time"]
     Fresh --> Chg{"Definition changed since the link?"}
     Chg -->|no| Enough
-    Chg -->|yes| Changed["State: definition changed since saved, with the previous one"]
+    Chg -->|yes| Changed["State: definition changed since saved, with the previous one if the link was made with it"]
     Changed --> Enough
     Enough -->|no| A2["A2. Where this number came from"]
     A2 --> Enough
@@ -114,7 +114,7 @@ flowchart TD
       <dt>Decisions</dt>
       <dd>Whether the card is readable without an account. Whether the source answers. Whether the definition changed after the link was made. Whether what is shown is enough to stand behind.</dd>
       <dt>States</dt>
-      <dd>Loading while the value is queried, because we store no rows and the number is pulled at read time. "Source is down", which still shows the definition, the owner and the last successful run. <strong>"Empty", added at the critique: the query ran and returned nothing.</strong> That is a different event from a source being down, and it must never be rendered as a zero, which would be a bare figure of the worst kind. "Definition changed after this was saved", carrying the previous definition as a line. <strong>A changed query counts as a changed definition even when the text is the same</strong>, decided 2026-12-24. Then the state says so and shows no previous text.</dd>
+      <dd>Loading while the value is queried, because we store no rows and the number is pulled at read time. "Source is down", which still shows the definition, the owner and the last successful run. <strong>"Empty", added at the critique: the query ran and returned nothing.</strong> That is a different event from a source being down, and it must never be rendered as a zero, which would be a bare figure of the worst kind. "Definition changed after this was saved", carrying the previous definition as a line. <strong>A changed query counts as a changed definition even when the text is the same</strong>, decided 2026-12-24. Then the state says so and shows no previous text. A link older than the previous definition gets a third wording, that the definition changed more than once, and no previous text either.</dd>
     </dl>
 
     <div class="flag warn">
@@ -178,8 +178,8 @@ flowchart TD
 flowchart TD
     S3(["I come back to a number I saved weeks ago"]) --> L3["Loading: the value is queried again"]
     L3 --> Cmp{"Definition changed since the moment the link carries?"}
-    Cmp -->|yes| Ch3["State: definition changed since saved, with the previous one"]
-    Cmp -->|no| Ok3["State: as of, age, expected cadence"]
+    Cmp -->|yes| Ch3["State: definition changed since saved, with the previous one if the link was made with it"]
+    Cmp -->|no| Ok3["State: as of, age and cadence, or only when it was queried"]
     Ch3 --> W3(["Job closed: an old figure does not travel as a current one"])
     Ok3 --> W3
 
@@ -201,7 +201,7 @@ flowchart TD
 
     <dl class="after">
       <dt>Decisions</dt><dd>One: whether the definition, its text or its query, changed since the moment the link carries.</dd>
-      <dt>States</dt><dd>Loading, "definition changed after this was saved" with the previous definition, or with none when only the query changed, and the ordinary "as of".</dd>
+      <dt>States</dt><dd>Loading, "definition changed after this was saved" with the previous definition, or with none when only the query changed or when the link is older than the previous definition, and the ordinary "as of".</dd>
     </dl>
   </section>
 

@@ -8,7 +8,7 @@
 /* a long form on a phone: the row stays at the bottom of the window. It stands last inside the sheet of the form */
 @media(max-width:699px){
   .actions--sticky{position:sticky;bottom:0;z-index:1;flex-wrap:nowrap;gap:var(--space-8);margin:0 calc(var(--space-card)*-1) calc(var(--space-card)*-1);padding:var(--space-12);border-top:var(--border-control) solid var(--line-strong);border-radius:0 0 var(--radius-card) var(--radius-card);background:var(--bg-surface)}
-  .actions--sticky:has(.actions__why){flex-wrap:wrap}.actions--sticky:has(.actions__why) .actions__gap{display:none}
-  .actions--sticky:has(.actions__why):has(>.btn--danger:not([hidden]))>.btn{flex-basis:0}   /* three buttons stay on one line */
+  .actions--sticky:has(.actions__why:not([hidden])){flex-wrap:wrap}.actions--sticky:has(.actions__why:not([hidden])) .actions__gap{display:none}
+  .actions--sticky:has(.actions__why:not([hidden])):has(>.btn--danger:not([hidden]))>.btn{flex-basis:0}   /* three buttons stay on one line */
   html:has(.actions--sticky){scroll-padding-bottom:132px}   /* a field in focus stops above the row */
 }

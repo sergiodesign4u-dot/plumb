@@ -2,13 +2,13 @@
 
 **Type:** section &nbsp;&nbsp; **Group:** global &nbsp;&nbsp; **Scope:** MVP &nbsp;&nbsp; **Page:** `ia/state-vocabulary.html`
 
-**Discovered at step 3 and given its scope label here**, because it has no parent screen to inherit from. It is a canonical list rather than a screen: three states, consumed in at least three places, defined once.
+**Discovered at step 3 and given its scope label here**, because it has no parent screen to inherit from. It is a canonical list rather than a screen: three states, consumed by eight nodes, defined once.
 
 ---
 
 ## Why this is a node and not a paragraph
 
-The three states are consumed by **the card (2.1 and its state nodes), the rows of the registry (4.1), and the definition editor (4.7)**. If the vocabulary is not canonical it drifts, and it drifts in the most damaging direction available to this product: the registry starts saying "stale", the card says "out of date" and the editor says "changed". **A product whose entire claim is that a number means one thing would then be ambiguous about its own states.**
+The three states are consumed by **the card (2.1 and its state nodes), the rows of the registry (4.1) and of search (4.3), the definition editor (4.7), the list of sources (3.1), the connection form (3.2), the live card on the product page (6.1) and the documentation (6.4)**. If the vocabulary is not canonical it drifts, and it drifts in the most damaging direction available to this product: the registry starts saying "stale", the card says "out of date" and the editor says "changed". **A product whose entire claim is that a number means one thing would then be ambiguous about its own states.**
 
 One list, one wording, one set of rules for when each applies. Every screen references this node rather than restating it.
 
@@ -31,15 +31,20 @@ Three states, and **there is no fourth**. "Healthy" is not a state in this produ
 
 | State | Wording on the surface | When it applies | What is still shown | Node |
 | --- | --- | --- | --- | --- |
-| **As of** | "Data as of 2:05 PM, 20 minutes ago. Expected hourly. Queried at 2:25 PM" | The query ran and returned a value | Everything | 2.3 |
+| **As of** | "Data as of 2:05 PM, 20 minutes ago. Expected hourly. Queried at 2:25 PM" | The query ran and returned a value, and the time of its data beside it | Everything | 2.3 |
+| **As of**, no time from the query | "Queried at 2:25 PM" | The query returned a value and no time of its data | The value and when it was queried. No age, no expected cadence, no "Later than expected" | 2.3 |
 | **As of**, overdue | The same line, plus "Later than expected. The source answered, but its data has not been updated since 9:05 AM" | The query returned a value whose age is more than twice the expected interval | Everything, the value included | 2.3 |
 | **Source is down** | "Source is down. Last successful run: 2:05 PM yesterday" | The source could not be reached at read time | Definition, owner, last successful run. **No value at all**, because we store no copy | 2.4 |
 | **Definition changed** | "The definition changed after this link was made, Dana Reyes changed it on August 3" | The current definition, its text or its query, differs from the one carried in the link | The current value, the current definition, and the previous definition. With a value the band adds "The number above uses the new definition." | 2.5 |
 | **Empty** | "The query ran and returned nothing" | The query succeeded with no rows | Definition, owner, the time it ran. **Never a zero** | 2.6 |
 
-**Five rows and three states, and the difference is deliberate.** The overdue row is "as of" with one more true sentence, so it gets no node, no list and no name in the registry beyond those three words. "As of" is the ordinary condition and is always present, including underneath the other three. The other three are conditions that can be true on top of it, and more than one can be true at once.
+**Six rows and three states, and the difference is deliberate.** The overdue row is "as of" with one more true sentence, so it gets no node, no list and no name in the registry beyond those three words. "As of" is the ordinary condition. The other three are conditions that can be true on top of it, and more than one can be true at once.
 
 **When only the query changed, decided 2026-12-24.** A changed query makes a new version even when the text is the same, so "Definition changed" applies. Its second line reads "Dana Reyes changed the query on August 3. The text is the same." and no previous text is shown. It is a variant of the same state and not a new one, and it has no screen until stage 12.
+
+**When the link is older than the previous definition, decided 2026-12-26.** The link carries a version, and only the previous definition is kept. So the card says "The definition changed more than once since this link was made", names who changed it last and when, and shows the current definition. It never says "The text is the same", and never shows the previous text as the one the link was made with. It is a variant of the same state, and it has no screen until stage 12.
+
+**Where the time of the data comes from, decided 2026-12-26.** "Data as of" is the time the data belongs to, and the query returns it: exactly one value, and optionally the time of its data beside it. A query that returns no time gives a card that says only "Queried at 2:25 PM". "Last successful run" is another fact, the time our query last worked, and it is shown only when there is no value. Plumb keeps both times for each metric, each one overwritten, with no history. The card without a time of its data has no screen until stage 12.
 
 ### Combination rules, because they will happen
 
@@ -67,10 +72,14 @@ Three states, and **there is no fourth**. "Healthy" is not a state in this produ
 
 | Surface | How it appears |
 | --- | --- |
-| The card (2.1) | In full, in words, beside the value. The primary place. **"Data as of" is this metric's last successful run, "Queried at" is when Plumb asked it** |
-| Registry rows (4.1) | Compact: the state name and the age, no explanation. **The age is always there:** "Definition changed" and "Later than expected" are added after it and never replace it. The row links to the card, where the full form lives |
+| The card (2.1) | In full, in words, beside the value. The primary place. **"Data as of" is the time the data belongs to, "Queried at" is when Plumb asked** |
+| Registry rows (4.1) | Compact: the state name and the age, no explanation. **The age is there whenever the query returned a time:** "Definition changed" and "Later than expected" are added after it and never replace it. With no time, the row says only "Queried at 2:25 PM". **"Definition changed August 3" stays for 30 days after the change**, counted from the change itself, because a list has no link to compare with. The 30 days are ours and untested. The row links to the card, where the full form lives |
 | Definition editor (4.7) | As a consequence: "changing this will put the changed state on cards already sent" |
 | Search results (4.3) | Same compact form as the registry |
+| Sources (3.1) | Compact: "Last successful run: 2:05 PM, 20 minutes ago", because a source has no time of data of its own, or "Source is down. Last successful run: 7:40 AM" |
+| Connection form (3.2) | "Source is down" on a connection that exists and does not answer |
+| Product page (6.1) | The live card, in full. When it cannot load, it shows its own "Source is down" |
+| Documentation (6.4) | What each state means, in these words |
 
 **The compact form is a shortening, never a different vocabulary.** Same words, fewer of them.
 
@@ -89,7 +98,7 @@ Three states, and **there is no fourth**. "Healthy" is not a state in this produ
 
 1. **What "expected hourly" says when no cadence is known.** Not every source declares one, and "as of 2:05 PM" with no expectation is the failure benchmark criterion 3 was taken to prevent.
 
-   **Answered at step 4 and then narrowed at node 3.2.** Freshness is not something a warehouse announces: PowerMetrics gets it from a webhook the customer calls or a cache TTL they pick, so **cadence is configured, not discovered**, and node 3.2 carries a required field for it. **The narrowing is that the field is a claim rather than a measurement.** Nothing checks a declared cadence against what the source actually does, because that would need a history of run times and we keep one overwritten timestamp. So a card can say "expected hourly" in good faith about a source that answers daily. **That is a hole in this state's promise and it stays open**, owned by node 3.2.
+   **Answered at step 4 and then narrowed at node 3.2.** Freshness is not something a warehouse announces: PowerMetrics gets it from a webhook the customer calls or a cache TTL they pick, so **cadence is configured, not discovered**, and node 3.2 carries a required field for it. **The narrowing is that the field is a claim rather than a measurement.** Nothing checks a declared cadence against what the source actually does, because that would need a history of data times and we keep only the latest one. So a card can say "expected hourly" in good faith about a source that answers daily. **That is a hole in this state's promise and it stays open**, owned by node 3.2.
 2. **How old is old. Decided by the owner on 2026-12-24: an overdue number says so in words beside its age.** Design principle 2 promised stale data its own treatment and nothing delivered it, so a five hour old number on an hourly source looked exactly like a fresh one. The words are "Later than expected". They describe the data against its own declared cadence and never call the number wrong.
 
-   **The threshold is ours and untested:** the age is more than twice the expected interval, so one run in progress does not trip it. **When no cadence is declared the words cannot appear**, because there is nothing to be later than. The hole above has a second side here: a cadence declared too tight will mark a healthy source, which at least makes the wrong claim visible to the person who can fix it.
+   **The threshold is ours and untested:** the age is more than twice the expected interval, so one run in progress does not trip it. **When no cadence is declared, or the query returned no time, the words cannot appear**, because there is nothing to compare. The hole above has a second side here: a cadence declared too tight will mark a healthy source, which at least makes the wrong claim visible to the person who can fix it.

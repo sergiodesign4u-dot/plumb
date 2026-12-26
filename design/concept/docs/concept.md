@@ -1,6 +1,6 @@
 # Concept
 
-Stage 06. Route: no existing brand (`CLAUDE.md`, project boundary). Values and their origins: `DESIGN-artifacts.md`. References: `references.md`. Critique: `critique.md`.
+Stage 06. Route: no existing brand (`CLAUDE.md`, project boundary). Values and their origins: `DESIGN.md`. References: `references.md`. Critique: `critique.md`.
 
 ## Owner's taste
 

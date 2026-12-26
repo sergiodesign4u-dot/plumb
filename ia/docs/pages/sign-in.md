@@ -52,13 +52,13 @@ Composition from `ia/docs/blocks.md`, type T4.
 | **Password field** | The tech hypothesis commits to OIDC and SAML through a provider. A password field we do not use is an attack surface, a support queue and a reset flow |
 | **Reset password** | Falls with the field. **This is the clearest saving in the type:** no password means no reset, no expiry, no rotation, and three fewer nodes than a conventional gate |
 | **GitHub and Google buttons** | A personal account signing into a company workspace is the thing SSO exists to prevent |
-| **Create an account** | Self-serve sign-up is acquisition, and it is outside the MVP. Recorded rather than dropped: when it arrives, it arrives here |
+| **Create an account** | Self-serve sign-up is acquisition, and it is outside the MVP, where Plumb creates the first workspace on request. Recorded rather than dropped: when it arrives, it arrives here |
 | **Language selector** | One language. The project boundary settles it |
 | **A disabled primary action** | A disabled button with no stated reason is a dead end that looks like a bug. Ours stays enabled and answers on submit, **which is also what makes 1.3 reachable** |
 
 ### The comparison here is real, because both domain sources were opened live
 
-Both dbt Cloud and Cube Cloud sell into US B2B, where the research records that SSO is asked about on the first call. **In Cube Cloud the SSO route is fifth on the page, behind email, password, GitHub and Google. In dbt Cloud there is no SSO control on the sign-in page at all.**
+Both dbt Cloud and Cube Cloud sell into US B2B. That SSO is asked about on the first call there comes from our own brief, not from an observation. **In Cube Cloud the SSO route is fifth on the page, behind email, password, GitHub and Google. In dbt Cloud there is no SSO control on the sign-in page at all.**
 
 **Both treat the enterprise route as the exception. For a product whose buyer imposes SSO before the security review, the exception route is the main one**, and ours is the only one.
 
@@ -92,7 +92,7 @@ Both dbt Cloud and Cube Cloud sell into US B2B, where the research records that 
 
 | What happened | What the page says | Where the fix is |
 | --- | --- | --- |
-| **The address belongs to no configured workspace** | That this domain is not set up with Plumb yet, in those words | **Their own admin.** The person who set Plumb up at their company has to add the domain |
+| **The address belongs to no configured workspace** | That this domain is not set up with Plumb yet, in those words | **Us, at support@plumb.app.** In the MVP Plumb adds the domain |
 | **The provider answered and refused** | That the identity provider declined, and that nothing about the address was wrong | **Them or their admin**, and retrying is reasonable |
 | **The provider did not answer** | That we could not reach the provider, and that this is not about them | **Neither side.** Waiting is the only honest advice |
 

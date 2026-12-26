@@ -22,7 +22,7 @@ The two are not in conflict and the distinction has to be written down here, bec
 | Variant | Where | What it carries |
 | --- | --- | --- |
 | **Minimal** | On the number card (2.1) and its states, seen by the reader | Trust line, privacy, terms, and one route to what Plumb is. Nothing else |
-| **Full** | On the public surface (6.1 to 6.4), seen by a buyer or an analyst evaluating us | Trust strip, link columns, the SEO block, the bottom line |
+| **Full** | On the public surface (6.1 to 6.7), seen by a buyer or an analyst evaluating us | Trust strip, link columns, the SEO block, the bottom line |
 | **App** | Behind sign-in, seen by the analyst | The bottom line only. The analyst has navigation; they do not need a second one |
 
 **The trust line is one sentence and it is true on every page.** Stage 04 gave it two wordings, because the minimal variant said "this number was queried from your source when you opened the page" on pages with no number. Stage 05 found the same fault inside the card: four of its states show no number either, so the line was still false there. **The requirement is now:** say that no copy of the data is kept and when a number is queried, without claiming that this page shows one. It gives no list of what we do keep, because a short list on every page would be an incomplete one, and the full list belongs to 6.5 and 6.2. The wording itself lives in `voice/docs/microcopy.md`.
@@ -51,7 +51,7 @@ That claim is load-bearing in `CLAUDE.md` and it is the reason our compliance su
 | Product column | What Plumb is, pricing, documentation | 6.1, 6.3, 6.4 |
 | Trust and legal column | Trust and security, privacy policy, terms | 6.2, 6.5, 6.6 |
 | Support column | Support and contact | 6.7 |
-| SEO block | Crawlable links to the priority public pages. **Structure fixed here, exact list is `[?]` until keyword research** | 6.1 to 6.4 |
+| SEO block | Crawlable links to the priority public pages. **Structure fixed here, exact list is `[?]` until keyword research** | Chosen from 6.1 to 6.7 |
 | Bottom line | Wordmark, copyright, company | n/a |
 
 **No social icons and no app badges.** We have no app and no social presence to point at, and a row of empty affordances is worse than none. If either appears later, this line is where the decision gets revisited.

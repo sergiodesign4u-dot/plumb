@@ -6,6 +6,8 @@
 
 **Both nodes carry "no job" in the traceability matrix, and both keep it.** 5.1 serves tenancy and 5.2 hangs off a business model hypothesis that is still open. Neither gained a job by being written up.
 
+**In the MVP there is nobody to do this but us.** Plumb creates the first workspace on request and adds its domain then, decided 2026-12-26. Self-serve sign-up stays outside the MVP.
+
 ---
 
 ## Purpose and jobs
@@ -45,8 +47,7 @@
 | 1 | **Seats used and available** | The same component as 5.1 block 3 |
 | 2 | **What a seat costs** | Blank until the pricing decision, and that is stated |
 | 3 | **What is not charged for** | Readers, and the metric count |
-| 4 | **Invoice route** | |
-| 5 | **The number of seats, and it is changeable here** | The control was missing until stage 04. See below |
+| 4 | **The number of seats, and it is changeable here** | The control was missing until stage 04. See below |
 
 ### Two controls were promised by a refusal and existed nowhere, found at stage 04
 

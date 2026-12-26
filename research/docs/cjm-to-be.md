@@ -28,7 +28,7 @@ Six steps. Each one names what it closes, and the reference is the trace: **barr
 
 ### T1. The number arrives already carrying where it came from
 
-- **Step in the product.** At the moment the reader takes a figure, it is not a bare value: it comes as a card that carries the number, its source, its age and the name behind its definition.
+- **Step in the product.** At the moment the reader takes a figure, it is not a bare value: it comes as a card that carries the number, its definition, its source, its age and the name behind it.
 - **Goal.** Main job, the situation half: the reader is about to put this in front of other people.
 - **Closes.** The phase B barrier in `cjm-as-is.md`: the number arrives with no route back to its source (S5), and the definition is often unknown even to the people who built the surface it came from (S6). Growth zone **Z2**.
 - **Capability, with the alternatives named.** Candidates: **(a)** one permanent URL per metric, rendering a card that anybody can open without an account, so the number travels as a link; **(b)** a browser extension that annotates numbers in whatever surface they appear in; **(c)** embeds and integrations into each BI tool. **Chosen: (a).** (b) asks the person who never pays to install something, and it cannot reach a slide or a chat message, which is where the number actually travels. (c) needs the cooperation of whoever owns each surface, multiplies work per surface, and still only serves people already inside that surface, which is the destination pattern wearing an integration badge.

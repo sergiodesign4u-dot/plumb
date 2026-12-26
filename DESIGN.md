@@ -183,18 +183,18 @@ Every role of colour has a pair in the dark theme, and the pair is counted again
 
 | Role | Token | Phone 360 | Desktop 1280 | Where |
 | --- | --- | --- | --- | --- |
-| Value | `--size-value` | 108px / 900 | 240px / 900 | The number |
+| Value | `--size-value` | 106px / 900 | 229px / 900 | The number. The width of the card is the ceiling |
 | Absent value | `--size-absent` | 40px / 900 | 72px / 900 | The words in place of a number |
 | Section title | `--size-title` | 28px / 900 | 40px / 900 | Source section, send dialog |
 | Definition | `--size-def` | 20px / 500 | 26px / 500 | The current definition |
 | Body | `--size-body` | 17px / 400 | 17px / 400 | Everything read, the owner line included; buttons at 600 |
 | Small | `--size-small` | 14px / 400 | 14px / 400 | Captions, hints, the second line of a state, footer |
 
-Three more have names: `--size-head` (page heading, 56 to 96px), `--size-name` (metric name in a row, 28px), `--size-lede` (lede and card name). Stage 08 named the rest: `--size-wordmark` 32px, `--size-tape` 26px, `--size-initials-large`, `--size-initials` and `--size-initials-small` 52, 22 and 16px, `--size-state` 17 to 19px, `--size-strong` 18px, `--size-tile` 30 to 48px. **A number is never cut:** from 8 characters it takes `value--long`, from 10 `value--longest`, by `--fit-long` and `--fit-longest`.
+Three more have names: `--size-head` (page heading, 56 to 96px), `--size-name` (metric name in a row, 28px), `--size-lede` (lede and card name). Stage 08 named the rest: `--size-wordmark` 32px, `--size-tape` 26px, `--size-initials-large`, `--size-initials` and `--size-initials-small` 52, 22 and 16px, `--size-state` 17 to 19px, `--size-strong` 18px, `--size-tile` 30 to 48px. **A number is never cut and never broken in two:** from 7 characters it takes `value--long`, from 10 `value--longest`, from 13 `value--most`. The four `--fit` numbers say how wide each length is.
 
 ## Layout
 
-The card is one column, at most 760px, with 12px of ground around it on a phone. Inner inset is `--space-card`, 20 to 48px. Order is fixed: name, value, age, tape, definition, owner, source, actions.
+The card is one column, at most 736px, with 12px of ground at its sides. Inner inset is `--space-card`, 20 to 48px. Order is fixed: name, value, age, tape, definition, owner, source, actions.
 
 The registry is wide: a header band across the window, then a table of at most 1200px. Below 700px each row becomes a stacked block and keeps its table roles.
 
@@ -219,7 +219,7 @@ One radius, 6px (`--radius-card`), for the card, buttons, fields and inset panel
 - **Outline:** 2px ink border, transparent, 600 weight, 52px high. 44px inside the definition block and the source section.
 - **Solid:** ink ground, paper text. The one main action of a zone: "Define a metric" in the registry at 56px, the full-width action of the send dialog at 52px.
 - **Hover:** outline fills with ink and its text turns yellow. The solid button turns yellow. In the dark theme the outline fills with concrete and its text turns ink.
-- **Focus:** 3px ink outline, 3px offset, a paper ring inside it. On ink the outline is yellow, the strip of a saved message included.
+- **Focus:** 3px ink outline, 3px offset, a paper ring inside it. On ink the outline is yellow. The strip of a saved message is white, so its outline is ink.
 
 ### The tape
 
@@ -283,7 +283,11 @@ A new thing appears in `design/system/` first and on a screen second. A missing 
 
 Steps for each: `design/kit/docs/architecture.md`.
 
-## Open
+## Not the product
+
+The look of the documentation pages (`_nav.css`, `research/_page.css`: green, serif, off-white) belongs to this repository, not to Plumb.
+
+## Origins, and what the owner accepted
 
 **Origins traced on 2026-12-24.** From the approved tape direction (`design/concept/directions/tape.css`): `--size-value` (enlarged when the card stood alone on its ground), `--size-def`, `--size-body`, `--size-small`, `--radius-card`. Technical decisions of stage 06, made when the card and the registry were built, with no reference behind them: `--size-absent` (the words must fit a 360px card), `--size-title`, `--space-card`, `--space-tape` (two rows of marks and a time).
 
@@ -291,4 +295,4 @@ Steps for each: `design/kit/docs/architecture.md`.
 
 ## Sources
 
-`design/system/`, `DESIGN-artifacts.md`, `design/concept/docs/concept.md`, `design/concept/docs/references.md`.
+`design/system/`, `design/concept/docs/concept.md`, `design/concept/docs/references.md`.

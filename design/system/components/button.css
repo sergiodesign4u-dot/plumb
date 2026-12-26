@@ -1,4 +1,4 @@
-/* Button. Atom. Page: design/kit/button.html. Stands on 9 of the coloured screens.
+/* Button. Atom. Page: design/kit/button.html. Stands on 10 of the coloured screens.
    Reads: line-control, line-control-on-inverse, line-delete, line-disabled, bg-action, bg-delete, bg-disabled, text-*, and the states
    bg-hover, bg-action-hover, line-focus-on-inverse, shadow-press. The focus ring itself is in base.css. */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--control);padding:0 var(--space-24);border:var(--border-control) solid var(--line-control);border-radius:var(--radius-card);background:none;color:var(--text-primary);font:600 1em/1.2 var(--font-text);text-align:center;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
