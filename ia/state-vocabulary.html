@@ -131,13 +131,17 @@
       </table>
     </div>
 
-    <p><strong>"As of" is the ordinary condition.</strong> The others are conditions that can be true on top of it, and more than one can be true at once.</p>
+    <p><strong>"As of" is the ordinary condition.</strong> "Source is down" and "definition changed" can be true on top of it, and both at once. "Empty" is not a fourth state: it is an answer of the query, with words of its own.</p>
 
     <p><strong>When only the query changed, decided 2026-12-24.</strong> A changed query makes a new version even when the text is the same, so "Definition changed" applies. Its second line reads "Dana Reyes changed the query on August 3. The text is the same." and no previous text is shown. It is a variant of the same state and not a new one, and it has no screen until stage 12.</p>
 
     <p><strong>When the link is older than the previous definition, decided 2026-12-26.</strong> The link carries a version, and only the previous definition is kept. So the card says "The definition changed more than once since this link was made", names who changed it last and when, and shows the current definition. It never says "The text is the same", and never shows the previous text as the one the link was made with. It is a variant of the same state, and it has no screen until stage 12.</p>
 
-    <p><strong>Where the time of the data comes from, decided 2026-12-26.</strong> "Data as of" is the time the data belongs to, and the query returns it: exactly one value, and optionally the time of its data beside it. A query that returns no time gives a card that says only "Queried at 2:25 PM". "Last successful run" is another fact, the time our query last worked, and it is shown only when there is no value. Plumb keeps both times for each metric, each one overwritten, with no history. The card without a time of its data has no screen until stage 12.</p>
+    <p><strong>Where the time of the data comes from, decided 2026-12-26.</strong> "Data as of" is the time the data belongs to, and the query returns it: exactly one value, and optionally the time of its data beside it. A query that returns no time gives a card that says only "Queried at 2:25 PM". "Last successful run" is another fact, the last run that returned a value, and it is shown only when there is no value. <strong>An empty answer is not a successful run</strong>, decided 2026-12-27: the card says when it was queried and that nothing came back. Plumb keeps both times for each metric, each one overwritten, with no history. The card without a time of its data has no screen until stage 12.</p>
+
+    <p><strong>The cadence stays where there is no value, decided 2026-12-27.</strong> A card with a value and no time of its data drops "Expected hourly", because there is no age to measure. An empty card and a loading card keep it: when to look again is the useful fact there.</p>
+
+    <p><strong>What the analyst sees after the registry, decided 2026-12-27.</strong> A row says "Definition changed August 3" for 30 days, so the card of a signed-in analyst says the same beside the definition for the same 30 days. It is a date on the claim, not the state: without a link there is nothing to compare, and no previous text is shown. No screen until stage 12.</p>
 
     <div class="tw">
       <table>
@@ -174,7 +178,7 @@
         <thead><tr><th>Surface</th><th>How it appears</th></tr></thead>
         <tbody>
           <tr><td>The card (2.1)</td><td>In full, in words, beside the value. The primary place. <strong>"Data as of" is the time the data belongs to, "Queried at" is when Plumb asked</strong></td></tr>
-          <tr><td>Registry rows (4.1)</td><td>Compact: the state name and the age, no explanation. <strong>The age is there whenever the query returned a time:</strong> "Definition changed" and "Later than expected" are added after it and never replace it. With no time, the row says only "Queried at 2:25 PM". <strong>"Definition changed August 3" stays for 30 days after the change</strong>, counted from the change itself, because a list has no link to compare with. The 30 days are ours and untested. The row links to the card, where the full form lives</td></tr>
+          <tr><td>Registry rows (4.1)</td><td>Compact: the state name and the age, no explanation. <strong>The age is there whenever the query returned a time:</strong> "Definition changed" and "Later than expected" are added after it and never replace it. With no time, the row says only "Queried at 2:25 PM". <strong>An empty answer has its own words, decided 2026-12-27:</strong> "The query ran and returned nothing. Queried at 2:25 PM", or an empty metric would look healthy. <strong>"Later than expected" is judged at the moment of the last query</strong> and "Queried at" stands beside it, because the row asks the source nothing and the data may be fresh by now. <strong>"Definition changed August 3" stays for 30 days after the change</strong>, counted from the change itself, because a list has no link to compare with. The 30 days are ours and untested. The row links to the card, where the full form lives</td></tr>
           <tr><td>Definition editor (4.7)</td><td>As a consequence: "changing this will put the changed state on cards already sent"</td></tr>
           <tr><td>Search results (4.3)</td><td>The same compact form as the registry</td></tr>
           <tr><td>Sources (3.1)</td><td>Compact: "Last successful run: 2:05 PM, 20 minutes ago", because a source has no time of data of its own, or "Source is down. Last successful run: 7:40 AM"</td></tr>

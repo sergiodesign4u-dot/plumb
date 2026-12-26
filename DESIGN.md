@@ -190,7 +190,7 @@ Every role of colour has a pair in the dark theme, and the pair is counted again
 | Body | `--size-body` | 17px / 400 | 17px / 400 | Everything read, the owner line included; buttons at 600 |
 | Small | `--size-small` | 14px / 400 | 14px / 400 | Captions, hints, the second line of a state, footer |
 
-Three more have names: `--size-head` (page heading, 56 to 96px), `--size-name` (metric name in a row, 28px), `--size-lede` (lede and card name). Stage 08 named the rest: `--size-wordmark` 32px, `--size-tape` 26px, `--size-initials-large`, `--size-initials` and `--size-initials-small` 52, 22 and 16px, `--size-state` 17 to 19px, `--size-strong` 18px, `--size-tile` 30 to 48px. **A number is never cut and never broken in two:** from 7 characters it takes `value--long`, from 10 `value--longest`, from 13 `value--most`. The four `--fit` numbers say how wide each length is.
+On the product page the number is `--size-figure-card`, counted from its card, and on a slip `--size-figure`. Three more have names: `--size-head` (page heading, 56 to 96px), `--size-name` (metric name in a row, 28px), `--size-lede` (lede and card name). Stage 08 named the rest: `--size-wordmark` 32px, `--size-tape` 26px, `--size-initials-large`, `--size-initials` and `--size-initials-small` 52, 22 and 16px, `--size-state` 17 to 19px, `--size-strong` 18px, `--size-tile` 30 to 48px. **A number is never cut and never broken in two:** from 7 characters it takes `value--long`, from 10 `value--longest`, from 13 `value--most`. The four `--fit` numbers say how wide each length is.
 
 ## Layout
 
@@ -276,12 +276,7 @@ Wordmark, two items, search and the account. The current item carries a 4px ink 
 
 A new thing appears in `design/system/` first and on a screen second. A missing component is an order for the system, not an exception for the screen.
 
-- **Value:** a raw value or a role in `tokens.css`, with its origin. A role has a value in both themes, and its contrast is in the table under "Two themes", hover, focus and disabled included.
-- **Component:** its file, its page with all states, its place in the lists.
-- **Pattern:** a composition that stands on three screens. It places components and adds no look.
-- **Rule of use:** what never happens on a screen, with the source of the rule.
-
-Steps for each: `design/kit/docs/architecture.md`.
+What makes a value, a component, a pattern and a rule of use ready, and the steps for each: `design/kit/docs/architecture.md`.
 
 ## Not the product
 
@@ -291,7 +286,7 @@ The look of the documentation pages (`_nav.css`, `research/_page.css`: green, se
 
 **Origins traced on 2026-12-24.** From the approved tape direction (`design/concept/directions/tape.css`): `--size-value` (enlarged when the card stood alone on its ground), `--size-def`, `--size-body`, `--size-small`, `--radius-card`. Technical decisions of stage 06, made when the card and the registry were built, with no reference behind them: `--size-absent` (the words must fit a 360px card), `--size-title`, `--space-card`, `--space-tape` (two rows of marks and a time).
 
-**Accepted by the owner on 2026-12-24:** `--color-danger`, `--size-head`, `--size-name`, `--size-lede`, `--space-1` to `--space-4`. **Accepted by the owner on 2026-12-24 with the product page:** `--size-figure`, `--space-band`, and orange in two drawings of that page (the string of the plumb bob, the second slip). It is an exception for that page only: everywhere else orange marks a changed definition. **Accepted by the owner on 2026-12-24 with connecting a source:** the drawing of the connection on the yellow band, and the dashed edge of a disabled button. No new variable. Red for deleting was accepted for good with the form of a metric; it measures 7.1:1 on paper, 5.6:1 on concrete, 4.6:1 on yellow.
+**Accepted by the owner on 2026-12-24:** `--color-danger`, `--size-head`, `--size-name`, `--size-lede`, the spaces that are now `--space-8` to `--space-40`. **Accepted by the owner on 2026-12-24 with the product page:** `--size-figure`, `--space-band`, and orange in two drawings of that page (the string of the plumb bob, the second slip). It is an exception for that page only: everywhere else orange marks a changed definition. **Accepted by the owner on 2026-12-24 with connecting a source:** the drawing of the connection on the yellow band, and the dashed edge of a disabled button. No new variable. Red for deleting was accepted for good with the form of a metric; it measures 7.1:1 on paper, 5.6:1 on concrete, 4.6:1 on yellow.
 
 ## Sources
 

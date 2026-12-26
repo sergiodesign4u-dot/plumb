@@ -26,5 +26,5 @@
   .member-row--why{padding-top:0}.members .member-row--why td{grid-column:1/-1}
   .member-row--invited .members__person{grid-column:1/-1}.member-row--invited .members__status{grid-area:2/1/3/-1}   /* an email needs the whole line */
   .member-row--invited .members__role{grid-area:3/1}.member-row--invited .members__act{grid-area:3/2}
-  .members tbody tr:first-child{padding-top:0}.members tbody tr:last-child{padding-bottom:0;border-bottom:0}
+  .members tbody tr:first-child{padding-top:0}.members tbody tr:not(:has(~tr:not([hidden]))){padding-bottom:0;border-bottom:0}
 }

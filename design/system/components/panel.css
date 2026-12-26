@@ -6,4 +6,4 @@
 .panel--large{padding:var(--space-inset)}
 .panel--sheet{container-type:inline-size}.panel--sheet>h2{margin-bottom:var(--space-16);font-size:var(--size-lede);line-height:1.25}   /* a part of a page: its heading is larger than the labels under it, and what stands inside answers to its width */
 .panel--paper{background:var(--bg-surface)}   /* on a grey page */
-.panel--gone{border:var(--border-control) dashed var(--line-strong);background:none}   /* what is left of a thing that was here */
+.panel--gone{border:var(--border-control) dashed var(--line-strong);background:none;overflow-wrap:anywhere}   /* what is left of a thing that was here */

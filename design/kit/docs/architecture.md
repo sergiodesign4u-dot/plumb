@@ -104,7 +104,7 @@ Two cases the script asks about by name: a class that is not called like its fil
 
 **A pattern** is a composition that stands on three grey screens or more. It is the same five things one step higher: the file in `design/system/patterns/`, the group Patterns, the `@import` after the components, a row in the table "Patterns" above, and in `pattern_cards()` of `design/_system.py` the screen that shows it. On two screens it stays markup and waits in the list on the page Patterns.
 
-**A value** goes into `design/system/tokens.css` at its level, a raw value or a role, with its origin in a comment. A role has a value in both themes. A role of text or of a line also says in its comment on which grounds it stands and what its limit is, for example `On surface, page: light 0, dark 0, limit 4.5.` The script fills in the measured figures and stops without this sentence.
+**A value** goes into `design/system/tokens.css` at its level, a raw value or a role, with its origin in a comment. A role has a value in both themes. A role of text or of a line also says in its comment on which grounds it stands and what its limit is, for example `On surface, page: light 0, dark 0, limit 4.5.` The script fills in the measured figures and stops without this sentence. One value stands on one line, with two spaces before its comment: the script stops at a line it cannot read. A size of text shows itself on the page Typography with a sample of its own if `TXT` in `design/_system.py` has one.
 
 **A rule of use** is a row in "Rules of use" above with "Taken from" filled in: counted on screens, decided by the owner, or caught by a critique. The pages of its components show it by themselves.
 
@@ -115,7 +115,7 @@ Two cases the script asks about by name: a class that is not called like its fil
 | A value | `design/system/tokens.css`, then `python3 design/_system.py` |
 | A look of one component | Its file in `design/system/components/` |
 | A composition | Its file in `design/system/patterns/` |
-| Words | `voice/docs/microcopy.md` |
+| Words | `voice/docs/microcopy.md`, then `edits()` of `design/_build.py` if the grey page keeps the old ones, then `python3 voice/build.py` |
 | A screen in `design/` | Never by hand, it is generated |
 | A new screen in colour | `design/_build.py` and `design/_names.py`, the steps are below |
 
@@ -128,7 +128,7 @@ The build reads the grey page and writes the coloured one. A name in the list is
 3. `build()` gets a branch for the screen: which header, which footer, what the frame of the page is, `roles()` for a table, `settings()` for a page of the workspace. Nothing compares the frame with the grey page, so look at it in the browser. `design/_names.py` puts parts together where one grey block is several components, and adds a wrapper if one is needed.
 4. Words come from `voice/docs/microcopy.md`. Words the owner changed after the wireframes froze go through `edits()`.
 5. A block moves only by a decision of the owner, and the move is written in `edits()` too: the comparison applies the same edits to the grey page. Today one move is waiting: the message on sign-in while loading, by rule 8.
-6. These places count or name the coloured screens, and a script cannot write them: the column "In colour" of the table "Patterns" above, two numbers in one sentence of `design/kit/src/why.html`, the words "not coloured yet" in `design/kit/src/`, "Where we are" in `README.md`, and the comments that name screens in `design/system/patterns/`.
+6. These places count or name the coloured screens, and a script cannot write them: the column "In colour" of the table "Patterns" above, two numbers in one sentence of `design/kit/src/why.html`, the words "not coloured yet" in `design/kit/src/`, "Where we are" in `README.md`, the comments that name screens in `design/system/patterns/`, and the lines of `README.md` that count coloured screens and components. A component that stands on its first coloured screen leaves `NOT_YET` in `design/_system.py`: the script says so.
 
 Then three scripts, in this order:
 
@@ -138,7 +138,7 @@ Then three scripts, in this order:
 | `python3 design/_system.py` | "all above their limit". It stops at a weak pair of colours, a missing page or `@import`, a token nobody defined, a raw colour in a component, or a count of the first two places of step 6 that is behind |
 | `python3 design/_hub.py` | How many screens of 21 are in colour. The number has to grow by one |
 
-`python3 design/_stand.py` rebuilds the page of the concept. It is needed only after a change of a colour.
+`python3 design/_stand.py` rebuilds the page of the concept. It is needed after a change of a colour or of a text in `design/concept/docs/`.
 
 ## Frame of a page
 

@@ -1,6 +1,6 @@
 # Microcopy
 
-Stage 05, step 1. **For now this is an inventory: a census of the text the wireframes already carry, with nothing rewritten.** By the end of the stage it becomes the source of truth for every interface string in the product.
+**The source of every interface string in the product.** It began at stage 05 as a census of the text of the wireframes, so each row still shows what the text was and what it became.
 
 **How to read it.** One row is one unique string, not one occurrence. A string described under Global is not repeated under By screen. The Marks column carries the codes of the divergence list below. Rows typed `SEO / owned by IA` belong to their node in `ia/docs/pages/`: voice aligns them and syncs them back, and they never get a second edition here. Rows typed `customer content, not ours` are written by the people who use the product and are never rewritten.
 
@@ -349,7 +349,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Query | unchanged | fixed field name | `define-metric`, `define-metric-running`, `define-metric-error`, `define-metric-editing` |
 | returns one value | unchanged | the constraint, before the error | `define-metric`, `define-metric-running`, `define-metric-error`, `define-metric-editing` |
 | Where do I find this | Where do I find this? | D18 | `define-metric`, `define-metric-editing` |
-| Run the definition once before saving it. | Run the query once to save this metric. | Disabled button: reason beside it | `define-metric`, `define-metric-running` |
+| Run the definition once before saving it. | Run the query once to save this metric. | Disabled button: reason beside it | `define-metric` |
 | Run it | Run | fixed wording, secondary | `define-metric`, `define-metric-editing` |
 | Run it again | Run again | D11 | `define-metric-error` |
 | Running | unchanged | loading button | `define-metric-running` |
@@ -359,9 +359,9 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Checking that the query comes back with one value. | Checking that the query returns one value. | plain verb | `define-metric-running` |
 | The definition did not run. The source answered with an error. Your definition is unchanged and nothing has been saved. | The query did not run. Snowflake answered with an error. Your definition is unchanged and nothing was saved. | Error the person can fix: what happened, what is still true | `define-metric-error` |
 | Table FACT_SESSION was not found in ANALYTICS.PROD. | Table FACT_SESSION was not found in ANALYTICS.PROD. Check the table name. | Field error names the fix | `define-metric-error` |
-| Save stays closed until the definition runs. | You can save this metric after the query runs. | Say what is there | `define-metric-error` |
+| Save stays closed until the definition runs. | You can save this metric after the query runs. | Say what is there. While it runs too, since 2026-12-27 | `define-metric-error`, `define-metric-running` |
 | Cards already sent will show that this definition changed. | If you save, cards already sent will show that this definition changed. | R3: names the consequence, and says when it comes. Changed by the owner on 2026-12-26: beside a failed run the old words read as already done | `define-metric-editing`, and running, ran and error while editing |
-| Anyone who opens a link made before today will see what it used to say, next to what it says now. | Anyone who opens a link made before this change will see both the new definition and the previous one. | D14; links made earlier today are affected too | `define-metric-editing` |
+| Anyone who opens a link made before today will see what it used to say, next to what it says now. | (removed) | Not true of a link older than the previous definition. Owner, 2026-12-27 | `define-metric-editing` |
 | Previous, declared by Dana Reyes on 3 August | Definition before August 3 | D2, D14; same label as the card | `define-metric-editing` |
 | select count(distinct account_id) from fact_sessions where ts > dateadd(day, -7, current_date) | not ours | customer content | `define-metric`, `define-metric-editing`, `define-metric-running` |
 | select count(distinct account_id) from fact_session where ts > dateadd(day, -7, current_date) | not ours | customer content | `define-metric-error` |
@@ -631,16 +631,16 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Documentation | unchanged | already follows voice.md | `documentation` |
 | How is a definition written? | unchanged | already follows voice.md | `documentation` |
 | A definition in Plumb is a sentence, not a formula. It says what the metric counts, on what, and over what period, in words somebody outside the data team can check. | unchanged | already follows voice.md | `documentation` |
-| The query underneath it is what makes it executable, and the reader never sees it. When the definition changes, everybody holding a link to that number is told what it used to say. | The query behind the definition is what produces the number. Readers never see it. When the definition changes, a link made before the change shows what the definition said before. | principle 3; D14 | `documentation` |
+| The query underneath it is what makes it executable, and the reader never sees it. When the definition changes, everybody holding a link to that number is told what it used to say. | The query behind the definition is what produces the number. Readers never see it. When the definition changes, the card says so to anyone with an earlier link. | principle 3; D14 | `documentation` |
 | Weekly active accounts, as it stands today: | unchanged | already follows voice.md | `documentation` |
 | What do the states beside a number mean? | unchanged | already follows voice.md | `documentation` |
 | Three states, and there is no fourth. A number with nothing wrong carries its age, not a badge saying it is fine. | A number with nothing wrong shows its age. When something is different, the card says what. | principle 4; the old count contradicted the four rows below | `documentation` |
 | As of | Data as of | state names | `documentation` |
 | Source is down | unchanged | state names | `documentation` |
 | Definition changed | unchanged | state names | `documentation` |
-| The query ran and returned a value. The card says how old it is and what cadence is expected: as of 14:05, 20 minutes ago, expected hourly. | The query ran and returned a value. The card says how old it is and when to expect the next one: Data as of 2:05 PM, 20 minutes ago. Expected hourly. | Vocabulary: no cadence; D18 time | `documentation` |
+| The query ran and returned a value. The card says how old it is and what cadence is expected: as of 14:05, 20 minutes ago, expected hourly. | The query ran and returned a value. The card says how old the number is when the query returns the time of its data: Data as of 2:05 PM, 20 minutes ago. Expected hourly. | Vocabulary: no cadence; D18 time | `documentation` |
 | The source could not be reached when you opened the card. You still get the definition, the owner and the last successful run. No value at all, because we keep no copy of it. | The source could not be reached when you opened the card. You still see the definition, the owner and the last successful run. No value can be shown, because we keep no copy of your data rows. | D12: reason follows | `documentation` |
-| The current definition differs from the one your link carried. You get the current value, the current definition and what it used to say. | The definition changed after your link was made. You see the current value, the current definition and the one before it. | D14 | `documentation` |
+| The current definition differs from the one your link carried. You get the current value, the current definition and what it used to say. | The definition changed after your link was made. You see the current value and the current definition. If your link was made with the previous definition, you see that one too. | D14. Owner, 2026-12-27 | `documentation` |
 | The query returned nothing | The query ran and returned nothing | D10 | `documentation` |
 | The query ran and no rows came back. You get the definition, the owner and the time it ran, and never a zero. | No rows came back. You see the definition, the owner and when the source was queried. It is never shown as zero. | states: never a zero; D6 Queried | `documentation` |
 | More than one can be true at once, and both are shown. A source that is down and a definition that changed appear together, the source first. An empty result and a changed definition appear together, the empty result first. A source that cannot be reached cannot return an empty result, so that pair never happens. | Two states can be true at once, and the card shows both. When the source is down and the definition changed, the source comes first. When the query returned nothing and the definition changed, the empty result comes first. | principle 3; our reasoning cut | `documentation` |
@@ -799,3 +799,6 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 | (nothing), editing a metric when only the query changed, node 4.7 | If you save, cards already sent will show that the query changed. | the consequence, without a promise of a previous text. Owner, 2026-12-24 | not drawn |
 | (nothing), a link older than the previous definition, node 2.5 | The definition changed more than once since this link was made. Dana Reyes changed it last on August 3. | the changed state when the text of the link is no longer kept. Only the current definition is shown. Owner, 2026-12-26 | not drawn, stage 12 |
 | (nothing), the query returned no time of its data, nodes 2.3 and 4.1 | Queried at 2:25 PM | the only time we know. No age, no expected cadence, no "Later than expected". Owner, 2026-12-26 | not drawn, stage 12 |
+| (nothing), a row of a metric whose query returned nothing, node 4.1 | The query ran and returned nothing. Queried at 2:25 PM | an empty metric must not look healthy. Owner, 2026-12-27 | not drawn, stage 12 |
+| (nothing), an overdue row, node 4.1 | As of 9:05 AM, 5 hours ago. Later than expected. Queried at 2:25 PM | late at the last query, not at the moment of reading. Owner, 2026-12-27 | not drawn, stage 12 |
+| (nothing), the card of a signed-in analyst for 30 days after a change, nodes 2.1 and 0.4 | Definition changed August 3 | the words of the registry, beside the definition. Owner, 2026-12-27 | not drawn, stage 12 |

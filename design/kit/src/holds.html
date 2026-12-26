@@ -1,10 +1,10 @@
 <!-- lead -->Two lists: a full yellow sheet and an empty outline. What is not kept is drawn empty.
 <!-- section anatomy | Anatomy -->
-<div class="kit-box"><div class="holds"><div><p class="caption caption--display">We keep</p><ul><li>Metric names and definitions, including the previous one, and the query behind each</li><li>Connection settings, with secrets nobody can read back, and the time of the last successful run</li></ul></div><div><p class="caption caption--display">We do not keep</p><ul><li>Any copy of your data rows</li><li>Anything that identifies who opened a card</li></ul></div></div></div>
+<div class="kit-box"><div class="holds"><div><p class="caption caption--display">We keep</p><ul><li>Metric names and definitions, including the previous one, and the query behind each</li><li>Connection settings, with secrets nobody can read back, and the times of the last successful run and of its data</li></ul></div><div><p class="caption caption--display">We do not keep</p><ul><li>Any copy of your data rows</li><li>Anything that identifies who opened a card</li></ul></div></div></div>
 <div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Full sheet</td><td><code>--bg-accent</code></td></tr><tr><td>Empty outline</td><td><code>.holds>div+div</code></td></tr><tr><td>Titles</td><td><code>.caption--display</code></td></tr></tbody></table></div>
 <!-- section variants | Variants and sizes -->
 {{cases
-One form | <code>holds</code> | Privacy policy. Two columns from 700px, one above the other on a phone | <div class="holds"><div><p class="caption caption--display">We keep</p><ul><li>Metric names and definitions, including the previous one, and the query behind each</li><li>Connection settings, with secrets nobody can read back, and the time of the last successful run</li></ul></div><div><p class="caption caption--display">We do not keep</p><ul><li>Any copy of your data rows</li><li>Anything that identifies who opened a card</li></ul></div></div>
+One form | <code>holds</code> | Privacy policy. Two columns from 700px, one above the other on a phone | <div class="holds"><div><p class="caption caption--display">We keep</p><ul><li>Metric names and definitions, including the previous one, and the query behind each</li><li>Connection settings, with secrets nobody can read back, and the times of the last successful run and of its data</li></ul></div><div><p class="caption caption--display">We do not keep</p><ul><li>Any copy of your data rows</li><li>Anything that identifies who opened a card</li></ul></div></div>
 }}
 <!-- section use | When to use it -->
 <p>Somebody from security looks for one answer: whether data rows leave their source. The shape answers before the text does.</p>
@@ -14,7 +14,7 @@ One form | <code>holds</code> | Privacy policy. Two columns from 700px, one abov
 <!-- section states | States -->
 <p>Not interactive: nobody points at it or presses it. What stands inside keeps its own states.</p>
 {{themes
-One form | <div class="holds"><div><p class="caption caption--display">We keep</p><ul><li>Metric names and definitions, including the previous one, and the query behind each</li><li>Connection settings, with secrets nobody can read back, and the time of the last successful run</li></ul></div><div><p class="caption caption--display">We do not keep</p><ul><li>Any copy of your data rows</li><li>Anything that identifies who opened a card</li></ul></div></div>
+One form | <div class="holds"><div><p class="caption caption--display">We keep</p><ul><li>Metric names and definitions, including the previous one, and the query behind each</li><li>Connection settings, with secrets nobody can read back, and the times of the last successful run and of its data</li></ul></div><div><p class="caption caption--display">We do not keep</p><ul><li>Any copy of your data rows</li><li>Anything that identifies who opened a card</li></ul></div></div>
 }}
 <!-- section code | Code -->
 <pre class="kit-pre"><code>&lt;div class="holds"&gt;

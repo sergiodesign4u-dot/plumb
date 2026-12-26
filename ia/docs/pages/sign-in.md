@@ -98,7 +98,7 @@ Both dbt Cloud and Cube Cloud sell into US B2B. That SSO is asked about on the f
 
 **The first row is the real failure of an SSO gate**, and naming it is what stops 1.3 being a generic "something went wrong". A wrong password is not available to fail on here; an address that belongs to nobody is.
 
-**The route out is back to the gate, and the gap is named.** In MVP there is nowhere else to send somebody: support and contact is node 6.7 and it is ПОТІМ. **So the message has to carry the instruction rather than a link**, and it says who at their company can fix it rather than offering us as the fix.
+**The route out is back to the gate, and the gap is named.** In MVP there is nowhere else to send somebody: support and contact is node 6.7 and it is ПОТІМ. **So the message has to carry the instruction rather than a link**, and it names our address as text, support@plumb.app, because in the MVP Plumb adds the domain.
 
 ### The reader never arrives here, and node 2.9 does not send them
 

@@ -21,7 +21,7 @@
       </nav>
       <h1>Edit metric</h1></header>
       <p class="banner banner--sheet banner--info">
-        <b>If you save, cards already sent will show that this definition changed.</b> Anyone who opens a link made before this change will see both the new definition and the previous one.
+        <b>If you save, cards already sent will show that this definition changed.</b>
       </p>
 
       <div class="behind" inert>
@@ -33,13 +33,12 @@
         <div class="field-row">
           <label class="label" for="f-def"><b>Definition</b></label>
           <div class="versions">
-            <textarea aria-describedby="f-def-hint" class="field field--text field--definition" id="f-def" name="definition" rows="4" required>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</textarea>
+            <div><textarea aria-describedby="f-def-hint" class="field field--text field--definition" id="f-def" name="definition" rows="4" required>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</textarea><p class="hint" id="f-def-hint">This is what the reader sees. Write it for somebody who did not build it.</p></div>
             <div class="definition definition--before">
               <p class="caption">Definition before August 3</p>
               <p class="definition__text">Distinct <mark class="mark">users</mark> with at least one session in the last 7 days.</p>
             </div>
           </div>
-          <p class="hint" id="f-def-hint">This is what the reader sees. Write it for somebody who did not build it.</p>
         </div>
 
         <div class="field-row">

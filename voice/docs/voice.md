@@ -127,7 +127,7 @@ One thing, one word. Each row settles a divergence marked in `microcopy.md` at s
 
 | Code | We write | We do not write | Why this one |
 | --- | --- | --- | --- |
-| D6 | **Data as of** on the card and in its source section, **As of** in a row: the time the number belongs to, returned by the query. **Last successful run**: only when there is no number now, and for a source, which has no number of its own. **Queried**: when we asked the source, and the only time shown when the query returns none | last run, ran at, read at, computed | Three facts, so three words, each with one meaning. "Last run" is dropped because it does not say whether that run worked |
+| D6 | **Data as of** on the card and in its source section, **As of** in a row: the time the number belongs to, returned by the query. **Last successful run**, the last one that returned a value: only when there is no number now, and for a source, which has no number of its own. **Queried**: when we asked the source, and the only time shown when the query returns none | last run, ran at, read at, computed | Three facts, so three words, each with one meaning. "Last run" is dropped because it does not say whether that run worked |
 | D10 | **The query ran and returned nothing** | The query returned nothing; Not a zero | It says the attempt happened and what came of it. "Not a zero" argues with a mistake the reader has not made |
 | new | **Last known state**, the column in both lists | State at last run | The lists do not query the source when they open, so the word has to say that the state is the last one we know |
 | new | **The query did not run** | The definition did not run | The definition is a sentence. What runs is the query |
@@ -281,23 +281,3 @@ The usual rules for errors and empty screens assume the person can act. **The re
 | Search results | "Define "pipeline coverage"" and "Define a metric" | Not a pair. One page draws two states, found and not found, and each has one action |
 
 The card has no main action at all, by the decision at node 2.1. "Where this number came from" and "Send this number" stay equal and quiet.
-
-### Strings that are needed and have no screen
-
-The nodes ask for them, and no wireframe showed them when this list was made. They are written into `microcopy.md` at step 7, and none of them invents a screen.
-
-| String | Who asks for it |
-| --- | --- |
-| The confirmation before deleting a metric | Node 4.4, which says stage 05 writes it. **Drawn 2026-12-24**, `define-metric-delete` |
-| Toast after a metric is saved | Nodes 0.3 and 4.4. **Drawn 2026-12-24**, `metric-registry-saved` |
-| Toast after signing out | Node 0.3 |
-
----
-
-## What the vocabulary turned up
-
-Three things no wording can fix. They are recorded here and repaired in their own place at step 7.
-
-1. **The full list of what we keep is incomplete.** The privacy page lists definitions, owners, connection settings and sent links. It leaves out the query behind each metric and the email of everybody who signs in, and the product has both. A page that promises honesty cannot be short by two items.
-2. **"May have expired" came from the IA.** Nodes 7.1 and 4.4 fix it as one of two causes, while the link is promised as permanent. The nodes are corrected first, then the screen.
-3. **The time has no zone.** Neither the IA nor the wireframes say whose 14:05 it is. The age beside it, "20 minutes ago", is true in every zone, so the reader is not misled today, but the zone has to appear where the number came from.

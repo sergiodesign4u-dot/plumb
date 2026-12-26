@@ -100,7 +100,7 @@ Five in MVP and two in ПОТІМ, and every one of them is a node in the map. T
 
 **The way back to Metrics sits above the card, outside it**, added 2026-12-24: the row opens the card, so the card needs a way back. It is navigation around the card, not content in it.
 
-**So the card, opened by a signed-in analyst, is exactly the card the reader sees plus one affordance: Edit metric, beside the definition block.** Not a different layout, not an extra panel, not a value shown with more precision.
+**So the card, opened by a signed-in analyst, is exactly the card the reader sees plus one affordance: Edit metric, beside the definition block.** Not a different layout, not an extra panel, not a value shown with more precision. One more line since 2026-12-27: for 30 days after a change the analyst also reads "Definition changed August 3" there, as in the registry, node 0.4. Drawn at stage 12.
 
 **The reason is the product's own argument.** A separate analyst view of the same number is how two people end up with two different numbers again, which is the reconciliation this product exists to remove. The analyst checking their own metric has to see what they are about to be quoted on.
 

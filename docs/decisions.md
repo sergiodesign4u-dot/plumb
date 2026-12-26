@@ -415,3 +415,19 @@ Asked for by the owner after the first one. Three rounds, the report is `docs/au
 - **Shortened:** `CLAUDE.md`, the token audit, the inventory and the lists of settled matters in the documents of the architecture and the wireframes. Deleted: the draft `DESIGN-artifacts.md` and 66 pictures nothing linked to. Git keeps them at `0fd5667`. `wireframes/` was opened for the texts of its documents only and is frozen again.
 - **A row of a source says "Last successful run".** "As of" now means the time of the data, and a source has none of its own. Drawn at stage 12.
 - **An address whose company is not in Plumb is sent to support@plumb.app,** not to a colleague: in the MVP we add the domain. Drawn at stage 12.
+
+### The third full audit of stages 01 to 09, 2026-12-27
+
+Asked for by the owner. Three rounds, the report is `docs/audit-2026-12-27.html`. The owner accepted every recommendation.
+
+- **An empty answer is not a successful run.** "Last successful run" is the last run that returned a value. *Why:* one page said "Last successful run 2:05 PM" beside an empty answer of 2:25 PM.
+- **"Expected hourly" stays on a card with no value.** Only a value with no time of its data loses it: there is no age to measure.
+- **A row of the registry says when a query returned nothing,** with "Queried at". Without it an empty metric looked healthy.
+- **"Later than expected" in the registry is judged at the last query,** and "Queried at" stands beside it. *Why:* the registry asks the source nothing, so a card nobody opened would look late with fresh data.
+- **The analyst reads "Definition changed August 3" on the card too,** for the same 30 days as in the registry. It is a date, not the state, and shows no previous text. Drawn at stage 12.
+- **The banner of an edit makes one promise:** "If you save, cards already sent will show that this definition changed." The second sentence was not true of a link older than the previous definition. Three sentences of the documentation page changed for the same reason.
+- **The hint of the definition stands under the new definition,** not under the previous one. The grey page keeps the old order: the move is in `edits()`.
+- **The page sends one anonymous signal when the source section opens,** and the counts are kept by day, opens split by the author's session. Nothing about the reader is stored.
+- **A form goes stale after a return too.** The browser puts the typed text back, so Save compares the fields with what was run. While Save waits, Run or Test is the main button.
+- **The scripts stop at a line of `tokens.css` they cannot read,** a component or a pattern without a page, and a colour written as a word. The number of the rules of use is no longer written in the code.
+- **Shortened:** the census, the inventory, `DESIGN.md` and `voice.md` lost lists that live elsewhere. Git keeps them at `2c84142`.

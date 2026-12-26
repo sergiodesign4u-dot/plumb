@@ -141,7 +141,7 @@ One H1 per page, the document's name. **H2s as questions** wherever the content 
 
 **Only 6.4 gets prose written at this stage**, because the other three are legal text that counsel writes and this stage may not draft:
 
-> A definition in Plumb is a sentence, not a formula. It says what the metric counts, on what, and over what period, in words somebody outside the data team can check. The query behind the definition is what produces the number. Readers never see it. When the definition changes, a link made before the change shows what the definition said before.
+> A definition in Plumb is a sentence, not a formula. It says what the metric counts, on what, and over what period, in words somebody outside the data team can check. The query behind the definition is what produces the number. Readers never see it. When the definition changes, the card says so to anyone with an earlier link.
 
 **6.5, 6.6 and the cookie document carry a marker instead of copy:** their text is a legal deliverable, and inventing it here would produce something that reads like a policy and binds nobody.
 

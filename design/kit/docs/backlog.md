@@ -59,10 +59,22 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | A person who widens the space between letters by a browser extension loses a part of the last digit: 25px at 360, 52px at 1280. The size cannot know about it | Value | Stage 10 |
 | The short number field of the seats and its button stand 570px apart in a form of one line | 5.2 | Stage 12 |
 | The path over an edited metric leads to the ordinary card, not to the card of the analyst | 4.7 | Stage 12 |
-| A card whose query returns no time: it says "Queried at" and draws no age. Its hint under Query as well | 2.1, 4.1, 4.4 | Stage 12 |
 | A row of a source says "Last successful run", the words are in `microcopy.md` | 3.1 | Stage 12 |
+| States with no screen yet. The full list is two lists together: the table in `wireframes/docs/screens.md` says what each shows, "States with no screen yet" in `microcopy.md` holds the words. Neither is complete alone | All nodes | Stage 12 |
 | What the rows "Data as of" and "Expected update" say when the query returned no time | 2.7 | Stage 12, with the owner |
-| The error of an address with no workspace: it leads to support, the words are in `microcopy.md` | 1.3 | Stage 12 |
-| A link older than the previous definition: the words are in `microcopy.md` | 2.5 | Stage 12 |
 | The words of the button "Sign in to start a workspace": in the MVP we create the first workspace on request | 6.3 | Stage 12 |
 | A class for the length of a number is chosen by the count of characters. The product has to do it by itself | Value | Stage 12 |
+
+**Found by the third full audit, 2026-12-27.** The report, in Russian: `docs/audit-2026-12-27.html`. What had an answer was repaired the same day.
+
+| What is missing | Where it shows | Who closes it |
+| --- | --- | --- |
+| The sticky row of a form covers the field the keyboard has reached: at 320px, and at 360px with browser text of 125%. The room kept for it is 132px, the row is 188 to 333px high | 3.2, 4.4 | Stage 10 |
+| On a wide card "Send this number" is 640px and "Where this number came from" 308px. Rule 2 asks for equal actions | 2.1, 2.7 | Stage 10 |
+| The drawing over a form shows the number without its time below 520px | 4.4 | Stage 10 |
+| A deletion stands inside the sheet for a metric and under it for a source, a refusal above its button there and below it on People. With a reason in the row, the gap between Save and Delete is gone on a phone | 3.2, 4.4, 5.1 | Stage 10 |
+| Testing the BigQuery source opens the pages of the Snowflake one | 3.5, with the fields of BigQuery | Stage 12 |
+| When only the query changed, the banner still says that the definition changed. The words are in `microcopy.md` | 4.7 | Stage 12 |
+| A row of an empty metric, "Queried at" beside "Later than expected", and the date of a change on the card of the analyst. The words are in `microcopy.md` | 4.1, 2.1 | Stage 12 |
+| New words of the button "Sign in to start a workspace". Proposed, not accepted: "Ask for a workspace" | 6.3 | Stage 12, with the owner |
+| Run and Test do not carry what was typed to the next page and start with empty fields. The product has to keep the text and ask for the fields | 3.2, 4.4 | Stage 13, a line of the handoff |

@@ -12,7 +12,7 @@
     if (FAMILY[ctx].test(h) && h.indexOf('?') === -1) a.setAttribute('href', h + '?ctx=' + ctx);
   });
   document.querySelectorAll('main form[action]').forEach(function (f) {
-    if (ctx === 'edit' && f.hasAttribute('data-wf-edit-action')) f.setAttribute('action', f.getAttribute('data-wf-edit-action'));
+    if (f.hasAttribute('data-wf-' + ctx + '-action')) f.setAttribute('action', f.getAttribute('data-wf-' + ctx + '-action'));
     if (!FAMILY[ctx].test(f.getAttribute('action'))) return;
     var i = document.createElement('input'); i.type = 'hidden'; i.name = 'ctx'; i.value = ctx; f.appendChild(i);
   });
@@ -35,8 +35,10 @@ document.querySelectorAll('[name=warehouse]').forEach(function (r) {
 /* The page before this one, for the return of focus. A browser may refuse storage: then the referrer has to do. */
 var back = {
   keep: function () { try { sessionStorage.setItem('plumb.back', location.pathname); } catch (e) {} },
+  /* a page the browser kept in memory gets its focus back by itself, and this script does not run on it again: the note must not wait for the next page */
   take: function () { var p = ''; try { p = sessionStorage.getItem('plumb.back') || ''; sessionStorage.removeItem('plumb.back'); } catch (e) {} return p; }
 };
+window.addEventListener('pageshow', function (e) { if (e.persisted) back.take(); });
 
 /* Close returns to the state you came from. Same rule as wireframes/_nav.js. */
 document.addEventListener('click', function (e) {
@@ -74,7 +76,7 @@ document.addEventListener('click', function (e) {
   }
   var links = [].slice.call(d.querySelectorAll('a[href], [tabindex="0"]'));
   var close = links[links.length - 1], opener = '';
-  try { opener = sessionStorage.getItem('plumb.opener') || ''; } catch (e) {}
+  if (/\/(source-layer|send)/.test(document.referrer)) try { opener = sessionStorage.getItem('plumb.opener') || ''; } catch (e) {}   /* only when this dialog came from there */
   if (opener && /\/send/.test(location.pathname)) close.href = opener;
   window.addEventListener('hashchange', function () { links[0].focus({ preventScroll: true }); });   /* "Link copied" appears, the focus stays on Copy link */
   document.querySelectorAll('.behind, .crumb, .skip, .header, .footer').forEach(function (e) { e.inert = true; });
@@ -112,14 +114,24 @@ document.addEventListener('click', function (e) {
   var f = document.querySelector('main form[action]'), why = document.querySelector('.actions__why[hidden]');
   var save = why && why.parentNode.querySelector('[type=submit]');
   if (!f || !save) return;
-  f.addEventListener('input', function (e) {
-    if (!/^(query|source|warehouse|user|account|database|key)$/.test(e.target.name) || !why.hidden) return;
+  var run = [].filter.call(why.parentNode.querySelectorAll('a.btn'), function (b) { return !b.classList.contains('btn--danger'); })[0];
+  var tried = [].filter.call(f.elements, function (i) { return /^(query|source|warehouse|user|account|database|key)$/.test(i.name); });
+  var same = function (i) {
+    if (i.type === 'radio') return i.checked === i.defaultChecked;
+    if (i.options) return [].every.call(i.options, function (o) { return o.selected === o.defaultSelected; }) || !i.querySelector('[selected]') && i.selectedIndex === 0;
+    return i.value === i.defaultValue;
+  };
+  var stale = function () {
+    if (!why.hidden) return;
+    if (run) run.classList.add('btn--main');   /* the next step carries the weight, node 3.2 */
     why.hidden = false; save.setAttribute('aria-disabled', 'true'); save.setAttribute('aria-describedby', why.id);
     document.querySelectorAll('main .banner[role=status]').forEach(function (b) { b.hidden = true; });   /* the answer belonged to the old query */
     var line = document.querySelector('.connection[data-line=on]'), slot = line && line.querySelector('.connection__value');
     if (line) line.setAttribute('data-line', 'none');
     if (slot) slot.innerHTML = '<span class="skeleton"></span>';
-  });
+  };
+  f.addEventListener('input', function (e) { if (tried.indexOf(e.target) >= 0) stale(); });
+  window.addEventListener('pageshow', function () { if (!tried.every(same)) stale(); });   /* the browser puts the typed text back, and nobody ran it */
 })();
 
 /* A field of spaces is an empty field: the browser then asks for it by itself. */

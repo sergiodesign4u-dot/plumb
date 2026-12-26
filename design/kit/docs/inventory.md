@@ -101,22 +101,9 @@ Rank is read from the markup and position. Emphasis (filled, outline, on ink) is
 - **Size:** set by the container. Small (44px) in a row, in the public bar, beside a secret, in the definition block and in the source section; medium (52px) in a card, a form and a dialog; large (56px) in a list head, a hero, on a system page, on sign-in and beside a field in a one-line form. Taken from the coloured screens on 2026-12-24; sign-in and the one-line form are not coloured yet.
 - **Folded together:** links and `button` elements that look alike, and full width against own width, which is layout.
 
-### One job, several forms
+### Waits for stage 12
 
-| Job | Forms | What to do |
-| --- | --- | --- |
-| Field row | four sets of classes: `wf-field-row`, `wf-fld`, `tp-field`, a bare `label` | one component |
-| Error on a field | `wf-field--flagged` with `wf-inline`; `wf-field--bad` with `wf-hint--bad` | one state |
-| Help under a field | `wf-help`, `wf-hint` | one component |
-| Breadcrumb | `wf-crumb`, `wf-crumbs` | one component |
-| List head | `wf-listhead`, `wf-listing__bar` | one component, two variants |
-| Header of a table | sources say "Name, sorted A to Z", metrics say "Name" with an arrow | one form: "Name" with the arrow, and the order in words for assistive technology |
-| Previous definition | concrete panel on the card, `wf-prev` in the editor | one component |
-| Lede under a heading | `pp-lede`, `tp-lede`, `sys__lead` | one component |
-| Test the connection, Run, Run again | main before the check passes, secondary after it | keep: the rank follows the next step |
-| Delete metric | secondary in the form, main in the dialog | keep: one opens the question, one answers it |
-| Open an example card, Go to your metrics, Connect a source | a button and a text link on the product page | keep: node 6.1 allows one main action |
-| Copy link | `a` on eight pages, `button` on one | prototype only; a button in the product |
+Header of the table on Sources: "Name" with the arrow, as in the registry, and the order in words for assistive technology. The grey page still says "Name, sorted A to Z".
 
 ### Controls without a family
 
@@ -128,7 +115,7 @@ Rank is read from the markup and position. Emphasis (filled, outline, on ink) is
 
 ### Variants of place, named on 2026-12-24
 
-The critique found rules that changed a component because of where it stood. Each is a modifier now, with the same look: `value--figure`, `source-line--last`, `definition--before` on the card, `toast--strip`, `disclosure--column`, `connection--plain`, `banner--large`, `banner--sheet`, `panel--large`, `transfer--sheet`. `btn--snug-phone` is the button of a dialog on a phone, `btn--fit-desktop` the button of a list head from 700px, `btn--compact-phone` the button in the sticky row of a form. The shadow of the card follows the state of the page and stays a state.
+The critique found rules that changed a component because of where it stood. Each is a modifier now, with the same look: `value--figure`, `definition--before` on the card, `toast--strip`, `disclosure--column`, `banner--large`, `banner--sheet`, `panel--large`, `transfer--sheet`. `btn--snug-phone` is the button of a dialog on a phone, `btn--fit-desktop` the button of a list head from 700px, `btn--compact-phone` the button in the sticky row of a form. The shadow of the card follows the state of the page and stays a state.
 
 ## One-off
 
@@ -159,11 +146,6 @@ Sign-in gate (1.1), cookie notice with two equal actions (7.4), certification ba
 - **Panel** takes `wf-aside`, `tp-box`, `wf-mark`, `wf-contact`, `tp-plan` and `sys__tomb`: a title or caption and a body on a quiet ground.
 - **Side list** takes the documents rail and the settings rail. The caption is present only in the first; the list of pages and the current item are the same.
 - **Source section** (2.7) is the open condition of the number card, not a component of its own.
-
-## Left for later
-
-- Seven states have words in `voice/docs/microcopy.md` and no screen, so they are not in the tables.
-- The destructive button is red (`btn--danger`, `btn--danger-main`), accepted by the owner on 2026-12-24.
 
 ## Consolidation
 

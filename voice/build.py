@@ -66,11 +66,10 @@ S=lambda n,i,t,b:f'''
 ST=[('ordinary','Ordinary'),('loading','Loading'),('source-down','Source is down'),('empty','The query returned nothing'),('definition-changed','Definition changed'),('down-and-changed','Source is down and definition changed'),('empty-and-changed','Returned nothing and definition changed'),('owner-only','Only the owner is shown'),('analyst','Signed in as the analyst')]
 fig=lambda k,w,x:f'<figure><figcaption>{"Was" if x=="before" else "Became"}</figcaption><a href="screens/card-{k}-{w}-{x}.png"><img loading="lazy" src="screens/card-{k}-{w}-{x}.png" alt="{dict(ST)[k]}, {w} pixels wide, {x} the rewrite"></a></figure>'
 sample='<p>The reference screen and its eight states, before and after stage 05. The shots predate the repair round of 2026-12-24, so the current screens carry a few newer lines. Everywhere else only the text changed. One line was added on the screen that shows only the owner: the reason there is no number.</p>\n'+'\n'.join(f'<h3>{t}</h3>\n<p class="src">{"This screen left the MVP on 2026-12-24" if k=="owner-only" else f'<a href="../wireframes/number-card{"" if k=="ordinary" else "-"+k}.html">Open the screen</a>'}</p>\n<div class="shots">{fig(k,360,"before")}{fig(k,360,"after")}</div>\n<details class="inv"><summary>On a wide screen</summary><div class="shots wide">{fig(k,1280,"before")}{fig(k,1280,"after")}</div></details>' for k,t in ST)+'\n<h3>String by string</h3>\n'+md(re.search(r'^### The number card\n(.*?)(?=^### )',M,re.S|re.M)[1])
-tail=V and sec(V,'What the vocabulary turned up')
 body=''.join([
 S(1,'principles','Principles','\n'.join(cards)),
 S(2,'tone','Tone by phase',md(sec(V,'Tone by phase'),'phases')+'\n<h3>Conflicts, named and settled</h3>\n'+md(sec(V,'Conflicts, named and settled'))),
-S(3,'vocabulary','Vocabulary',md(sec(V,'Vocabulary'))+'\n<h3>What the vocabulary turned up</h3>\n'+md(tail)),
+S(3,'vocabulary','Vocabulary',md(sec(V,'Vocabulary'))),
 S(4,'banned','Banned',md(sec(V,'Banned'))),
 S(5,'microcopy','Microcopy',md(sec(V,'Microcopy'))),
 S(6,'sample','The sample: number card',sample),

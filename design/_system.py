@@ -8,15 +8,19 @@ esc = lambda s: html.escape(s, quote=False)
 prim_t, sem = src.split('/* ---------- SEMANTIC'); light_t, dark_t = sem.split('[data-theme="dark"]{')
 PRIM = [(n, v, (c or '').strip()) for n, v, c in re.findall(r'^  --([\w-]+):([^;]+);(?:  /\* (.*?) \*/)?$', prim_t, re.M)]
 P = {n: v for n, v, _ in PRIM}
+# a line this script cannot read is not passed over: one declaration on a line, two spaces before its comment
+written = lambda t: re.findall(r'(?:^|[;{])\s*--([\w-]+)\s*:', re.sub(r'/\*.*?\*/', '', t, flags=re.S), re.M)
+lost = [n for n in written(prim_t) if n not in P]; assert not lost, f'tokens.css: not read {lost}. Write it as "  --name:value;  /* origin */", with two spaces before the comment'
 DARK = dict(re.findall(r'--([\w-]+):var\(--([\w-]+)\);', dark_t))
 ROLES, group = [], ''
 for l in light_t.split('\n'):
     g = re.match(r'  /\* ([A-Z]{3,}.*?) \*/$', l)
     if g: group = g[1]
     m = re.match(r'  --([\w-]+):var\(--([\w-]+)\);  /\* (.*) \*/$', l)
-    if m: ROLES.append([m[1], m[2], DARK[m[1]], m[3], group.split('.')[0]])
+    if m: assert m[1] in DARK, f'--{m[1]}: a role without a pair in the dark theme'; ROLES.append([m[1], m[2], DARK[m[1]], m[3], group.split('.')[0]])
 LV = {r[0]: (r[1], r[2]) for r in ROLES}
-assert set(LV) == set(DARK), 'a role without a pair'
+assert set(LV) == set(DARK), f'a role without a pair: {set(LV) ^ set(DARK)}'
+lost = [n for t, known in ((light_t, LV), (dark_t, DARK)) for n in written(t) if n not in known]; assert not lost, f'tokens.css: a role not read {lost}. Write it as "  --role:var(--colour);  /* its work */" in the light theme and "--role:var(--colour);" in the dark one'
 def lum(h):
     f = lambda x: x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4
     r, g, b = (f(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)); return .2126 * r + .7152 * g + .0722 * b
@@ -37,12 +41,13 @@ for r in ROLES: assert r[0] in MEAS or r[0] == 'line-focus-gap' or not r[0].star
 CSS = {f: re.sub(r'/\*.*?\*/', '', open(f).read(), flags=re.S) for f in glob.glob('design/system/**/*.css', recursive=True)}
 used = {'design/system/' + x for x in re.findall(r'url\("([^"]+)"\)', CSS['design/system/index.css'])}
 assert used == set(CSS) - {'design/system/index.css'}, f'index.css and the folder differ: {used ^ (set(CSS) - {"design/system/index.css"})}'
+NAMED = r'(?<![\w-])(?:aliceblue|antiquewhite|aqua|aquamarine|azure|beige|bisque|black|blanchedalmond|blue|blueviolet|brown|burlywood|cadetblue|chartreuse|chocolate|coral|cornflowerblue|cornsilk|crimson|cyan|darkblue|darkcyan|darkgoldenrod|darkgray|darkgreen|darkgrey|darkkhaki|darkmagenta|darkolivegreen|darkorange|darkorchid|darkred|darksalmon|darkseagreen|darkslateblue|darkslategray|darkslategrey|darkturquoise|darkviolet|deeppink|deepskyblue|dimgray|dimgrey|dodgerblue|firebrick|floralwhite|forestgreen|fuchsia|gainsboro|ghostwhite|gold|goldenrod|gray|green|greenyellow|grey|honeydew|hotpink|indianred|indigo|ivory|khaki|lavender|lavenderblush|lawngreen|lemonchiffon|lightblue|lightcoral|lightcyan|lightgoldenrodyellow|lightgray|lightgreen|lightgrey|lightpink|lightsalmon|lightseagreen|lightskyblue|lightslategray|lightslategrey|lightsteelblue|lightyellow|lime|limegreen|linen|magenta|maroon|mediumaquamarine|mediumblue|mediumorchid|mediumpurple|mediumseagreen|mediumslateblue|mediumspringgreen|mediumturquoise|mediumvioletred|midnightblue|mintcream|mistyrose|moccasin|navajowhite|navy|oldlace|olive|olivedrab|orange|orangered|orchid|palegoldenrod|palegreen|paleturquoise|palevioletred|papayawhip|peachpuff|peru|pink|plum|powderblue|purple|rebeccapurple|red|rosybrown|royalblue|saddlebrown|salmon|sandybrown|seagreen|seashell|sienna|silver|skyblue|slateblue|slategray|slategrey|snow|springgreen|steelblue|tan|teal|thistle|tomato|turquoise|violet|wheat|white|whitesmoke|yellow|yellowgreen)(?![\w-])'
 KNOWN = {x for t in CSS.values() for x in re.findall(r'--([\w-]+)\s*:', t)}
 PAST = {'hero.css': {'--color-string', '--color-soft'}, 'dialog.css': {'--color-veil'}}   # the primitives that stand in one place on purpose
 for f, t in CSS.items():
     lost = set(re.findall(r'var\(--([\w-]+)', t)) - KNOWN; assert not lost, f'{f}: no such token {lost}'
     if '/components/' in f or '/patterns/' in f:
-        raw = set(re.findall(r'--color-[\w-]+|#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl|oklch)a?\([^)]*\)', t)) - PAST.get(f.split('/')[-1], set()); assert not raw, f'{f}: a colour past its role {raw}'
+        raw = (set(re.findall(r'--color-[\w-]+|#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl|hwb|lab|lch|oklab|oklch|color)a?\([^)]*\)', t)) | {x for v in re.findall(r':([^:;{}]+)(?=[;}])', t) for x in re.findall(NAMED, v, re.I)}) - PAST.get(f.split('/')[-1], set()); assert not raw, f'{f}: a colour past its role {raw}'
 D = open('DESIGN.md').read()   # the measured pairs, kept in DESIGN.md between two marks
 dm = '| Role | On | Light | Dark | Limit |\n| --- | --- | --- | --- | --- |\n' + ''.join(f'| `--{n}` | {g.replace("bg-", "")} | {a:.1f} | {b:.1f} | {lim:g} |\n' for n, (rows, lim) in MEAS.items() if lim for g, a, b in rows)
 D = re.sub(r'(<!-- contrast -->\n).*?(<!-- /contrast -->)', lambda x: x[1] + dm + x[2], D, flags=re.S); open('DESIGN.md', 'w').write(D)
@@ -132,7 +137,7 @@ sizes = sorted(((n[5:], v, c) for n, v, c in PRIM if n.startswith('size-')), key
 def ty(n, v, c):
     w, lh = W.get(n, (400, 1.5)); disp = w >= 800; p, d = px(v, 360), px(v, 1280)
     drop = ';padding-bottom:.14em' if n in ('value', 'figure', 'figure-card') else ''  # the comma hangs below the line
-    return f'<div class="kit-type"><span style="font:{w} var(--size-{n})/{lh} var(--font-{"display" if disp else "text"}){drop}">{TXT[n]}</span><small><b>--size-{n}</b> &middot; {p:g}px' + (f' on a phone, {d:g}px at 1280' if p != d else '') + f' &middot; {w} &middot; line {lh:g}' + (f' &middot; {esc(c)}' if c else '') + '</small></div>'
+    return f'<div class="kit-type"><span style="font:{w} var(--size-{n})/{lh} var(--font-{"display" if disp else "text"}){drop}">{TXT.get(n, 'Weekly active accounts')}</span><small><b>--size-{n}</b> &middot; {p:g}px' + (f' on a phone, {d:g}px at 1280' if p != d else '') + f' &middot; {w} &middot; line {lh:g}' + (f' &middot; {esc(c)}' if c else '') + '</small></div>'
 page('typography', 'Typography', f'Two fonts, both served from the project. Big Shoulders Display carries numbers and headings, Work Sans everything that is read.', [
  ('scale', 'The scale', '<p>From the largest to the smallest, in words from the product.</p>' + ''.join(ty(*x) for x in sizes)),
  ('weights', 'Fonts and weights', table(['Font', 'Weight', 'Work'], [('Big Shoulders Display', '900', 'Value, headings, wordmark'), ('Big Shoulders Display', '800', 'Name in a row, time on the tape, initials'), ('Work Sans', '600', 'Buttons, labels, main line of a state'), ('Work Sans', '500', 'The definition, sentence of a tile'), ('Work Sans', '400', 'Everything else'), ('The system monospace', '400', 'Only the query and an address that is copied')])),
@@ -144,7 +149,7 @@ sp = [int(n[6:]) for n in P if re.fullmatch(r'space-\d+', n)]
 step = lambda x: f'<div class="kit-step"><b>{x}</b><span><i style="width:{x * 2}px"></i></span></div>'
 val = lambda n: f'<code>--{n}</code><small>{P[n]}</small>'
 page('geometry', 'Geometry', 'Spaces, controls, corners and the frame of a page. A theme changes none of them.', [
- ('spaces', 'Spaces', '<p>Eleven steps, folded from 22 on 2026-12-24. The name is the size in pixels: <code>--space-16</code>. The rulers of the tape keep their own numbers.</p><div class="kit-steps">' + ''.join(step(x) for x in sp) + '</div><p><small>Bars are drawn at double size.</small></p>'),
+ ('spaces', 'Spaces', '<p>' + str(len(sp)) + ' steps, folded from 22 on 2026-12-24. The name is the size in pixels: <code>--space-16</code>. The rulers of the tape keep their own numbers.</p><div class="kit-steps">' + ''.join(step(x) for x in sp) + '</div><p><small>Bars are drawn at double size.</small></p>'),
  ('fluid', 'Spaces that follow the width', table(['Name', 'Value', 'Work'], [(f'<code>--{n}</code>', f'<code>{v}</code>', esc(c)) for n, v, c in PRIM if n.startswith('space-') and not n[6:].isdigit()])),
  ('controls', 'Controls', '<div class="kit-boxes">' + ''.join(f'<div><i style="height:{P[n]};border-radius:var(--radius-card)">{P[n]}</i>{val(n)}<small>{esc(c)}</small></div>' for n, v, c in PRIM if n.startswith('control')) + '</div>'),
  ('corners', 'Corners, borders, shadows', '<div class="kit-boxes">' + ''.join(f'<div><i style="border-radius:var(--{n})' + (';width:84px' if n == 'radius-round' else '') + f'"></i>{val(n)}</div>' for n in P if n.startswith('radius')) + '</div><div class="kit-boxes">' + ''.join(f'<div><i style="border:0;border-bottom:var(--{n}) solid var(--line-strong)"></i>{val(n)}</div>' for n in P if n.startswith('border')) + '</div><div class="kit-pair">' + ''.join(f'<div data-theme="light" style="padding:32px 32px 72px;background:var(--{g});color:var(--text-primary)"><div style="padding:24px;border-radius:var(--radius-card);background:var(--bg-surface);box-shadow:var(--{n})"><code>--{n}</code></div></div>' for n, g in (('shadow-card', 'bg-page-value'), ('shadow-plain', 'bg-page'))) + '</div>'),
@@ -175,7 +180,8 @@ def tech(name, css, cls):
     raw = ', '.join(f'<code>--{n}</code>' for n in used if n not in LV)
     pat = cls if re.search(r'[<="]|data-', cls) else rf'class="(?:[^"]* )?{cls}(?: [^"]*)?"'
     where = [f for f in sorted(glob.glob('design/*.html')) if f not in ('design/index.html', 'design/overview.html') and re.search(pat, open(f).read())]
-    assert bool(where) != (name in NOT_YET), f'{name}: stands on {len(where)} coloured pages. Its class is not found: add it to CLS, or to NOT_YET when no page has it'
+    assert where or name in NOT_YET, f'{name}: its class is found on no coloured page: add the class to CLS, or the component to NOT_YET when no page has it'
+    assert not (where and name in NOT_YET), f'{name}: stands on {len(where)} coloured pages now: take it out of NOT_YET'
     li = ''.join(f'<li><a href="../{f[7:]}">{f[7:-5]}</a></li>' for f in where)
     return f'<h3>File</h3><p><code>design/system/components/{name}.css</code></p><h3>Roles it reads</h3>' + (table(['Role', 'Light', 'Dark'], roles) if roles else '<p>None. It takes the colour of the text around it.</p>') + (f'<p><small>Read directly: {raw}.</small></p>' if raw else '') + f'<h3>Where it stands</h3><details class="kit-where"><summary>{len(where)} coloured pages</summary><ul>{li}</ul></details>'
 def button_states():
@@ -220,7 +226,10 @@ def limits(label):
     li = ''.join(f'<li>{md1(r[1])}</li>' for r in USE if label in r[4].split(', '))
     return f'<h3>Limits</h3><ul>{li}</ul><p><a href="architecture.html#rules-of-use">All rules of use</a>, with where each one comes from</p>\n' if li else ''
 USE = [[c.strip() for c in l.strip('|').split('|')] for l in next(s for s in a if s.startswith('Rules of use')).split('\n') if re.match(r'\| \d+ \|', l)]
-assert len(USE) == 11 and all(all(r) for r in USE) and {n for r in USE for n in r[4].split(', ')} <= set(MADE.values()), 'a rule without a source or with an unknown component'
+for r in USE:
+    assert len(r) >= 5 and all(r), f'rule of use {r[0]}: an empty cell, "Taken from" included'
+    odd = set(r[4].split(', ')) - set(MADE.values()); assert not odd, f'rule of use {r[0]}: no such component {odd}'
+assert [int(r[0]) for r in USE] == list(range(1, len(USE) + 1)), 'the numbers of the rules of use do not run in order'
 for f, label in MADE.items():
     css = open(f'design/system/components/{f}.css').read()
     s = open(f'design/kit/src/{f}.html').read()
@@ -262,6 +271,8 @@ def pattern_cards():
         assert n in look, f'{n}: say in pattern_cards() which screen shows it'
         out += f'<div class="kit-case"><h3><a href="{r[1].strip("`")[:-4]}.html">{n}</a></h3><p><small>Built from: {r[3]}. On {len(ns)} grey screens, {len(c)} of them in colour.</small></p><div class="kit-frames kit-gap-top">' + screen(['', f'{look[n]} | light | {n}']) + '</div></div>'
     return out
+for d, known in (('components', MADE), ('patterns', {f[:-5] for g, b in REG if g == 'Patterns' for f in re.findall(r"file: '(.*?)'", b)})):
+    odd = {f.split('/')[-1][:-4] for f in glob.glob(f'design/system/{d}/*.css')} - set(known); assert not odd, f'design/system/{d}: {odd} without a page. Add it to design/kit/_nav.js and write design/kit/src/<name>.html'
 PMADE = {f[:-5]: l for g, b in REG if g == 'Patterns' for f, l in re.findall(r"file: '(.*?)', label: '(.*?)'", b)}
 assert {l for l in PMADE.values()} == {'Patterns', *PAT}, 'the registry and the table name different patterns'
 for f, label in PMADE.items():

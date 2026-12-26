@@ -42,7 +42,7 @@ KIT = {'sys__lead': 'lede', 'sys__said': 'banner', 'sys__tomb': 'panel panel--go
        'pp-sect': 'section', 'pp-four': 'tiles', 'pp-faq': 'faq'}
 
 def kit_class(c):
-    if not c.startswith(('wf-', 'pp-', 'sys')): return c
+    if not c.startswith(('wf-', 'pp-', 'tp-', 'sys')): return c
     for a, b in KIT.items():
         if c == a or c.startswith((a + '--', a + '__')): return b + c[len(a):]
     raise SystemExit(f'no kit class for {c}')
@@ -93,7 +93,7 @@ DECOR['lost'] = art('connection connection--plain connection--lost', '<b>plumb.a
 # They are applied to the wireframe text itself, so the check of differences below compares everything else.
 SHOWN = '<b>Cards already sent will show that this definition changed.</b>'
 IF_SAVED = '<b>If you save, cards already sent will show that this definition changed.</b>'
-CHANGE_BANNER = ('<b>If you save, cards already sent will show that this definition changed.</b> Anyone who opens a link made before this change will see both the new definition and the previous one.')
+BOTH = ' Anyone who opens a link made before this change will see both the new definition and the previous one.'   # not true of a link older than the previous definition; out by the owner, 2026-12-27
 CADENCE = 'Choose how often this source actually updates.'
 AGAIN = 'The number is queried again when the card is opened, so it can differ from this one.'
 PREVIOUS = '''<div class="wf-prev"%s>
@@ -134,12 +134,14 @@ def edits(name, t):
         if 'existing' in name:
             if has('If you change these details'): sub('If you change these details, they show no value until the connection test passes.', 'They keep using the current details until you save new ones.')
             t = re.sub(r'(\n\s*<p class="wf-(?:form__)?actions[^"]*">\s*<a[^>]*>Test the connection)', r'\n      <p class="wf-hint" id="save-note">Test the connection once to save this source.</p>\1', t, count=1)
+        t, k = re.subn(r'(<(?:input|select)[^>]*id="(?:user|key|account|database|name|cadence)")(?![^>]*required)', r'\1 required', t); assert k >= 5, (name, k)   # node 3.2: a reader sees the name
         t = t.replace('<p class="wf-hint">Test the connection once', '<p class="wf-hint" id="save-note">Test the connection once').replace('<p class="wf-muted">You can save the source after', '<p class="wf-muted" id="save-note">You can save the source after')
         t = t.replace(' You can save the source after the test passes.</p>', ' <span id="save-note">You can save the source after the test passes.</span></p>') if 'id="save-note"' not in t else t
     if name.startswith('define-metric'):
         if name == 'define-metric-delete.html': sub('its name, its owner and the date you deleted it', 'its name, its owner, your name and the date you deleted it')
         if 'delete' in name: sub('href="define-metric-editing.html">Cancel', 'href="define-metric-editing.html" data-wf-back>Cancel')   # back to the form with what was typed in it
         t, k = re.subn(r'(<(?:input|select|textarea)[^>]*id="f-(?:name|owner|source|query)")(?![^>]*required)', r'\1 required', t); assert k == 4, (name, k)   # node 4.4: all but the contact
+        if name == 'define-metric-running.html': sub('Run the query once to save this metric.', 'You can save this metric after the query runs.')
         form = '<div class="wf-formacts">'
         sub(form, '<p class="wf-hint">Anyone with the link can open the card. They do not need an account.</p>\n        ' + form)
         t = re.sub(r'<p class="wf-hint">(Run the query once|You can save this metric)', r'<p class="wf-hint" id="save-note">\1', t)
@@ -147,19 +149,24 @@ def edits(name, t):
         saved = name in ('define-metric-editing.html', 'define-metric-delete.html')
         if saved: t = re.sub(r'(id="f-query".*?</textarea>)', r'\1\n          ' + note, t, count=1, flags=re.S)
         elif name != 'define-metric.html':   # the consequence stays through a run started from an existing metric
-            t = re.sub(r'(<form class="wf-form")', '<p class="wf-banner wf-banner--info" data-wf-when="edit" hidden>\n        ' + CHANGE_BANNER + r'\n      </p>\n      \1', t, count=1)
-        if saved: sub(SHOWN, IF_SAVED)
+            t = re.sub(r'(<form class="wf-form")', '<p class="wf-banner wf-banner--info" data-wf-when="edit" hidden>\n        ' + IF_SAVED + r'\n      </p>\n      \1', t, count=1)
+        if saved: sub(SHOWN, IF_SAVED); sub(BOTH, '')
         elif name != 'define-metric.html':   # and so do the previous definition and the deletion, node 4.7
             t, k = re.subn(r'(<textarea class="wf-field wf-field--big".*?</textarea>)', lambda x: '<div class="wf-versions">' + x[1] + PREVIOUS % EDIT + '</div>', t, count=1, flags=re.S); assert k == 1
             sub('<span class="wf-formacts__gap"></span>', '<span class="wf-formacts__gap"></span><a class="wf-btn wf-btn--quiet wf-btn--danger"' + EDIT + ' href="define-metric-delete.html">Delete metric</a>')
+        if 'wf-versions' in t:   # the hint belongs to the new definition, so it stands under it and not under the previous one. The owner, 2026-12-27
+            hint = '<p class="wf-hint">This is what the reader sees. Write it for somebody who did not build it.</p>'
+            t, k = re.subn(r'\n\s*' + re.escape(hint), '', t); assert k == 1, name
+            t, k = re.subn(r'(<div class="wf-versions">)(\s*)(<textarea.*?</textarea>)', lambda x: x[1] + x[2] + '<div>' + x[3] + hint + '</div>', t, flags=re.S); assert k == 1, name
     if name in ('connect-source-testing.html', 'connect-source-connected.html', 'connect-source-error.html'):   # an edit keeps the facts of the source, node 3.4
         t = t.replace('<form class="wf-form"', SOURCE_USED + '<form class="wf-form"', 1).replace('</form>', '</form>' + SOURCE_KEPT, 1)
-        t, k = re.subn(r'(id="name" name="name" type="text" value="")', r'\1 data-wf-edit-value="Snowflake, ANALYTICS.PROD"', t); assert k or 'value="Snowflake, ANALYTICS.PROD"' in t, name
+        t, k = re.subn(r'(id="name"(?: required)? name="name" type="text" value="")', r'\1 data-wf-edit-value="Snowflake, ANALYTICS.PROD"', t); assert k or 'value="Snowflake, ANALYTICS.PROD"' in t, name
     if name.startswith('source-layer'):
         t = re.sub(r'(<dt>Queried at</dt>\s*<dd>2:25 PM),', r'\1 ET,', t)
         if not re.search('No value can be shown|returned nothing', t): t = t.replace('<dt>Last successful run</dt>', '<dt>Data as of</dt>')   # voice.md, D6: "Last successful run" only when there is no number now
     if name == 'workspace.html':   # an invitation cancelled on the page with no free seat: Sam goes, Ana stays
         sub('</tbody>', ANA)
+        sub('action="workspace-invitation-pending.html"', 'data-wf-freed-action="workspace-no-seats.html" action="workspace-invitation-pending.html"')   # four are in, so the invitation takes the last seat
         sub('<p class="wf-seats__count">3 of 5 seats used</p>', '<p class="wf-seats__count" data-wf-when="new">3 of 5 seats used</p><p class="wf-seats__count" data-wf-when="freed" hidden>4 of 5 seats used</p>')
     if name == 'workspace-no-seats.html': sub('href="workspace.html">Cancel', 'href="workspace.html?ctx=freed">Cancel')
     if name in ('product-page-analyst.html', 'product-page-no-workspace.html'): sub('href="product-page.html">Plumb', f'href="{name}">Plumb')   # still signed in

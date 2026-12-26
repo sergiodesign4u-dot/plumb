@@ -46,7 +46,7 @@
         <div class="form__body">
           <div class="field-row">
             <label class="label" for="user">User name</label>
-            <input class="field" id="user" name="user" autocomplete="off" type="text" value="plumb_reader">
+            <input class="field" id="user" required name="user" autocomplete="off" type="text" value="plumb_reader">
           </div>
 
           <div class="field-row">
@@ -59,22 +59,22 @@
 
           <div class="field-row">
             <label class="label" for="account">Account identifier</label>
-            <input class="field" id="account" name="account" type="text" value="xy12345.us-east-1">
+            <input class="field" id="account" required name="account" type="text" value="xy12345.us-east-1">
           </div>
 
           <div class="field-row">
             <label class="label" for="database">Database</label>
-            <input class="field" id="database" name="database" type="text" value="ANALYTICS">
+            <input class="field" id="database" required name="database" type="text" value="ANALYTICS">
           </div>
 
           <div class="field-row">
             <label class="label" for="name">Name</label>
-            <input aria-describedby="name-hint" class="field" id="name" name="name" type="text" value="Snowflake, ANALYTICS.PROD">
+            <input aria-describedby="name-hint" class="field" id="name" required name="name" type="text" value="Snowflake, ANALYTICS.PROD">
             <p class="hint" id="name-hint">Readers see this name in the source section. Choose one your team will recognize.</p>
           </div>
           <div class="field-row">
             <label class="label" for="cadence">Expected update</label>
-            <select aria-describedby="cadence-hint" class="field select" id="cadence" name="cadence">
+            <select aria-describedby="cadence-hint" class="field select" id="cadence" required name="cadence">
               <option selected>Hourly</option>
               <option>Every 15 minutes</option>
               <option>Daily</option>

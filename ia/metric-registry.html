@@ -158,13 +158,15 @@
       </table>
     </div>
 
-    <p><strong>So the row shows the last known state, and the column says so.</strong> The time in it is the time of the data from the last run that worked, or "Queried at 2:25 PM" and nothing more when the query returns no time. When the source is down it is the last successful run. The compact form from node 0.4 is unchanged, the same words with fewer of them, and the heading is what stops it being read as a live reading.</p>
+    <p><strong>So the row shows the last known state, and the column says so.</strong> The time in it is the time of the data from the last run that worked, or "Queried at 2:25 PM" and nothing more when the query returns no time. When the source is down it is the last successful run. When the query returned nothing, the row says "The query ran and returned nothing. Queried at 2:25 PM". The compact form from node 0.4 is unchanged, the same words with fewer of them, and the heading is what stops it being read as a live reading.</p>
 
     <p><strong>"Definition changed August 3" stays in the row for 30 days after the change</strong>, decided 2026-12-26. It is counted from the change itself, because a list has no link to compare with. The 30 days are ours and untested.</p>
 
+    <p><strong>"Later than expected" is judged at the last query, not at the moment of reading</strong>, decided 2026-12-27. "Queried at" stands beside it. The registry asks the source nothing, so a metric whose card nobody opened today would otherwise look late while its data is fresh.</p>
+
     <div class="flag warn">
       <b>The honest cost, stated rather than buried</b>
-      <p>The registry can be out of date about a source that went down five minutes ago. What mitigates it is the shape of the product rather than a patch: <strong>opening the card queries live, so the truth is always one tap away</strong>, and the time in the row says when it was last established.</p>
+      <p>The registry can be out of date about a source that went down five minutes ago. What mitigates it is the shape of the product rather than a patch: <strong>opening the card queries live, so the truth is always one tap away</strong>, and the row says which moment it speaks about: the time of the data, and "Queried at" where that is not enough.</p>
     </div>
 
     <div class="flag">

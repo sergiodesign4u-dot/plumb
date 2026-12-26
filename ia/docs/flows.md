@@ -153,6 +153,8 @@ flowchart TD
     Q -->|no| Er2["Error: definition does not run. Returns to C2"]
     Er2 --> C2s
     Q -->|yes| Save["The metric is saved and gets its permanent URL"]
+    Q -->|"it ran and returned nothing"| Wn["A warning. Saving stays possible"]
+    Wn --> Save
     Save --> B1s["B1. Send this number"]
     B1s --> W4(["Setup complete, and this is deliberately NOT activation"])
 

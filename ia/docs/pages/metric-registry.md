@@ -64,11 +64,13 @@ The card queries the source at read time. **The registry does not, and must not.
 | A registry that queries every source on load fires one warehouse query per row, which makes the analyst's own page the slowest thing in the product | The list renders from our own store, so there is no per-row spinner and no loading state for the table |
 | That cost grows with the number of metrics defined, which is exactly the behaviour activation depends on | **It would also fight the pricing hypothesis**, which puts no cap on metric count. A page whose cost scales with the registry punishes filling the registry |
 
-**So the row shows the last known state, and the column says so.** The time in it is the time of the data from the last run that worked, or "Queried at 2:25 PM" and nothing more when the query returns no time. When the source is down it is the last successful run. The compact form from node 0.4 is unchanged, the same words with fewer of them, and the column heading is what stops it being read as a live reading.
+**So the row shows the last known state, and the column says so.** The time in it is the time of the data from the last run that worked, or "Queried at 2:25 PM" and nothing more when the query returns no time. When the source is down it is the last successful run. When the query returned nothing, the row says "The query ran and returned nothing. Queried at 2:25 PM". The compact form from node 0.4 is unchanged, the same words with fewer of them, and the column heading is what stops it being read as a live reading.
 
 **"Definition changed August 3" stays in the row for 30 days after the change**, decided 2026-12-26. It is counted from the change itself, because a list has no link to compare with. The 30 days are ours and untested.
 
-**The honest cost, stated rather than buried.** The registry can be out of date about a source that went down five minutes ago. What mitigates it is the shape of the product rather than a patch: **opening the card queries live, so the truth is always one tap away**, and the time in the row says when it was last established.
+**"Later than expected" is judged at the last query, not at the moment of reading**, decided 2026-12-27. "Queried at" stands beside it. The registry asks the source nothing, so a metric whose card nobody opened today would otherwise look late while its data is fresh.
+
+**The honest cost, stated rather than buried.** The registry can be out of date about a source that went down five minutes ago. What mitigates it is the shape of the product rather than a patch: **opening the card queries live, so the truth is always one tap away**, and the row says which moment it speaks about: the time of the data, and "Queried at" where that is not enough.
 
 **One line so this does not look like it contradicts node 4.7.** The two times on the metric, its last successful run and the time of its data, are not a reading log. There is no who, no count and no history: two fields, overwritten. That is why the registry can show a time and node 4.7 still names no number when a definition changes.
 
