@@ -86,13 +86,25 @@ A pattern is a composition that already stands on three screens or more. Its fil
 
 Page with a side list has no coloured page yet with the list before the content: the settings wait for stage 12.
 
-## Adding a component
+## Adding to the system
 
-1. `design/system/components/<name>.css`
-2. `design/kit/src/<name>.html`, the words of its page. The page itself is built by `python3 design/_system.py`
+**A new thing appears in `design/system/` first and on the screen second, never the other way round.** A screen has no styles of its own. If a screen needs something that is not here and cannot be added now, it goes as a row into `design/kit/docs/backlog.md`.
+
+**A component** is five things. While one is missing, the component is not ready.
+
+1. `design/system/components/<name>.css`, with its states in both themes
+2. `design/kit/src/<name>.html`, the words of its page: anatomy, variants, when to use it, rule and counter-rule, states. The page itself is built by `python3 design/_system.py`
 3. An entry in `design/kit/_nav.js`, the registry of the showcase, in the group of its level
-4. A row in `design/kit/docs/inventory.md`
+4. A row in `design/kit/docs/inventory.md`, with its level
 5. An `@import` in the group of its level in `index.css`, not at the end of the file
+
+**A variant** is a named modifier in the file of its component and a row on its page.
+
+**A pattern** is a composition that stands on three grey screens or more. It is the same five things one step higher: the file in `design/system/patterns/`, the group Patterns, the `@import` after the components, and a row in the table "Patterns" above. On two screens it stays markup and waits in the list on the page Patterns.
+
+**A value** goes into `design/system/tokens.css` at its level, a raw value or a role, with its origin in a comment. A role has a value in both themes.
+
+**A rule of use** is a row in "Rules of use" above with "Taken from" filled in: counted on screens, decided by the owner, or caught by a critique. The pages of its components show it by themselves.
 
 ## Where a change goes
 
@@ -100,6 +112,7 @@ Page with a side list has no coloured page yet with the list before the content:
 | --- | --- |
 | A value | `design/system/tokens.css`, then `python3 design/_system.py` |
 | A look of one component | Its file in `design/system/components/` |
+| A composition | Its file in `design/system/patterns/` |
 | Words | `voice/docs/microcopy.md` |
 | A screen in `design/` | Never by hand, it is generated |
 | A new screen in colour | Its name in the list `files` of `design/_build.py`, then `python3 design/_build.py` |

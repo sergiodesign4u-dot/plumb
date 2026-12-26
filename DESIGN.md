@@ -272,6 +272,17 @@ Wordmark, two items, search and the account. The current item carries a 4px ink 
 - **Don't** set a page in type alone. The owner refused it.
 - **Don't** use monospace, except for a query and for an address the analyst copies: there every character counts. Nowhere else.
 
+## Adding to the system
+
+A new thing appears in `design/system/` first and on a screen second. A missing component is an order for the system, not an exception for the screen.
+
+- **Value:** a raw value or a role in `tokens.css`, with its origin. A role has a value in both themes, and its contrast is in the table under "Two themes", hover, focus and disabled included.
+- **Component:** its file, its page with all states, its place in the lists.
+- **Pattern:** a composition that stands on three screens. It places components and adds no look.
+- **Rule of use:** what never happens on a screen, with the source of the rule.
+
+Steps for each: `design/kit/docs/architecture.md`.
+
 ## Open
 
 **Origins traced on 2026-12-24.** From the approved tape direction (`design/concept/directions/tape.css`): `--size-value` (enlarged when the card stood alone on its ground), `--size-def`, `--size-body`, `--size-small`, `--radius-card`. Technical decisions of stage 06, made when the card and the registry were built, with no reference behind them: `--size-absent` (the words must fit a 360px card), `--size-title`, `--space-card`, `--space-tape` (two rows of marks and a time).
