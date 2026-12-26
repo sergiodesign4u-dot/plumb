@@ -125,7 +125,7 @@ Instruments: Codex over the files (read only, two passes), a reader with a clean
 
 ## Stage 10, 2026-12-27
 
-Five readings. **Own** measurements after every step: 55 widths from 320 to 1600px, pixels against the version of the morning, focus from the keyboard, letters in a line, text of 125 and 200%. **An independent reviewer** of the css with a browser. **A reader** with no context, who planned three grey screens from the documents alone. **A technical audit** by `impeccable`: 18 of 20, no P0 and no P1. **Codex did not take part:** its limit was used up. Its mechanical classes are now checks inside `_system.py`, and a browser script looked for a container above every component that asks for one.
+Five readings. **Own** measurements after every round of changes (tokens, shell and components were changed in one round, not step by step): 55 widths from 320 to 1600px, pixels against the version of the morning, focus from the keyboard, letters in a line, text of 125 and 200%. **An independent reviewer** of the css with a browser. **A reader** with no context, who planned three grey screens from the documents alone. **A technical audit** by `impeccable`: 18 of 20, no P0 and no P1. **Codex did not take part:** its limit was used up. Its mechanical classes are now checks inside `_system.py`, and a browser script looked for a container above every component that asks for one.
 
 ### Defects
 
