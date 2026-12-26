@@ -3,6 +3,7 @@
    Components join at step 5, in the group of their level. A page lists its parts in window.KIT_SECTIONS. */
 window.KIT_NAV = [
   { group: 'Foundations', pages: [
+    { file: 'why.html', label: 'System guide', blurb: 'Why it looks like this, how to use it, how to grow it' },
     { file: 'architecture.html', label: 'Rules', blurb: 'Two ladders, names of roles, what a component reads' },
     { file: 'color.html', label: 'Colour', blurb: 'Both themes on real screens, every role, every contrast' },
     { file: 'typography.html', label: 'Typography', blurb: 'Two fonts and the scale of sizes' },

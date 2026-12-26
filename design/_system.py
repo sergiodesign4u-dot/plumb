@@ -263,6 +263,14 @@ for f, label in PMADE.items():
     lead, *secs = re.split(r'<!-- section ', s.replace('<!-- lead -->', ''))
     page(f, label, lead.strip(), [(x.split(' | ')[0], x.split(' | ')[1].split(' -->')[0], x.split(' -->', 1)[1].strip()) for x in secs])
 
+# guide
+s = open('design/kit/src/why.html').read()
+bl = open('design/kit/docs/backlog.md').read(); s = s.replace('{{backlog}}', md(bl[bl.index('| What'):]))
+s = re.sub(r'\{\{screen (.*?)\}\}', screen, s); assert '{{' not in s
+assert f'{len({n for n in WF if WF[n][1][0] in DONE})} screens of {len(WF)} are in colour' in s, 'the guide counts the screens wrong'
+lead, *secs = re.split(r'<!-- section ', s.replace('<!-- lead -->', ''))
+page('why', 'System guide', lead.strip(), [(x.split(' | ')[0], x.split(' | ')[1].split(' -->')[0], x.split(' -->', 1)[1].strip()) for x in secs])
+
 # hub
 inv = open('design/kit/docs/inventory.md').read(); inv = inv[inv.index('## Consolidation'):]
 COMP = re.findall(r'^\| (atoms|molecules|organisms) \| \*\*(.+?)\*\* \|', inv, re.M); assert len(COMP) == 50, len(COMP)
