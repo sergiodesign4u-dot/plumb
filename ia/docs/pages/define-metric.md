@@ -41,7 +41,7 @@ Composition from `ia/docs/blocks.md`, type T3. Single centred column, every fiel
 | 4 | **Source** | Yes | Which connection, from node 3.1 |
 | 5 | **The query** | Yes | One field. See the decision below. While editing, the hint under it says: "A new query counts as a new definition. If you change it, run it once before you save." A hint about returning the time of the data waits for stage 12 |
 | 6 | **Run it**, then **Save** | | Testing before saving, taken from R7 in the bank. **Before Save, one line says who will be able to read the card:** "Anyone with the link can open the card. They do not need an account." |
-| 7 | **Delete**, apart from both | Only in edit | Destructive and primary actions at opposite ends |
+| 7 | **Delete**, apart from both, under the form, outside its sheet | Only in edit | Destructive and primary actions at opposite ends |
 
 ### Block 2 is the row this whole type turns on
 
@@ -84,7 +84,7 @@ A definition in words does not compute anything. Something has to make the metri
 | Select | Source connection | |
 | Inline help link | Beside labels that need it, from R8 in the bank | Content, not structure |
 | Banner | **Error**, at the top of the form, and **info**, stating a consequence | Both from R8. Never a toast: node 0.3 rules that what belongs to the thing on screen stays on screen |
-| Button | Primary: save. Secondary: run. Destructive: delete, at the far end | |
+| Button | Primary: save. Secondary: run. Destructive: delete, under the form, outside its sheet | |
 
 ## States
 

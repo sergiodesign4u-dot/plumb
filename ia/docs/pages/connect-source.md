@@ -40,7 +40,7 @@ Composition from `ia/docs/blocks.md`, type T3. Single centred column, every fiel
 | 3 | **The credential fields** | Per warehouse type, in the order the warehouse's own documentation uses |
 | 4 | **Expected cadence** | Ours rather than theirs, and one of the two fields here the reader sees. The other is the display name, last in block 3 |
 | 5 | **Test the connection**, then **Save** | Testing before saving, the best block in this type |
-| 6 | **Delete**, apart from both | Only when the connection exists |
+| 6 | **Delete**, apart from both, under the form, outside its sheet | Only when the connection exists |
 
 ### Block 1 is a block and not a screen
 
@@ -81,7 +81,7 @@ The bank took a constraint from PowerMetrics: **first day of week and time zone 
 | **Side panel** | Prerequisites. Beside the form at width, **above the fields it explains at 360** | From R7. Above, never below: information that unblocks a field is useless after it |
 | Inline help link | Beside labels that need it | "Where do I find this?" Content, not structure |
 | Banner | **Error** at the top of the form, and **info** stating a consequence | Both from R8. Never a toast, per node 0.3 |
-| Button | Primary: save. Secondary: test. Destructive: delete, at the far end | |
+| Button | Primary: save. Secondary: test. Destructive: delete, under the form, outside its sheet | |
 
 **Refused: the whole thing as a modal.** A nine-field form in a modal at 360 is a scroll inside a scroll, and the node map already says this is a page.
 

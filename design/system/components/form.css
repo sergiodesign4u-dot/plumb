@@ -25,10 +25,10 @@
 @container(width>=40rem){.form--line{display:flex}.form--line>.field-row{flex:1}}
 
 /* the page of a form: the heading and the connection on the yellow band, sheets on concrete */
-.page--form>:is(.banner,.form,.actions),.page--form>main>:is(.banner,.form,.actions),.page--form .behind>.form{--sheet:min(var(--container-page),100% - 2*var(--space-side));width:var(--sheet);margin:var(--space-24) auto 0}
+.page--form>:is(.banner,.form,.actions),.page--form>main>:is(.banner,.form,.actions),.page--form .behind>:is(.form,.actions){--sheet:min(var(--container-page),100% - 2*var(--space-side));width:var(--sheet);margin:var(--space-24) auto 0}
 .page--form>.banner+.actions,.page--form>main>.banner+.actions{margin-top:var(--space-16)}
 .page--form>.footer{margin-top:var(--space-24)}
 
 /* a form with nothing beside it: one capped column, in line with the name of the page */
-.page--column>:is(.banner,.form,.actions),.page--column>main>:is(.banner,.form,.actions),.page--column .behind>.form{--sheet:min(var(--container-form),100% - 2*var(--space-side));margin-left:var(--space-gutter)}
+.page--column>:is(.banner,.form,.actions),.page--column>main>:is(.banner,.form,.actions),.page--column .behind>:is(.form,.actions){--sheet:min(var(--container-form),100% - 2*var(--space-side));margin-left:var(--space-gutter)}
 .page--column .connection--band{padding-right:max(var(--space-gutter),100% - var(--space-gutter) - var(--container-form))}

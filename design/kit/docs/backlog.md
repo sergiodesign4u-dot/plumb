@@ -60,7 +60,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
-| A deletion stands inside the sheet for a metric and under it for a source, and a refusal is above its button there and below it on People. Moving a block is a decision of the owner. Recommended: under the sheet in both forms, because a deletion is not a step of the form | 3.2, 4.4, 5.1 | The owner, before stage 12 |
 | Testing the BigQuery source opens the pages of the Snowflake one | 3.5, with the fields of BigQuery | Stage 12 |
 | When only the query changed, the banner still says that the definition changed. The words are in `microcopy.md` | 4.7 | Stage 12 |
 | A row of an empty metric, "Queried at" beside "Later than expected", and the date of a change on the card of the analyst. The words are in `microcopy.md` | 4.1, 2.1 | Stage 12 |

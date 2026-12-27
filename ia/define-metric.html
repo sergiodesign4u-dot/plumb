@@ -85,7 +85,7 @@
           <tr><td>4</td><td>Source</td><td>Yes</td><td>Which connection, from node 3.1</td></tr>
           <tr><td>5</td><td>The query</td><td>Yes</td><td>One field. See below. While editing, the hint under it says: "A new query counts as a new definition. If you change it, run it once before you save." A hint about returning the time of the data waits for stage 12</td></tr>
           <tr><td>6</td><td>Run it, then Save</td><td></td><td>Testing before saving, taken from Retool in the bank. <strong>Before Save, one line says who will be able to read the card:</strong> "Anyone with the link can open the card. They do not need an account."</td></tr>
-          <tr><td>7</td><td>Delete, apart from both</td><td>Edit only</td><td>Destructive and primary actions at opposite ends</td></tr>
+          <tr><td>7</td><td>Delete, apart from both, under the form, outside its sheet</td><td>Edit only</td><td>Destructive and primary actions at opposite ends</td></tr>
         </tbody>
       </table>
     </div>
@@ -211,8 +211,9 @@
           <div class="fld"><label><b>Contact for questions</b> <span>optional</span></label><div class="inp">analytics@northwind.com</div><div class="hint">Anyone who opens the card sees this. Use an address your team shares.</div></div>
           <div class="fld"><label><b>Query</b></label><div class="inp code">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</div><div class="hint">A new query counts as a new definition. If you change it, run it once before you save.</div></div>
           <div class="hint">Anyone with the link can open the card. They do not need an account.</div>
-          <div class="acts"><span class="btn ghost">Run it</span><span class="btn">Save</span><span class="sp"></span><span class="btn ghost">Delete metric</span></div>
+          <div class="acts"><span class="btn ghost">Run it</span><span class="btn">Save</span></div>
         </div>
+        <div class="acts"><span class="btn ghost">Delete metric</span></div>
       </div>
 
       <div class="frame">

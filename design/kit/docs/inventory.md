@@ -34,7 +34,7 @@ The product has no checkbox and no switch, so neither is listed.
 
 | Component | Contains | Variants | States drawn | Screens / pages: nodes | Photo |
 | --- | --- | --- | --- | --- | --- |
-| **Action row** | Button | 1, 2 or 3 actions; destructive action set apart | ordinary | 14 / 51: 2.1, 2.7, 2.8, 3.2, 4.4, 5.2, 6.1, 6.2, 6.3, 6.7, 7.1, 7.2, 7.3, 7.4 | no |
+| **Action row** | Button | 1, 2 or 3 actions; a deletion has a row of its own under the form | ordinary | 14 / 51: 2.1, 2.7, 2.8, 3.2, 4.4, 5.2, 6.1, 6.2, 6.3, 6.7, 7.1, 7.2, 7.3, 7.4 | no |
 | **Attribution** | Owner's mark, Link | owner, owner with a contact | ordinary | 5 / 31: 2.1, 2.7, 2.8, 6.1, 7.4 | no |
 | **Banner** | text | problem, information, progress with steps, blocked action | one look per variant | 7 / 18: 1.1, 3.2, 4.4, 5.1, 7.1, 7.2, 7.3 | no |
 | **Breadcrumb** | Link | 1 level, 2 levels | shown to the analyst only on the card | 8 / 34: 2.1, 2.7, 3.2, 4.4, 5.1, 5.2, 6.5, 6.6 | no |
@@ -288,7 +288,7 @@ Added at step 6, 2026-12-25: `.definition p` to `.definition__text`; `.tile mark
 
 | Class | Coloured pages | Grey product | Decision |
 | --- | --- | --- | --- |
-| `actions__apart` | 0 | 0 | Delete. The gap before a deletion is `actions__gap` |
+| `actions__apart` | 0 | 0 | Delete. A deletion stands under the sheet of its form since 2026-12-28 |
 | `list__frag` | 0 | 1 page, search | Keep, waits for stage 12 |
 | `link` | 0 | 30 links in text | Keep |
 | `field--number` | 0 | 1 page | Keep |

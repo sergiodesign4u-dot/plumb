@@ -267,7 +267,7 @@ The owner asked for a full audit before stage 06. It ran in several instruments 
 
 **The form of a metric makes the definition its largest field**, in the size the reader sees on the card, and wider than the rest. The line of the connection ends here in a slot for the number: empty before the query runs, filled when it returned a value. A saved metric has no line, because nothing runs when it is opened. Orange marks the changed word of the previous definition, as on the card. The page of a deletion starts on Cancel. No new variable.
 
-**Defining a metric is accepted, and red for deleting is no longer on trial.** Beside the string orange on the edit page the two do not conflict: orange marks a word, red is a button. On a phone Delete stays in the row with Save, because the dialog stands between a slip and the loss.
+**Defining a metric is accepted, and red for deleting is no longer on trial.** Beside the string orange on the edit page the two do not conflict: orange marks a word, red is a button. On a phone Delete stays in the row with Save, because the dialog stands between a slip and the loss (replaced on 2026-12-28, stage 10).
 
 **A text page holds a drawing where the text makes a claim.** The privacy policy (6.5) reuses the drawing of the product page, rows stay and words move, and shows its two lists as a full sheet and an empty outline: what Plumb does not keep is drawn as absent. On a phone the list of documents is one line that scrolls sideways, so the heading stays on the first screen; the wireframe stacks it. No new variable.
 
@@ -434,7 +434,7 @@ Asked for by the owner. Three rounds, the report is `docs/audit-2026-12-27.html`
 
 ### Stage 10, Responsive, 2026-12-27
 
-The owner asked for the stage to run without stops between its steps, so the decisions below were made by Claude and wait for the owner's eye. The whole reasoning is in `design/kit/docs/responsive.md`.
+The owner asked for the stage to run without stops between its steps, so the decisions below were made by Claude. **The owner accepted them on 2026-12-28.** The whole reasoning is in `design/kit/docs/responsive.md`.
 
 - **Two points, `--bp-row-sticks` 360px and `--bp-shell-wide` 700px, both in `rem`.** *Rejected:* 520 and 620px, which fluid values replaced, and one point only: at 320px the row of a form covered the field in focus.
 - **The navigation keeps its form, branch C.** Two places fit one line everywhere, so a bar at the bottom and a menu behind a button were not needed. The header now stays when the page is scrolled, as node 0.1 asked.
@@ -442,6 +442,6 @@ The owner asked for the stage to run without stops between its steps, so the dec
 - **A form with nothing beside it is one column of 928px,** in line with its heading, not a sheet of 1200px with empty room. *Why:* node 4.4 says "single column, capped".
 - **The registry becomes a table at 760px, not at 700, and the product page gets two columns at 1000px, not at 900.** Between the two its words broke in two and three lines.
 - **Both actions of a card are of full width at every width,** by rule 2 of the rules of use.
-- **At 360px three things changed on purpose:** rows of the registry are 16px shorter, the yellow band of a form is 16px lower and its drawing shows the time again, and Delete keeps its distance from Save.
+- **At 360px three things changed on purpose:** rows of the registry are 16px shorter, the yellow band of a form is 16px lower and its drawing shows the time again, and Delete is out of the row of Save.
 - **Two width variants of a button are gone, three stay** without the name of a device.
-- **The place of a deletion was not touched:** moving a block is a decision of the owner.
+- **A deletion stands under the sheet of its form, for a metric as for a source.** The owner, 2026-12-28. *Why:* it is not a step of the form, and beside Save it is pressed by mistake. This replaces "On a phone Delete stays in the row with Save" of stage 07. The refusal keeps its place in both cases: above the button under a form, below the row on People.

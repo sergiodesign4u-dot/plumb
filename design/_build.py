@@ -28,7 +28,7 @@ def head(on, v='page'):   # a page inside a section marks the section, not itsel
 KIT = {'sys__lead': 'lede', 'sys__said': 'banner', 'sys__tomb': 'panel panel--gone', 'sys': 'system', 'wf-ghost': 'list__ghost',
        'wf-doc__head': 'page-heading', 'wf-doc__date': 'caption', 'wf-doc': 'document', 'wf-rail__item': '', 'wf-rail__out': 'side-list__out', 'wf-rail': 'side-list', 'wf-prose': 'section prose',
        'wf-hold': 'holds', 'wf-mark': 'panel', 'wf-field--big': 'field--text field--definition', 'wf-field--code': 'field--text field--code', 'wf-field--bad': 'field--error', 'wf-hint--bad': 'hint--error', 'wf-fld': 'field-row',
-       'wf-formacts__gap': 'actions__gap', 'wf-formacts': 'actions', 'wf-run': 'banner banner--info', 'wf-versions': 'versions', 'wf-prev': 'definition--before',
+       'wf-formacts': 'actions', 'wf-run': 'banner banner--info', 'wf-versions': 'versions', 'wf-prev': 'definition--before',
        'wf-choice__list': 'choice', 'wf-choice__item': 'choice__item', 'wf-choice': 'field-row', 'wf-form-grid__top': 'form__top', 'wf-form-grid__body': 'form__body', 'wf-form-grid': 'form__grid',
        'wf-form__actions': '', 'wf-form': 'form', 'wf-crumbs': 'crumb', 'wf-aside': 'panel', 'wf-field-row': 'field-row', 'wf-field--flagged': 'field--error', 'wf-label': 'label',
        'wf-help': 'hint', 'wf-hint': 'hint', 'wf-inline': 'hint hint--error', 'wf-pending': '', 'wf-secret': 'secret', 'wf-banner': 'banner', 'wf-steps': 'steps', 'wf-blocked': 'banner banner--blocked',
@@ -151,9 +151,11 @@ def edits(name, t):
         elif name != 'define-metric.html':   # the consequence stays through a run started from an existing metric
             t = re.sub(r'(<form class="wf-form")', '<p class="wf-banner wf-banner--info" data-wf-when="edit" hidden>\n        ' + IF_SAVED + r'\n      </p>\n      \1', t, count=1)
         if saved: sub(SHOWN, IF_SAVED); sub(BOTH, '')
-        elif name != 'define-metric.html':   # and so do the previous definition and the deletion, node 4.7
+        elif name != 'define-metric.html':   # and so does the previous definition, node 4.7
             t, k = re.subn(r'(<textarea class="wf-field wf-field--big".*?</textarea>)', lambda x: '<div class="wf-versions">' + x[1] + PREVIOUS % EDIT + '</div>', t, count=1, flags=re.S); assert k == 1
-            sub('<span class="wf-formacts__gap"></span>', '<span class="wf-formacts__gap"></span><a class="wf-btn wf-btn--quiet wf-btn--danger"' + EDIT + ' href="define-metric-delete.html">Delete metric</a>')
+        # a deletion is not a step of the form: it stands under the sheet, as for a source. The owner, 2026-12-28
+        t, k = re.subn(r'\s*<span class="wf-formacts__gap"></span>(?:\s*<a[^>]*wf-btn--danger[^>]*>Delete metric</a>)?', '', t); assert k == 1, name
+        if name != 'define-metric.html': sub('</form>', '</form>\n      <p class="wf-actions"' + ('' if saved else EDIT) + '><a class="wf-btn wf-btn--quiet wf-btn--danger" href="define-metric-delete.html">Delete metric</a></p>')
         if 'wf-versions' in t:   # the hint belongs to the new definition, so it stands under it and not under the previous one. The owner, 2026-12-27
             hint = '<p class="wf-hint">This is what the reader sees. Write it for somebody who did not build it.</p>'
             t, k = re.subn(r'\n\s*' + re.escape(hint), '', t); assert k == 1, name
