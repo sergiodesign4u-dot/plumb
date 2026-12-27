@@ -69,7 +69,7 @@ So there is no bar at the bottom, no menu behind a button and no rail. One heade
 
 ## Typography
 
-Every fluid size is `clamp(least, rem + part of the width, most)`. The part in `rem` keeps it growing with the text of the browser. Both ends are the values of stage 08, so nothing moved at 360px or at the width where the old size was already the largest. In between the size is a little larger or smaller than it was. No size of text is switched by a point or a threshold. The rows are in `tokens-audit.md`, the samples on the page Typography.
+Every fluid size is `clamp(least, rem + part of the width, most)`. The part in `rem` keeps it growing with the text of the browser. Both ends are the values of stage 08, so nothing moved at 360px or at the width where the old size was already the largest. In between the size is a little larger or smaller than it was. No size of text is switched by a point or a threshold. **One exception to the part in `rem`:** a cap in `vw` or `cqi` on what has to fit in one line of a phone, `20vw` on the headings of a page, `9vw` and `40cqi` in Connection. It acts at large text only: the word stays whole and grows less than the text around it. The rows are in `tokens-audit.md`, the samples on the page Typography.
 
 The number on a slip was multiplied by 1.3 at 900px. Now it grows by itself. The words of a short row went from 14 to 17px in one step at two different widths. Now they are one size, `--size-tight`.
 
@@ -115,6 +115,8 @@ All 21 screens of the product. **Same:** the layout does not change, only sizes 
 | 7.4 | Cookie notice | no | Same | A strip with two equal buttons at the bottom | The same strip | Waits for stage 12, `backlog.md` |
 
 7 same, 14 wider, none new.
+
+**Between the two columns, at 700 to 900px,** there is no third look. The threshold in the last column decides: a screen looks as at 360px until its container has that width. At 900px the registry, the forms and the sheets of a system page already stand wide, a page with a side list just turns (56.25rem), and the hero of the product page is still narrow (62.5rem).
 
 ## New behaviour
 

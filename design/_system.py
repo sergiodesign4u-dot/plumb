@@ -52,14 +52,19 @@ for f, t in CSS.items():
 RESP = open('design/kit/docs/responsive.md').read(); resp = dict(re.findall(r'^## (.+?)\n(.*?)(?=^## |\Z)', RESP, re.M | re.S))
 BP = {v for n, v in P.items() if n.startswith('bp-')}; assert len(BP) <= 2, 'a third point is a decision of the owner'
 asked = lambda kind, t: {x for q in re.findall(rf'@{kind}([^{{]*)\{{', t) if 'reduced-motion' not in q for x in re.findall(r'[\d.]+(?:rem|px|em)|var\([^)]*\)', q)}
+MEDIA = r'\((?:min-width:|max-width:|width[<>]=?)[\d.]+rem\)|\([\d.]+rem<=?width<=?[\d.]+rem\)|\(prefers-reduced-motion:reduce\)|\(forced-colors:active\)'   # the only questions to the window
+for f, t in CSS.items():
+    odd = [q for q in re.findall(r'@media([^{]*)\{', t) if not re.fullmatch(MEDIA, re.sub(r'\s', '', q))]; assert not odd, f'{f}: @media asks {odd}. Only the two points, less motion and high contrast'
 for f, t in CSS.items(): odd = asked('media', t) - BP; assert not odd, f'{f}: @media with {odd}. Only the points of tokens.css, written out'
 assert set().union(*(asked('media', t) for t in CSS.values())) == BP, 'a point in tokens.css that no @media uses'
-odd = {x for x in re.findall(r"matchMedia\('\((?:min|max)-width:([^)]+)\)", open('design/_ctx.js').read())} - BP; assert not odd, f'design/_ctx.js asks about {odd}'
+js = re.sub(r'/\*.*?\*/', '', open('design/_ctx.js').read(), flags=re.S)
+odd = [x for x in re.findall(r'matchMedia\(([^;]*?)\)[.;,]', js) if not any(x == f"'(min-width:{b})'" for b in BP)] + re.findall(r'innerWidth|outerWidth|screen\.width|orientation', js); assert not odd, f'design/_ctx.js asks about the width with {odd}. Only matchMedia(\'(min-width:...)\') with a point'
 TH = set(re.findall(r'^\| ([\d.]+rem) \|', resp['Container thresholds'], re.M)); have = set().union(*(asked('container', t) for t in CSS.values()))
 assert TH == have, f'thresholds of containers: the code and responsive.md differ in {TH ^ have}'
 for f in glob.glob('design/*.html'):
     if f in ('design/index.html', 'design/overview.html'): continue
-    t = re.search(r'<!doctype.*', open(f).read(), re.S)[0]; assert not re.search(r'@media|@container|<style| style="', t), f'{f}: a screen has no styles of its own'
+    t = re.search(r'<!doctype.*', open(f).read(), re.S)[0]; assert not re.search(r'@media|@container|@import|<style|<[^>]*\sstyle\s*=', t, re.I), f'{f}: a screen has no styles of its own'
+    links = re.findall(r'<link\b[^>]*>', t, re.I); assert links == ['<link rel="stylesheet" href="system/index.css">', '<link rel="stylesheet" href="_nav.css">'], f'{f}: a stylesheet past the system {links}'
 for n in P:
     if n.startswith(('container', 'grid')): assert any(f'var(--{n})' in t for t in CSS.values()), f'--{n}: nobody reads it'
 for n in re.findall(r'`(--[\w-]+)` \| ([\d.]+(?:rem|ch))', RESP): assert P[n[0][2:]] == n[1], f'responsive.md says {n}, tokens.css {P[n[0][2:]]}'
@@ -182,11 +187,19 @@ page('signs', 'Drawn signs', 'Plumb has no icons. Its signs are drawn by the sty
 
 # components: design/kit/src/<name>.html holds the words, everything countable is read from the code
 STATES = {':hover': 'hover', ':active': 'active', ':focus-visible': 'focus'}
+def apart(sel):
+    """A list of selectors, cut at the commas that stand outside brackets."""
+    out, deep = [''], 0
+    for c in sel:
+        deep += (c == '(') - (c == ')')
+        if c == ',' and not deep: out.append('')
+        else: out[-1] += c
+    assert not deep, f'a bracket is not closed: {sel}'; return out
 def drawn(css):
     """The rules of the states with [data-show] in place of the pseudo-class, so a sample can hold a state. Never written by hand."""
     out = []
     for sel, d in re.findall(r'([^{}]+)\{([^{}]*)\}', re.sub(r'/\*.*?\*/', '', css, flags=re.S)):
-        parts = [x.strip() for x in sel.split(',') if any(s in x for s in STATES)]
+        parts = [x.strip() for x in apart(sel) if any(s in x for s in STATES)]
         for a, b in STATES.items(): parts = [x.replace(a, f'[data-show~={b}]') for x in parts]
         if parts: out.append(','.join(parts) + '{' + d + '}')
     return '\n'.join(out)
@@ -233,9 +246,18 @@ def cases(m):
 def themes(m):
     it = [x.split(' | ', 1) for x in m[1].split('\n')]
     return ''.join(f'<div class="kit-theme-box" data-theme="{k}"><h3>{h}</h3>' + ''.join(f'<p class="kit-name"><small>{a}</small></p><div class="kit-box">{x.replace("#k", k)}</div>' for a, x in it) + '</div>' for k, h in (('light', 'Light'), ('dark', 'Dark')))
+# a component that asks its container is drawn in one, otherwise the sample silently looks as in a wide place
+ASKS = {c for t in CSS.values() for q in re.findall(r'@container[^{]*\{((?:[^{}]*\{[^{}]*\})*)', t) for sel in re.findall(r'([^{}]+)\{', q) for x in apart(sel) for c in re.findall(r'^\s*\.([\w-]+)', x)}
+HOLDS = {c for t in CSS.values() for sel in re.findall(r'([^{}]+)\{[^{}]*container-type', t) for x in apart(sel) for c in re.findall(r'^\s*\.([\w-]+)', x)}
+def held(title, body):
+    seen = False
+    for c in re.findall(r'class="([^"]*)"', body):
+        lost = ASKS & set(c.split()); assert seen or not lost, f'sample "{title}": {lost} asks its container and has none above it. Put it into <div class="page page--wide"><main>, or into the sheet it stands in'
+        seen = seen or bool(HOLDS & set(c.split()))
 def frame(m):
     """A real window for what answers to the window: a page, a header, a dialog. width | height, 0 is as high as its content | theme | ground | title | markup."""
     w, hgt, th, st, title, body = [y.strip() for y in m[1].split(' | ', 5)]
+    held(title, body)
     doc = f'<!doctype html><html lang="en" data-theme="{th}"><head><meta charset="utf-8"><title>{title}</title><base target="_self"><link rel="stylesheet" href="../system/index.css"><style>body{{min-height:0}}</style></head><body data-state="{st}">{body}</body></html>'
     return f'<div class="kit-frame" tabindex="0"><iframe title="{title}" width="{w}" height="{hgt if hgt != "0" else 400}"{" data-fixed" if hgt != "0" else ""} srcdoc="{html.escape(doc)}"></iframe></div>'
 def limits(label):
@@ -265,6 +287,7 @@ for f, label in MADE.items():
     s = re.sub(r'(<!-- section rule .*?)(?=<!-- section )', lambda x: x[1] + limits(label), s, count=1, flags=re.S)
     s = re.sub(r'(<!-- section anatomy .*?)(?=<!-- section )', lambda x: x[1] + at_width(label), s, count=1, flags=re.S)
     lead, *secs = re.split(r'<!-- section ', s.replace('<!-- lead -->', ''))
+    got = [x.split(' | ')[0] for x in secs]; assert got == ['anatomy', 'variants', 'use', 'rule', 'states', 'code'], f'design/kit/src/{f}.html has the sections {got}. A page of a component has six: anatomy, variants, use, rule, states, code'
     secs = [(x.split(' | ')[0], x.split(' | ')[1].split(' -->')[0], x.split(' -->', 1)[1].strip()) for x in secs]
     page(f, label, lead.strip(), secs, f'<style>/* states drawn from the css of the system */\n{drawn(BASE + open("design/system/components/link.css").read() + (css if f != "link" else "") + (open("design/system/components/field.css").read() if f == "select" else ""))}\n</style>\n')
 

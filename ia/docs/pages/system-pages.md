@@ -164,7 +164,7 @@ Nodes 4.7 and 6.2 say we cannot count anything about readers. **That was stated 
 
 ## Responsive
 
-**360 is the base and these pages barely change at width.** One centred column, capped. The signed-in rendering of 7.1 keeps the navigation, which is the only structural difference at any width.
+**360 is the base and these pages barely change at width.** One column, capped. On a wide window the two sheets of 7.1 stand side by side. The signed-in rendering of 7.1 also keeps the navigation.
 
 ## Search, closed here rather than left implied
 

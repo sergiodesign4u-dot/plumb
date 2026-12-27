@@ -158,6 +158,9 @@ Five readings. **Own** measurements after every round of changes (tokens, shell 
 | Nothing different at 360px | **Done differently.** 40 of 55 views are the same to a pixel. Fifteen carry repairs that the backlog had sent to this stage |
 | Every difference on a wide window has a row | Done: `responsive.md` and `tokens-audit.md` |
 | New behaviour only with a job behind it | Done, none was needed |
+| A line of text at most 75 letters | Done, measured |
+| The dark theme on a wide window | Four pages looked at at 1440px, not all: it is not in the MVP |
+| No size of text without a part in `rem` | **One exception,** the caps in `vw` and `cqi`: `responsive.md`, "Typography" |
 | Review by the owner at step 2 | **Skipped,** the owner asked for the stage to run without stops |
 | Codex | **Not done,** see above |
 | A real iPhone, a screen reader | **Not done** |

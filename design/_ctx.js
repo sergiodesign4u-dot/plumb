@@ -27,10 +27,17 @@
 });
 document.addEventListener('submit', function (e) { if (e.target.querySelector('[type=submit][aria-disabled=true]')) e.preventDefault(); });
 
-/* The drawing over a form names the source that is chosen in it. */
-document.querySelectorAll('[name=warehouse]').forEach(function (r) {
-  r.addEventListener('change', function () { document.querySelector('.connection b').textContent = r.parentNode.textContent.trim(); });
-});
+/* The drawing over a form names the source that is chosen in it, after a return to the page too: the browser puts the choice back without a word. */
+(function () {
+  var name = document.querySelector('.connection:not(.connection--lost) b');
+  if (!name) return;
+  var say = function () {
+    var r = document.querySelector('[name=warehouse]:checked'), s = document.querySelector('main select[name=source]');
+    var t = r ? r.parentNode.textContent : s && s.selectedIndex >= 0 ? s.options[s.selectedIndex].text.split(',')[0] : '';
+    if (t.trim()) name.textContent = t.trim();
+  };
+  document.addEventListener('change', say); window.addEventListener('pageshow', say);
+})();
 
 /* The page before this one, for the return of focus. A browser may refuse storage: then the referrer has to do. */
 var back = {
@@ -103,18 +110,20 @@ document.addEventListener('click', function (e) {
   if (document.fonts) document.fonts.ready.then(show);
 })();
 
-/* A form that came back with an error starts on the control to repair. The banner is read out as an alert. */
+/* A form that came back with an error starts on the control to repair, unless the focus has just been given back to a button. The banner is read out as an alert. */
 (function () {
   var bad = document.querySelector('main [aria-invalid=true], main .secret--error .btn');
-  if (bad && !document.querySelector('.dialog')) { bad.focus({ preventScroll: true }); (bad.closest('.field-row') || bad).scrollIntoView({ block: 'center' }); }
+  if (bad && !document.querySelector('.dialog') && document.activeElement === document.body) { bad.focus({ preventScroll: true }); (bad.closest('.field-row') || bad).scrollIntoView({ block: 'center' }); }
 })();
 
-/* A tried form goes stale when what was tried changes: Save waits for a new run or a new test, nodes 3.3 and 4.7. */
+/* A tried form goes stale when what was tried changes: Save waits for a new run or a new test, nodes 3.3 and 4.7.
+   A saved source has nothing to save yet: there only its line goes back to dashes, because nobody tested what is typed now. */
 (function () {
   var f = document.querySelector('main form[action]'), why = document.querySelector('.actions__why[hidden]');
   var save = why && why.parentNode.querySelector('[type=submit]');
-  if (!f || !save) return;
-  var run = [].filter.call(why.parentNode.querySelectorAll('a.btn'), function (b) { return !b.classList.contains('btn--danger'); })[0];
+  var line = document.querySelector('.connection[data-line=on]');
+  if (!f || !save && !line) return;
+  var run = save && [].filter.call(why.parentNode.querySelectorAll('a.btn'), function (b) { return !b.classList.contains('btn--danger'); })[0];
   var tried = [].filter.call(f.elements, function (i) { return /^(query|source|warehouse|user|account|database|key)$/.test(i.name); });
   var same = function (i) {
     if (i.type === 'radio') return i.checked === i.defaultChecked;
@@ -122,13 +131,13 @@ document.addEventListener('click', function (e) {
     return i.value === i.defaultValue;
   };
   var stale = function () {
-    if (!why.hidden) return;
+    if (line) line.setAttribute('data-line', 'none');
+    var slot = line && line.querySelector('.connection__value');
+    if (slot) slot.innerHTML = '<span class="skeleton"></span>';
+    if (!save || !why.hidden) return;
     if (run) run.classList.add('btn--main');   /* the next step carries the weight, node 3.2 */
     why.hidden = false; save.setAttribute('aria-disabled', 'true'); save.setAttribute('aria-describedby', why.id);
     document.querySelectorAll('main .banner[role=status]').forEach(function (b) { b.hidden = true; });   /* the answer belonged to the old query */
-    var line = document.querySelector('.connection[data-line=on]'), slot = line && line.querySelector('.connection__value');
-    if (line) line.setAttribute('data-line', 'none');
-    if (slot) slot.innerHTML = '<span class="skeleton"></span>';
   };
   f.addEventListener('input', function (e) { if (tried.indexOf(e.target) >= 0) stale(); });
   window.addEventListener('pageshow', function () { if (!tried.every(same)) stale(); });   /* the browser puts the typed text back, and nobody ran it */

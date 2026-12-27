@@ -89,8 +89,8 @@ def to_system(t):
 
     # documents
     def document(b):
-        rail = re.search(r'<nav class="side-list".*?</nav>', b, re.S)[0]
-        b = b.replace(rail, '').replace('<div class="document__body">', '<div class="side-page side-page--end">' + rail.replace('class="side-list"', 'class="side-list side-list--line"'))
+        rail = re.search(r'<nav class="side-list".*?</nav>', b, re.S); rail = rail[0] if rail else ''   # 6.7 has no list; its text stands where it stands on the other documents
+        b = (b.replace(rail, '') if rail else b).replace('<div class="document__body">', '<div class="side-page side-page--end">' + rail.replace('class="side-list"', 'class="side-list side-list--line"'))
         head = re.search(r'<header class="page-heading">.*?</header>', b, re.S)[0]
         return b.replace(head, head.replace('page-heading"', 'page-heading page-heading--band"').replace('class="crumb"', 'class="crumb crumb--flush"').replace('class="caption"', 'class="page-heading__date"'))
     t = inside(t, r'<div class="document"', 'div', document)

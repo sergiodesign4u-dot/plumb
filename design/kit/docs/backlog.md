@@ -53,15 +53,17 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | A row of a source says "Last successful run", the words are in `microcopy.md` | 3.1 | Stage 12 |
 | States with no screen yet. The full list is two lists together: the table in `wireframes/docs/screens.md` says what each shows, "States with no screen yet" in `microcopy.md` holds the words. Neither is complete alone | All nodes | Stage 12 |
 | What the rows "Data as of" and "Expected update" say when the query returned no time | 2.7 | Stage 12, with the owner |
-| The words of the button "Sign in to start a workspace": in the MVP we create the first workspace on request | 6.3 | Stage 12 |
 | A class for the length of a number is chosen by the count of characters. The product has to do it by itself | Value | Stage 12 |
 
 **Found by the third full audit, 2026-12-27.** The report, in Russian: `docs/audit-2026-12-27.html`. What had an answer was repaired the same day.
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
-| Testing the BigQuery source opens the pages of the Snowflake one | 3.5, with the fields of BigQuery | Stage 12 |
+| Testing the BigQuery source opens the pages of the Snowflake one | 3.3 and 3.4, with the fields of BigQuery | Stage 12 |
 | When only the query changed, the banner still says that the definition changed. The words are in `microcopy.md` | 4.7 | Stage 12 |
 | A row of an empty metric, "Queried at" beside "Later than expected", and the date of a change on the card of the analyst. The words are in `microcopy.md` | 4.1, 2.1 | Stage 12 |
-| New words of the button "Sign in to start a workspace". Proposed, not accepted: "Ask for a workspace" | 6.3 | Stage 12, with the owner |
+| New words of the button "Sign in to start a workspace". In the MVP we create the first workspace on request. Proposed, not accepted: "Ask for a workspace" | 6.3 | Stage 12, with the owner |
 | Run and Test do not carry what was typed to the next page and start with empty fields. The product has to keep the text and ask for the fields | 3.2, 4.4 | Stage 13, a line of the handoff |
+| Header of the table on Sources: "Name" with the arrow, as in the registry, and the order in words for assistive technology. The grey page still says "Name, sorted A to Z" | 3.1 | Stage 12 |
+| A form inside a text. `.form` is a white sheet, and on Support it lands on the white sheet of the text. It needs a variant with no sheet of its own | 6.7 | Stage 12, before Support is coloured |
+| `base.css` already stops all movement when a person asked for less motion. The audit of the movement has to be read without this net first: it hides a movement that has no answer of its own | `design/system/base.css` | Stage 11, its first step |

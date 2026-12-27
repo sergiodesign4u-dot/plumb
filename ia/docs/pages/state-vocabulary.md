@@ -78,7 +78,7 @@ Three states, and **there is no fourth**. "Healthy" is not a state in this produ
 | --- | --- |
 | The card (2.1) | In full, in words, beside the value. The primary place. **"Data as of" is the time the data belongs to, "Queried at" is when Plumb asked** |
 | Registry rows (4.1) | Compact: the state name and the age, no explanation. **The age is there whenever the query returned a time:** "Definition changed" and "Later than expected" are added after it and never replace it. With no time, the row says only "Queried at 2:25 PM". **An empty answer has its own words, decided 2026-12-27:** "The query ran and returned nothing. Queried at 2:25 PM", or an empty metric would look healthy. **"Later than expected" is judged at the moment of the last query** and "Queried at" stands beside it, because the row asks the source nothing and the data may be fresh by now. **"Definition changed August 3" stays for 30 days after the change**, counted from the change itself, because a list has no link to compare with. The 30 days are ours and untested. The row links to the card, where the full form lives |
-| Definition editor (4.7) | As a consequence: "changing this will put the changed state on cards already sent" |
+| Definition editor (4.7) | As a consequence: "If you save, cards already sent will show that this definition changed." |
 | Search results (4.3) | Same compact form as the registry |
 | Sources (3.1) | Compact: "Last successful run: 2:05 PM, 20 minutes ago", because a source has no time of data of its own, or "Source is down. Last successful run: 7:40 AM" |
 | Connection form (3.2) | "Source is down" on a connection that exists and does not answer |

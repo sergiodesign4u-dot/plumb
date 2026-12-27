@@ -72,7 +72,7 @@ This table is the only author. The page of each component named here repeats its
 | 8 | `.banner` stands between the heading and the thing it speaks about. `.banner--blocked` stands beside the control it blocks, with room between them, never on top | Composition | Counter: 15 pages of 16, and 4 of 4 for the refusal. The exception, sign-in while loading, is repaired when stage 12 colours it. The room was added by the People screen, step 5: a refusal touched its button | Banner | Heading, banner, thing |
 | 9 | One `.banner` and one `.toast` at most, and never both. A refusal is not counted, and neither is the banner that names the consequence of saving a metric or a source | Composition | Counter: none of 69 has both. The consequence was added by the owner, 2026-12-26: while a metric is edited it stays beside the answer of the run, node 4.7, and while a source is edited beside the answer of the test, node 3.4 | Banner, Toast | Is there one message? |
 | 10 | One `.dialog`, and never over an open `.source-section` | Composition | Counter: none of 69 | Dialog, Source section | One layer over the page |
-| 11 | `.btn--danger-main` stands only inside a `.dialog`. On the page `.btn--danger` only opens the question | Context | Decision of the owner, 2026-12-24: red deletes and does nothing else. The counter has one case, so it proves little | Button, Dialog | A full red button outside a dialog is a mistake |
+| 11 | `.btn--danger-main` stands only inside a `.dialog`. On the page `.btn--danger` only opens the question. It stands under the sheet of its form, never in the row of Save | Context | Decision of the owner, 2026-12-24: red deletes and does nothing else. The counter has one case, so it proves little. Its place: the owner, 2026-12-28, `_build.py` stops at a deletion inside a form | Button, Dialog | A full red button outside a dialog is a mistake. Is there anything red beside Save? |
 
 ## Patterns
 
@@ -97,6 +97,8 @@ In colour the page with a side list has both forms since step 5: the list before
 3. An entry in `design/kit/_nav.js`, the registry of the showcase, in the group of its level
 4. A row in the table "Consolidation" of `design/kit/docs/inventory.md`, with its level and its behaviour at width, and the new count of that level in "Ladder of components" above
 5. An `@import` in the group of its level in `index.css`, not at the end of the file
+
+Three places nobody checks, so go through them by hand: the counts of components, tokens and rules in the status table of `README.md`, the measures of the component in `DESIGN.md`, and the sentence with the total under "Consolidation" in `inventory.md`. A new threshold also changes the count of thresholds in `README.md`.
 
 Two cases the script asks about by name: a class that is not called like its file goes into `CLS` of `design/_system.py`, a component that stands on no coloured page yet into `NOT_YET`.
 
@@ -132,7 +134,7 @@ The build reads the grey page and writes the coloured one. A name in the list is
 
 1. Its states go into the list `files` of `design/_build.py`.
 2. Every grey class gets the class of the system beside it, in `KIT` of the same file, or `''` when nothing is needed. A name that begins like a known one passes by itself and shows up at the end, among the classes without a rule. A name with an ending stands in the list before the shorter name it begins with, `wf-field--big` before `wf-field`, because the first match wins. A button takes its size from what it stands in, in `PLACE`. If a part has no class in the system, stop: see "Adding to the system".
-3. `build()` gets a branch for the screen: which header, which footer, what the frame of the page is, `roles()` for a table, `settings()` for a page of the workspace. Nothing compares the frame with the grey page, so look at it in the browser. `design/_names.py` puts parts together where one grey block is several components, and adds a wrapper if one is needed.
+3. `build()` gets a branch for the screen: which header, which footer, what the frame of the page is, `roles()` for a table, `settings()` for a page of the workspace. Nothing compares the frame with the grey page, so look at it in the browser. `design/_names.py` puts parts together where one grey block is several components, and adds a wrapper if one is needed. The label of a field gets `class="label"` here too: the grey page has none, and the build stops at a label without a class. A form in the middle of a text waits for a variant, see `backlog.md`.
 4. Words come from `voice/docs/microcopy.md`. Words the owner changed after the wireframes froze go through `edits()`.
 5. A block moves only by a decision of the owner, and the move is written in `edits()` too: the comparison applies the same edits to the grey page. Today one move is waiting: the message on sign-in while loading, by rule 8.
 6. These places count or name the coloured screens, and a script cannot write them: the column "In colour" of the table "Patterns" above, two numbers in one sentence of `design/kit/src/why.html`, the words "not coloured yet" in `design/kit/src/`, "Where we are" in `README.md`, the comments that name screens in `design/system/patterns/`, and the lines of `README.md` that count coloured screens and components. A component that stands on its first coloured screen leaves `NOT_YET` in `design/_system.py`: the script says so.

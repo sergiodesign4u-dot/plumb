@@ -10,7 +10,7 @@
 .tile__words{font:800 var(--size-tile)/1.2 var(--font-display)}
 .tile__state{display:block;padding:var(--space-12);border-radius:var(--radius-card);background:var(--bg-surface);font-size:var(--size-small);line-height:1.35}
 .tile__state .tape{margin-bottom:var(--space-8)}
-.tile__owner{display:flex;align-items:center;gap:var(--space-20);font-size:var(--size-small)}
+.tile__owner{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-20);font-size:var(--size-small)}
 .tile__owner b{display:block;font:800 var(--size-wordmark)/1 var(--font-display)}
 .tile__link{padding:var(--space-12) var(--space-20);border-radius:var(--radius-pill);background:var(--bg-surface);font-weight:600;overflow-wrap:anywhere}
 

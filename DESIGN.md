@@ -204,13 +204,10 @@ A form with nothing beside it is one column of at most 928px, in line with its h
 
 One layout that breathes, not a phone version and a computer version. First a value that follows the width, then a cap or a component that asks its container, and a point of the window last.
 
-- **Two points:** `--bp-row-sticks` 22.5rem, from which the row of a form holds to the bottom of the window, and `--bp-shell-wide` 43.75rem, from which the header takes one line and the dialog stands in the middle. A third is a decision of the owner.
-- **Containers:** components change at 14, 32, 40, 47.5, 56.25, 62.5 and 75rem of the room they were given.
-- **Navigation is the same at every width:** one header with two places. It stays when the page is scrolled. A reader has none.
-- **A line of text** is at most 75 letters.
-- **A screen has no width rules of its own.**
+- **Two points:** `--bp-row-sticks` 22.5rem and `--bp-shell-wide` 43.75rem. Between them the row of a form holds to the bottom of the window. From the second one it lets go, the header takes one line and the dialog stands in the middle.
+- **Everything else asks its container,** and the navigation is the same at every width.
 
-Audit of every screen, thresholds and reasons: `design/kit/docs/responsive.md`.
+Audit of every screen, the thresholds of containers and what a screen may not do: `design/kit/docs/responsive.md`.
 
 ## Elevation & Depth
 

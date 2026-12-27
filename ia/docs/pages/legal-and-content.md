@@ -29,7 +29,7 @@
 | --- | --- |
 | **Title** | One H1, the document's name |
 | **Last updated** | **Directly under the title.** Not in a footer, not at the end |
-| **The rail** | Siblings: documentation, privacy, terms, support and the cookie notice, plus a route to what Plumb is. It renders only what the current scope has. At 360 it stacks above the text |
+| **The rail** | Siblings: documentation, privacy, terms, support and the cookie notice, plus a route to what Plumb is. It renders only what the current scope has. At 360 it is one line that scrolls sideways, above the text |
 | **One column of prose** | Capped for reading, left aligned |
 | **Footer** | Node 0.2 |
 
@@ -110,7 +110,7 @@ None.
 
 ## Responsive
 
-**360:** title, date, the rail as stacked links, then the prose. **Wide:** the rail beside the column, as in the craft source.
+**360:** title, date, the rail as one line that scrolls sideways, then the prose. **Wide:** the rail beside the column, as in the craft source.
 
 ---
 

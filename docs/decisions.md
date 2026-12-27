@@ -449,3 +449,14 @@ The owner asked for the stage to run without stops between its steps, so the dec
 ### After stage 10, 2026-12-28
 
 **The list of a select is drawn by the system, on every form.** The owner, on seeing the blue list of macOS. It is css on a real `<select>` (`appearance:base-select`), so the words, the keyboard and the form stay those of the browser. *Rejected:* a list built in script, which has to rebuild the keyboard, the screen reader and the form by hand. *Price:* a browser without this css, Firefox today, shows its own list.
+
+### The fourth full audit, 2026-12-28
+
+Asked for by the owner after stage 10. The report, in Russian: `docs/audit-2026-12-28.html`. 28 findings, none harmful. The owner accepted every recommendation.
+
+- **A select may hold two choices in a row of a table and in a form of one line.** *Why:* two radios double the height of a row. Everywhere else two or three choices are radios.
+- **The drawing over a form is true or it is dashed.** Any change of what a test used takes the solid line away, on a saved source too, and the name on it follows the choice after a return.
+- **A long number in that drawing gets smaller by its length,** with the same classes as on the card. *Rejected:* to cut it or break it, either reads as another number.
+- **A heading grows less than the text around it on a phone at 200%.** *Why:* a word broken in the middle is worse than a smaller heading. It is the one exception to a size with a part in `rem`.
+- **The scripts stop at more:** any `style` and any stylesheet past the system, any question to the window but the points, a label without a class, a deletion inside a form, a sample whose component has no container, a page of a component without its six sections.
+- **The net under all movement in `base.css` stays until stage 11,** which lifts it for its audit and puts it back.

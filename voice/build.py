@@ -52,7 +52,6 @@ for m in re.finditer(r'^### Principle (\d)\. (.+?)\n(.*?)(?=^### |\Z)',sec(V,'Pr
 {md(rest) if rest else ""}
 </article>''')
 assert len(cards)==4
-intro=V.split('## The orientation')[0].split('# Voice\n')[1]
 def grp(title,body,op=False): 
     n=len([l for l in body.split('\n') if l.startswith('| ')])-2
     return f'<details class="inv"{" open" if op else ""}><summary>{title}<span>{n}</span></summary>\n{table([l for l in body.strip().split(chr(10)) if l.startswith("|")],"strings")}\n</details>'

@@ -101,10 +101,6 @@ Rank is read from the markup and position. Emphasis (filled, outline, on ink) is
 - **Size:** set by the container. Small (44px) in a row, in the public bar, beside a secret, in the definition block and in the source section; medium (52px) in a card, a form and a dialog; large (56px) in a list head, a hero, on a system page, on sign-in and beside a field in a one-line form. Taken from the coloured screens on 2026-12-24; sign-in and the one-line form are not coloured yet.
 - **Folded together:** links and `button` elements that look alike, and full width against own width, which is layout.
 
-### Waits for stage 12
-
-Header of the table on Sources: "Name" with the arrow, as in the registry, and the order in words for assistive technology. The grey page still says "Name, sorted A to Z".
-
 ### Controls without a family
 
 | Control | Where | Decision |
@@ -119,11 +115,11 @@ The critique found rules that changed a component because of where it stood. Eac
 
 ## One-off
 
-Not components: they have no level and are not counted in the 43. Where one is already coloured, its classes stand in the system, because a coloured page has no styles of its own. One that is still grey gets its class at stage 12 in the file of the component it stands in.
+Not components: they have no level and are not counted among the 43 of 2026-12-24, nor among the 51 of today. Where one is already coloured, its classes stand in the system, because a coloured page has no styles of its own. One that is still grey gets its class at stage 12 in the file of the component it stands in.
 
 Sign-in gate (1.1), cookie notice with two equal actions (7.4), certification badges (6.2), the permanent link box in the send dialog (2.8), seat price rows (5.2), plan price line (6.3), the steps of a connection test (3.3, inside Banner). The Members table and Kept and not kept left this list when they got files of their own.
 
-**Two drawings are not one-off:** Connection stands on three screens (3.2, 4.4, 7.1) and Transfer on two (6.1, 6.5). The wireframes hold no drawings, so they are counted apart from the 43, and stage 08 gives each a file of its own.
+**Two drawings are not one-off:** Connection stands on three screens (3.2, 4.4, 7.1) and Transfer on two (6.1, 6.5). The wireframes hold no drawings, so on 2026-12-24 they were counted apart from the 43, and stage 08 gives each a file of its own.
 
 **Screens of eight components that came after the tables above.** Read by stage 10: these are the pages to look at when one of them changes its width.
 
@@ -169,7 +165,7 @@ Stage 08, step 2, 2026-12-24. **Accepted by the owner, 2026-12-24.** No code was
 | atoms | **Radio** | one form, chosen or not | Does not adapt: it fills its cell. The group belongs to the Field row |
 | atoms | **Select** | one form | Does not adapt: it fills its row, a long name takes two lines. The open list is as wide as the box |
 | atoms | **Tape** | **size:** card, small (16px). **state:** as of, later, down, empty, loading, unprinted | Does not adapt: it is a ruler and shows more marks when it is longer. The small one stops at 26.25rem |
-| atoms | **Value** | **content:** number, words, skeleton. **size:** card, figure | Grows with the window from 108 to 240px on the card, with its card on the product page. Never cut |
+| atoms | **Value** | **content:** number, words, skeleton. **size:** card, figure | Grows with the window from 106px at 360 to 229px at 1280 on the card, with its card on the product page. Never cut |
 | atoms | **Wordmark** | one form | Does not adapt: one size everywhere |
 | molecules | **Action row** | in a form, in a dialog, stuck to the bottom of a phone | In a form, in a window from `--bp-row-sticks` to `--bp-shell-wide`, it holds to the bottom of the window. Narrower and wider it stands in its place. In a dialog two equal columns at every width |
 | molecules | **Attribution** | owner, contact | Does not adapt: the text wraps beside the mark |
@@ -288,7 +284,6 @@ Added at step 6, 2026-12-25: `.definition p` to `.definition__text`; `.tile mark
 
 | Class | Coloured pages | Grey product | Decision |
 | --- | --- | --- | --- |
-| `actions__apart` | 0 | 0 | Delete. A deletion stands under the sheet of its form since 2026-12-28 |
 | `list__frag` | 0 | 1 page, search | Keep, waits for stage 12 |
 | `link` | 0 | 30 links in text | Keep |
 | `field--number` | 0 | 1 page | Keep |
@@ -297,13 +292,3 @@ Added at step 6, 2026-12-25: `.definition p` to `.definition__text`; `.tile mark
 | `compare` | 0 | 2 screens | Keep |
 | `empty` | 0 | 1 page | Keep, takes in `list__empty` |
 | `settings` | 0 | 2 screens | Keep |
-
-## Patterns (stage 09)
-
-A level above the components: compositions that stand on three screens or more. The screens and the counts are in `design/kit/docs/architecture.md`, "Patterns".
-
-| Pattern | File | Page | Built from |
-| --- | --- | --- | --- |
-| Frame of a page | `design/system/patterns/page-frame.css` | `design/kit/page-frame.html` | Analyst header or Public bar, Footer |
-| Heading with a way back | `design/system/patterns/way-back.css` | `design/kit/way-back.html` | Breadcrumb, Page heading |
-| Page with a side list | `design/system/patterns/side-page.css` | `design/kit/side-page.html` | Page heading, Side list, Document shell or Settings shell |

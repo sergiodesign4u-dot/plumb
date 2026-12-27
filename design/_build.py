@@ -374,8 +374,10 @@ for f in files:   # compared with the wireframe under the old names, then writte
     PAGES[f] = shell(PAGES[f]); assert '<div id="wf-' not in PAGES[f], (f, 'an empty place for a header or a footer: build() has no branch for this screen')
     for c in {c for m in re.findall(r'class="([^"]*)"', PAGES[f]) for c in m.split()} - RULES - {'rows'}: lost.setdefault(c, []).append(f)
     open(f'{D}/{f}', 'w').write(PAGES[f])
-for f in files:   # a disabled Save says why
+for f in files:   # every label has its look, a deletion is not a step of a form, a disabled Save says why
     t = open(f'{D}/{f}').read()
+    bare = re.findall(r'<label(?![^>]*\bclass=)[^>]*>', t); assert not bare, f'{f}: a label without a class {bare[:2]}. Give it class="label" in the branch of this screen'
+    assert not any('btn--danger' in x for x in re.findall(r'<form.*?</form>', t, re.S)), f'{f}: a deletion inside a form. It stands under the sheet, rule of use 11'
     for s in re.findall(r'<button[^>]*type="submit"[^>]*disabled>Save', t): assert 'aria-describedby="save-note"' in s and t.count('id="save-note"') == 1, f
 open(f'{D}/index.html', 'w').write('''<!doctype html>
 <html lang="en">
