@@ -445,3 +445,7 @@ The owner asked for the stage to run without stops between its steps, so the dec
 - **At 360px three things changed on purpose:** rows of the registry are 16px shorter, the yellow band of a form is 16px lower and its drawing shows the time again, and Delete is out of the row of Save.
 - **Two width variants of a button are gone, three stay** without the name of a device.
 - **A deletion stands under the sheet of its form, for a metric as for a source.** The owner, 2026-12-28. *Why:* it is not a step of the form, and beside Save it is pressed by mistake. This replaces "On a phone Delete stays in the row with Save" of stage 07. The refusal keeps its place in both cases: above the button under a form, below the row on People.
+
+### After stage 10, 2026-12-28
+
+**The list of a select is drawn by the system, on every form.** The owner, on seeing the blue list of macOS. It is css on a real `<select>` (`appearance:base-select`), so the words, the keyboard and the form stay those of the browser. *Rejected:* a list built in script, which has to rebuild the keyboard, the screen reader and the form by hand. *Price:* a browser without this css, Firefox today, shows its own list.

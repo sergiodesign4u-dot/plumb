@@ -23,7 +23,7 @@ Stage 07, step 2. Read on 2026-12-24 from all 69 wireframe pages (21 screens) an
 | **Mark** | nothing | changed words (orange, from stage 06), search match | ordinary | 5 / 12: 2.1, 2.7, 2.8, 4.1, 4.4 | no |
 | **Owner's mark** | nothing | card, row | ordinary. Added at stage 06; the wireframe has the name only | 6 / 35: 2.1, 2.7, 2.8, 4.1, 6.1, 7.4 | no |
 | **Radio** | nothing | tile with a label | chosen, not chosen | 1 / 6: 3.2 | no |
-| **Select** | nothing | one form | ordinary, disabled | 4 / 17: 3.2, 4.4, 5.1, 6.2 | no |
+| **Select** | nothing | one form | ordinary, open, disabled | 4 / 17: 3.2, 4.4, 5.1, 6.2 | no |
 | **Tape** | nothing | card, row | as of, later than expected, source is down, empty, loading. Added at stage 06 | 7 / 36: 2.1, 2.7, 2.8, 3.1, 4.1, 6.1, 7.4 | no |
 | **Value** | nothing | number, words in place of a number | ordinary, absent, loading (skeleton) | 5 / 31: 2.1, 2.7, 2.8, 6.1, 7.4 | no |
 | **Wordmark** | nothing | link in a header, text on sign-in | ordinary, current page | 16 / 40: 1.1, 3.1, 3.2, 4.1, 4.4, 5.1, 5.2, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7.1, 7.4 | no |
@@ -167,7 +167,7 @@ Stage 08, step 2, 2026-12-24. **Accepted by the owner, 2026-12-24.** No code was
 | atoms | **Mark** | **meaning:** changed (orange), found (yellow) | Does not adapt: part of a sentence |
 | atoms | **Owner's mark** | **size:** 36, 48, 104px. Black, inverted on ink | Does not adapt: three sizes, set by the place |
 | atoms | **Radio** | one form, chosen or not | Does not adapt: it fills its cell. The group belongs to the Field row |
-| atoms | **Select** | one form | Does not adapt: it fills its row, a long name ends with dots |
+| atoms | **Select** | one form | Does not adapt: it fills its row, a long name takes two lines. The open list is as wide as the box |
 | atoms | **Tape** | **size:** card, small (16px). **state:** as of, later, down, empty, loading, unprinted | Does not adapt: it is a ruler and shows more marks when it is longer. The small one stops at 26.25rem |
 | atoms | **Value** | **content:** number, words, skeleton. **size:** card, figure | Grows with the window from 108 to 240px on the card, with its card on the product page. Never cut |
 | atoms | **Wordmark** | one form | Does not adapt: one size everywhere |

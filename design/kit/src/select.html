@@ -1,7 +1,7 @@
-<!-- lead -->One choice out of four or more. The list opens the way the phone or the computer opens every list.
+<!-- lead -->One choice out of four or more. The open list is drawn by the system: the chosen answer is yellow with a tick.
 <!-- section anatomy | Anatomy -->
 <div class="kit-stage kit-stage--plain"><div class="kit-wide"><select class="field select" aria-label="Expected update"><option>Hourly</option><option>Daily</option><option>Weekly</option></select></div></div>
-<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Box</td><td><code>.field</code>, see <a href="field.html">Field</a></td></tr><tr><td>Arrow, 16px</td><td><code>.select</code>, <code>--fill-drawing</code></td></tr></tbody></table></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Box</td><td><code>.field</code>, see <a href="field.html">Field</a></td></tr><tr><td>Arrow, 16px</td><td><code>.select</code>, <code>--fill-drawing</code></td></tr><tr><td>Open list</td><td><code>.select::picker(select)</code>, <code>--bg-surface</code>, <code>--lift-page</code>. As wide as the box, under it, or above when there is no room</td></tr><tr><td>Row of the list, 44px or more</td><td><code>.select option</code>. Chosen: <code>--bg-highlight</code> and a tick. Pointed at: <code>--bg-hover-quiet</code></td></tr></tbody></table></div>
 <!-- section variants | Variants and sizes -->
 <div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Look</th><th scope="col">Class</th><th scope="col">When</th><th scope="col">Stands</th></tr></thead><tbody><tr><td><div class="kit-w"><select class="field select" aria-label="Expected update"><option>Hourly</option><option>Daily</option><option>Weekly</option></select></div></td><td><code>field select</code></td><td>A list the analyst knows by heart: how often, which source</td><td>Both forms</td></tr></tbody></table></div>
 <p>In a row, beside a small button: <code>field--small</code>, 44px. See <a href="members.html">Members table</a>.</p>
@@ -20,6 +20,7 @@ Disabled | | <div class="kit-w"><select class="field select" aria-label="Expecte
 Blocked, the keyboard reaches it | | <div class="kit-w"><select class="field select" aria-label="Role" aria-disabled="true"><option>Admin</option></select></div>
 }}
 <p>Blocked with a reason beside it takes <code>aria-disabled</code>: Tab stops there and the reason is read out. There is no pressed look: a press opens the list.</p>
+<p>It is still a real <code>select</code>, so arrows, Enter, Escape and typing the first letters work without a script. A browser that cannot draw the list, such as Firefox today, opens its own.</p>
 <!-- section code | Code -->
 <pre class="kit-pre"><code>&lt;select class="field select" id="cadence">
   &lt;option>Hourly&lt;/option>

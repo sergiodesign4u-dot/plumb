@@ -262,7 +262,7 @@ A bottom sheet on a phone, a centred 520px dialog from `--bp-shell-wide`. The li
 
 ### Field
 
-2px ink border, paper ground, 56px high, placeholder in soft. An error thickens the bottom edge to 6px of ink and puts the sentence under the field; a disabled field is concrete. Neither uses a hue.
+2px ink border, paper ground, 56px high, placeholder in soft. An error thickens the bottom edge to 6px of ink and puts the sentence under the field; a disabled field is concrete. Neither uses a hue. A select opens a list of its own look: a white sheet as wide as the box, the chosen row yellow with a tick.
 
 ### Navigation
 
