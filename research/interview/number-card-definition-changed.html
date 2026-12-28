@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly active accounts - Plumb</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../design/system/index.css">
+</head>
+<body data-state="asof">
+<div class="page">
+      <main id="main" tabindex="-1">
+
+      <article class="card">
+        <h1 class="card__name">Weekly active accounts</h1>
+        <p class="value">18,432</p>
+        <p class="state">
+          <b>Data as of 2:05 PM, 20 minutes ago</b>
+          <span>Expected hourly. Queried at 2:25 PM</span>
+        </p><span class="tape" data-run="2:05" data-now="2:25" aria-hidden="true"></span>
+        <p class="state" data-kind="changed">
+          <b>The definition changed after this link was made</b>
+          <span>Dana Reyes changed it on August 3</span>
+          <span>The number above uses the new definition.</span>
+        </p>
+        <div class="definition">
+          <p class="caption">Definition</p>
+          <p class="definition__text">Distinct <mark class="mark">accounts</mark> with at least one session in the last 7 days<mark class="mark">, counted on the account, not the user</mark>.</p>
+        </div>
+        <div class="attribution"><span class="owner-mark" aria-hidden="true">DR</span><div><p>Owner: Dana Reyes, Analytics. Defined on August 3.</p><p>Questions: <a href="#main">analytics@northwind.com</a></p></div></div>
+        <div class="definition definition--before">
+          <p class="caption">Definition before August 3</p>
+          <p class="definition__text">Distinct <mark class="mark">users</mark> with at least one session in the last 7 days.</p>
+        </div>
+        <p class="source-line">
+          <span>From Snowflake</span>
+          <a class="btn btn--wide" href="source-layer-definition-changed.html">Where this number came from</a>
+        </p>
+        <p class="actions">
+          <a class="btn btn--wide" href="send-definition-changed.html">Send this number</a>
+        </p>
+
+      </article>
+      </main>
+      <footer class="footer footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span></footer>
+</div>
+<script src="../../design/_ctx.js"></script>
+</body>
+</html>

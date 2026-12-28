@@ -475,4 +475,6 @@ The owner looked at every step. The reasoning is in `design/kit/docs/motion.md`.
 - **No references for the character.** The free limit of MotionSites was used up, and the leader of the benchmark has no movement in its menu. The character comes from `voice.md`.
 - **Not done now:** a toast that goes away by itself. It needs a state first, stage 12.
 - **For stage 12: the button on Pricing says "Ask for a workspace"** instead of "Sign in to start a workspace". *Why:* in the MVP Plumb creates the first workspace on request. `microcopy.md` changes when the screen is built.
-- **Before stage 12 comes the first test of the riskiest assumption,** with static cards, `research/docs/lean-ux-canvas.md`, block 8. *Why:* the look is still cheap to change.
+- **Before stage 12 come five short interviews,** `research/docs/interview.md`. *Why:* the owner has no way to analysts, so the two-week test of the riskiest assumption waits, and the look is still cheap to change. The interviews show whether the card is understood and whether people check numbers at all. They do not close the assumption.
+- **For stage 12: with no time from the query the source section has no rows "Data as of" and "Expected update".** "Queried at" stays, the rule the card already follows.
+- **For stage 12: the names of the columns over an empty Sources list are kept as the registry keeps them,** in a hidden line. The frozen page stays as it is.

@@ -23,7 +23,7 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | Seats in sight while inviting | The node wants the number at that moment. On a phone it stands below all the members | Order of blocks in the node 5.1 | 2 |
 | Mark of a person who has not come yet | The email starts to the left of the names above it | Variant of Owner's mark | 3 |
 | Reason of a blocked "Save" for the keyboard | Both forms, 3.2 and 4.4: Tab skips the button, as it did on People. The look is ready, the screens still use `disabled` | Two screens | 2 |
-| Names of the columns over an empty list on a phone | Sources, empty, 3.1. The Listing keeps them in a hidden line, `list__ghost`. The grey registry has that line and the grey Sources does not, so the build reports a difference | Decision of the owner about the frozen page, or an edit in `edits()` | 3 |
+| Names of the columns over an empty list on a phone | Sources, empty, 3.1. The Listing keeps them in a hidden line, `list__ghost`. The grey registry has that line and the grey Sources does not, so the build reports a difference | Decided: the same hidden line as in the registry, by an edit in `edits()`. The grey page stays. Owner, 2026-12-28 | 3 |
 
 **Found by the full audit of stages 01 to 09, 2026-12-26.** The report, in Russian: `docs/audit-2026-12-26-full.html`. What harmed a person was repaired the same day. The rows below were postponed by the owner.
 
@@ -51,7 +51,7 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | The path over an edited metric leads to the ordinary card, not to the card of the analyst | 4.7 | Stage 12 |
 | A row of a source says "Last successful run", the words are in `microcopy.md` | 3.1 | Stage 12 |
 | States with no screen yet. The full list is two lists together: the table in `wireframes/docs/screens.md` says what each shows, "States with no screen yet" in `microcopy.md` holds the words. Neither is complete alone | All nodes | Stage 12 |
-| What the rows "Data as of" and "Expected update" say when the query returned no time | 2.7 | Stage 12, with the owner |
+| The source section when the query returned no time: both rows, "Data as of" and "Expected update", are taken out and "Queried at" stays. Owner, 2026-12-28 | 2.7 | Stage 12 |
 | A class for the length of a number is chosen by the count of characters. The product has to do it by itself | Value | Stage 12 |
 
 **Found by the third full audit, 2026-12-27.** The report, in Russian: `docs/audit-2026-12-27.html`. What had an answer was repaired the same day.

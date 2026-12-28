@@ -33,6 +33,7 @@ window.NAV = [
       { label:'JTBD',      page:'research/jtbd.html',      done:true },
       { label:'CJM As-Is', page:'research/cjm-as-is.html', done:true },
       { label:'CJM To-Be', page:'research/cjm-to-be.html', done:true },
+      { label:'Interview kit', page:'research/interview.html', done:true },
   ]},
   { label:'Information Architecture (IA)', children:[
       { subhead:'Base layer' },

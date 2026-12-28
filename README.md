@@ -7,6 +7,7 @@
 - JTBD: https://sergiodesign4u-dot.github.io/plumb/research/jtbd.html
 - CJM As-Is: https://sergiodesign4u-dot.github.io/plumb/research/cjm-as-is.html
 - CJM To-Be: https://sergiodesign4u-dot.github.io/plumb/research/cjm-to-be.html
+- Interview kit: https://sergiodesign4u-dot.github.io/plumb/research/interview.html
 - IA Flows: https://sergiodesign4u-dot.github.io/plumb/ia/flows.html
 - IA Concept map: https://sergiodesign4u-dot.github.io/plumb/ia/concept-map.html
 - IA Sitemap (node tree): https://sergiodesign4u-dot.github.io/plumb/ia/sitemap.html
@@ -82,13 +83,13 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Rollout | Not started |
 | Handoff | Not started |
 
-**Where we are, 2026-12-28.** Eleven stages of thirteen are closed, 01 to 11. The next one is stage 12, Rollout: what moves on each of its screens is listed in `design/kit/docs/motion.md`, "Screens". The rule in `design/system/base.css` that stopped all movement for a person who asked for less is gone: the tokens do it, and `design/_system.py` guards it. Ten screens of 21 are in colour, 52 pages with their states; the other eleven wait for stage 12. Before stage 10 three full audits read the whole project ([first](docs/audit-2026-12-26-full.html), [second](docs/audit-2026-12-26-second.html), [third](docs/audit-2026-12-27.html), all in Russian), and their repairs are done. After it a [fourth](docs/audit-2026-12-28.html) read the project again, and its repairs are done too: a drawing never shows a connection nobody tested, a long number and large text fit a phone, the list of a select is drawn by the system, a deletion stands under its form. After them a number of any length and at any size of browser text fits its card, a form does not save a query that was not run, the time of the data has one origin, and the steps for adding to the system work when somebody follows them. Earlier audits: [stages 01 to 05](docs/audit-2026-12-24.html), [stages 01 to 07](docs/audit-2026-12-24-full.html). What stage 12 has to close is in `design/kit/docs/backlog.md`.
+**Where we are, 2026-12-28.** Eleven stages of thirteen are closed, 01 to 11. Five interviews come first, then stage 12, Rollout: what moves on each of its screens is listed in `design/kit/docs/motion.md`, "Screens". The rule in `design/system/base.css` that stopped all movement for a person who asked for less is gone: the tokens do it, and `design/_system.py` guards it. Ten screens of 21 are in colour, 52 pages with their states; the other eleven wait for stage 12. Before stage 10 three full audits read the whole project ([first](docs/audit-2026-12-26-full.html), [second](docs/audit-2026-12-26-second.html), [third](docs/audit-2026-12-27.html), all in Russian), and their repairs are done. After it a [fourth](docs/audit-2026-12-28.html) read the project again, and its repairs are done too: a drawing never shows a connection nobody tested, a long number and large text fit a phone, the list of a select is drawn by the system, a deletion stands under its form. After them a number of any length and at any size of browser text fits its card, a form does not save a query that was not run, the time of the data has one origin, and the steps for adding to the system work when somebody follows them. Earlier audits: [stages 01 to 05](docs/audit-2026-12-24.html), [stages 01 to 07](docs/audit-2026-12-24-full.html). What stage 12 has to close is in `design/kit/docs/backlog.md`.
 
 - **Waiting for the owner:** what a free reader sees when the source's own permissions restrict the number (question 7 in `research/docs/research.md`).
 - **Open in the look:** whether readers see age in the tape and whether the orange reads as an error; seen in Safari of the iPhone simulator, not on a real iPhone.
 - **Open in the product:** nobody has read the words or tested the riskiest assumption (question 4); the states without a screen are listed in `wireframes/docs/screens.md` and `voice/docs/microcopy.md` and wait for stage 12; the privacy page says nothing about cookies.
 - **Hypotheses to set again:** targets for Retention and Referral in `research/docs/aarrr.md`, which now count opens because readers are not identified; the threshold for "Later than expected", twice the expected interval.
-- **Recommended:** test the riskiest assumption with static cards before the look is expensive to change.
+- **Now, before stage 12:** five short interviews. The script, the cards and the rules of decision are in `research/interview.html`; nobody has been interviewed yet. The two-week test of the riskiest assumption waits for three analysts.
 
 ## Concept
 
