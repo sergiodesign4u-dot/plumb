@@ -101,3 +101,18 @@ body{min-height:100vh}
 .kit-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--space-16);margin-bottom:var(--space-24)}.kit-shots figure{margin:0;max-width:300px}.kit-shots img{display:block;width:100%;height:auto;margin-top:var(--space-8);border:var(--border-hair) solid var(--line-strong)}
 .kit .kit-path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--space-16);padding:0;list-style:none;align-items:start}.kit-path i{display:block;height:64px;margin-bottom:var(--space-8);border-radius:var(--radius-card)}.kit-path b,.kit-path small{display:block}
 .kit-doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--space-16);margin-bottom:var(--space-24)}.kit-doors a{padding:var(--space-20);border:var(--border-control) solid var(--line-control);border-radius:var(--radius-card);text-decoration:none}.kit-doors b,.kit-doors small{display:block}.kit-doors a:hover{background:var(--bg-hover);color:var(--text-on-hover)}.kit-doors a:hover small{color:inherit}
+/* page Motion: samples that move by the tokens before the components do. The two modes give the tokens other values */
+.kit-slow{--dur-fast:1500ms;--dur-base:2000ms;--dur-slow:3000ms;--dur-wait:14s}
+.kit-less{--dur-fast:1ms;--dur-base:1ms;--dur-slow:1ms;--dur-wait:0s;--move-sm:0px;--move-md:0px}   /* the same as the block of tokens.css */
+.btn[data-mo-mode][aria-pressed=true]{background:var(--bg-highlight);color:var(--text-primary)}
+.kit-mo{margin-bottom:var(--space-16)}.kit-mo-card{max-width:26rem;padding:var(--space-20);border:var(--border-hair) solid var(--line-hair);border-radius:var(--radius-card);background:var(--bg-surface);overflow:hidden}
+.kit-mo-card>p{margin-bottom:var(--space-12)}.kit-mo-card>.source-section{margin:var(--space-20) calc(-1*var(--space-20)) calc(-1*var(--space-20))}.kit-mo-flush{container-type:inline-size;padding:0}
+.kit-mo-window{contain:paint;position:relative;display:grid;place-items:center;height:26rem;padding:var(--space-16);border-radius:var(--radius-card);background:var(--bg-page-value)}.kit-mo-window .dialog{max-width:100%}
+.kit-mo-answer,.kit-mo-pair{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-16)}.kit-mo-answer .field{width:min(100%,18rem)}.kit-mo-pair{min-height:7rem}
+.kit-mo-up{animation:appear var(--dur-base) var(--ease-enter)}.kit-mo-slow{animation-duration:var(--dur-slow)}
+.kit-mo-up{--from:var(--move-md)}
+.kit-mo-rail.kit-mo-dear i{transition-property:margin-left}.is-there .kit-mo-rail.kit-mo-dear i{transform:none;margin-left:calc(100cqi - 4rem)}
+.kit-mo-rails{display:grid;gap:var(--space-12)}.kit-mo-rails>div{display:grid;gap:var(--space-4)}
+.kit-mo-rail{container-type:inline-size;display:block;height:var(--space-40);border-radius:var(--radius-card);background:var(--bg-quiet)}
+.kit-mo-rail i{display:block;width:4rem;height:100%;border-radius:var(--radius-card);background:var(--bg-inverse);transition:transform calc(var(--dur-slow)*4) var(--ease-standard)}.is-there .kit-mo-rail i{transform:translateX(calc(100cqi - 4rem))}
+:is(#durations,#curves,#distances) td:first-child{white-space:nowrap}

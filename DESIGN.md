@@ -221,6 +221,17 @@ Flat inside, one lift outside. The card lies on the ground, and nothing inside i
 
 One radius, 6px (`--radius-card`), for the card, buttons, fields and inset panels. Three exceptions in the code: the send dialog on a phone is a bottom sheet with 12px upper corners, the owner's mark and the radio button are circles, and in the drawings of the product page the link is a pill. Borders and dividers are 2px ink; hairlines are 1px.
 
+## Movement
+
+Something moves only when it does one of three jobs: a **link** shows where a thing came from, a **status** shows that the work goes on, an **answer** shows that a control heard you. Why and what: `design/kit/docs/motion.md`. Values: `design/system/tokens.css`.
+
+- **Three speeds:** `--dur-fast` 150ms for an answer, `--dur-base` 200ms for a small thing that appears, `--dur-slow` 300ms for the dialog and the source section. One turn of a repeat is `--dur-wait`, 1.4s.
+- **Small and without a bounce:** 4px or 12px, away from what opened it. Good and bad news move alike, because Plumb gives no verdict.
+- **Only `transform` and `opacity` move,** and the colours of a control. Never width, height, position, margin or padding.
+- **Less motion is a duty.** The tokens get other values under `prefers-reduced-motion`, so a component that reads them obeys by itself. A thing still appears, only without the way there.
+- **A number never counts up.** The tape of a number that loads is grey and empty: yellow and black there would say an age.
+- **One page has a show,** the product page, with GSAP. The card a reader opens never does.
+
 ## Components
 
 ### Buttons

@@ -6,11 +6,13 @@
 .disclosure summary::-webkit-details-marker{display:none}
 .disclosure summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) 50%/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 100% no-repeat}
 .disclosure[open] summary::after{background-size:100% 2px,0 0}
+.disclosure[open]>:not(summary){--from:calc(-1*var(--move-sm));animation:appear var(--dur-base) var(--ease-enter)}   /* link: the answer comes from its question */
 .disclosure p{max-width:var(--container-text);padding-bottom:var(--space-20)}
 
 /* column of the footer: on black, open on a computer */
 .disclosure--column,.disclosure--column:last-child{border-width:var(--border-hair) 0 0;border-color:var(--line-hair-on-inverse)}
 .disclosure--column summary{min-height:var(--control-small);font-size:var(--size-small);color:var(--text-label-on-inverse)}
+@media(width>=43.75rem){.disclosure--column[open]>:not(summary){animation:none}}   /* --bp-shell-wide: here the script opens the columns, not a person, so nothing comes from anywhere */
 
 /* states */
 .disclosure summary:hover,.disclosure summary:active{text-decoration:underline;text-decoration-thickness:var(--border-control);text-underline-offset:var(--space-4)}

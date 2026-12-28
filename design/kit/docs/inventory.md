@@ -151,63 +151,65 @@ Stage 08, step 2, 2026-12-24. **Accepted by the owner, 2026-12-24.** No code was
 
 **Rule of division:** the zones and their order. A different look with the same zones is a variant.
 
-| Level | Component | Axes and values | Behaviour at width |
-| --- | --- | --- | --- |
-| atoms | **Button** | **emphasis:** outline, main, on ink, delete, confirm deletion. **size:** 44, 52, 56px, set by the place. **content:** a label, always | Adapts by a class of its place: `btn--wide` takes the whole line, `btn--snug` closes its sides in a dialog, `btn--row` has text that grows from 14 to 17px. The height stays, because a finger does not grow with a window |
-| atoms | **Caption** | one form; display letters over a list of what is kept | Does not adapt: one short line |
-| atoms | **Disclosure** | **place:** question, footer column | The text under a question is capped by `--container-text` |
-| atoms | **Field** | **content:** one line, number, text, definition, query. **state:** error, disabled. Takes in "Field, many lines" | In a form narrower than 40rem the definition and the query are 6 lines high, wider 3 to 4: the same text takes fewer lines |
-| atoms | **Field label** | with a note or without | Does not adapt: one short line, it wraps |
-| atoms | **Hint** | help, error | Capped by `--container-text` |
-| atoms | **Link** | in a sentence, on a line of its own | Does not adapt: part of a sentence |
-| atoms | **Mark** | **meaning:** changed (orange), found (yellow) | Does not adapt: part of a sentence |
-| atoms | **Owner's mark** | **size:** 36, 48, 104px. Black, inverted on ink | Does not adapt: three sizes, set by the place |
-| atoms | **Radio** | one form, chosen or not | Does not adapt: it fills its cell. The group belongs to the Field row |
-| atoms | **Select** | one form | Does not adapt: it fills its row, a long name takes two lines. The open list is as wide as the box |
-| atoms | **Tape** | **size:** card, small (16px). **state:** as of, later, down, empty, loading, unprinted | Does not adapt: it is a ruler and shows more marks when it is longer. The small one stops at 26.25rem |
-| atoms | **Value** | **content:** number, words, skeleton. **size:** card, figure | Grows with the window from 106px at 360 to 229px at 1280 on the card, with its card on the product page. Never cut |
-| atoms | **Wordmark** | one form | Does not adapt: one size everywhere |
-| molecules | **Action row** | in a form, in a dialog, stuck to the bottom of a phone | In a form, in a window from `--bp-row-sticks` to `--bp-shell-wide`, it holds to the bottom of the window. Narrower and wider it stands in its place. In a dialog two equal columns at every width |
-| molecules | **Attribution** | owner, contact | Does not adapt: the text wraps beside the mark |
-| molecules | **Banner** | **emphasis:** problem (black), news (outline), refusal (concrete). **size:** ordinary, large | Capped by `--container-text` |
-| molecules | **Breadcrumb** | one form | Does not adapt: it wraps |
-| molecules | **Comparison table** | one form | In a place narrower than 40rem each row is a block with the names of its columns |
-| molecules | **Connection** | **state:** not tested, testing, connected, broken. **content:** two names, a name and a value, a lost link | The line takes what the two names leave. In a place narrower than 32rem the time stands under the number instead of beside it |
-| molecules | **Definition block** | current, before the change | The text grows from 20 to 26px. Two versions side by side belong to the Form |
-| molecules | **Empty list message** | one form, in a table or alone | Does not adapt: a sentence that wraps |
-| molecules | **Field row** | **content:** field, group of radios, secret already set | A group of radios stands in three columns where it has 32rem, one under another where it has less |
-| molecules | **Kept and not kept** | one form | As many columns as fit, at least 17.5rem each: two or one |
-| molecules | **Key and value rows** | on paper, on ink | The value stands beside its label while 20rem are left for it, then goes under it by itself |
-| molecules | **List head** | with a search, without | Heading, search and button in one line where they have 47.5rem, one under another where they have less |
-| molecules | **List row** | metric, source | A row of a table from 47.5rem, a block of three lines below that |
-| molecules | **Page heading** | with a lede, with a date | The heading grows from 56 to 96px, the sentence is capped by `--container-lede` |
-| molecules | **Panel** | **emphasis:** quiet, paper, gone (dashed). **size:** ordinary, large | `panel--sheet` is a container: what stands in it answers to its width. The other panels are not |
-| molecules | **Seats used** | one form. New: it stands on two screens | Does not adapt: one line and a sentence |
-| molecules | **Side list** | a column, a line that scrolls on a phone | A column where the page has 56.25rem, one line that scrolls where it has less (`side-list--line`). With text of 200% that is almost always the line |
-| molecules | **Slips** | one form | Side by side from 56.25rem. The number grows from 96 to 187px with its place |
-| molecules | **Source line** | one form | Does not adapt: its button takes the whole line at every width, so both actions of the card are equal |
-| molecules | **State line** | **state:** as of, later, down, empty, loading, changed | The first line grows from 17 to 19px |
-| molecules | **Tiles** | **emphasis:** yellow, quiet, ink | In rows of 7 and 5 parts from 56.25rem, one under another below that |
-| molecules | **Toast** | in a dialog, a strip under the header | Does not adapt: a line of text |
-| molecules | **Transfer** | on a band, on a sheet | In a place narrower than 32rem it closes its gaps. The words grow by themselves from 14 to 17px |
-| organisms | **Dialog** | send, confirm deletion | In a window narrower than `--bp-shell-wide` a sheet from the bottom, wider a box of 32.5rem in the middle |
-| organisms | **Listing** | metrics, sources | A table from 47.5rem, blocks below that. Never scrolls sideways |
-| organisms | **Members table** | a table, two lines a person on a narrow sheet. Added at stage 09, step 5 | A table where its sheet has 40rem, two lines a person below that, everything in one column below 14rem |
-| organisms | **Number card** | reader, analyst, public | Grows to 46rem (736px) and stops. The order of its parts never changes |
-| organisms | **Source section** | one form. Was a part of the card; its zones are its own: heading, rows, close | Does not adapt: its rows and its heading do |
-| organisms | **Analyst header** | one form | One line from `--bp-shell-wide`, two lines below it. It stays when the page is scrolled: narrow, only the line with the places stays |
-| organisms | **Footer** | full, app, minimal | Three open columns from `--bp-shell-wide`, closed one under another below it |
-| organisms | **Form** | page form, one line, inside a panel | Capped at 58rem when nothing stands beside it. With a panel two columns from 47.5rem. A form of one line stands in a line where the sheet around it has 40rem |
-| organisms | **Public bar** | guest, signed in | Does not adapt: a name and one button. They wrap when the text is very large |
-| organisms | **System page** | not found, our failure, maintenance | Two sheets side by side from 40rem |
-| organisms | **Hero** | one form | The promise beside the card from 62.5rem, the plumb bob from 75rem |
-| organisms | **Page section** | **emphasis:** paper, concrete, yellow, ink. One column or two | A split band has two columns from 56.25rem. The air above and below grows from 56 to 120px |
-| organisms | **Document shell** | with a side list, without | A container: its side list and its text answer to it |
-| organisms | **Settings shell** | people, plan and seats | A container, as the Document shell |
+| Level | Component | Axes and values | Behaviour at width | Movement |
+| --- | --- | --- | --- | --- |
+| atoms | **Button** | **emphasis:** outline, main, on ink, delete, confirm deletion. **size:** 44, 52, 56px, set by the place. **content:** a label, always | Adapts by a class of its place: `btn--wide` takes the whole line, `btn--snug` closes its sides in a dialog, `btn--row` has text that grows from 14 to 17px. The height stays, because a finger does not grow with a window | Answer: its ground and its words change in `--dur-fast` |
+| atoms | **Caption** | one form; display letters over a list of what is kept | Does not adapt: one short line | None: it has no state, nobody points at it |
+| atoms | **Disclosure** | **place:** question, footer column | The text under a question is capped by `--container-text` | Link: the answer comes from its question in `--dur-base`, over `--move-sm` |
+| atoms | **Field** | **content:** one line, number, text, definition, query. **state:** error, disabled. Takes in "Field, many lines" | In a form narrower than 40rem the definition and the query are 6 lines high, wider 3 to 4: the same text takes fewer lines | Answer: its ground changes in `--dur-fast` |
+| atoms | **Field label** | with a note or without | Does not adapt: one short line, it wraps | None: it has no state, nobody points at it |
+| atoms | **Hint** | help, error | Capped by `--container-text` | None: it has no state, nobody points at it |
+| atoms | **Link** | in a sentence, on a line of its own | Does not adapt: part of a sentence | None: an underline is there at once, nothing in between to show |
+| atoms | **Mark** | **meaning:** changed (orange), found (yellow) | Does not adapt: part of a sentence | None: it has no state, nobody points at it |
+| atoms | **Owner's mark** | **size:** 36, 48, 104px. Black, inverted on ink | Does not adapt: three sizes, set by the place | None: it has no state, nobody points at it |
+| atoms | **Radio** | one form, chosen or not | Does not adapt: it fills its cell. The group belongs to the Field row | Answer: its ground changes in `--dur-fast`, pointed at and chosen |
+| atoms | **Select** | one form | Does not adapt: it fills its row, a long name takes two lines. The open list is as wide as the box | Answer, as the Field. Link: its list comes from the box in `--dur-base`, over `--move-sm` |
+| atoms | **Tape** | **size:** card, small (16px). **state:** as of, later, down, empty, loading, unprinted | Does not adapt: it is a ruler and shows more marks when it is longer. The small one stops at 26.25rem | Status: a mark goes along an empty scale while a number loads, one way in `--dur-wait` |
+| atoms | **Value** | **content:** number, words, skeleton. **size:** card, figure | Grows with the window from 106px at 360 to 229px at 1280 on the card, with its card on the product page. Never cut | Status: the bars fade and return while a number is awaited, one way in `--dur-wait`. The number that takes their place comes in `--dur-base`, `value--came` |
+| atoms | **Wordmark** | one form | Does not adapt: one size everywhere | None: an underline is there at once, nothing in between to show |
+| molecules | **Action row** | in a form, in a dialog, stuck to the bottom of a phone | In a form, in a window from `--bp-row-sticks` to `--bp-shell-wide`, it holds to the bottom of the window. Narrower and wider it stands in its place. In a dialog two equal columns at every width | None: it holds other parts, and they answer |
+| molecules | **Attribution** | owner, contact | Does not adapt: the text wraps beside the mark | None: it holds other parts, and they answer |
+| molecules | **Banner** | **emphasis:** problem (black), news (outline), refusal (concrete). **size:** ordinary, large | Capped by `--container-text` | Link: the answer to Run or Test comes from above in `--dur-base`, over `--move-sm` |
+| molecules | **Breadcrumb** | one form | Does not adapt: it wraps | None: an underline is there at once, nothing in between to show |
+| molecules | **Comparison table** | one form | In a place narrower than 40rem each row is a block with the names of its columns | None: it has no state, nobody points at it |
+| molecules | **Connection** | **state:** not tested, testing, connected, broken. **content:** two names, a name and a value, a lost link | The line takes what the two names leave. In a place narrower than 32rem the time stands under the number instead of beside it | Status: the dashes run to the far end while a connection is tested, one turn in `--dur-wait` |
+| molecules | **Definition block** | current, before the change | The text grows from 20 to 26px. Two versions side by side belong to the Form | None: it holds other parts, and they answer |
+| molecules | **Empty list message** | one form, in a table or alone | Does not adapt: a sentence that wraps | None: it holds other parts, and they answer |
+| molecules | **Field row** | **content:** field, group of radios, secret already set | A group of radios stands in three columns where it has 32rem, one under another where it has less | None: it holds other parts, and they answer |
+| molecules | **Kept and not kept** | one form | As many columns as fit, at least 17.5rem each: two or one | None: it has no state, nobody points at it |
+| molecules | **Key and value rows** | on paper, on ink | The value stands beside its label while 20rem are left for it, then goes under it by itself | None: it has no state, nobody points at it |
+| molecules | **List head** | with a search, without | Heading, search and button in one line where they have 47.5rem, one under another where they have less | None: it holds other parts, and they answer |
+| molecules | **List row** | metric, source | A row of a table from 47.5rem, a block of three lines below that | None: an underline is there at once, nothing in between to show |
+| molecules | **Page heading** | with a lede, with a date | The heading grows from 56 to 96px, the sentence is capped by `--container-lede` | None: it holds other parts, and they answer |
+| molecules | **Panel** | **emphasis:** quiet, paper, gone (dashed). **size:** ordinary, large | `panel--sheet` is a container: what stands in it answers to its width. The other panels are not | None: it holds other parts, and they answer |
+| molecules | **Seats used** | one form. New: it stands on two screens | Does not adapt: one line and a sentence | None: it has no state, nobody points at it |
+| molecules | **Side list** | a column, a line that scrolls on a phone | A column where the page has 56.25rem, one line that scrolls where it has less (`side-list--line`). With text of 200% that is almost always the line | None: an underline is there at once, nothing in between to show |
+| molecules | **Slips** | one form | Side by side from 56.25rem. The number grows from 96 to 187px with its place | The show of a public page only, `motion.md` |
+| molecules | **Source line** | one form | Does not adapt: its button takes the whole line at every width, so both actions of the card are equal | None: it holds other parts, and they answer |
+| molecules | **State line** | **state:** as of, later, down, empty, loading, changed | The first line grows from 17 to 19px | None: it has no state, nobody points at it |
+| molecules | **Tiles** | **emphasis:** yellow, quiet, ink | In rows of 7 and 5 parts from 56.25rem, one under another below that | The show of a public page only, `motion.md` |
+| molecules | **Toast** | in a dialog, a strip under the header | Does not adapt: a line of text | Link: comes in `--dur-base`, over `--move-sm`. In a dialog from below, the strip from the header |
+| molecules | **Transfer** | on a band, on a sheet | In a place narrower than 32rem it closes its gaps. The words grow by themselves from 14 to 17px | The show of a public page only, `motion.md` |
+| organisms | **Dialog** | send, confirm deletion | In a window narrower than `--bp-shell-wide` a sheet from the bottom, wider a box of 32.5rem in the middle | Link: rises in `--dur-slow`, over `--move-md`, together with the veil |
+| organisms | **Listing** | metrics, sources | A table from 47.5rem, blocks below that. Never scrolls sideways | None: a frame that moves takes the text away from the eye |
+| organisms | **Members table** | a table, two lines a person on a narrow sheet. Added at stage 09, step 5 | A table where its sheet has 40rem, two lines a person below that, everything in one column below 14rem | None: a frame that moves takes the text away from the eye |
+| organisms | **Number card** | reader, analyst, public | Grows to 46rem (736px) and stops. The order of its parts never changes | None: a frame that moves takes the text away from the eye |
+| organisms | **Source section** | one form. Was a part of the card; its zones are its own: heading, rows, close | Does not adapt: its rows and its heading do | Link: comes from the button above it in `--dur-slow`, over `--move-md` |
+| organisms | **Analyst header** | one form | One line from `--bp-shell-wide`, two lines below it. It stays when the page is scrolled: narrow, only the line with the places stays | Link: the menu of the account comes from its name in `--dur-base`, over `--move-sm` |
+| organisms | **Footer** | full, app, minimal | Three open columns from `--bp-shell-wide`, closed one under another below it | None: a frame that moves takes the text away from the eye |
+| organisms | **Form** | page form, one line, inside a panel | Capped at 58rem when nothing stands beside it. With a panel two columns from 47.5rem. A form of one line stands in a line where the sheet around it has 40rem | None: a frame that moves takes the text away from the eye |
+| organisms | **Public bar** | guest, signed in | Does not adapt: a name and one button. They wrap when the text is very large | None: a frame that moves takes the text away from the eye |
+| organisms | **System page** | not found, our failure, maintenance | Two sheets side by side from 40rem | None: a frame that moves takes the text away from the eye |
+| organisms | **Hero** | one form | The promise beside the card from 62.5rem, the plumb bob from 75rem | The show of a public page only, `motion.md` |
+| organisms | **Page section** | **emphasis:** paper, concrete, yellow, ink. One column or two | A split band has two columns from 56.25rem. The air above and below grows from 56 to 120px | The show of a public page only, `motion.md` |
+| organisms | **Document shell** | with a side list, without | A container: its side list and its text answer to it | None: a frame that moves takes the text away from the eye |
+| organisms | **Settings shell** | people, plan and seats | A container, as the Document shell | None: a frame that moves takes the text away from the eye |
 
 **Emphasis of the button.** In the product: 170 buttons (52 main, 113 secondary, 4 open a deletion, 1 confirms it). In the coloured sample, 112 visible at one width: outline 65, main 34, on ink 8, delete 4, confirm 1. "Confirm deletion" occurs once in the product. It stays: the one place where a mistake cannot be undone has to look different.
 
 **The column "Behaviour at width"** was added by stage 10, 2026-12-27, and is its only author: the page of a component that adapts shows its cell under "Behaviour at width". A new row without it stops `_system.py`.
+
+**The column "Movement"** was added by stage 11, 2026-12-28, and is its only author: the page of a component that moves shows its cell under "Movement". The words say the job, `motion.md` says why.
 
 **Not an axis:** the width of a button. Stage 10 left three of five: `--wide`, `--snug` and `--row`. `--fit-desktop` and `--wide-phone` are gone, because a cell and a line do their work.
 

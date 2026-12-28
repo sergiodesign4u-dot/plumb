@@ -9,6 +9,7 @@ window.KIT_NAV = [
     { file: 'typography.html', label: 'Typography', blurb: 'Two fonts and the scale of sizes' },
     { file: 'geometry.html', label: 'Geometry', blurb: 'Spaces, corners, controls, the frame of a page' },
     { file: 'responsive.html', label: 'Responsive', blurb: 'Two points, thresholds, what each component does at width' },
+    { file: 'motion.html', label: 'Motion', blurb: 'Three jobs, three speeds, every moment that moves' },
     { file: 'signs.html', label: 'Drawn signs', blurb: 'The tape and the signs. Plumb has no icons' }
   ] },
   { group: 'Atoms', pages: [

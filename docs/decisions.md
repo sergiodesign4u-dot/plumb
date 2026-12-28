@@ -460,3 +460,19 @@ Asked for by the owner after stage 10. The report, in Russian: `docs/audit-2026-
 - **A heading grows less than the text around it on a phone at 200%.** *Why:* a word broken in the middle is worse than a smaller heading. It is the one exception to a size with a part in `rem`.
 - **The scripts stop at more:** any `style` and any stylesheet past the system, any question to the window but the points, a label without a class, a deletion inside a form, a sample whose component has no container, a page of a component without its six sections.
 - **The net under all movement in `base.css` stays until stage 11,** which lifts it for its audit and puts it back.
+
+### Stage 11, Animation, 2026-12-28
+
+The owner looked at every step. The reasoning is in `design/kit/docs/motion.md`.
+
+- **Three speeds, 150, 200 and 300ms.** *Why:* an answer slower than about 150ms is not an answer; 200ms was the only number the product had; a large thing at 200ms reads as a blink. *Rejected:* 200ms for everything, and 1, 1.4 and 1.8s for three repeats, which now share 1.4s.
+- **The colour of a control under the pointer still changes softly.** An exception to `transform` and `opacity` only.
+- **The product page has a show with GSAP:** the plumb bob swings, headings come line by line, the tape is pulled out, the slips are put down. The owner asked for it. It is on that page only, from our own folder, and the page is whole without it. *Not taken:* a number that counts up, because for a moment it is a wrong number.
+- **The tape of a number that loads is grey and empty, with a mark that looks for its place.** *Why:* yellow with a black part said an age nobody knew.
+- **Good and bad news move alike.** *Why:* a different movement would be a verdict.
+- **No movement between pages, and none when the layout changes at a point.** *Rejected:* `@view-transition`, which passes every page into the next one, also where nothing is linked.
+- **The net in `base.css` that stopped all movement is gone.** *Why:* it hid components that do not obey by themselves. The tokens do the work and `design/_system.py` stops the build at a literal. This replaces "puts it back" of the fourth audit.
+- **No references for the character.** The free limit of MotionSites was used up, and the leader of the benchmark has no movement in its menu. The character comes from `voice.md`.
+- **Not done now:** a toast that goes away by itself. It needs a state first, stage 12.
+- **For stage 12: the button on Pricing says "Ask for a workspace"** instead of "Sign in to start a workspace". *Why:* in the MVP Plumb creates the first workspace on request. `microcopy.md` changes when the screen is built.
+- **Before stage 12 comes the first test of the riskiest assumption,** with static cards, `research/docs/lean-ux-canvas.md`, block 8. *Why:* the look is still cheap to change.

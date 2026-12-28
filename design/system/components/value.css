@@ -11,5 +11,6 @@
 .value--most{--em:var(--fit-most)}   /* 13 to 18 */
 .value--sign{padding-top:.16em}   /* a currency sign is taller than a digit and needs room under the name */
 
-.skeleton{display:block;width:min(100%,3.1em);height:.74em;background:repeating-linear-gradient(90deg,var(--bg-quiet) 0 .5em,transparent .5em .62em);animation:value-wait 1.4s ease-in-out infinite alternate}
+.skeleton{display:block;width:min(100%,3.1em);height:.74em;background:repeating-linear-gradient(90deg,var(--bg-quiet) 0 .5em,transparent .5em .62em);animation:value-wait var(--dur-wait) var(--ease-standard) infinite alternate}
 @keyframes value-wait{to{opacity:.45}}
+.value--came{--from:0px;animation:appear var(--dur-base) var(--ease-enter)}   /* the number that takes the place of the bars, and only that one: a card that opens with its number shows it at once */

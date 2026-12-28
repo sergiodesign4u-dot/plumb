@@ -155,6 +155,12 @@ Rules in `voice/docs/voice.md`, every string in `voice/docs/microcopy.md`. Say w
 
 **The header stays when the page is scrolled and is the only carrier of the navigation at every width.** *Forbids:* a bar at the bottom, a menu behind a button, a card shown beside the registry.
 
+## Movement
+
+**Something moves only when it does one of three jobs:** a link shows where a thing came from, a status shows that the work goes on, an answer shows that a control heard you. Moments, reasons and what moves on each screen: `design/kit/docs/motion.md`. *Forbids:* a duration or a curve past `tokens.css`, a movement in the file of a screen, anything but `transform`, `opacity` and the colours of a control, a rule for less motion on `*`, a number that counts up, a bounce, a different movement for good and bad news.
+
+**The product page has a show with GSAP, and only it.** *Forbids:* the show on a card or on another page without the owner.
+
 ## Adding to the system
 
 **A new thing appears in `design/system/` first and on the screen second.** Steps for a component, a pattern, a value and a rule: `design/kit/docs/architecture.md`, "Adding to the system". *Forbids:* a style that lives on a screen only, and a gap patched on the screen instead of written into `design/kit/docs/backlog.md`.

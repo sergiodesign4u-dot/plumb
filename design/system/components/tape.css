@@ -1,5 +1,5 @@
 /* Tape. Atom, the drawing of the age of a number. Page: design/kit/tape.html. aria-hidden: the words above it say the same.
-   Reads: tape-fill, tape-line, text-on-tape, text-label-on-inverse, line-strong, bg-surface, text-primary, bg-changed.
+   Reads: bg-quiet, tape-fill, tape-line, text-on-tape, text-label-on-inverse, line-strong, bg-surface, text-primary, bg-changed.
    Markup: data-state (none is "as of", late, down, empty, loading), data-run and data-now for the printed times.
    The rulers keep their own numbers: 24 and 13px for the marks of the card, 18 and 10 of the empty list, 7 of the row. */
 .tape{--run:8%;--age:28.6%;--at:11.2%;--major:14.286%;position:relative;display:block;height:var(--space-tape);overflow:hidden;border-block:var(--border-control) solid var(--line-strong);color:var(--text-on-tape);font:800 var(--size-tape)/1 var(--font-display);
@@ -16,8 +16,10 @@
 .tape[data-state=down]::before{bottom:1.1875rem;left:var(--space-card);padding:var(--space-8) var(--space-12);border:var(--border-control) solid var(--line-strong);background:var(--bg-surface);color:var(--text-primary)}
 .tape[data-state=empty],.tape--blank{--run:36.6%;--age:0%;color:var(--text-primary);background-color:transparent;
   background-image:repeating-linear-gradient(90deg,var(--line-strong) 0 2px,transparent 2px var(--major)),repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px calc(var(--major)/5));background-position:0 0;background-size:100% 1.5rem,100% .8125rem}
-.tape[data-state=loading]{--run:0%;--age:18%;--at:0%;animation:tape-run 1.8s cubic-bezier(.65,0,.35,1) infinite alternate}
-@keyframes tape-run{to{background-position:100% 0,0 0,0 0}}
+.tape[data-state=loading]{--age:0%;background-color:var(--bg-quiet);
+  background-image:repeating-linear-gradient(90deg,var(--line-strong) 0 2px,transparent 2px var(--major)),repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px calc(var(--major)/5));background-position:0 0;background-size:100% 1.5rem,100% .8125rem}   /* nothing is measured yet: no yellow and no black part. The ground is that of the bars above it */
+.tape[data-state=loading]::after{content:"";inset:0;border-left:var(--space-4) solid var(--line-strong);transform:translateX(-100%);animation:tape-seek var(--dur-wait) var(--ease-standard) infinite alternate}   /* a mark that looks for its place. Less motion: it stays outside and the scale stands still */
+@keyframes tape-seek{from{transform:none}to{transform:translateX(calc(100% - var(--space-4)))}}
 
 /* small: in a row of the registry and on a tile */
 .tape--small{--w:4.2%;height:var(--space-16);border:var(--border-hair) solid var(--line-strong);background-image:linear-gradient(var(--tape-line),var(--tape-line)),repeating-linear-gradient(90deg,var(--tape-line) 0 1px,transparent 1px 12.5%);background-position:100% 0,0 0;background-size:var(--w) 100%,100% 7px}

@@ -103,8 +103,8 @@ document.addEventListener('click', function (e) {
   var s = document.getElementById('source'), h = s && s.querySelector('h2');
   if (!h || !/\/(number-card|product-page)[^/]*$/.test(document.referrer)) return;
   var show = function () {
-    var q = s.getBoundingClientRect();
-    window.scrollTo(0, scrollY + Math.max(0, Math.min(q.bottom - innerHeight + 12, q.top - 120)));
+    var q = s.getBoundingClientRect(), on = new DOMMatrix(getComputedStyle(s).transform).m42;   /* it is still on its way: count from where it will stand */
+    window.scrollTo(0, scrollY + Math.max(0, Math.min(q.bottom - on - innerHeight + 12, q.top - on - 120)));
   };
   h.tabIndex = -1; h.focus({ preventScroll: true }); show();
   if (document.fonts) document.fonts.ready.then(show);

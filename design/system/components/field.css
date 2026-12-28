@@ -1,6 +1,6 @@
 /* Field. Atom: input and textarea. Page: design/kit/field.html. A select wears it too, see select.css.
    Reads: line-control, line-strong, bg-field, bg-hover-quiet, line-focus-gap, bg-disabled, text-primary, text-secondary, text-disabled. */
-.field{width:100%;min-height:var(--control-large);padding:0 var(--space-16);border:var(--border-control) solid var(--line-control);border-radius:var(--radius-card);background-color:var(--bg-field);color:var(--text-primary);font:inherit;text-overflow:ellipsis;transition:background-color .2s}
+.field{width:100%;min-height:var(--control-large);padding:0 var(--space-16);border:var(--border-control) solid var(--line-control);border-radius:var(--radius-card);background-color:var(--bg-field);color:var(--text-primary);font:inherit;text-overflow:ellipsis;transition:background-color var(--dur-fast) var(--ease-standard)}
 .field::placeholder{color:var(--text-secondary);opacity:1}
 .field:placeholder-shown::-webkit-search-cancel-button{display:none}
 

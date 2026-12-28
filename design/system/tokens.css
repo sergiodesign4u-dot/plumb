@@ -120,7 +120,22 @@
   --container-lede:42ch;  /* a sentence under a heading, larger type */
   --grid-gap:1rem;  /* between equal sheets */
   --grid-col-min:17.5rem;  /* narrowest sheet in a grid of equals. The count of columns is not a token: auto-fit counts them */
+
+  /* movement. Stage 11. Not a colour, so there is no pair in the dark theme. The moments and why each number: design/kit/docs/motion.md */
+  --dur-fast:150ms;  /* answer: pointed at, chosen. Slower stops reading as an answer. Was 200ms */
+  --dur-base:200ms;  /* link inside a component: menu, question, toast, banner, a number that has come. The one duration the product had */
+  --dur-slow:300ms;  /* link, a large surface: dialog, source section */
+  --dur-wait:1.4s;  /* status: one turn of a repeat, for all three. Were 1, 1.4 and 1.8s. Owner, 2026-12-28 */
+  --ease-standard:cubic-bezier(.4,0,.2,1);  /* a change in place, a repeat there and back */
+  --ease-enter:cubic-bezier(0,0,.2,1);  /* something appears: at once, then slower, and never past its place */
+  --ease-even:linear;  /* a line that runs one way without an end */
+  --move-sm:4px;  /* small things: menu, toast, banner, answer of a question */
+  --move-md:12px;  /* large things: dialog, source section */
 }
+
+/* Less motion: the same tokens get other values, so a component that reads them obeys by itself. 0s stops a repeat, 1ms would make it flicker.
+   A query cannot be asked with var(), which is why the points above are written out. Setting a variable inside a query works. */
+@media(prefers-reduced-motion:reduce){:root{--dur-fast:1ms;--dur-base:1ms;--dur-slow:1ms;--dur-wait:0s;--move-sm:0px;--move-md:0px}}
 
 /* ---------- SEMANTIC ---------- */
 :root,[data-theme="light"]{

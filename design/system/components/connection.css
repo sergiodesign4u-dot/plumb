@@ -6,15 +6,16 @@
 
 /* state: the line. It comes from the test, never from a designer */
 .connection i{height:6px;background:var(--fill-drawing)}
-.connection[data-line=none] i,.connection[data-line=try] i{background:repeating-linear-gradient(90deg,var(--fill-drawing) 0 14px,transparent 14px 28px)}
-.connection[data-line=try] i{animation:connection-run 1s linear infinite}
-@keyframes connection-run{to{background-position:28px 0}}
+.connection[data-line=none] i{background:repeating-linear-gradient(90deg,var(--fill-drawing) 0 14px,transparent 14px 28px)}
+.connection[data-line=try] i{overflow:hidden;background:none}
+.connection[data-line=try] i::before{content:"";display:block;height:100%;margin-left:-56px;background:repeating-linear-gradient(90deg,var(--fill-drawing) 0 14px,transparent 14px 28px);animation:connection-run var(--dur-wait) var(--ease-even) infinite}   /* two dashes and two gaps a turn, so the turn is not seen */
+@keyframes connection-run{to{transform:translateX(56px)}}
 .connection[data-line=off] i{height:30px;background:linear-gradient(var(--fill-drawing),var(--fill-drawing)) 0 50%/40% 6px no-repeat,linear-gradient(var(--fill-drawing),var(--fill-drawing)) 100% 50%/40% 6px no-repeat,linear-gradient(var(--fill-drawing),var(--fill-drawing)) 40% 0/6px 100% no-repeat,linear-gradient(var(--fill-drawing),var(--fill-drawing)) 60% 0/6px 100% no-repeat}
 
 /* the far end is a slot for the number */
 .connection .connection__value{display:flex;align-items:baseline;gap:var(--space-12);font-weight:900;font-size:min(var(--size-title),9vw,40cqi/var(--em,var(--fit)))}   /* a long number wears the class of its length, as on the card: value--long, --longest, --most */
 .connection__value .skeleton{width:3.1em}   /* a fixed width: in a column that fits its content 100% is nothing */
-.connection__value>span:not(.skeleton){font:500 var(--size-small)/1 var(--font-text)}
+.connection__value>span:not(.skeleton,.value--came){font:500 var(--size-small)/1 var(--font-text)}
 .connection:not([data-line=try]) .skeleton{animation:none}
 @container(width<32rem){.connection .connection__value{flex-direction:column;gap:var(--space-4);padding:var(--space-8) var(--space-12)}.connection__value .skeleton{width:1.8em}}   /* the time goes under the number and never away */
 

@@ -114,6 +114,10 @@ Two cases the script asks about by name: a class that is not called like its fil
 
 **A screen never has `@media`, `@container` or `style`.** If a screen behaves badly at some width, the repair is in its component, its pattern or a token. The script stops when it finds one.
 
+**Movement** goes from the first to the last: a component that is already there brings its own; then a token of `tokens.css`; then the file of the component, on a state it already has; then the file of a pattern. First comes a row in "Moments" of `design/kit/docs/motion.md` with one of the three jobs: without a job there is no movement. Properties are named one by one, only `transform`, `opacity` and the colours of a control. The component gets its words in the column "Movement" of `inventory.md`, also when it does not move, with the reason. **A new duration is a decision of the owner.**
+
+**A screen never has `transition`, `animation` or `@keyframes`.** What moves on each screen is listed in `motion.md`, "Screens". The script stops at a movement in a screen, at a duration written by hand, and at a property that is not on the list.
+
 **A rule of use** is a row in "Rules of use" above with "Taken from" filled in: counted on screens, decided by the owner, or caught by a critique. The pages of its components show it by themselves.
 
 ## Where a change goes
@@ -124,6 +128,7 @@ Two cases the script asks about by name: a class that is not called like its fil
 | A look of one component | Its file in `design/system/components/` |
 | A composition | Its file in `design/system/patterns/` |
 | Behaviour at a width | The file of the component, then its row in `inventory.md`. Points and thresholds: `design/kit/docs/responsive.md` |
+| Movement | `tokens.css` or the file of the component, then `inventory.md` and `motion.md` |
 | Words | `voice/docs/microcopy.md`, then `edits()` of `design/_build.py` if the grey page keeps the old ones, then `python3 voice/build.py` |
 | A screen in `design/` | Never by hand, it is generated |
 | A new screen in colour | `design/_build.py` and `design/_names.py`, the steps are below |

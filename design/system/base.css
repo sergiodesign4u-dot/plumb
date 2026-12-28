@@ -33,4 +33,5 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
 /* focus: only for the keyboard. A black area turns the ring yellow in the file of its component */
 :focus-visible{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
 
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* movement: the one way a thing appears. Its component says how far in --from, and always says it, because children inherit it. design/kit/docs/motion.md */
+@keyframes appear{from{opacity:0;transform:translateY(var(--from,0px))}}

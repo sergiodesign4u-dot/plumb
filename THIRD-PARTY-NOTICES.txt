@@ -15,3 +15,7 @@ cover it.
    beside it. SIL Open Font License 1.1.
    Work Sans: Copyright 2019 The Work Sans Project Authors
    Big Shoulders Display: Copyright 2019 The Big Shoulders Project Authors
+
+5. GSAP 3.15.1, with ScrollTrigger and SplitText. Unchanged copies stand in
+   design/system/vendor/gsap/. Copyright 2026, GreenSock. All rights reserved.
+   Standard "no charge" license, https://gsap.com/standard-license

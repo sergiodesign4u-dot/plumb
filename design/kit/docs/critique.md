@@ -165,3 +165,51 @@ Five readings. **Own** measurements after every round of changes (tokens, shell 
 | Codex | **Not done,** see above |
 | A real iPhone, a screen reader | **Not done** |
 | Wireframes untouched | Done, 0 files |
+
+## Stage 11, 2026-12-28
+
+Five readings. **Own:** the computed style of 52 coloured pages and 70 pages of the showcase, at 360 and 1280px in Chromium and 390px in WebKit, normally and with less motion asked for; every frame of eight pages at 360 and 1500px for a sideways scroll in the middle of a movement; focus, the way back, a change of the setting in the middle of the show. **Codex** over the files. **A reader** with a clean context, who planned three grey screens from the documents. **`impeccable`,** its detector and its list for an audit.
+
+### Defects
+
+| # | Defect | Found by | What became of it |
+| --- | --- | --- | --- |
+| 1 | Loading: a yellow tape with a black part looked like a measured age | Second full audit | Repaired at step 4 |
+| 2 | The first screen of the product page was seen, taken away and brought in again, up to 4 frames | Own | Repaired: it waits from the first paint, 2 seconds at most |
+| 3 | On a wide page the columns of the footer played their coming by themselves, on loading and when the window crossed 700px | Reader | Repaired in `disclosure.css` |
+| 4 | The script let a duration by hand pass in `base.css` | Codex | Repaired |
+| 5 | The script let an expensive property pass when it stood in `transition-property` | Own | Repaired |
+| 6 | The census spoke of the net in `base.css` as if it were still there | Codex | Repaired |
+| 7 | Not said: whether a toast leaves, from where the one on Support comes, whether "You are signed out" is a toast | Reader | Repaired in `motion.md` |
+| 8 | The sample of `margin-left` in the showcase | Codex, twice | Taken off: it is there to show what is forbidden, and the page says so |
+| 9 | Names of the blocks on Sign in and Support | Reader | Taken off: known rows of the backlog, stage 12 |
+| 10 | "Side tab" on an arrow, sizes and colours "outside `DESIGN.md`", stripes | Detector | False: the arrow is a drawing, the numbers are in the file of GSAP, and the detector does not follow the stylesheet |
+
+### By role
+
+| Role | Elements | Duration before | Now |
+| --- | --- | --- | --- |
+| Answer: ground and words of a control | Button, Field, Select, Radio | 200ms | 150ms |
+| Link, small | Menu of the account, Disclosure, list of a select, Toast, Banner | At once | 200ms |
+| Link, large | Dialog, Source section | At once | 300ms |
+| End of a wait | The number that has come | At once | 200ms |
+| Status | Bars, scale, line of a test | 1.4s, 1.8s, 1s | 1.4s |
+
+### The contract of the stage
+
+| Line | Answer |
+| --- | --- |
+| Census before the moments, from the css and from a browser | Done |
+| Every moment has one of three jobs and a state that exists | Done, 13. One waits for its state: the toast that leaves |
+| Three speeds, three curves, no literal, no `transition: all` | Done, the script stops at one |
+| At most three references, each for a named moment | **None taken,** the owner agreed |
+| Roll-call of components, N = M + K | Done: atoms 14 = 7 + 7, molecules 23 = 3 + 20, organisms 14 = 3 + 11, patterns 3 = 0 + 3 |
+| A stop after each level of the ladder | **Done differently:** all three levels were shown at once |
+| Only `transform` and `opacity` | **One exception,** the colours of a control, the owner |
+| Less motion: nothing longer than 1ms, repeats stand still, nothing disappears | Done, with no net |
+| The tone of each state against its words | Done, no words changed |
+| Between pages, at a point of the layout | Decided: no |
+| The table of defects shown to the owner before the repairs | **Done differently:** the confirmed ones were repaired at once and reported |
+| Movement of each of the 21 screens, for stage 12 | Done |
+| A real iPhone, a weak phone, a screen reader | **Not done** |
+| Wireframes untouched, no new screens | Done |

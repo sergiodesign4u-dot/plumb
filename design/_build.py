@@ -84,7 +84,7 @@ DECOR = {
 for look in ('none', 'try', 'on', 'off'):   # the line from the source to Plumb: not tested, being tested, answers, does not answer
     for source in ('Snowflake', 'BigQuery'): DECOR[f'line {look} {source}'] = art('connection', f'<b>{source}</b><i></i><b>Plumb</b>', 'div').replace(' aria', f' data-line="{look}" aria')
 
-    DECOR[f'query {look}'] = art('connection', '<b>Snowflake</b><i></i><b class="connection__value">' + ('18,432<span>2:25 PM</span>' if look == 'on' else '<span class="skeleton"></span>') + '</b>', 'div').replace(' aria', f' data-line="{look}" aria', 1)
+    DECOR[f'query {look}'] = art('connection', '<b>Snowflake</b><i></i><b class="connection__value">' + ('<span class="value--came">18,432</span><span>2:25 PM</span>' if look == 'on' else '<span class="skeleton"></span>') + '</b>', 'div').replace(' aria', f' data-line="{look}" aria', 1)
 # after the critique of 2026-12-24: the message names the metric and leads to its card, where Send is
 SAVED = ('<p class="toast" role="status">Metric saved</p>', '<p class="toast toast--strip" role="status">Weekly active accounts is saved. <a href="number-card-analyst.html">Open the card</a></p>')
 DECOR['lost'] = art('connection connection--plain connection--lost', '<b>plumb.app/m/8f2c41</b><i></i><b></b>', 'div').replace(' aria', ' data-line="off" aria')
@@ -223,6 +223,8 @@ def settings(m):   # the sheets have headings of their own; a label holds its fi
     m = re.sub(r'<p><a (href="[^"]*plan-and-seats.html">)', r'<p><a class="link" \1', m)   # a link on a line of its own
     return re.sub(r'<label>(\s*)<span class="caption">', r'<label class="field-row">\1<span class="label">', m)
 
+SHOW = ''.join(f'\n<script src="system/{x}.js"></script>' for x in ('vendor/gsap/gsap.min', 'vendor/gsap/ScrollTrigger.min', 'vendor/gsap/SplitText.min', 'scripts/public-motion'))   # the show of a public page, motion.md
+FIRST = '\n<script src="system/scripts/public-motion-first.js"></script>'
 def product(m):
     m = re.sub(r'<h3 class="card__name">(.*?)</h3>', r'<h2 class="card__name">\1</h2>', m)   # no level is skipped after the h1
     m = m.replace('class="value"', 'class="value value--figure"').replace('class="source-line"', 'class="source-line source-line--last"')
@@ -328,11 +330,11 @@ def build(name):
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="system/index.css">
 <link rel="stylesheet" href="_nav.css">
-<script src="_panel.js"></script>
+<script src="_panel.js"></script>{FIRST if name.startswith('product-page') else ''}
 </head>
 {body}
 {m}
-<script src="_ctx.js"></script>
+<script src="_ctx.js"></script>{SHOW if name.startswith('product-page') else ''}
 <script src="_nav.js"></script>
 </body>
 </html>

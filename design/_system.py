@@ -48,6 +48,19 @@ for f, t in CSS.items():
     lost = set(re.findall(r'var\(--([\w-]+)', t)) - KNOWN; assert not lost, f'{f}: no such token {lost}'
     if '/components/' in f or '/patterns/' in f:
         raw = (set(re.findall(r'--color-[\w-]+|#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl|hwb|lab|lch|oklab|oklch|color)a?\([^)]*\)', t)) | {x for v in re.findall(r':([^:;{}]+)(?=[;}])', t) for x in re.findall(NAMED, v, re.I)}) - PAST.get(f.split('/')[-1], set()); assert not raw, f'{f}: a colour past its role {raw}'
+# movement: a component reads its numbers from tokens.css and names what it changes; only the product page has the show
+for f, t in CSS.items():
+    if not f.endswith('/tokens.css'):
+        odd = [x for x in re.findall(r'(?:transition|animation)[\w-]*:([^;}]+)', t) if re.search(r'(?<![\w-])[\d.]+m?s\b|cubic-bezier|(?<![\w-])(?:ease|linear|all)(?![\w-])', x)]; assert not odd, f'{f}: a movement past the tokens {odd}. Durations and curves come from tokens.css, properties are named one by one'
+for f in glob.glob('design/*.html'):
+    t = open(f).read(); assert not re.search(r'@keyframes|\b(?:transition|animation)(?:-\w+)*\s*:', t), f'{f}: movement in the file of a screen. It lives in the component, architecture.md'
+    n = t.count('system/vendor/gsap/'); assert (n > 0) == f.startswith('design/product-page'), f'{f}: the show belongs to the product page only, motion.md'
+CHEAP = {'transform', 'opacity', 'background-color', 'color'}   # motion.md, "Price of a frame"
+for f, t in CSS.items():
+    dear = {x.strip().split()[0] for d in re.findall(r'(?<![\w-])transition(?:-property)?:([^;}]+)', t) for x in re.sub(r'\([^)]*\)', '', d).split(',')} | {x for k in re.findall(r'@keyframes [\w-]+\{((?:[^{}]*\{[^{}]*\})*)\}', t) for x in re.findall(r'(?:^|[{;])\s*([\w-]+):', re.sub(r'[^{}]*\{', '{', k))}
+    assert dear <= CHEAP | {'none'}, f'{f}: moves {dear - CHEAP}. Only transform, opacity and the colours of a control move, motion.md'
+    assert not re.search(r'@media\s*\(prefers-reduced-motion[^{]*\{\s*\*', t), f'{f}: a rule for less motion on *. It hides a component that does not read the tokens, motion.md'
+for n in [x for x in P if x.startswith(('dur-', 'ease-', 'move-'))]: assert any(f'var(--{n})' in t for t in CSS.values()), f'--{n}: no component reads it'
 # width: two points, named in tokens.css; thresholds of containers, listed in responsive.md; nothing in the file of a screen
 RESP = open('design/kit/docs/responsive.md').read(); resp = dict(re.findall(r'^## (.+?)\n(.*?)(?=^## |\Z)', RESP, re.M | re.S))
 BP = {v for n, v in P.items() if n.startswith('bp-')}; assert len(BP) <= 2, 'a third point is a decision of the owner'
@@ -87,7 +100,8 @@ def md(t):
             tag = 'ul' if l[0] == '-' else 'ol'; it = []
             while i < len(L) and re.match(r'(- |\d+\. )', L[i]): it.append('<li>' + md1(re.sub(r'^(- |\d+\. )', '', L[i])) + '</li>'); i += 1
             out.append(f'<{tag}>' + ''.join(it) + f'</{tag}>'); continue
-        if l.strip(): out.append(f'<p>{md1(l)}</p>')
+        if l.startswith('### '): out.append(f'<h3>{md1(l[4:])}</h3>')
+        elif l.strip(): out.append(f'<p>{md1(l)}</p>')
         i += 1
     return ''.join(out)
 def page(f, title, lead, secs, head=''):
@@ -176,7 +190,7 @@ page('geometry', 'Geometry', 'Spaces, controls, corners and the frame of a page.
  ('controls', 'Controls', '<div class="kit-boxes">' + ''.join(f'<div><i style="height:{P[n]};border-radius:var(--radius-card)">{P[n]}</i>{val(n)}<small>{esc(c)}</small></div>' for n, v, c in PRIM if n.startswith('control')) + '</div>'),
  ('corners', 'Corners, borders, shadows', '<div class="kit-boxes">' + ''.join(f'<div><i style="border-radius:var(--{n})' + (';width:84px' if n == 'radius-round' else '') + f'"></i>{val(n)}</div>' for n in P if n.startswith('radius')) + '</div><div class="kit-boxes">' + ''.join(f'<div><i style="border:0;border-bottom:var(--{n}) solid var(--line-strong)"></i>{val(n)}</div>' for n in P if n.startswith('border')) + '</div><div class="kit-pair">' + ''.join(f'<div data-theme="light" style="padding:32px 32px 72px;background:var(--{g});color:var(--text-primary)"><div style="padding:24px;border-radius:var(--radius-card);background:var(--bg-surface);box-shadow:var(--{n})"><code>--{n}</code></div></div>' for n, g in (('shadow-card', 'bg-page-value'), ('shadow-plain', 'bg-page'))) + '</div>'),
  ('frame', 'The frame of a page', table(['Name', 'Value', 'Work'], [(f'<code>--{n}</code>', f'<code>{v}</code>', esc(c)) for n, v, c in PRIM if n.startswith(('container', 'grid'))]) + '<p>When they are used and what changes at which width: <a href="responsive.html">Responsive</a>.</p>'),
- ('motion', 'Movement', '<p>Three endless movements: the skeleton of a value, the tape while a number loads, the line while a connection is tested. One change of colour takes .2s. All stop when a person asked their system for less motion. Stage 11 gives them names.</p>')])
+ ('motion', 'Movement', '<p>Durations, curves, distances and every moment that moves: <a href="motion.html">Motion</a>.</p>')])
 
 # drawn signs
 sg = lambda cls, n, t, inner='', st='': f'<div><span class="sign {cls}"' + (f' style="{st}"' if st else '') + f'>{inner}</span><b>{n}</b><small>{t}</small></div>'
@@ -269,12 +283,14 @@ for r in USE:
     assert len(r) >= 5 and all(r), f'rule of use {r[0]}: an empty cell, "Taken from" included'
     odd = set(r[4].split(', ')) - set(MADE.values()); assert not odd, f'rule of use {r[0]}: no such component {odd}'
 assert [int(r[0]) for r in USE] == list(range(1, len(USE) + 1)), 'the numbers of the rules of use do not run in order'
-_i = open('design/kit/docs/inventory.md').read(); WIDTH = {}
+_i = open('design/kit/docs/inventory.md').read(); WIDTH, MOVE = {}, {}
 for r in re.findall(r'^\| (?:atoms|molecules|organisms) \| (.*) \|$', _i[_i.index('## Consolidation'):], re.M):
-    c = r.split(' | '); assert len(c) == 3 and c[2].strip(), f'inventory.md, "Consolidation": {c[0]} has no "Behaviour at width"'
-    WIDTH[c[0].strip('*')] = c[2]
+    c = r.split(' | '); assert len(c) == 4 and c[2].strip() and c[3].strip(), f'inventory.md, "Consolidation": {c[0]} has no "Behaviour at width" or no "Movement"'
+    WIDTH[c[0].strip('*')] = c[2]; MOVE[c[0].strip('*')] = c[3]
 def at_width(label):
     return '' if WIDTH[label].startswith('Does not adapt') else f'<h3>Behaviour at width</h3><p>{md1(WIDTH[label])}.</p><p><a href="responsive.html">All points and thresholds</a></p>\n'
+def moving(label):
+    return '' if MOVE[label].startswith('None') else f'<h3>Movement</h3><p>{md1(MOVE[label])}.</p><p><a href="motion.html">See it move</a></p>\n'
 for f, label in MADE.items():
     css = open(f'design/system/components/{f}.css').read()
     s = open(f'design/kit/src/{f}.html').read()
@@ -286,6 +302,7 @@ for f, label in MADE.items():
     s = s.replace('{{tech}}', tech(f, css, CLS.get(f, f))); assert '{{' not in s, f
     s = re.sub(r'(<!-- section rule .*?)(?=<!-- section )', lambda x: x[1] + limits(label), s, count=1, flags=re.S)
     s = re.sub(r'(<!-- section anatomy .*?)(?=<!-- section )', lambda x: x[1] + at_width(label), s, count=1, flags=re.S)
+    s = re.sub(r'(<!-- section states .*?)(?=<!-- section )', lambda x: x[1] + moving(label), s, count=1, flags=re.S)
     lead, *secs = re.split(r'<!-- section ', s.replace('<!-- lead -->', ''))
     got = [x.split(' | ')[0] for x in secs]; assert got == ['anatomy', 'variants', 'use', 'rule', 'states', 'code'], f'design/kit/src/{f}.html has the sections {got}. A page of a component has six: anatomy, variants, use, rule, states, code'
     secs = [(x.split(' | ')[0], x.split(' | ')[1].split(' -->')[0], x.split(' -->', 1)[1].strip()) for x in secs]
@@ -351,10 +368,19 @@ page('responsive', 'Responsive', 'One layout that breathes. Two points for the w
  ('shell', 'Shell', R('Shell') + windows(('define-metric', 360, 420, 'Narrow: two lines, the second one stays')) + windows(('define-metric', 1280, 420, 'Wide: one line, it stays'))),
  ('components', 'Components', ''.join(behaves(l) for l in ('atoms', 'molecules', 'organisms'))),
  ('patterns', 'Patterns', table(['Pattern', 'Behaviour at width'], [('<a href="page-frame.html">Frame of a page</a>', 'Capped as wide as a card, or wide with the content capped at 75rem'), ('<a href="way-back.html">Heading with a way back</a>', 'Does not adapt: the path wraps'), ('<a href="side-page.html">Page with a side list</a>', 'The list is a column of 13.75rem from 56.25rem, one line above the content below that')]) + windows(('privacy', 360, 480, 'A document, 360px')) + windows(('privacy', 1280, 480, 'A document, 1280px'))),
- ('new', 'New behaviour', R('New behaviour')),
+ ('new', 'New behaviour', R('New behaviour') + '<p>Whether anything moves when the layout changes at a point: <a href="motion.html">Motion</a>.</p>'),
  ('audit', 'Every screen', R('Audit of the screens')),
  ('census', 'Census', R('Census') + '<h3>Widths where it used to break</h3>' + R('Widths where it used to break')),
  ('ban', 'What a screen may not do', R('What a screen may not do'))])
+
+# motion: the words are motion.md, the samples are design/kit/src/motion.html and move by the tokens
+MOT = dict(re.findall(r'^## (.+?)\n(.*?)(?=^## |\Z)', open('design/kit/docs/motion.md').read(), re.M | re.S))
+for n, v in re.findall(r'`--((?:dur|ease|move)-\w+)` \| (\S+) \|', MOT['Durations'] + MOT['Curves'] + MOT['Distances']): assert P[n] == v, f'motion.md says --{n} {v}, tokens.css {P[n]}'
+named = {n for n in P if n.startswith(('dur-', 'ease-', 'move-'))}; assert named == set(re.findall(r'^\| `--([\w-]+)`', MOT['Durations'] + MOT['Curves'] + MOT['Distances'], re.M)), 'motion.md and tokens.css name different tokens of movement'
+s = open('design/kit/src/motion.html').read()
+s = re.sub(r'\{\{md (.+?)\}\}', lambda m: md(MOT[m[1]]), s); assert '{{' not in s
+lead, *secs = re.split(r'<!-- section ', s.replace('<!-- lead -->', ''))
+page('motion', 'Motion', lead.strip(), [(x.split(' | ')[0], x.split(' | ')[1].split(' -->')[0], x.split(' -->', 1)[1].strip()) for x in secs], '<script src="_motion.js" defer></script>\n')
 
 # guide
 s = open('design/kit/src/why.html').read()
