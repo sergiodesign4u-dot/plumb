@@ -616,7 +616,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | trust and security | unchanged | says where it goes | `pricing` |
 | What counts as a seat? | unchanged | plain | `pricing` |
 | A person who connects a source, writes a definition or puts their name on one. Opening a card, reading its definition, checking where the figure came from and passing it on is not a seat and never becomes one. | A person who connects a source, defines a metric or owns one. Opening a card, reading its definition, seeing where the number came from and sending it on never takes a seat. | D2, D3, D15 | `pricing` |
-| Sign in to start a workspace | unchanged until stage 12 | verb and object, 28 chars. In the MVP Plumb creates the first workspace on request, so stage 12 changes these words. Owner, 2026-12-26 | `pricing` |
+| Sign in to start a workspace | unchanged until stage 12, then "Ask for a workspace" | verb and object. In the MVP Plumb creates the first workspace on request, so the button leads to Support and contact, 6.7. Owner, 2026-12-28 | `pricing` |
 | Sign-in is through your identity provider. By signing in you agree to the  | You sign in through your identity provider. By signing in you agree to the  | person as the actor | `pricing` |
 | Terms of service | unchanged | sentence case | `pricing` |
 | , and what we store is set out in the  | . What we keep is in the  | D16 | `pricing` |
@@ -798,7 +798,7 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 | (nothing), a changed query with the same text, node 2.5 | Dana Reyes changed the query on August 3. The text is the same. | the second line of the changed state; no previous text is shown | not drawn |
 | (nothing), editing a metric when only the query changed, node 4.7 | If you save, cards already sent will show that the query changed. | the consequence, without a promise of a previous text. Owner, 2026-12-24 | not drawn |
 | (nothing), a link older than the previous definition, node 2.5 | The definition changed more than once since this link was made. Dana Reyes changed it last on August 3. | the changed state when the text of the link is no longer kept. Only the current definition is shown. Owner, 2026-12-26 | not drawn, stage 12 |
-| (nothing), the query returned no time of its data, nodes 2.3 and 4.1 | Queried at 2:25 PM | the only time we know. No age, no expected cadence, no "Later than expected". Owner, 2026-12-26 | not drawn, stage 12 |
+| (nothing), the query returned no time of its data, nodes 2.3, 2.7 and 4.1 | Queried at 2:25 PM | the only time we know. No age, no expected cadence, no "Later than expected"; in the source section no rows "Data as of" and "Expected update". Owner, 2026-12-26 and 2026-12-28 | not drawn, stage 12 |
 | (nothing), a row of a metric whose query returned nothing, node 4.1 | The query ran and returned nothing. Queried at 2:25 PM | an empty metric must not look healthy. Owner, 2026-12-27 | not drawn, stage 12 |
 | (nothing), an overdue row, node 4.1 | As of 9:05 AM, 5 hours ago. Later than expected. Queried at 2:25 PM | late at the last query, not at the moment of reading. Owner, 2026-12-27 | not drawn, stage 12 |
 | (nothing), the card of a signed-in analyst for 30 days after a change, nodes 2.1 and 0.4 | Definition changed August 3 | the words of the registry, beside the definition. Owner, 2026-12-27 | not drawn, stage 12 |

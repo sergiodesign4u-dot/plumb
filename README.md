@@ -18,6 +18,7 @@
 - Tokens + Components (the system): https://sergiodesign4u-dot.github.io/plumb/design/kit/overview.html
 - Design System (guide: why, how to use, how to grow): https://sergiodesign4u-dot.github.io/plumb/design/kit/why.html
 - Responsive (points, thresholds, every screen at every width): https://sergiodesign4u-dot.github.io/plumb/design/kit/responsive.html
+- Animation (tokens of movement, moments, live samples): https://sergiodesign4u-dot.github.io/plumb/design/kit/motion.html
 - Concept (the visual language, live states, palette): https://sergiodesign4u-dot.github.io/plumb/design/concept/concept.html
 
 Metric trust tool for B2B teams. One place holds the canonical definition of every metric, and the provenance, freshness and breakage of a number are shown right where the number is read.
@@ -33,8 +34,9 @@ This repository holds the whole design pipeline for the product, not just the re
 - `AGENTS.md` - entry point for the external read-only auditor.
 - `_nav.js` - the single navigation registry of the project. Every page renders its sidebar from it.
 - `_nav.css` - the look of that sidebar, in one place.
-- `research/_page.css` - the shared look of the five research pages, extracted at stage 02 so that they do not carry several editions of the same stylesheet.
+- `research/_page.css` - the shared look of the six research pages, extracted at stage 02 so that they do not carry several editions of the same stylesheet.
 - `research/` - everything we know about the market and the people. Shared by stages 01, 02 and CJM.
+- `research/_interview.py` - builds the interview kit: its page and, in `research/interview/`, the cards for a participant. Run it after a change of the card.
 - `.nojekyll` - required. GitHub Pages runs Jekyll by default and Jekyll skips paths starting with an underscore, which is where the whole navigation lives.
 
 ## People
@@ -83,9 +85,9 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Rollout | Not started |
 | Handoff | Not started |
 
-**Where we are, 2026-12-28.** Eleven stages of thirteen are closed, 01 to 11. Five interviews come first, then stage 12, Rollout: what moves on each of its screens is listed in `design/kit/docs/motion.md`, "Screens". The rule in `design/system/base.css` that stopped all movement for a person who asked for less is gone: the tokens do it, and `design/_system.py` guards it. Ten screens of 21 are in colour, 52 pages with their states; the other eleven wait for stage 12. Before stage 10 three full audits read the whole project ([first](docs/audit-2026-12-26-full.html), [second](docs/audit-2026-12-26-second.html), [third](docs/audit-2026-12-27.html), all in Russian), and their repairs are done. After it a [fourth](docs/audit-2026-12-28.html) read the project again, and its repairs are done too: a drawing never shows a connection nobody tested, a long number and large text fit a phone, the list of a select is drawn by the system, a deletion stands under its form. After them a number of any length and at any size of browser text fits its card, a form does not save a query that was not run, the time of the data has one origin, and the steps for adding to the system work when somebody follows them. Earlier audits: [stages 01 to 05](docs/audit-2026-12-24.html), [stages 01 to 07](docs/audit-2026-12-24-full.html). What stage 12 has to close is in `design/kit/docs/backlog.md`.
+**Where we are, 2026-12-28.** Eleven stages of thirteen are closed, 01 to 11. Five interviews come first, then stage 12, Rollout: what moves on each of its screens is listed in `design/kit/docs/motion.md`, "Screens". The rule in `design/system/base.css` that stopped all movement for a person who asked for less is gone: the tokens do it, and `design/_system.py` guards it. Ten screens of 21 are in colour, 52 pages with their states; the other eleven wait for stage 12. Before stage 10 three full audits read the whole project ([first](docs/audit-2026-12-26-full.html), [second](docs/audit-2026-12-26-second.html), [third](docs/audit-2026-12-27.html), all in Russian), and their repairs are done. After it a [fourth](docs/audit-2026-12-28.html) read the project again, and its repairs are done too: a drawing never shows a connection nobody tested, a long number and large text fit a phone, the list of a select is drawn by the system, a deletion stands under its form. After them a number of any length and at any size of browser text fits its card, a form does not save a query that was not run, the time of the data has one origin, and the steps for adding to the system work when somebody follows them. Earlier audits: [stages 01 to 05](docs/audit-2026-12-24.html), [stages 01 to 07](docs/audit-2026-12-24-full.html). A [fifth](docs/audit-2026-12-28-second.html) read stage 11 and the interview kit, and its repairs are done. What stage 12 has to close is in `design/kit/docs/backlog.md`.
 
-- **Waiting for the owner:** what a free reader sees when the source's own permissions restrict the number (question 7 in `research/docs/research.md`).
+- **Waiting for the owner:** what a free reader sees when the source's own permissions restrict the number (question 7 in `research/docs/research.md`). Not urgent: every card of the MVP is readable.
 - **Open in the look:** whether readers see age in the tape and whether the orange reads as an error; seen in Safari of the iPhone simulator, not on a real iPhone.
 - **Open in the product:** nobody has read the words or tested the riskiest assumption (question 4); the states without a screen are listed in `wireframes/docs/screens.md` and `voice/docs/microcopy.md` and wait for stage 12; the privacy page says nothing about cookies.
 - **Hypotheses to set again:** targets for Retention and Referral in `research/docs/aarrr.md`, which now count opens because readers are not identified; the threshold for "Later than expected", twice the expected interval.

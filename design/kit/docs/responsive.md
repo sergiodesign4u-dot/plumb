@@ -79,7 +79,7 @@ What stood in the code on the morning of 2026-12-27, before the stage. Counted b
 
 | Place | What was there | What became of it |
 | --- | --- | --- |
-| `design/system/` | 18 `@media` with 3 widths: 520, 620 and 700px. 14 `@container` with 9: 340, 512, 520, 640, 700, 760, 900, 960 and 1200px. **10 different widths together**, because 520 and 700 stand in both | 5 `@media` with 2 widths, 22 `@container` with 7. 9 different widths, every one listed above |
+| `design/system/` | 18 `@media` with 3 widths: 520, 620 and 700px. 14 `@container` with 9: 340, 512, 520, 640, 700, 760, 900, 960 and 1200px. **10 different widths together**, because 520 and 700 stand in both | 6 `@media` with 2 widths, 22 `@container` with 7. 9 different widths, every one listed above |
 | `design/*.html`, the screens | None: no `@media`, no `style`, no `<style>`. The hub `overview.html` is not a screen | None. `_system.py` stops if one appears |
 | `design/kit/`, the showcase | Its own 700 and 1000px for the panel, not the product | One moved to the threshold of the list |
 | `wireframes/`, frozen | 600, 700, 760 and 900px | Not touched |

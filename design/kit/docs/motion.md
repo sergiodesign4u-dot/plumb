@@ -48,7 +48,9 @@ The block stands in `tokens.css` right under the tokens and gives them other val
 
 Here `@media` works with variables, and at stage 10 it did not. There the question itself held a variable. Here the question is plain and the variable is set inside it.
 
-**There is no net under it, since step 5.** A rule in `base.css` used to stop everything on every page. It hid the very thing it guarded against: a component that does not read the tokens looked obedient. It is gone, and `design/_system.py` does its work: it stops the build when a duration is written by hand, when `*` is given a rule for less motion, or when something but the cheap properties moves. Decided at step 5, 2026-12-28.
+**There is no net under it, since step 5.** A rule in `base.css` used to stop everything on every page. It hid the very thing it guarded against: a component that does not read the tokens looked obedient. It is gone, and `design/_system.py` does its work: it stops the build when the block for less motion is gone or lacks a token, when another file gives a token of movement another value or asks about less motion itself, when a duration is written by hand, when something but the cheap properties moves, and when a page loads a script it should not. Decided at step 5, 2026-12-28; the first three were added by the fifth audit the same day, because the script was silent there.
+
+**The showcase is not guarded.** `design/kit/_page.css` and the words of its pages may move things on purpose: they show the dear way beside the cheap one, and ten times slower.
 
 ### What the tokens do not reach
 
@@ -123,19 +125,19 @@ What moves on each of the 21 screens, for whoever builds the next one. The compo
 | 2.7 | Where this number came from | 2, 12 | Colour |
 | 2.8 | Send this number | 1, 6 after Copy link, 12 | Colour |
 | 3.1 | Sources | 3, 12 | Grey |
-| 3.2 | Connect a source | 3, 5, 7, 10, 12, 13 | Colour |
+| 3.2 | Connect a source | 3, 5, 7, 10, 12, 13, and 1 for a deletion, not drawn yet | Colour |
 | 4.1 | Metric registry | 3, 6 after a save, 12 | Colour |
 | 4.4 | Define a metric | 3, 5, 7, 8, 10, 11, 12, and 1 for a deletion | Colour |
-| 5.1 | Workspace and people | 3, 5, 12 | Colour |
+| 5.1 | Workspace and people | 3, 5, 12, and 1 for the question before a person is removed, 6 after an invitation: neither is drawn yet | Colour |
 | 5.2 | Plan and seats | 3, 12 | Grey |
 | 6.1 | Product page | 4, 12 and the show, "Public pages" | Colour |
 | 6.2 | Trust and security | 4, 12, and 5 in the request for a document | Grey |
 | 6.3 | Pricing | 4, 12 | Grey |
-| 6.4 | Documentation | 4 | Grey |
-| 6.5 | Privacy policy | 4 | Colour |
-| 6.6 | Terms of service | 4 | Grey |
+| 6.4 | Documentation | 4, 12 | Grey |
+| 6.5 | Privacy policy | 4, 12 | Colour |
+| 6.6 | Terms of service | 4, 12 | Grey |
 | 6.7 | Support and contact | 4, 6 after it is sent, 12 | Grey |
-| 7.1 | 404 | 12, and 3 when signed in | Colour |
+| 7.1 | 404 | 3 and 12 when signed in. Without an account nothing: it has links only | Colour |
 | 7.2 | 500 | 12 | Grey |
 | 7.3 | Maintenance | 12 | Grey |
 | 7.4 | Cookie notice | 4, 12. The notice itself is there when the page opens | Grey |
@@ -148,9 +150,9 @@ Stage 11, steps 3 and 4. Every component of the inventory has a verdict, and the
 
 | Level | All | Move | Do not move in the product |
 | --- | --- | --- | --- |
-| atoms | 14 | 7: Button, Disclosure, Field, Radio, Select, Tape, Value | 7 |
+| atoms | 14 | 7: Button, Disclosure, Field, Radio, Select, Tape, Value | 7, and one of them has a part in the show: Owner's mark |
 | molecules | 23 | 3: Banner, Connection, Toast | 20, and three of them have a part in the show: Slips, Tiles, Transfer |
-| organisms | 14 | 3: Dialog, Source section, Analyst header | 11, and two of them have a part in the show: Hero, Page section |
+| organisms | 14 | 3: Dialog, Source section, Analyst header | 11, and three of them have a part in the show: Hero, Page section, Number card |
 
 **Why the rest stays still:** it has no state of its own, or its answer is an underline or a ring, which has to be there at once.
 
@@ -183,19 +185,13 @@ Three patterns, none moves: 3 = 0 + 3. The frame of a page, the heading with a w
 
 ## What does not move
 
-7 atoms of 14 move, 3 molecules of 23, 3 organisms of 14 and no pattern. Everything else was looked at and stays still.
+Why each component stays still is in the column "Movement" of `inventory.md` and on its page. Three things there have no component of their own.
 
 | What | Why |
 | --- | --- |
-| The ring of the keyboard focus, everywhere | It says where one is now. A ring that is late says it wrong |
-| The ring inside a pressed button and radio | The press is the answer, so it is there at once |
-| A control that becomes blocked | The words beside it say why. The change itself needs no way there |
-| Underline of a link, a row of a list, a line of the side list, the wordmark, the header | An underline has no values in between |
+| The ring of the keyboard focus, and the ring inside a pressed button or radio | It says where one is now. A ring that is late says it wrong |
+| A control that becomes blocked | The words beside it say why |
 | The ground of a card, concrete while the query runs and yellow when the number is there | One thing moves at a time, and the number is that thing |
-| Caption, Field label, Hint, Mark, Owner's mark | Nobody points at them |
-| Action row, Attribution, Breadcrumb, Comparison table, Definition block, Empty list message, Field row, Kept and not kept, Key and value rows, List head, Page heading, Panel, Seats used, Slips, Source line, State line, Tiles, Transfer | They hold other parts, and the parts answer |
-| Footer, Form, Hero, Listing, Members table, Number card, Page section, Public bar, Document shell, Settings shell, System page | Frames. A frame that moves takes the text away from the eye |
-| Frame of a page, Heading with a way back, Page with a side list | Patterns only place parts |
 
 ## Public pages
 
@@ -204,8 +200,8 @@ Three patterns, none moves: 3 = 0 + 3. The frame of a page, the heading with a w
 | What | How it moves | What it says |
 | --- | --- | --- |
 | Plumb bob | Comes down on its string, swings and stops upright. Swings again when the page is scrolled or a pointer goes past | The name of the product: a plumb line always finds the vertical |
-| Tape on the card and on the tiles | Is pulled out from its left end | The age of a number is measured |
-| Headings | Line by line from under their own edge | Reading order |
+| Tape on the card and on the tiles | Is pulled out from its left end. The owner's mark on a tile grows a little into its place | The age of a number is measured |
+| Headings | Line by line from under their own edge. The lines break where the browser broke them, so nothing below jumps | Reading order |
 | Card, tiles, texts, questions | Rise a little, once, when they are reached | Reading order |
 | Two slips with two numbers | Are put down from two sides | Two people, two numbers |
 | Rows and words | The rows stay, the arrow is drawn, the words cross over | We keep no copy of the rows |
@@ -213,8 +209,8 @@ Three patterns, none moves: 3 = 0 + 3. The frame of a page, the heading with a w
 - **GSAP 3.15.1,** with ScrollTrigger and SplitText, from our own folder `design/system/vendor/gsap/`. No address of a visitor goes to a third party. 50 KB compressed
 - **The script is `design/system/scripts/public-motion.js`,** and its own numbers stand in one line at its top. They are seconds of the show and never go into the product
 - **The card a reader opens by a link never loads it.** `_system.py` stops when another page does. Another public page is a decision of the owner at stage 12
-- **The first screen waits for its entrance** from the first paint, `public-motion-first.js`, and shows itself after 2 seconds whatever happens
-- **Without the script the page is whole.** Less motion asked for: the script does nothing. A part that waits below comes in by scrolling, by the keyboard and for printing
+- **The first screen waits for its entrance** from the first paint, `public-motion-first.js`, and shows itself after 2 seconds whatever happens. Shown once, it is not taken away again when GSAP comes later
+- **Without the script the page is whole.** Less motion asked for: the script does nothing. A part that waits below comes in by scrolling, by the keyboard and for printing. The browser itself says when a part is reached, so a turned tablet or a folded panel leaves nothing empty
 - **The number stays a number:** it never counts up, on this page too
 
 ## References
@@ -245,7 +241,3 @@ Read on 2026-12-28 before any change, twice: from the css, and from a browser on
 - **`transition: all`:** none. **Movement in the file of a screen:** none
 - **Properties that make the browser lay the page out again:** none. Two repeats moved a background, which is painted again on every frame. Since step 4 they move by `transform`
 - **With less motion asked for:** everything stopped, and only because of the one rule that stood in `base.css` then. Without that rule nothing obeyed. Today the tokens do it, "Less motion"
-
-## Colour under the pointer
-
-The strict rule of the stage is `transform` and `opacity` only. **A change of colour on a control stays, the owner, 2026-12-28.** One control changes at a time and nothing is laid out again.

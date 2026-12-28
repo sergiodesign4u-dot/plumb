@@ -3,6 +3,7 @@
    Everything is on the page without this file. It hides a thing only to bring it in, and does nothing for a person who asked for less motion. */
 (function () {
   var g = window.gsap, ST = window.ScrollTrigger, Split = window.SplitText;
+  var waits = document.documentElement.classList.contains('show-waits');   /* false: the clock has shown the page already */
   var ready = function () { document.documentElement.classList.remove('show-waits'); };   /* public-motion-first.js */
   if (!g || !ST || !Split) return ready();
   g.registerPlugin(ST, Split);
@@ -15,9 +16,25 @@
 
     /* a heading comes line by line from under its own edge, then the page gets its plain text back */
     function lines(h) {
-      var s = Split.create(h, { type: 'lines', mask: 'lines' });
-      g.set(s.masks, { paddingBlock: '.14em', marginBlock: '-.14em' });   /* the mask must not cut a comma or a tail */
-      return g.from(s.lines, { yPercent: 120, duration: T.text, stagger: T.step, ease: EASE, onComplete: function () { s.revert(); } });
+      var plain = breaks(h), s = Split.create(h, { type: 'lines', mask: 'lines' });
+      s.masks.forEach(function (m) { m.style.overflow = 'visible'; m.style.clipPath = 'inset(-.14em -.1em)'; });   /* the edge of the mask stands a little outside the line, so it cuts no comma and no tail and takes no room */
+      var back = function () { if (!s) return; s.revert(); s = null; plain(); };
+      off.push(back);
+      return g.from(s.lines, { yPercent: 130, duration: T.text, stagger: T.step, ease: EASE, onComplete: back });
+    }
+    /* SplitText measures words one by one and may break a heading elsewhere than the browser did, and the page below jumps. So the breaks of the browser are written in first */
+    function breaks(h) {
+      if (h.children.length) return function () {};
+      var n = h.firstChild, text = h.textContent, r = document.createRange(), rows = [], top = null;
+      text.replace(/\S+/g, function (w, i) {
+        r.setStart(n, i); r.setEnd(n, i + w.length); var y = r.getClientRects()[0].top;
+        if (top === null || Math.abs(y - top) > 4) { rows.push([]); top = y; }
+        rows[rows.length - 1].push(w);
+      });
+      h.textContent = '';
+      rows.forEach(function (x, i) { if (i) h.appendChild(document.createElement('br')); h.appendChild(document.createTextNode(x.join(' '))); });
+      h.style.whiteSpace = 'nowrap';
+      return function () { h.textContent = text; h.style.whiteSpace = ''; };
     }
     /* a tape is pulled out from its left end */
     function pull(t, more) { return g.fromTo(t, { clipPath: 'inset(0 100% 0 0)' }, Object.assign({ clipPath: 'inset(0 0% 0 0)', duration: T.tape, ease: 'power2.inOut', clearProps: 'clipPath' }, more)); }
@@ -28,9 +45,14 @@
       if (!e || e.getBoundingClientRect().top < innerHeight * .88) return;
       g.set(e, { opacity: 0 });
       var w = { e: e, go: function () { if (w.done) return; w.done = true; g.set(e, { clearProps: 'opacity' }); ctx.add(play); } };
-      waiting.push(w);
-      ST.create({ trigger: e, start: 'clamp(top 88%)', once: true, onEnter: w.go });
+      waiting.push(w); seen.observe(e);
     }
+    /* the browser itself says when a part is reached, so nothing is counted ahead and nothing goes stale when the page changes its height: a tablet is turned, a question opens */
+    var seen = new IntersectionObserver(function (list) {
+      list.forEach(function (x) { if (x.isIntersecting) { seen.unobserve(x.target); waiting.forEach(function (w) { if (w.e === x.target) w.go(); }); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    off.push(function () { seen.disconnect(); });
+    listen(window, 'scroll', function () { if (scrollY + innerHeight > document.documentElement.scrollHeight - 4) waiting.forEach(function (w) { w.go(); }); }, { passive: true });   /* the end of the page: nothing is left to wait for */
 
     /* the plumb bob: a weight on a string. It answers to scrolling and to a pointer that goes past, and always comes to rest upright */
     function bob(b) {
@@ -89,11 +111,14 @@
         .add(g.from($('.transfer__words', t), { x: -40, opacity: 0, duration: T.block, ease: EASE, clearProps: 'transform,opacity' }), .8);
     }); });
     listen(document, 'focusin', function (e) { waiting.forEach(function (w) { if (w.e.contains(e.target)) w.go(); }); });
-    listen(window, 'beforeprint', function () { waiting.forEach(function (w) { w.done = true; g.set(w.e, { clearProps: 'opacity' }); }); });
+    listen(window, 'beforeprint', function () {
+      begin(); g.globalTimeline.getChildren(true, true, true).forEach(function (t) { t.progress(1); });   /* what is on its way arrives */
+      waiting.forEach(function (w) { w.done = true; g.set(w.e, { clearProps: 'opacity' }); });
+    });
 
-    if (h1 && scrollY < 80) {   /* a page that comes back in the middle shows its first screen as it is */
-      g.set(first, { opacity: 0 }); ready();
-      var once = false, begin = function () { if (once) return; once = true; ctx.add(start); };
+    var once = true, begin = function () { if (once) return; once = true; ctx.add(start); };
+    if (h1 && waits && scrollY < 80) {   /* a page that comes back in the middle, or has been shown already, keeps its first screen as it is */
+      g.set(first, { opacity: 0 }); ready(); once = false;
       if (document.fonts) document.fonts.ready.then(begin);
       setTimeout(begin, 600);   /* the lines are cut by the real font, but nobody waits for it longer than this */
     } else { ready(); if (b && getComputedStyle(b).display !== 'none') bob(b); }

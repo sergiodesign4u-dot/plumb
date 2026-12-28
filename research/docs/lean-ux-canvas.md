@@ -152,6 +152,8 @@ There is also a quieter reason to suspect this one is the risky one. Not a singl
 
 ## 8. First test
 
+**Since 2026-12-28 five short interviews come before this test,** `research/docs/interview.md`: there are no analysts yet. They do not replace it and do not close H1.
+
 **Smallest thing that tests H1, and it builds nothing.**
 
 Take three target companies. In each, one analyst picks the five metrics they get asked about most. For each metric they write the definition, the owner and the source once. We render each as a static page by hand at its own URL: the value, "as of" in relative time with the expected cadence, the definition with the name and date of whoever declared it, the source on request, a named state if there is one that day, and the link that sends it. Values are refreshed manually by the analyst, daily. No connection, no registry, no login, no product.

@@ -89,7 +89,7 @@
   <section id="mockups">
     <div class="sec-head"><span class="sec-num">02</span><h2>Mockups</h2></div>
 
-    <p>Black and white, wireframe level. <strong>Never over the number itself</strong>, at any width: covering the value with a notification about an action is the one placement this product cannot afford. <strong>Position:</strong> bottom on the phone, within thumb reach and clear of the top bar. Bottom right on the desktop.</p>
+    <p>Black and white, wireframe level. <strong>Never over the number itself</strong>, at any width: covering the value with a notification about an action is the one placement this product cannot afford. <strong>Position, since 2026-12-28:</strong> In the flow of the page, near what the person did: in a dialog between its text and its buttons, in the place of a form that was sent, or as a strip under the header after a save. The drawings below show the first edition, over the bottom of the page.</p>
 
     <div class="mocks">
       <div class="frame">
@@ -146,7 +146,7 @@
 
     <ul>
       <li><strong>A toast that carries an action does not auto-dismiss.</strong> Removing an "Undo" on a timer removes the only route to it.</li>
-      <li><strong>A toast that only confirms may auto-dismiss</strong>, and the same information stays available: the link is in the clipboard, the saved definition is on the screen behind it. Its dismiss control is optional, and a message that stays always has one.</li>
+      <li><strong>A toast that only confirms may auto-dismiss</strong>, and the same information stays available: the link is in the clipboard, the saved definition is on the screen behind it. A toast in the flow of the page has no dismiss control: it covers nothing and goes with the next page. One that lies over the page and stays needs it.</li>
       <li><strong>No toast is the only copy of anything.</strong> That is the criterion turned into a design constraint.</li>
     </ul>
 
@@ -165,7 +165,7 @@
 
     <p><strong>Assertive is reserved for failures.</strong> A confirmation announced assertively interrupts a screen reader user mid-sentence to say that something worked, which is the accessibility equivalent of a toast covering the number.</p>
 
-    <p>The live region container exists in the DOM from page load rather than being created when a message arrives, so announcements are reliable. Targets are 44 by 44 CSS pixels. Entry and exit are a fade and a short offset, and both respect <code>prefers-reduced-motion</code>.</p>
+    <p>The live region container exists in the DOM from page load rather than being created when a message arrives, so announcements are reliable. Targets are 44 by 44 CSS pixels. It appears by a fade and a short offset and respects <code>prefers-reduced-motion</code>.</p>
   </section>
 
   <!-- Who ............................................................... -->

@@ -76,7 +76,7 @@ None.
 
 ## Primary call to action
 
-**One**, and it goes to sign-in rather than to a sign-up that does not exist yet. The button says "Sign in to start a workspace", and in the MVP nobody can: Plumb creates the first workspace on request. **Its words change at stage 12.**
+**One**: "Ask for a workspace", and it goes to Support and contact, node 6.7, where a form reaches a person. In the MVP Plumb creates the first workspace on request, so sign-in would be a closed door for somebody new. The grey page still says "Sign in to start a workspace" and leads to sign-in; stage 12 changes both, and 6.7 is built with it. Owner, 2026-12-28.
 
 ## Emotional support
 

@@ -33,9 +33,9 @@ Design principle 2 in `CLAUDE.md` says doubt is a state and not an incident, and
 | --- | --- |
 | Message | One line, plain, past tense for confirmations |
 | Action | Optional and single. "Undo" where an undo exists, otherwise nothing |
-| Dismiss | Optional on a message that goes away by itself. Always present on one that stays, as a target of 44 by 44 CSS pixels |
+| Dismiss | None while the toast stands in the flow of the page: it covers nothing, and it goes with the next page. A toast that lies over the page and stays needs one, as a target of 44 by 44 CSS pixels. Owner, 2026-12-28 |
 
-**Position.** Bottom on the phone, within thumb reach and clear of the top bar. Bottom right on the desktop. **Never over the number itself**, on any width: covering the value with a notification about an action is the one placement this product cannot afford.
+**Position.** In the flow of the page, near what the person did: in a dialog between its text and its buttons, in the place of a form that was sent, or as a strip under the header after a save. The first edition had it over the bottom of the page; the screens were built otherwise and the owner kept them, 2026-12-28. **Never over the number itself**, on any width: covering the value with a notification about an action is the one placement this product cannot afford.
 
 ---
 
@@ -77,7 +77,7 @@ That asymmetry is worth stating, because it sets the tone: for the reader, feedb
 - **No H1**, no schema, no indexing consequences. Toasts are not content.
 - **Live regions** as in the table above; the container exists in the DOM from page load rather than being created when a message arrives, so that announcements are reliable.
 - **Targets** 44 by 44 CSS pixels, matching the navigation and footer.
-- **Motion.** Entry and exit are a fade and a short offset, and both respect `prefers-reduced-motion`.
+- **Motion.** It appears by a fade and a short offset, moment 6 of `design/kit/docs/motion.md`, and respects `prefers-reduced-motion`. Leaving by itself is allowed and not drawn yet, stage 12.
 
 ---
 

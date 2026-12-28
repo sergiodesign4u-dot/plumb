@@ -127,15 +127,13 @@ Rules from stage 03a, not a retelling of the map. The map itself is `ia/docs/sit
 
 ## Wireframes
 
-**`wireframes/` is grey and stays grey.** Structure and copy live there; colour arrives at stage 06 on COPIES of those screens in `design/`, never on the originals. *Forbids:* painting a wireframe, and editing a screen's structure in a colour copy instead of at its source.
+**`wireframes/` is grey and frozen since stage 05 closed; opening it is the owner's decision only.** Later stages work on copies in `design/` and take the words from `microcopy.md`, including the states that have words and no screen yet. *Forbids:* painting a wireframe, and editing a screen's structure in a colour copy instead of at its source.
 
 **The reference screen, the contrast screen and the first flow are recorded at the top of `wireframes/docs/screens.md`**, and that path is what later stages read. *Forbids:* a second edition of any of the names anywhere else, including here.
 
 ## Voice
 
 Rules in `voice/docs/voice.md`, every string in `voice/docs/microcopy.md`. Say what is known about a number and never give a verdict on it; put a name and a date on every claim; answer first, in words that need no knowledge of the stack; keep a "no" only where it is a promise. *Forbids:* "trusted", "verified" and their kind, and any new interface string written outside `microcopy.md`.
-
-**`wireframes/` is frozen since stage 05 closed.** Opening it is the owner's decision only. Later stages work on copies in `design/` and take the words from `microcopy.md`, including the states that have words and no screen yet.
 
 ## Concept
 
@@ -157,7 +155,7 @@ Rules in `voice/docs/voice.md`, every string in `voice/docs/microcopy.md`. Say w
 
 ## Movement
 
-**Something moves only when it does one of three jobs:** a link shows where a thing came from, a status shows that the work goes on, an answer shows that a control heard you. Moments, reasons and what moves on each screen: `design/kit/docs/motion.md`. *Forbids:* a duration or a curve past `tokens.css`, a movement in the file of a screen, anything but `transform`, `opacity` and the colours of a control, a rule for less motion on `*`, a number that counts up, a bounce, a different movement for good and bad news.
+**Something moves only when it does one of three jobs:** a link shows where a thing came from, a status shows that the work goes on, an answer shows that a control heard you. Moments, reasons and what moves on each screen: `design/kit/docs/motion.md`. `_system.py` stops at a movement past the tokens. *Forbids:* a number that counts up, a bounce, a different movement for good and bad news.
 
 **The product page has a show with GSAP, and only it.** *Forbids:* the show on a card or on another page without the owner.
 

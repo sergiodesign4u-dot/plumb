@@ -156,7 +156,7 @@ The card in block 2 carries the metric name as an H3 inside the component, so th
 ### E. Optimisation checklist
 
 - **One H1**, the one in section B
-- **LCP element: the live card in block 2.** It is server-rendered text rather than an image, which is the cheap half of the win. The honest risk is that it queries a real value at read time, so **the card must render its definition, attribution and state immediately and fill the value in when it arrives**, exactly as node 2.2 already specifies. LCP must not wait on a warehouse
+- **LCP element: the live card in block 2.** It is server-rendered text rather than an image, which is the cheap half of the win. The honest risk is that it queries a real value at read time, so **the card must render its definition, attribution and state immediately and fill the value in when it arrives**, exactly as node 2.2 already specifies. LCP must not wait on a warehouse. **Since the show of 2026-12-28 this is true only with less motion asked for:** otherwise the first screen waits for its entrance, and the LCP element is the heading. Measured once in Chromium, processor slowed 4 times: 1372ms with the show, 176ms without. The owner keeps the show; stage 13 measures again on a real phone
 - **Crawlable `<a>`** on every route out, including the example card and the trust page. No route that exists only as a script handler
 - **Canonical present.** No hreflang, by the decision in section A
 - **No text baked into images.** The card is a component, and the og:image is a rendering of it rather than the only place its content exists

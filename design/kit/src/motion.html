@@ -1,7 +1,7 @@
 <!-- lead -->
 Something moves only when it does a job. Three jobs, three speeds, and everything stops for a person who asked for less.
 <!-- section look | Look closer -->
-<p>Both buttons change every sample on this page. The samples are the components of the product and move by their own rules.</p>
+<p>Both buttons change every sample on this page but one: the product page in its frame is a page of its own and does not hear them. The samples are the components of the product and move by their own rules.</p>
 <div class="kit-line"><button class="btn" type="button" data-mo-mode="kit-slow" aria-pressed="false">Ten times slower</button><button class="btn" type="button" data-mo-mode="kit-less" aria-pressed="false">Less motion</button></div>
 <!-- section jobs | Three jobs -->
 {{md Three jobs}}
@@ -9,10 +9,10 @@ Something moves only when it does a job. Three jobs, three speeds, and everythin
 <div class="kit-mo kit-mo-card"><p><b>From Snowflake</b></p><button class="btn btn--wide" type="button" data-mo-toggle="mo-source" aria-expanded="false">Where this number came from</button>
 <div class="source-section" id="mo-source" hidden><h2>Where this number came from</h2><p>Snowflake, ANALYTICS.PROD. Data as of 2:05 PM today.</p></div></div>
 <h3>Link: the dialog rises over the card</h3>
-<div class="kit-mo kit-mo-window"><div class="kit-mo-card"><p><b>Weekly active accounts</b></p><button class="btn btn--main btn--wide" type="button" data-mo-toggle="mo-dialog" aria-expanded="false">Send this number</button></div>
+<div class="kit-mo kit-mo-window"><div class="kit-mo-card"><p><b>Weekly active accounts</b></p><button class="btn btn--wide" type="button" data-mo-toggle="mo-dialog" aria-expanded="false">Send this number</button></div>
 <div class="dialog" id="mo-dialog" hidden><h2>Send this number</h2><p class="dialog__text">Anyone with the link can read the definition.</p><button class="btn btn--wide" type="button" data-mo-close="mo-dialog">Close</button></div></div>
 <h3>Status: the number is awaited, then it is there</h3>
-<div class="kit-mo kit-mo-card kit-mo-flush"><div class="value"><span class="skeleton" data-mo-wait></span><span class="value--came" data-mo-come hidden>18,432</span></div><span class="tape" data-state="loading" data-mo-tape aria-hidden="true"></span></div>
+<div class="kit-mo kit-mo-card kit-mo-flush"><div class="value"><span class="skeleton" data-mo-wait></span><span class="value--came" data-mo-come hidden>18,432</span></div><p class="state" data-mo-words><b>Querying Snowflake</b></p><span class="tape" data-state="loading" data-mo-tape aria-hidden="true"></span></div>
 <p class="kit-line"><button class="btn" type="button" data-mo-number>Let the number come</button></p>
 <h3>Status: a connection is tested</h3>
 <div class="kit-mo"><div class="connection" data-line="try" aria-hidden="true"><b>Snowflake</b><i></i><b>Plumb</b></div></div>
@@ -61,7 +61,6 @@ Something moves only when it does a job. Three jobs, three speeds, and everythin
 <h3>What does not move</h3>
 {{md Components}}
 {{md What does not move}}
-{{md Colour under the pointer}}
 <!-- section references | References -->
 {{md References}}
 <!-- section census | Census -->

@@ -49,18 +49,36 @@ for f, t in CSS.items():
     if '/components/' in f or '/patterns/' in f:
         raw = (set(re.findall(r'--color-[\w-]+|#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl|hwb|lab|lch|oklab|oklch|color)a?\([^)]*\)', t)) | {x for v in re.findall(r':([^:;{}]+)(?=[;}])', t) for x in re.findall(NAMED, v, re.I)}) - PAST.get(f.split('/')[-1], set()); assert not raw, f'{f}: a colour past its role {raw}'
 # movement: a component reads its numbers from tokens.css and names what it changes; only the product page has the show
-for f, t in CSS.items():
-    if not f.endswith('/tokens.css'):
-        odd = [x for x in re.findall(r'(?:transition|animation)[\w-]*:([^;}]+)', t) if re.search(r'(?<![\w-])[\d.]+m?s\b|cubic-bezier|(?<![\w-])(?:ease|linear|all)(?![\w-])', x)]; assert not odd, f'{f}: a movement past the tokens {odd}. Durations and curves come from tokens.css, properties are named one by one'
-for f in glob.glob('design/*.html'):
-    t = open(f).read(); assert not re.search(r'@keyframes|\b(?:transition|animation)(?:-\w+)*\s*:', t), f'{f}: movement in the file of a screen. It lives in the component, architecture.md'
-    n = t.count('system/vendor/gsap/'); assert (n > 0) == f.startswith('design/product-page'), f'{f}: the show belongs to the product page only, motion.md'
 CHEAP = {'transform', 'opacity', 'background-color', 'color'}   # motion.md, "Price of a frame"
-for f, t in CSS.items():
-    dear = {x.strip().split()[0] for d in re.findall(r'(?<![\w-])transition(?:-property)?:([^;}]+)', t) for x in re.sub(r'\([^)]*\)', '', d).split(',')} | {x for k in re.findall(r'@keyframes [\w-]+\{((?:[^{}]*\{[^{}]*\})*)\}', t) for x in re.findall(r'(?:^|[{;])\s*([\w-]+):', re.sub(r'[^{}]*\{', '{', k))}
+low = lambda t: re.sub(r'\s*([:;{},])\s*', r'\1', re.sub(r'\s+', ' ', re.sub(r'/\*.*?\*/', '', t, flags=re.S).lower()))   # one way of writing, whatever the hand did
+TIME = r'(?<![\w.#-])(?:\d+\.?\d*|\.\d+)m?s\b'
+MOVES = [x for x in P if x.startswith(('dur-', 'ease-', 'move-'))]
+less = re.findall(r'@media ?\(prefers-reduced-motion:reduce\)\{:root\{([^}]*)\}\}', low(open(T).read()))
+assert len(less) == 1, 'tokens.css: the block for less motion is gone. Without it nothing obeys, motion.md'
+less = dict(x.split(':') for x in less[0].strip(';').split(';'))
+want = {f'--{n}': '0s' if n == 'dur-wait' else '1ms' if n.startswith('dur-') else '0px' for n in MOVES if not n.startswith('ease-')}
+assert less == want, f'tokens.css, less motion: {set(want.items()) ^ set(less.items())}. Every duration and distance has its value there: 1ms, a repeat 0s, a distance 0px'
+for f, raw in CSS.items():
+    t = low(raw); own = f.endswith('/tokens.css')
+    assert own or not re.search(r'(?<![\w-])--(?:dur|ease|move)-[\w-]+:', t), f'{f}: gives a token of movement another value. Only tokens.css does'
+    assert own or 'prefers-reduced-motion' not in t, f'{f}: asks about less motion itself. The tokens answer it for everybody, motion.md'
+    if not own:
+        odd = re.findall(TIME, re.sub(r'url\([^)]*\)|"[^"]*"', '', t)) + re.findall(r'cubic-bezier|steps\(|calc\([^;}]*--dur-', t) + [x for x in re.findall(r'(?:transition|animation)[\w-]*:([^;}]+)', t) if re.search(r'(?<![\w-])(?:ease|ease-in|ease-out|ease-in-out|linear|all)(?![\w-])', x)]
+        assert not odd, f'{f}: a movement past the tokens {odd}. Durations and curves come from tokens.css, properties are named one by one'
+        far = [x for x in re.findall(r'--from:([^;}]+)', t) if x != '0px' and not re.fullmatch(r'(?:calc\(-1\*)?var\(--move-\w+\)\)?', x)]; assert not far, f'{f}: --from {far}. A distance is --move-sm or --move-md'
+    odd = re.findall(r'will-change|scroll-behavior|@view-transition|view-transition-name', t); assert not odd, f'{f}: {odd}. motion.md says why it is not used'
+    assert f.endswith('/index.css') or '@import' not in t, f'{f}: an @import. Only index.css has them'
+    dear = {x.strip().split()[0] for d in re.findall(r'(?<![\w-])transition(?:-property)?:([^;}]+)', t) for x in re.sub(r'\([^)]*\)', '', d).split(',')} | {x for k in re.findall(r'@keyframes (?:"[^"]*"|[\w-]+) ?\{((?:[^{}]*\{[^{}]*\})*)\}', t) for x in re.findall(r'(?:^|[{;])([\w-]+):', re.sub(r'[^{}]*\{', '{', k))}
     assert dear <= CHEAP | {'none'}, f'{f}: moves {dear - CHEAP}. Only transform, opacity and the colours of a control move, motion.md'
-    assert not re.search(r'@media\s*\(prefers-reduced-motion[^{]*\{\s*\*', t), f'{f}: a rule for less motion on *. It hides a component that does not read the tokens, motion.md'
-for n in [x for x in P if x.startswith(('dur-', 'ease-', 'move-'))]: assert any(f'var(--{n})' in t for t in CSS.values()), f'--{n}: no component reads it'
+    assert len(re.findall(r'@keyframes', t)) == len(re.findall(r'@keyframes (?:"[^"]*"|[\w-]+) ?\{(?:[^{}]*\{[^{}]*\})*\}', t)), f'{f}: @keyframes this script cannot read'
+LOADS = {'_panel.js', '_nav.js', '_ctx.js'}; SHOWS = {'system/scripts/public-motion-first.js', 'system/scripts/public-motion.js', *('system/vendor/gsap/' + x for x in ('gsap.min.js', 'ScrollTrigger.min.js', 'SplitText.min.js'))}
+for f in glob.glob('design/*.html'):
+    t = open(f).read(); assert not re.search(r'@keyframes|\b(?:transition|animation)(?:-\w+)*\s*:', t, re.I), f'{f}: movement in the file of a screen. It lives in the component, architecture.md'
+    if f in ('design/overview.html', 'design/index.html'): continue   # the hub and its redirect
+    got = set(re.findall(r'<script[^>]*\bsrc="([^"]+)"', t)); may = LOADS | (SHOWS if f.startswith('design/product-page') else set()); assert got == may, f'{f}: {got ^ may}. The show belongs to the product page only, motion.md'
+t = open('design/_ctx.js').read(); assert not re.search(r'\bgsap\b|\.animate\(|\.style\.(?:transition|animation)|behavior:\s*.smooth', t, re.I), 'design/_ctx.js: moves something. A movement lives in the component, motion.md'
+for f, x in (('public-motion.js', "matchMedia().add('(prefers-reduced-motion: no-preference)'"), ('public-motion-first.js', "matchMedia('(prefers-reduced-motion: reduce)').matches) return")): assert x in open('design/system/scripts/' + f).read(), f'{f}: does not ask about less motion any more'
+for n in MOVES: assert any(f'var(--{n})' in t for t in CSS.values()), f'--{n}: no component reads it'
 # width: two points, named in tokens.css; thresholds of containers, listed in responsive.md; nothing in the file of a screen
 RESP = open('design/kit/docs/responsive.md').read(); resp = dict(re.findall(r'^## (.+?)\n(.*?)(?=^## |\Z)', RESP, re.M | re.S))
 BP = {v for n, v in P.items() if n.startswith('bp-')}; assert len(BP) <= 2, 'a third point is a decision of the owner'

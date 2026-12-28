@@ -39,7 +39,7 @@
 | --- | --- | --- | --- |
 | 1 | **The trigger line**, always visible on the card | Source system, one line. The last run is on the state line and in the rows | This is block 6 of node 2.1, and it is the part that satisfies "explanation in place" |
 | 2 | **Heading**, one H2 | "Where this number came from" | Appears only when open |
-| 3 | **Label and value rows** | Six rows, listed below | Form taken from R2 in the block bank, which collapses to one column at 360 |
+| 3 | **Label and value rows** | Six rows, listed below. Four when the query returned no time | Form taken from R2 in the block bank, which collapses to one column at 360 |
 | 4 | **Close**, returning to the card | | The URL returns with it |
 
 **Composition source.** T1 in `ia/docs/blocks.md`, the R2 row: grouped sections with two-column label and value rows, taken for exactly this node. Nothing here is outside the bank.
@@ -83,10 +83,11 @@ Each refusal has a source, because each one is something a competitor does.
 | State | What is shown |
 | --- | --- |
 | **Open, ordinary** | All six rows |
+| **Open, the query returned a value and no time of its data** | **Four rows.** "Data as of" and "Expected update" are not there, "Queried at" is the only time. Owner, 2026-12-28; drawn at stage 12 |
 | **Open while the source is down** (from 2.4) | **All six rows still, and this is the state where they matter most.** The value is missing; the definition, the owner, the last successful run and what it ran against are all still true |
 | **Open on a bare URL** (no sent-link parameters) | **Six rows, the same six.** "The definition it ran against" is the current one and says so, because there is no earlier reading to compare with. **Corrected at stage 04 step 6:** this row said five rows and then described six, dropping none, and no row can be defended as absent on a bare address. The count was the error, not the description |
 | **Open with restricted visibility** | The table or view row is withheld with a stated reason, not silently dropped. Everything else stays |
-| Loading | Not a state. The six rows are metadata we already hold, so they render with the card. **Only the value is ever queried at read time** |
+| Loading | Not a state. The rows are metadata we already hold, so they render with the card. **Only the value is ever queried at read time** |
 
 **The permission note, and it is the same open question as node 2.10.** Secoda restricts what a viewer sees inside lineage by their access, and that is recorded in `competitors.md` as a live constraint. **Our default is to show the table or view name**, because a reader who cannot name it cannot ask a specific question, and asking a specific person a specific question is job R1 in full. A workspace that restricts it gets the fourth state above. **Whether that default survives contact with a real data lead is open research**, exactly as at 2.10.
 

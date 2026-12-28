@@ -98,11 +98,13 @@ In colour the page with a side list has both forms since step 5: the list before
 4. A row in the table "Consolidation" of `design/kit/docs/inventory.md`, with its level and its behaviour at width, and the new count of that level in "Ladder of components" above
 5. An `@import` in the group of its level in `index.css`, not at the end of the file
 
+**If it moves,** four counts change by hand: the table "Components", its sentence "Every component" and the row of the moment in `motion.md`, and "13 moments" in `README.md`.
+
 Three places nobody checks, so go through them by hand: the counts of components, tokens and rules in the status table of `README.md`, the measures of the component in `DESIGN.md`, and the sentence with the total under "Consolidation" in `inventory.md`. A new threshold also changes the count of thresholds in `README.md`.
 
 Two cases the script asks about by name: a class that is not called like its file goes into `CLS` of `design/_system.py`, a component that stands on no coloured page yet into `NOT_YET`.
 
-**A variant** is a named modifier in the file of its component and a row on its page.
+**A variant** is a named modifier in the file of its component and a row on its page. No script asks for the row.
 
 **A pattern** is a composition that stands on three grey screens or more. It is the same five things one step higher: the file in `design/system/patterns/`, the group Patterns, the `@import` after the components, a row in the table "Patterns" above, and in `pattern_cards()` of `design/_system.py` the screen that shows it. On two screens it stays markup and waits in the list on the page Patterns.
 
@@ -139,18 +141,19 @@ The build reads the grey page and writes the coloured one. A name in the list is
 
 1. Its states go into the list `files` of `design/_build.py`.
 2. Every grey class gets the class of the system beside it, in `KIT` of the same file, or `''` when nothing is needed. A name that begins like a known one passes by itself and shows up at the end, among the classes without a rule. A name with an ending stands in the list before the shorter name it begins with, `wf-field--big` before `wf-field`, because the first match wins. A button takes its size from what it stands in, in `PLACE`. If a part has no class in the system, stop: see "Adding to the system".
-3. `build()` gets a branch for the screen: which header, which footer, what the frame of the page is, `roles()` for a table, `settings()` for a page of the workspace. Nothing compares the frame with the grey page, so look at it in the browser. `design/_names.py` puts parts together where one grey block is several components, and adds a wrapper if one is needed. The label of a field gets `class="label"` here too: the grey page has none, and the build stops at a label without a class. A form in the middle of a text waits for a variant, see `backlog.md`.
+3. `build()` gets a branch for the screen: which header, which footer, what the frame of the page is, `roles()` for a table, `settings()` for a page of the workspace. Nothing compares the frame with the grey page, so look at it in the browser. `design/_names.py` puts parts together where one grey block is several components, and adds a wrapper if one is needed. The label of a field gets `class="label"` here too: the grey page has none, and the build stops at a label without a class. A form in the middle of a text waits for a variant, see `backlog.md`. The frame: `page--bands` for a public page made of bands, as 6.1; a public page of text keeps the plain `page`, as 6.5. A toast in the place of a form that was sent has `role="status"`.
 4. Words come from `voice/docs/microcopy.md`. Words the owner changed after the wireframes froze go through `edits()`.
 5. A block moves only by a decision of the owner, and the move is written in `edits()` too: the comparison applies the same edits to the grey page. Today one move is waiting: the message on sign-in while loading, by rule 8.
 6. These places count or name the coloured screens, and a script cannot write them: the column "In colour" of the table "Patterns" above, two numbers in one sentence of `design/kit/src/why.html`, the words "not coloured yet" in `design/kit/src/`, "Where we are" in `README.md`, the comments that name screens in `design/system/patterns/`, and the lines of `README.md` that count coloured screens and components. A component that stands on its first coloured screen leaves `NOT_YET` in `design/_system.py`: the script says so.
 
-Then three scripts, in this order:
+Then these scripts, in this order:
 
 | Script | What it has to say |
 | --- | --- |
 | `python3 design/_build.py` | "structural differences from the wireframes: none" and "classes without a rule in the system: none" |
 | `python3 design/_system.py` | "all above their limit". It stops at a weak pair of colours, a missing page or `@import`, a token nobody defined, a raw colour in a component, or a count of the first two places of step 6 that is behind |
 | `python3 design/_hub.py` | How many screens of 21 are in colour. The number has to grow by one |
+| `python3 research/_interview.py` | Only after a change of the card, its source section or its dialog: the copies for the interviews are built from them. "6 card pages". Not between the first talk and the fifth |
 
 `python3 design/_stand.py` rebuilds the page of the concept. It is needed after a change of a colour or of a text in `design/concept/docs/`.
 

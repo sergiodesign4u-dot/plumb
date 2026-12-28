@@ -86,6 +86,7 @@ document.addEventListener('click', function (e) {
   if (/\/(source-layer|send)/.test(document.referrer)) try { opener = sessionStorage.getItem('plumb.opener') || ''; } catch (e) {}   /* only when this dialog came from there */
   if (opener && /\/send/.test(location.pathname)) close.href = opener;
   window.addEventListener('hashchange', function () { links[0].focus({ preventScroll: true }); });   /* "Link copied" appears, the focus stays on Copy link */
+  d.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) setTimeout(function () { links[0].focus({ preventScroll: true }); }, 0); });   /* pressed again: the address is the same and hashchange says nothing */
   document.querySelectorAll('.behind, .crumb, .skip, .header, .footer').forEach(function (e) { e.inert = true; });
   /* a deletion starts on Cancel */
   (d.querySelector('.btn--danger-main') ? close : links[0]).focus({ preventScroll: true });

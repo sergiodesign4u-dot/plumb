@@ -227,10 +227,6 @@ Something moves only when it does one of three jobs: a **link** shows where a th
 
 - **Three speeds:** `--dur-fast` 150ms for an answer, `--dur-base` 200ms for a small thing that appears, `--dur-slow` 300ms for the dialog and the source section. One turn of a repeat is `--dur-wait`, 1.4s.
 - **Small and without a bounce:** 4px or 12px, away from what opened it. Good and bad news move alike, because Plumb gives no verdict.
-- **Only `transform` and `opacity` move,** and the colours of a control. Never width, height, position, margin or padding.
-- **Less motion is a duty.** The tokens get other values under `prefers-reduced-motion`, so a component that reads them obeys by itself. A thing still appears, only without the way there.
-- **A number never counts up.** The tape of a number that loads is grey and empty: yellow and black there would say an age.
-- **One page has a show,** the product page, with GSAP. The card a reader opens never does.
 
 ## Components
 
@@ -247,7 +243,7 @@ Something moves only when it does one of three jobs: a **link** shows where a th
 - **Later than expected:** 7 hours across, and the black part runs into a black explanation.
 - **Source is down:** ink hatching, no scale, the last successful run on a plate.
 - **Empty:** unprinted white tape with the time of the query.
-- **Loading:** the black part moves, and stands still under reduced motion.
+- **Loading:** grey and empty, a thin mark goes along the scale. Under less motion there is no mark.
 - **In a registry row:** 16px high, 8 hours across, now at the right edge.
 
 The tape is drawn in CSS, hidden from screen readers, and repeats times that stand in words beside it.

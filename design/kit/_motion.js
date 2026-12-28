@@ -17,7 +17,7 @@
   });
   on('[data-mo-number]', function (b) {
     var wait = document.querySelector('[data-mo-wait]'), come = document.querySelector('[data-mo-come]'), tape = document.querySelector('[data-mo-tape]'), there = come.hidden;
-    wait.hidden = there; come.hidden = !there; b.textContent = there ? 'Ask again' : 'Let the number come';
+    wait.hidden = there; come.hidden = !there; document.querySelector('[data-mo-words]').innerHTML = there ? '<b>Data as of 2:05 PM, 20 minutes ago</b><span>Expected hourly. Queried at 2:25 PM</span>' : '<b>Querying Snowflake</b>'; b.textContent = there ? 'Ask again' : 'Let the number come';
     if (there) { tape.removeAttribute('data-state'); tape.setAttribute('data-run', '2:05'); tape.setAttribute('data-now', '2:25'); }
     else { tape.setAttribute('data-state', 'loading'); tape.removeAttribute('data-run'); tape.removeAttribute('data-now'); }
   });

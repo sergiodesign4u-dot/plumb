@@ -116,7 +116,7 @@ Full facts in `research/docs/competitors.md`. The grouping is the decision, the 
 
 **The MVP label was split into path and core.** Four rows carried an MVP label under a rule they failed, since the reader's To-Be path does not break without mobile legibility, relative age, attribution or the definition snapshot. Rather than move them quietly, the label now distinguishes **MVP-path**, the path breaks without it, from **MVP-core**, inherited and surviving while the path would still run. This is what keeps a scope from growing under one word.
 
-**The first test needs four capabilities of eleven.** Hand-made static pages have no live source and no second definition, so the test of the riskiest assumption needs the card at a permanent URL, the named states, the visible definition with the source on request, and sending it as a link. Recorded as a build-order fact for 03a, not as a scope change.
+**The first test needs four capabilities of eleven** (six since 2026-12-24, `research/docs/cjm-to-be.md`)**.** Hand-made static pages have no live source and no second definition, so the test of the riskiest assumption needs the card at a permanent URL, the named states, the visible definition with the source on request, and sending it as a link. Recorded as a build-order fact for 03a, not as a scope change.
 
 ## Stage 03a IA base, 2026-08-11
 
@@ -477,4 +477,16 @@ The owner looked at every step. The reasoning is in `design/kit/docs/motion.md`.
 - **For stage 12: the button on Pricing says "Ask for a workspace"** instead of "Sign in to start a workspace". *Why:* in the MVP Plumb creates the first workspace on request. `microcopy.md` changes when the screen is built.
 - **Before stage 12 come five short interviews,** `research/docs/interview.md`. *Why:* the owner has no way to analysts, so the two-week test of the riskiest assumption waits, and the look is still cheap to change. The interviews show whether the card is understood and whether people check numbers at all. They do not close the assumption.
 - **For stage 12: with no time from the query the source section has no rows "Data as of" and "Expected update".** "Queried at" stays, the rule the card already follows.
-- **For stage 12: the names of the columns over an empty Sources list are kept as the registry keeps them,** in a hidden line. The frozen page stays as it is.
+- **For stage 12: the names of the columns over an empty Sources list are kept as the registry keeps them,** in a quiet line that is seen on a narrow page. The frozen page stays as it is.
+
+### Fifth full audit, stages 01 to 11, 2026-12-28
+
+The report, in Russian: `docs/audit-2026-12-28-second.html`, 24 findings. The owner took every recommendation.
+
+- **The two cards of the interview tell one story.** The first counts users since June 9, the second counts accounts since August 3 and shows another number. *Why:* the first card already had the new definition, so the honest answer "nothing changed" would have been counted as not understood. The story lives in the kit only, `research/_interview.py`; no screen of the product changed. The metric is called "Weekly active customers" there, because the real name says what is counted.
+- **"Ask for a workspace" leads to Support and contact, 6.7.** *Rejected:* sign-in, a closed door for somebody new.
+- **A toast in the flow of the page has no dismiss control.** It covers nothing and goes with the next page. Node 0.3 follows the screens. *Rejected:* a button on every toast.
+- **In the prototype a run and a test go on to their good answer after 2 seconds,** when a person started them on the form. Opened from the side list they stand still. The error stays in the list. The code is in the panel, `design/_nav.js`, not in the product.
+- **The show of the product page keeps its entrance.** Its price for LCP is written in node 6.1.
+- **The script guards less motion for real.** Before this audit it was silent when the whole block was deleted, while two documents said that it would stop.
+- **Postponed:** the description of the stack in `CLAUDE.md` moves into the handoff, stage 13.

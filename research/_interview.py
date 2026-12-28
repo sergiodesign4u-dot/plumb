@@ -1,11 +1,24 @@
 #!/usr/bin/env python3
 """Interview kit. Run from the root: python3 research/_interview.py
+Run it after design/_build.py too: a card that changed reaches the participant only through here.
 1. research/interview/*.html: the cards for a participant, copies of design/ without the panel of the prototype.
-2. research/interview.html: the page of research/docs/interview.md."""
-import html, os, re
+2. research/interview.html: the page of research/docs/interview.md.
+It stops when an answer the script waits for is not on the card, or when a page is left over from an older name."""
+import glob, html, re
 
 OUT = 'research/interview/'
 START = ['number-card-overdue.html', 'number-card-definition-changed.html']
+# The address of a page is seen by the participant, so it says nothing about the state. The first part stays: design/_ctx.js knows a page by it.
+def name(f): return f.replace('-overdue', '-1').replace('-definition-changed', '-2')
+# One story on both cards, for the kit only: July 30, people are counted; August 3, the owner changes it to accounts; August 6, the same link again.
+NEW = 'Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.'
+OLD = 'Distinct users with at least one session in the last 7 days.'
+LINK = 'plumb.app/m/8f2c41?v=6&amp;t=2026-07-30T14:24'
+STORY = {'-overdue': [(NEW, OLD), ('Defined on August 3.', 'Defined on June 9.'), (r'\?v=\d+&amp;t=[\d:T-]+', '?v=6&amp;t=2026-07-30T14:25')],
+         '-definition-changed': [('18,432', '12,906'), ('2:05', '10:05'), ('2:25', '10:25'), (r'(10:\d5) PM', r'\1 AM'), (r'\?v=\d+&amp;t=[\d:T-]+', '?v=7&amp;t=2026-08-06T10:25')]}
+# what the script waits for in the answers, docs/interview.md
+SAYS = {'number-card-1.html': ['Weekly active customers', '18,432', OLD, 'Data as of 9:05 AM, 5 hours ago', 'Later than expected', 'Owner: Dana Reyes', 'Defined on June 9.'],
+        'number-card-2.html': ['12,906', 'Data as of 10:05 AM', 'The definition changed after this link was made', 'Dana Reyes changed it on August 3', 'counted on the account, not the user']}
 
 # 1. the cards, with every page of the card family they lead to
 todo, done = list(START), set()
@@ -26,7 +39,14 @@ while todo:
     for h in re.findall(r'href="([^"#]+\.html)"', t):
         assert re.match(r'(number-card|source-layer|send)', h), f'{f}: leads out of the card to {h}'
         todo.append(h)
-    open(OUT + f, 'w').write(t)
+    for a, b in next(v for k, v in STORY.items() if k in f):
+        if a.startswith(r'\?v=') and not f.startswith('send'): continue
+        cut(a if '\\' in a else re.escape(a), b)
+    t = re.sub(r'href="((?:number-card|source-layer|send)[^"]*)"', lambda m: f'href="{name(m[1])}"', t)
+    cut('Weekly active accounts', 'Weekly active customers')   # the real name says "accounts" and would answer for the definition
+    plain = re.sub(r'<[^>]+>', '', t)
+    for x in SAYS.get(name(f), []): assert x in plain, f'{f}: the script waits for "{x}" and the card does not say it. Repair docs/interview.md and SAYS together'
+    open(OUT + name(f), 'w').write(t)
 
 open(OUT + 'message.html', 'w').write('''<!doctype html>
 <html lang="en">
@@ -47,16 +67,18 @@ open(OUT + 'message.html', 'w').write('''<!doctype html>
 </head>
 <body>
 <main>
-  <h1>Management meeting, 2:30 PM</h1>
+  <h1>Management meeting, July 30, 2:30 PM</h1>
   <div class="message">
     <p class="who">Alex, Marketing<time>2:24 PM</time></p>
-    <p>Here is the number for your slide. Weekly active accounts: 18,432.</p>
-    <a href="number-card-overdue.html">plumb.app/m/8f2c41</a>
+    <p>Here is the number for your slide. Weekly active customers: 18,432.</p>
+    <a href="number-card-1.html">LINK</a>
   </div>
 </main>
 </body>
 </html>
-''')
+'''.replace('LINK', LINK))
+left = {f.split('/')[-1] for f in glob.glob(OUT + '*.html')} - {name(f) for f in done} - {'message.html'}
+assert not left, f'{OUT}: {left} are not built any more. Delete them'
 
 # 2. the page
 def line(s):

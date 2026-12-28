@@ -153,7 +153,7 @@ Jobless by construction, and that is recorded rather than repaired.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 6.1 | Product page | page | pages | The real card component rendered live | 6.3, 1.1 | Acquisition | **MVP, changed at step 8** |
 | 6.2 | Trust and security | page | pages | SOC 2 position, SSO, metadata only | 6.1 | The buyer, who has no product surface | ПОТІМ |
-| 6.3 | Pricing | page | pages | Seats, free readers | 1.1 | Acquisition | ПОТІМ |
+| 6.3 | Pricing | page | pages | Seats, free readers | 1.1, 6.7 | Acquisition | ПОТІМ |
 | 6.4 | Documentation | page | pages | How a definition is written and read | 6.1 | Both | ПОТІМ |
 | 6.5 | Privacy policy | page | pages | What is stored and what is not | 6.2 | Legal, and an argument for a metadata-only product | **MVP, changed at step 8** |
 | 6.6 | Terms of service | page | pages | Standard US B2B terms | 6.2 | Legal, asked for in the security review | **MVP, changed at step 8** |

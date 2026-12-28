@@ -23,7 +23,7 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | Seats in sight while inviting | The node wants the number at that moment. On a phone it stands below all the members | Order of blocks in the node 5.1 | 2 |
 | Mark of a person who has not come yet | The email starts to the left of the names above it | Variant of Owner's mark | 3 |
 | Reason of a blocked "Save" for the keyboard | Both forms, 3.2 and 4.4: Tab skips the button, as it did on People. The look is ready, the screens still use `disabled` | Two screens | 2 |
-| Names of the columns over an empty list on a phone | Sources, empty, 3.1. The Listing keeps them in a hidden line, `list__ghost`. The grey registry has that line and the grey Sources does not, so the build reports a difference | Decided: the same hidden line as in the registry, by an edit in `edits()`. The grey page stays. Owner, 2026-12-28 | 3 |
+| Names of the columns over an empty list on a phone | Sources, empty, 3.1. The Listing keeps them in a quiet line, `list__ghost`, seen on a narrow page. The grey registry has that line and the grey Sources does not, so the build reports a difference | Decided: the same line as in the registry, by an edit in `edits()`. The grey page stays. Owner, 2026-12-28 | 3 |
 
 **Found by the full audit of stages 01 to 09, 2026-12-26.** The report, in Russian: `docs/audit-2026-12-26-full.html`. What harmed a person was repaired the same day. The rows below were postponed by the owner.
 
@@ -32,7 +32,7 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | Each row of the registry opens its own card. Today every row opens Weekly active accounts, so a person who tries the prototype gets lost. Needs a definition for each metric | 4.1 | Stage 12 |
 | A toast that goes away by itself. Node 0.3 allows it, nobody drew the state, so it has no movement and no curve for leaving | Node 0.3 | Stage 12 |
 | Fields of BigQuery and Postgres. The drawn form is Snowflake only | 3.2 to 3.4 | Stage 12 |
-| The card of a changed definition as a signed-in analyst sees it | 2.5 | Stage 12 |
+| The card of a changed definition as a signed-in analyst sees it, with the date of the change. The words are in `microcopy.md` | 2.5 | Stage 12 |
 | A way to stop a test or a query that is running | 3.3, 4.6 | Stage 12 |
 | New words on the grey page: "its name, its owner, who deleted it and the date", `microcopy.md` | 6.2 | Stage 12 |
 | The registry after the first metric is saved: it shows 12 rows, and the new metric says "Definition changed August 3" | 4.1 | Stage 12 |
@@ -60,8 +60,8 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | --- | --- | --- |
 | Testing the BigQuery source opens the pages of the Snowflake one | 3.3 and 3.4, with the fields of BigQuery | Stage 12 |
 | When only the query changed, the banner still says that the definition changed. The words are in `microcopy.md` | 4.7 | Stage 12 |
-| A row of an empty metric, "Queried at" beside "Later than expected", and the date of a change on the card of the analyst. The words are in `microcopy.md` | 4.1, 2.1 | Stage 12 |
-| New words of the button "Sign in to start a workspace". In the MVP we create the first workspace on request. Decided: "Ask for a workspace". Owner, 2026-12-28 | 6.3 | Stage 12 |
+| A row of an empty metric, "Queried at" beside "Later than expected". The words are in `microcopy.md` | 4.1 | Stage 12 |
+| New words of the button "Sign in to start a workspace". In the MVP we create the first workspace on request. Decided: "Ask for a workspace", and it leads to Support and contact, 6.7. Owner, 2026-12-28 | 6.3 | Stage 12 |
 | Run and Test do not carry what was typed to the next page and start with empty fields. The product has to keep the text and ask for the fields | 3.2, 4.4 | Stage 13, a line of the handoff |
 | Header of the table on Sources: "Name" with the arrow, as in the registry, and the order in words for assistive technology. The grey page still says "Name, sorted A to Z" | 3.1 | Stage 12 |
 | A form inside a text. `.form` is a white sheet, and on Support it lands on the white sheet of the text. It needs a variant with no sheet of its own | 6.7 | Stage 12, before Support is coloured |

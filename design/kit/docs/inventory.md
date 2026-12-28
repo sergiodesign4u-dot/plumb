@@ -161,7 +161,7 @@ Stage 08, step 2, 2026-12-24. **Accepted by the owner, 2026-12-24.** No code was
 | atoms | **Hint** | help, error | Capped by `--container-text` | None: it has no state, nobody points at it |
 | atoms | **Link** | in a sentence, on a line of its own | Does not adapt: part of a sentence | None: an underline is there at once, nothing in between to show |
 | atoms | **Mark** | **meaning:** changed (orange), found (yellow) | Does not adapt: part of a sentence | None: it has no state, nobody points at it |
-| atoms | **Owner's mark** | **size:** 36, 48, 104px. Black, inverted on ink | Does not adapt: three sizes, set by the place | None: it has no state, nobody points at it |
+| atoms | **Owner's mark** | **size:** 36, 48, 104px. Black, inverted on ink | Does not adapt: three sizes, set by the place | None in the product: it has no state, nobody points at it. On the product page it has a part in the show |
 | atoms | **Radio** | one form, chosen or not | Does not adapt: it fills its cell. The group belongs to the Field row | Answer: its ground changes in `--dur-fast`, pointed at and chosen |
 | atoms | **Select** | one form | Does not adapt: it fills its row, a long name takes two lines. The open list is as wide as the box | Answer, as the Field. Link: its list comes from the box in `--dur-base`, over `--move-sm` |
 | atoms | **Tape** | **size:** card, small (16px). **state:** as of, later, down, empty, loading, unprinted | Does not adapt: it is a ruler and shows more marks when it is longer. The small one stops at 26.25rem | Status: a mark goes along an empty scale while a number loads, one way in `--dur-wait` |
@@ -193,7 +193,7 @@ Stage 08, step 2, 2026-12-24. **Accepted by the owner, 2026-12-24.** No code was
 | organisms | **Dialog** | send, confirm deletion | In a window narrower than `--bp-shell-wide` a sheet from the bottom, wider a box of 32.5rem in the middle | Link: rises in `--dur-slow`, over `--move-md`, together with the veil |
 | organisms | **Listing** | metrics, sources | A table from 47.5rem, blocks below that. Never scrolls sideways | None: a frame that moves takes the text away from the eye |
 | organisms | **Members table** | a table, two lines a person on a narrow sheet. Added at stage 09, step 5 | A table where its sheet has 40rem, two lines a person below that, everything in one column below 14rem | None: a frame that moves takes the text away from the eye |
-| organisms | **Number card** | reader, analyst, public | Grows to 46rem (736px) and stops. The order of its parts never changes | None: a frame that moves takes the text away from the eye |
+| organisms | **Number card** | reader, analyst, public | Grows to 46rem (736px) and stops. The order of its parts never changes | None in the product: a frame that moves takes the text away from the eye. On the product page it has a part in the show |
 | organisms | **Source section** | one form. Was a part of the card; its zones are its own: heading, rows, close | Does not adapt: its rows and its heading do | Link: comes from the button above it in `--dur-slow`, over `--move-md` |
 | organisms | **Analyst header** | one form | One line from `--bp-shell-wide`, two lines below it. It stays when the page is scrolled: narrow, only the line with the places stays | Link: the menu of the account comes from its name in `--dur-base`, over `--move-sm` |
 | organisms | **Footer** | full, app, minimal | Three open columns from `--bp-shell-wide`, closed one under another below it | None: a frame that moves takes the text away from the eye |
