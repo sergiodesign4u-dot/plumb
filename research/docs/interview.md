@@ -26,9 +26,9 @@ Five people who, in the last month, showed a number that somebody else had count
 
 > Hi! I'm a designer working on a tool for people who show numbers at work. I'd like to hear how you do it. It takes 25 minutes on a call, and you will not need to prepare or share any company data. Would Tuesday or Wednesday suit you?
 
-**In Russian**
+**In Ukrainian**
 
-> Привет! Я дизайнер, делаю инструмент для тех, кто показывает на работе цифры. Хочу расспросить, как это происходит у вас. Созвон на 25 минут, готовиться не нужно, данные компании показывать тоже. Удобно во вторник или в среду?
+> Привіт! Я займаюся дизайном і роблю інструмент для тих, хто показує на роботі цифри. Хочу розпитати, як це відбувається у вас. Дзвінок на 25 хвилин, готуватися не потрібно, дані компанії показувати теж. Вам зручно у вівторок чи в середу?
 
 Do not name trust, checking or data quality in the invitation. The person would come with an answer ready.
 
@@ -40,50 +40,50 @@ Read the lines aloud as they are. Ask for permission before you record.
 
 Do not mention Plumb. Ask about one real case and stay with it.
 
-| Ask | По-русски | Listen for |
+| Ask | Українською | Listen for |
 | --- | --- | --- |
-| Tell me about the last time you showed a number that somebody else had counted. | Расскажите про последний раз, когда вы показывали цифру, которую посчитал кто-то другой. | A real day and a real number, not "usually" |
-| Where did you get it? | Откуда вы её взяли? | A dashboard, a message, a file, a person |
-| What did you do between getting it and showing it? | Что вы делали с момента, когда получили её, до момента, когда показали? | **The main question.** Whether they checked, without the word "check" from you |
-| Did anybody ask about it? What happened then? | Кто-нибудь про неё спросил? Что было дальше? | Who answered, how long it took |
-| Was there a time when a number turned out to be different from what you had shown? | Был случай, когда цифра оказалась не той, что вы показали? | A case with consequences, or none |
+| Tell me about the last time you showed a number that somebody else had counted. | Розкажіть про останній раз, коли ви показували цифру, яку порахував хтось інший. | A real day and a real number, not "usually" |
+| Where did you get it? | Звідки ви її взяли? | A dashboard, a message, a file, a person |
+| What did you do between getting it and showing it? | Що ви робили від моменту, коли отримали її, до моменту, коли показали? | **The main question.** Whether they checked, without the word "check" from you |
+| Did anybody ask about it? What happened then? | Хтось про неї запитав? Що було далі? | Who answered, how long it took |
+| Was there a time when a number turned out to be different from what you had shown? | Чи був випадок, коли цифра виявилася не такою, як ви показали? | A case with consequences, or none |
 
 ### 2. The message, 5 minutes
 
 Send the link to [the message](../interview/message.html), or give your phone with it open. Say:
 
 - **In English:** "It is 2:25 PM. In five minutes you show this number to your management. Tell me the sentence you will say. Do whatever you would do at work."
-- **По-русски:** «Сейчас 14:25. Через пять минут вы показываете эту цифру руководству. Скажите фразу, которую вы произнесёте. Делайте всё, что делали бы на работе».
+- **Українською:** «Зараз 14:25. Через п'ять хвилин ви показуєте цю цифру керівництву. Скажіть фразу, яку ви промовите. Робіть усе, що робили б на роботі».
 
 Then be silent. **Do not mention the link in the message.** Write down whether it was opened before the sentence was said, and the sentence word for word.
 
-If the link was not opened, ask: "What do you think is behind the link?" / «Как думаете, что там по ссылке?» Then ask them to open it.
+If the link was not opened, ask: "What do you think is behind the link?" / «Як гадаєте, що там за посиланням?» Then ask them to open it.
 
 ### 3. The card, 5 minutes
 
 The person has the card open. The number is five hours old and is expected every hour.
 
-| Ask | По-русски | Understood when they say |
+| Ask | Українською | Understood when they say |
 | --- | --- | --- |
-| Tell me in your own words what this page says. | Расскажите своими словами, что написано на этой странице. | Anything. Write down what comes first |
-| What exactly is counted here? | Что именно здесь посчитано? | Accounts with a session in the last 7 days, not people |
-| How old is this number? | Насколько свежая эта цифра? | The data is from 9:05 AM, or five hours old |
-| Whom would you ask about it? | К кому вы пойдёте с вопросом? | Dana Reyes, or the address of the analysts |
-| Would you say the same sentence now? | Вы бы сейчас сказали ту же фразу? | The same, changed, or no number at all. Word for word |
+| Tell me in your own words what this page says. | Розкажіть своїми словами, що написано на цій сторінці. | Anything. Write down what comes first |
+| What exactly is counted here? | Що саме тут пораховано? | Accounts with a session in the last 7 days, not people |
+| How old is this number? | Наскільки свіжа ця цифра? | The data is from 9:05 AM, or five hours old |
+| Whom would you ask about it? | До кого ви підете із запитанням? | Dana Reyes, or the address of the analysts |
+| Would you say the same sentence now? | Ви б зараз сказали ту саму фразу? | The same, changed, or no number at all. Word for word |
 
 ### 4. The same link later, 3 minutes
 
-Open [the second card](../interview/number-card-definition-changed.html). Say: "A week later you open the same link again." / «Через неделю вы открываете ту же ссылку ещё раз».
+Open [the second card](../interview/number-card-definition-changed.html). Say: "A week later you open the same link again." / «Через тиждень ви відкриваєте те саме посилання ще раз».
 
-- What is different? / Что изменилось?
-- Can you compare this number with the one from last week? / Можно ли сравнить эту цифру с той, что была неделю назад?
+- What is different? / Що змінилося?
+- Can you compare this number with the one from last week? / Чи можна порівняти цю цифру з тією, що була тиждень тому?
 
 Understood when they say that the way of counting has changed.
 
 ### 5. The end, 2 minutes
 
-- What was missing on the page? / Чего вам не хватило на этой странице?
-- Who else shows numbers like this and could talk to me? / Кто ещё показывает такие цифры и мог бы со мной поговорить?
+- What was missing on the page? / Чого вам забракло на цій сторінці?
+- Who else shows numbers like this and could talk to me? / Хто ще показує такі цифри і міг би зі мною поговорити?
 
 **Do not ask** whether they like it or would use it. People say yes out of politeness, and the answer decides nothing.
 
