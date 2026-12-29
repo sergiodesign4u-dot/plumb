@@ -1,6 +1,6 @@
 # Component inventory
 
-Stage 07, step 2. Read on 2026-12-24 from all 69 wireframe pages (21 screens) and `ia/docs/sitemap.md`. It covers the whole product, not only the coloured screens. **43 components on that day: 15 atoms, 17 molecules, 11 organisms.** Today there are 51, listed under "Consolidation"; their files and pages are in the showcase.
+Stage 07, step 2. Read on 2026-12-24 from all 69 wireframe pages (21 screens) and `ia/docs/sitemap.md`. It covers the whole product, not only the coloured screens. **43 components on that day: 15 atoms, 17 molecules, 11 organisms.** Today there are 52, listed under "Consolidation"; their files and pages are in the showcase.
 
 **Entry rule:** two or more screens, where a state is not a separate screen. Form controls enter with one. **Level** = 1 + the highest level inside; three is the ceiling. Two readings of the rule: a block that composes several texts is a molecule even with no atom inside (Banner, Toast), and a frame of the screen is an organism whatever it holds (Analyst header, Public bar, Footer). The level sets the order in which stage 08 loads the files.
 
@@ -115,9 +115,9 @@ The critique found rules that changed a component because of where it stood. Eac
 
 ## One-off
 
-Not components: they have no level and are not counted among the 43 of 2026-12-24, nor among the 51 of today. Where one is already coloured, its classes stand in the system, because a coloured page has no styles of its own. One that is still grey gets its class at stage 12 in the file of the component it stands in.
+Not components: they have no level and are not counted among the 43 of 2026-12-24, nor among the 52 of today. Where one is already coloured, its classes stand in the system, because a coloured page has no styles of its own. One that is still grey gets its class at stage 12 in the file of the component it stands in.
 
-Sign-in gate (1.1), cookie notice with two equal actions (7.4), certification badges (6.2), the permanent link box in the send dialog (2.8), seat price rows (5.2), plan price line (6.3), the steps of a connection test (3.3, inside Banner). The Members table and Kept and not kept left this list when they got files of their own.
+Cookie notice with two equal actions (7.4), certification badges (6.2), the permanent link box in the send dialog (2.8), seat price rows (5.2), plan price line (6.3), the steps of a connection test (3.3, inside Banner). The Members table and Kept and not kept left this list when they got files of their own, and so did the Sign-in gate at stage 12.
 
 **Two drawings are not one-off:** Connection stands on three screens (3.2, 4.4, 7.1) and Transfer on two (6.1, 6.5). The wireframes hold no drawings, so on 2026-12-24 they were counted apart from the 43, and stage 08 gives each a file of its own.
 
@@ -147,7 +147,7 @@ Sign-in gate (1.1), cookie notice with two equal actions (7.4), certification ba
 
 Stage 08, step 2, 2026-12-24. **Accepted by the owner, 2026-12-24.** No code was written at this step. The owner had already decided, at step 1: the six drawings get files of their own, "seats used" becomes a component.
 
-**50 components: 14 atoms, 23 molecules, 13 organisms.** Since 2026-12-26 there are 51: the Members table joined the organisms. Before: 43 rows, 6 drawings without a level and one block counted as one-off, which makes 50. Two moves cancel out: "Field, many lines" folds into Field, and the source section leaves the card. The list got no shorter, because stage 07 had already folded it; what goes down is the number of drawings of one thing: the tape from four to one, the owner's mark from three to one, the wordmark from two to one.
+**50 components: 14 atoms, 23 molecules, 13 organisms.** Since 2026-12-26 there were 51: the Members table joined the organisms. Since stage 12, 2026-12-29, there are 52: the Sign-in gate. Before: 43 rows, 6 drawings without a level and one block counted as one-off, which makes 50. Two moves cancel out: "Field, many lines" folds into Field, and the source section leaves the card. The list got no shorter, because stage 07 had already folded it; what goes down is the number of drawings of one thing: the tape from four to one, the owner's mark from three to one, the wordmark from two to one.
 
 **Rule of division:** the zones and their order. A different look with the same zones is a variant.
 
@@ -200,6 +200,7 @@ Stage 08, step 2, 2026-12-24. **Accepted by the owner, 2026-12-24.** No code was
 | organisms | **Form** | page form, one line, inside a panel | Capped at 58rem when nothing stands beside it. With a panel two columns from 47.5rem. A form of one line stands in a line where the sheet around it has 40rem | None: a frame that moves takes the text away from the eye |
 | organisms | **Public bar** | guest, signed in | Does not adapt: a name and one button. They wrap when the text is very large | None: a frame that moves takes the text away from the eye |
 | organisms | **System page** | not found, our failure, maintenance | Two sheets side by side from 40rem | None: a frame that moves takes the text away from the eye |
+| organisms | **Sign-in gate** | ordinary, waiting, refused | One column of 30rem at every width. The plumb bob is small in the corner, and from 47.5rem large beside the column | None: a frame that moves takes the text away from the eye. Its banner brings its own |
 | organisms | **Hero** | one form | The promise beside the card from 62.5rem, the plumb bob from 75rem | The show of a public page only, `motion.md` |
 | organisms | **Page section** | **emphasis:** paper, concrete, yellow, ink. One column or two | A split band has two columns from 56.25rem. The air above and below grows from 56 to 120px | The show of a public page only, `motion.md` |
 | organisms | **Document shell** | with a side list, without | A container: its side list and its text answer to it | None: a frame that moves takes the text away from the eye |
@@ -240,7 +241,7 @@ Stage 08, step 2, 2026-12-24. **Accepted by the owner, 2026-12-24.** No code was
 | Link on its own line | Trust and security, People | Link, on a line of its own |
 | Found words in a list | Search in the registry | Mark, found: yellow |
 | List head without a search, row of a source | Sources | List head without a search; list row, source |
-| Message of an empty list on its own page | Sources | Empty list message, alone |
+| Message of an empty list on its own page | Search in the registry | Empty list message, alone: `empty--alone`, stage 12 |
 | Comparison table | Trust and security, Pricing | As in the kit |
 | Side list of the settings | People, Plan and seats | Side list, column. On a phone it is the line that scrolls |
 | Link inside a banner | 500, Maintenance | Underlined, in the colour of the banner text |
@@ -286,7 +287,7 @@ Added at step 6, 2026-12-25: `.definition p` to `.definition__text`; `.tile mark
 
 | Class | Coloured pages | Grey product | Decision |
 | --- | --- | --- | --- |
-| `list__frag` | 0 | 1 page, search | Keep, waits for stage 12 |
+| `list__frag` | 1, search, since stage 12 | 1 page, search | Keep |
 | `link` | 0 | 30 links in text | Keep |
 | `field--number` | 0 | 1 page | Keep |
 | `form--line` | 0 | 2 screens | Keep |

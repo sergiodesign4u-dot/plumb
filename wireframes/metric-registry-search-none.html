@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metrics, nothing found - Plumb</title>
+<!-- SEO layer 2, validation only. Decided at node 4.1: noindex, no schema and no SEO
+     text, because this page sits behind sign-in and the rows are the customer's own
+     metrics. The query lives in the URL, /metrics?q=<query>, so a result set is an
+     address rather than a transient state, which costs nothing and makes the state
+     reproducible when somebody reports it. -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="_wf.css"></head>
+<body>
+<div class="wf-shell">
+
+  <details class="wf-nav" id="wf-navshell" open>
+    <summary>Screens</summary>
+    <div id="wf-sidebar"></div>
+  </details>
+
+  <div class="wf-main">
+    <main class="wf-screen wf-screen--wide">
+
+      <!-- 0. The analyst's header, node 0.1, rendered by the global component -->
+      <div id="wf-header"></div>
+
+      <div class="wf-listhead">
+        <h1>Metrics <span class="wf-listhead__count">12</span></h1>
+        <!-- 2. The query is still in the field -->
+        <form class="wf-listhead__search" role="search" action="metric-registry-search.html" method="get">
+          <input class="wf-field" type="search" name="q" value="pipeline coverage"
+                 placeholder="Search names and definition text"
+                 aria-label="Search names and definition text">
+        </form>
+        <!-- 3. The primary action carries the query. Searching for a metric that does
+             not exist is the strongest available signal that it should -->
+        <p class="wf-listhead__action">
+          <a class="wf-btn wf-btn--full" href="define-metric.html">Define &ldquo;pipeline coverage&rdquo;</a>
+        </p>
+      </div>
+
+      <!-- 4. In place of the list: the line saying there is no match, the line of
+           advice, and one reset action, which is what stops this being a dead end -->
+      <div class="wf-nomatch">
+        <b>No metric matches &ldquo;pipeline coverage&rdquo;.</b>
+        <p>Search looks at names and at what each definition says. Try a shorter phrase, or define it.</p>
+        <a class="wf-nomatch__reset" href="metric-registry.html">Clear the search</a>
+      </div>
+
+      <!-- 5. The count line says zero out loud -->
+      <p class="wf-tail">0 of 12</p>
+
+      <!-- Node 0.2 gives a signed-in screen the APP variant of the footer, the bottom
+           line only, and the component in _nav.js renders the reader's minimal variant.
+           No mount here rather than the wrong footer. Reported to the reconcile pass. -->
+      <div id="wf-footer" data-variant="app"></div>
+    </main>
+
+    <p class="wf-note">Node 4.3, the no-match case, a page of its own since stage 12: in colour every state is one page, and two main buttons cannot be live on one. The words and the blocks are those of <a href="metric-registry-search.html#wf-nomatch">the page of search results</a>, where both renderings stood together.</p>
+
+    <div class="wf-routes"><span class="wf-caps">The other rendering</span><a href="metric-registry-search.html">4.3 two matches</a></div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('wf-navshell');
+    var sync = function(){ el.open = mq.matches; };
+    sync();
+    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  })();
+</script>
+<script src="_nav.js"></script>
+</body>
+</html>

@@ -2,3 +2,10 @@
    Reads: bg-surface. */
 .empty{background:var(--bg-surface)}
 .empty>p{padding:var(--space-20) var(--space-20) var(--space-24);font-size:var(--size-lede);font-weight:500;line-height:1.4;text-wrap:balance}
+
+/* alone: outside a table, with a line that says what was not found, an advice and a way back */
+.empty--alone{padding-bottom:var(--space-12)}
+.empty--alone>b{display:block;padding:var(--space-20) var(--space-20) 0;font:800 var(--size-name)/1.05 var(--font-display);overflow-wrap:anywhere}
+.empty--alone>p{padding:var(--space-8) var(--space-20) var(--space-4)}
+.empty--alone>.link{margin:0 var(--space-20)}
+@container(width>=47.5rem){.empty--alone{width:min(var(--container-page),100% - 2*var(--space-side));margin:0 auto}}

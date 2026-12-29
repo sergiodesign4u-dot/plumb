@@ -383,7 +383,7 @@ PAT = {r[0]: r for r in ([c.strip() for c in l.strip('|').split('|')] for l in n
 def screens(r):
     ns = re.findall(r'\d\.\d', r[4]); ns = [n for n in WF if n not in ns] if r[4].startswith('All but') else ns
     c = [n for n in ns if WF[n][1][0] in DONE]
-    assert len(ns) >= 3 and len(c) == int(r[5]), (r[0], len(ns), len(c)); return ns, c
+    assert len(ns) >= 3 and len(c) == int(r[5]), f'architecture.md, table "Patterns", row "{r[0]}": {len(ns)} grey screens, {len(c)} in colour, the column "In colour" says {r[5]}'; return ns, c
 node = lambda n: f'<a href="../../wireframes/{WF[n][1][0]}">{n} {WF[n][0]}</a>'
 def screen(m):
     """A page of the product in a window: name | width | height | theme | title."""

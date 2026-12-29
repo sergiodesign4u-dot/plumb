@@ -5,7 +5,8 @@
 <!-- section variants | Variants and sizes -->
 {{cases
 In a table | <code>empty</code> | Inside a cell across all columns. The registry before the first metric | <div class="empty"><span class="tape tape--blank" aria-hidden="true"></span><p>No metrics yet. Snowflake is connected. Define the first one: you need a name, a sentence saying what it means, and the query you already have.</p></div>
-Alone | <code>empty</code> | The same block. Sources, not coloured yet | <div class="empty"><span class="tape tape--blank" aria-hidden="true"></span><p>No source is connected, so no metric can show a number. Connect a Snowflake, BigQuery or Postgres source.</p></div>
+In a table, sources | <code>empty</code> | The same block. Sources after the last one is deleted | <div class="empty"><span class="tape tape--blank" aria-hidden="true"></span><p>No source is connected, so no metric can show a number. Connect a Snowflake, BigQuery or Postgres source.</p></div>
+Alone | <code>empty--alone</code> | No table around it: a search found nothing. A line that repeats the words, an advice, a way back | <div class="empty empty--alone"><span class="tape tape--blank" aria-hidden="true"></span><b>No metric matches &ldquo;pipeline coverage&rdquo;.</b><p>Search looks at names and at what each definition says. Try a shorter phrase, or define it.</p><a class="link" href="#variants">Clear the search</a></div>
 }}
 <!-- section use | When to use it -->
 <p>A new analyst sees it right after connecting a source. It says what they need to have at hand before they begin.</p>

@@ -64,6 +64,7 @@ window.KIT_NAV = [
     { file: 'form.html', label: 'Form', blurb: 'On its own page, in one line' },
     { file: 'section.html', label: 'Page section', blurb: 'Paper, grey, black, yellow' },
     { file: 'system.html', label: 'System page', blurb: 'No number at this link' },
+    { file: 'gate.html', label: 'Sign-in gate', blurb: 'One field on a yellow page' },
     { file: 'card.html', label: 'Number card', blurb: 'The number and all about it' },
     { file: 'document.html', label: 'Document shell', blurb: 'A long text and its neighbours' },
     { file: 'settings.html', label: 'Settings shell', blurb: 'People, plan and seats' },

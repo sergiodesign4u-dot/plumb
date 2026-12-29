@@ -34,12 +34,12 @@ Local to a component, so they are not tokens. They are listed here, and `_system
 | 14rem | Members table | Role and button one under another, text of 200% on a phone |
 | 32rem | Field row, Connection, Transfer | Three radios in a line, the time beside the number, wider gaps |
 | 40rem | Members table, Form, Field, Comparison table, System page | A table, a form in one line, two sheets side by side |
-| 47.5rem | List head, List row, Listing, Form | The registry becomes a table, the form gets its second column |
+| 47.5rem | List head, List row, Listing, Form, Sign-in gate | The registry becomes a table, the form gets its second column, the plumb bob of sign-in stands beside the column |
 | 56.25rem | Page with a side list, Side list, Page section, Slips, Tiles | Two columns |
 | 62.5rem | Hero | The promise beside the card. Narrower, the address and the button on the card broke in two |
 | 75rem | Hero | The plumb bob has room to hang |
 
-`container-type` is declared by whoever places the component: `.page--wide>main`, `.page--bands`, `.card`, `.document`, `.settings`, `.form`, `.form__top`, `.panel--sheet`. Without one above it no query of the component ever matches: a list stays a table on a phone, a form stays one column on a computer, and nothing warns about it. Never around a dialog: a container holds a fixed element inside itself.
+`container-type` is declared by whoever places the component: `.page--wide>main`, `.page--bands`, `.card`, `.document`, `.settings`, `.form`, `.form__top`, `.panel--sheet`, `.gate`. Without one above it no query of the component ever matches: a list stays a table on a phone, a form stays one column on a computer, and nothing warns about it. Never around a dialog: a container holds a fixed element inside itself.
 
 ## Width and grid
 
@@ -88,15 +88,15 @@ There are more `@container` than before, because lists and fields asked the wind
 
 ## Audit of the screens
 
-All 21 screens of the product. **Same:** the layout does not change, only sizes follow. **Wider:** the same blocks take another order. **New:** something the phone does not have. Source: the sections "Responsive" of `ia/docs/pages/`, checked in the browser for the ten coloured screens. For a grey screen the row is what stage 12 has to build.
+All 21 screens of the product. **Same:** the layout does not change, only sizes follow. **Wider:** the same blocks take another order. **New:** something the phone does not have. Source: the sections "Responsive" of `ia/docs/pages/`, checked in the browser for the fourteen coloured screens. For a grey screen the row is what stage 12 has to build.
 
 | Node | Screen | In colour | Decision | At 360px | On a wide window | What does it |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.1 | Sign in | no | Same | One column, field and button of full width | The same column, capped, in the middle | Page of a card |
+| 1.1 | Sign in | yes | Same | One column, field and button of full width | The same column, capped, in the middle | Sign-in gate, 47.5rem |
 | 2.1 | Number card | yes | Same | One column in a fixed order | The same order, the card stops at 46rem. It never spreads: that would be a dashboard | Frame of a page, `--container-card` |
 | 2.7 | Source section | yes | Wider | The label above the value | The label beside the value. The section stays under the card | Key and value rows, fluid |
 | 2.8 | Send dialog | yes | Wider | A sheet from the bottom | A box in the middle, the card readable behind it | Dialog, `--bp-shell-wide` |
-| 3.1 | Sources | no | Wider | Rows of three lines | A table of three columns | Listing, 47.5rem |
+| 3.1 | Sources | yes | Wider | Rows of three lines | A table of three columns | Listing, 47.5rem |
 | 3.2 | Connect a source | yes | Wider | What you will need above the fields, the row of actions held at the bottom | The panel beside the fields | Form, 47.5rem. Action row, both points |
 | 4.1 | Registry | yes | Wider | Rows of three lines, no sideways scroll | A table of three columns | Listing, List row, List head, 47.5rem |
 | 4.4 | Define a metric | yes | Same | One column, the row of actions held at the bottom | The same column, capped at 58rem. Two columns would make the query equal to the definition. Only two versions of a definition stand side by side | Form, `--container-form` |
@@ -107,10 +107,10 @@ All 21 screens of the product. **Same:** the layout does not change, only sizes 
 | 6.3 | Pricing | no | Wider | Plans one under another | Plans in a row | Comparison table, 40rem. The plans in a row have no component yet: stage 12 makes it, with `auto-fit` and `--grid-col-min` as in `holds.css` |
 | 6.4 | Documentation | no | Wider | The list in one line above the text | The list beside the text | Page with a side list |
 | 6.5 | Privacy policy | yes | Wider | As 6.4 | As 6.4 | Page with a side list, Kept and not kept |
-| 6.6 | Terms of service | no | Wider | As 6.4 | As 6.4 | Page with a side list |
+| 6.6 | Terms of service | yes | Wider | As 6.4 | As 6.4 | Page with a side list |
 | 6.7 | Support and contact | no | Same | One column, a form | The same, the form capped | Document shell, Form |
 | 7.1 | Not found | yes | Wider | One column | Two sheets side by side | System page, 40rem |
-| 7.2 | Our failure | no | Same | One column | The same, capped | System page |
+| 7.2 | Our failure | yes | Same | One column | The same, capped | System page |
 | 7.3 | Maintenance | no | Same | One column | The same, capped | System page |
 | 7.4 | Cookie notice | no | Same | A strip with two equal buttons at the bottom | The same strip | Waits for stage 12, `backlog.md` |
 

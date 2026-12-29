@@ -1,0 +1,20 @@
+/* Sign-in gate. Organism. Page: design/kit/gate.html. One field and one button on a page that is yellow from edge to edge.
+   Reads: bg-band, fill-drawing. The string of the bob is ink here: orange marks a changed definition only. */
+.page--gate{display:flex;flex-direction:column;min-height:100vh;background:var(--bg-band)}
+.page--gate>main{position:relative;flex:1;display:grid;align-content:start;justify-content:center;grid-template-columns:minmax(0,30rem);padding:var(--space-24) var(--space-side)}
+.page--gate>.footer{width:min(30rem,100% - 2*var(--space-side));margin-inline:auto;padding-inline:0}
+.gate{--bob-room:4rem;container-type:inline-size;padding-top:var(--space-64)}   /* the heading answers to this column, not to the page. The air is for the bob */
+.gate h1{margin:var(--space-8) 0 var(--space-24);padding-right:var(--bob-room);font:900 min(var(--size-head),15vw)/.9 var(--font-display);text-wrap:balance}   /* 15vw: the longest word fits beside the bob at 320 */
+.gate>.banner{margin-bottom:var(--space-24)}
+.gate .btn{margin-top:var(--space-20)}
+.gate__legal{margin-top:var(--space-20);font-size:var(--size-small)}
+
+/* the plumb bob: small in the corner of a phone, large beside the column where there is room. Two classes, because hero.css hides .bob and comes later */
+.bob.bob--gate{position:absolute;top:0;right:var(--space-side);left:auto;display:block;width:44px;height:230px;overflow:visible;pointer-events:none}
+.bob--gate .bob__string,.bob--gate .bob__ring{fill:none;stroke:var(--fill-drawing);stroke-width:4}
+.bob--gate .bob__body{fill:var(--fill-drawing)}.bob--gate .bob__light{fill:var(--bg-band)}
+@container(width>=47.5rem){
+  main:has(>.gate){align-content:center}
+  .gate{--bob-room:0rem;padding-top:0}   /* set here, because the heading answers to .gate and not to the page */
+  .bob.bob--gate{top:max(0px,50% - 18.75rem);right:auto;left:calc(50% - 15rem - 130px);width:90px;height:470px}
+}

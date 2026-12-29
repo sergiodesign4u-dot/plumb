@@ -158,7 +158,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Work email | unchanged | field label is a noun | `sign-in`, `sign-in-loading`, `sign-in-error` |
 | you@company.com | unchanged | placeholder shows the format | `sign-in` |
 | Continue with SSO | unchanged | fixed wording | `sign-in`, `sign-in-loading`, `sign-in-error` |
-| By signing in you agree to the Terms of Service, unless a prior agreement is in effect. | By signing in you agree to the Terms of service, unless a prior agreement is in effect. | D18 sentence case | `sign-in`, `sign-in-loading`, `sign-in-error` |
+| By signing in you agree to the Terms of Service, unless a prior agreement is in effect. | By signing in you agree to the Terms of service, unless a prior agreement is in effect. | D18 sentence case. "Terms of service" is a link, stage 12 | `sign-in`, `sign-in-loading`, `sign-in-error` |
 | Waiting for Okta at northwind.com. | unchanged | loading names what is asked | `sign-in-loading` |
 | This can take a few seconds. If nothing happens in thirty, come back here and try again. | This can take a few seconds. If nothing happens after 30 seconds, come back to this page and try again. | plain English: number with its unit; D11 | `sign-in-loading` |
 | Okta declined this sign-in. | unchanged | error: what happened | `sign-in-error` |
@@ -224,13 +224,13 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Sources - Plumb | unchanged | vocabulary D1, noindex | `sources`, `sources-empty` |
 | Sources | unchanged | fixed heading (count is data) | `sources`, `sources-empty` |
 | Connect a source | unchanged | D9, fixed button | `sources`, `sources-empty` |
-| Name, sorted A to Z | Name | the arrow shows the order, as in the registry; the words of the order stay for assistive technology. The frozen wireframe keeps the old words until stage 12 | `sources` |
+| Name, sorted A to Z | Name | the arrow shows the order, as in the registry; the words of the order stay for assistive technology. The wireframe keeps the old words | `sources` |
 | Name | unchanged | fixed column name | `sources-empty` |
 | State at last run | Last known state | D6: "last run" is dropped | `sources`, `sources-empty` |
 | Metrics on it | unchanged | fits voice.md | `sources`, `sources-empty` |
 | metrics on it | unchanged | phone label for the count | `sources` |
 | Source is down. Last run 07:40 | Source is down. Last successful run: 7:40 AM | D6, D18 time format | `sources` |
-| As of 2:05 PM, 20 minutes ago | Last successful run: 2:05 PM, 20 minutes ago | D6: a source has no time of data of its own. Owner, 2026-12-26; the frozen wireframe keeps the old words until stage 12 | `sources` |
+| As of 2:05 PM, 20 minutes ago | Last successful run: 2:05 PM, 20 minutes ago | D6: a source has no time of data of its own. Owner, 2026-12-26; the wireframe keeps the old words | `sources` |
 | 2 of 2 | unchanged | fits voice.md | `sources` |
 | 0 of 0 | unchanged | fits voice.md | `sources-empty` |
 | Nothing is connected, so no metric can answer. Connecting a warehouse is the one thing this page does. | No source is connected, so no metric can show a number. Connect a Snowflake, BigQuery or Postgres source. | D1, X1, empty list: what is missing, then the next step | `sources-empty` |
@@ -291,6 +291,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Metrics - Plumb | unchanged | vocabulary D17 | `metric-registry` |
 | Metrics, none defined yet - Plumb | unchanged | vocabulary D17 | `metric-registry-empty` |
 | Metrics, search results - Plumb | unchanged | vocabulary D17 | `metric-registry-search` |
+| (nothing) | Metrics, nothing found - Plumb | the title of the page says what happened, stage 12 | `metric-registry-search-none` |
 | Metrics 12 | unchanged | D17 | `metric-registry`, `metric-registry-search` |
 | Metrics 0 | unchanged | D17 | `metric-registry-empty` |
 | Search names and definition text | unchanged | field label says what is searched | `metric-registry`, `metric-registry-empty`, `metric-registry-search` |
@@ -306,13 +307,13 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Snowflake is connected and no metric is defined yet. The first one takes a name, a sentence saying what it means, and the query you already have. | No metrics yet. Snowflake is connected. Define the first one: you need a name, a sentence saying what it means, and the query you already have. | Empty list: what is missing, then the next step | `metric-registry-empty` |
 | 12 of 12 | unchanged | count line | `metric-registry` |
 | 0 of 0 | unchanged | count line | `metric-registry-empty` |
-| Define “pipeline coverage” | unchanged | D7, verb plus object | `metric-registry-search` |
-| No metric matches “pipeline coverage”. | unchanged | Nothing found: what was searched | `metric-registry-search` |
-| Search looks at names and at what each definition says. Try a shorter phrase, or define it. | unchanged | Nothing found: two ways out | `metric-registry-search` |
-| Clear the search | unchanged | neutral secondary action | `metric-registry-search` |
-| 0 of 12 | unchanged | count line | `metric-registry-search` |
+| Define “pipeline coverage” | unchanged | D7, verb plus object | `metric-registry-search`, `metric-registry-search-none` |
+| No metric matches “pipeline coverage”. | unchanged | Nothing found: what was searched | `metric-registry-search`, `metric-registry-search-none` |
+| Search looks at names and at what each definition says. Try a shorter phrase, or define it. | unchanged | Nothing found: two ways out | `metric-registry-search`, `metric-registry-search-none` |
+| Clear the search | unchanged | neutral secondary action | `metric-registry-search`, `metric-registry-search-none` |
+| 0 of 12 | unchanged | count line | `metric-registry-search`, `metric-registry-search-none` |
 | 2 of 12 | unchanged | count line | `metric-registry-search` |
-| pipeline coverage | not ours | customer content | `metric-registry-search` |
+| pipeline coverage | not ours | customer content | `metric-registry-search`, `metric-registry-search-none` |
 | seven day | not ours | customer content | `metric-registry-search` |
 | Seven day retention | not ours | customer content | `metric-registry`, `metric-registry-search` |
 | Priya Raman | not ours | customer content | `metric-registry`, `metric-registry-search`, `workspace`, `workspace-invitation-pending`, `workspace-last-admin`, `workspace-no-seats` |

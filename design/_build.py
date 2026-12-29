@@ -1,12 +1,12 @@
 """Builds the colour copies of the number card (2.1), its source section (2.7), the send dialog (2.8),
-connecting a source (3.2), defining a metric (4.4), the metric registry (4.1), the product page (6.1), the privacy policy (6.5), the 404 (7.1) and the people of the workspace (5.1) from the frozen wireframes. Run from the repository root: python3 design/_build.py
+connecting a source (3.2), defining a metric (4.4), the metric registry with its search (4.1), the sources (3.1), the product page (6.1), signing in (1.1), the privacy policy (6.5), the terms (6.6), the 404 (7.1), our failure (7.2) and the people of the workspace (5.1) from the frozen wireframes. Run from the repository root: python3 design/_build.py
 The copy owns the visual layer only. It takes its classes from the system (design/system/), adds data attributes
 for the tape, one element, <mark>, and the drawings of DECOR, which are hidden from assistive technology."""
 import collections, glob, html, os, re
 from _names import to_system
 
 W, D = 'wireframes', 'design'
-files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send', 'product-page', 'connect-source', 'define-metric') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html', 'metric-registry-empty.html', 'metric-registry-saved.html', 'privacy.html', 'error-404.html', 'error-404-signed-in.html',
+files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send', 'product-page', 'connect-source', 'define-metric') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html', 'metric-registry-empty.html', 'metric-registry-saved.html', 'metric-registry-search.html', 'metric-registry-search-none.html', 'sources.html', 'sources-empty.html', 'privacy.html', 'terms.html', 'sign-in.html', 'sign-in-loading.html', 'sign-in-error.html', 'error-500.html', 'error-404.html', 'error-404-signed-in.html',
     'workspace.html', 'workspace-invitation-pending.html', 'workspace-last-admin.html', 'workspace-no-seats.html']
 STATE = [('down', 'Source is down'), ('empty', 'The query ran and returned nothing'), ('loading', 'wf-skeleton'), ('overdue', '<b>Later than expected</b>')]
 FOOT = ('<footer class="wf-footer wf-footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span>'
@@ -37,6 +37,8 @@ KIT = {'sys__lead': 'lede', 'sys__said': 'banner', 'sys__tomb': 'panel panel--go
        'wf-screen': 'page', 'wf-crumb': 'crumb', 'wf-footer': 'footer', 'wf-card': 'card', 'wf-value': 'value', 'wf-skeleton': 'skeleton', 'wf-state': 'state',
        'wf-def': 'definition', 'wf-caps': 'caption', 'wf-att--ask': 'attribution--contact', 'wf-att': 'attribution', 'wf-actions': 'actions', 'wf-src': 'source-line',
        'wf-layer': 'source-section', 'wf-dialog': 'dialog', 'wf-rows': 'rows', 'wf-row': 'row', 'wf-behind': 'behind', 'wf-toast': 'toast', 'wf-muted': 'muted',
+       'wf-gate__brand': 'wordmark', 'wf-gate__form': '', 'wf-gate': 'gate', 'wf-legal': 'gate__legal', 'wf-progress': 'banner',
+       'wf-listing__bar': 'list-head', 'wf-listing__count': '', 'wf-list__head': '', 'wf-list__total': 'list-count', 'wf-list--ghost': '', 'wf-narrow-only': '', 'wf-nomatch__reset': 'link', 'wf-nomatch': 'empty empty--alone',
        'wf-header': 'header', 'wf-listhead__count': '', 'wf-listhead__search': '', 'wf-listhead__action': '', 'wf-listhead': 'list-head', 'wf-list': 'list', 'wf-field': 'field', 'wf-tail': 'list-count',
        'pp-page': 'page--bands', 'pp-bar__mark': 'wordmark', 'pp-bar': 'bar', 'pp-hero': 'hero', 'pp-lede': 'lede', 'pp-strip': 'hero__strip',
        'pp-sect': 'section', 'pp-four': 'tiles', 'pp-faq': 'faq'}
@@ -48,7 +50,7 @@ def kit_class(c):
     raise SystemExit(f'no kit class for {c}')
 
 # the container of a button sets its size and ground, its wireframe rank sets the emphasis
-PLACE = {'sys': 'btn--large', 'wf-invite': 'btn--large', 'wf-members': 'btn--small', 'wf-card': 'btn--wide', 'wf-def': 'btn--small', 'wf-src': 'btn--wide', 'wf-layer': 'btn--inverse btn--small', 'wf-dialog': 'btn--snug', 'wf-listhead': 'btn--large', 'pp-strip': 'btn--large', 'pp-bar': 'btn--small',
+PLACE = {'sys': 'btn--large', 'wf-gate': 'btn--large', 'wf-invite': 'btn--large', 'wf-members': 'btn--small', 'wf-card': 'btn--wide', 'wf-def': 'btn--small', 'wf-src': 'btn--wide', 'wf-layer': 'btn--inverse btn--small', 'wf-dialog': 'btn--snug', 'wf-listhead': 'btn--large', 'wf-listing__bar': 'btn--large', 'pp-strip': 'btn--large', 'pp-bar': 'btn--small',
          'wf-secret': 'btn--small', 'wf-form__actions': 'btn--row', 'wf-formacts': 'btn--row', 'wf-form': '', 'wf-screen': ''}
 VOID = {'input', 'br', 'img', 'hr', 'meta', 'link'}
 
@@ -76,6 +78,7 @@ def art(c, inner, tag='span'): return f'<{tag} class="{c}" aria-hidden="true">{i
 DECOR = {
  'bob': '<svg class="bob" viewBox="0 0 90 470" aria-hidden="true"><path class="bob__string" d="M45-900V300"/><path class="bob__body" d="M36 296h18v16h14v50l18 0-41 104L4 362l18-30v-20h14z"/><path class="bob__light" d="M30 336h9l-8 26 12 82L14 362z"/><path class="bob__ring" d="M4 362h82"/></svg>',
  'slips': art('slips', '<span><b>18,432</b>Distinct accounts with at least one session in the last 7 days</span><span><b>21,960</b>Distinct users with at least one session in the last 7 days</span>', 'div'),
+ 'gate': '<svg class="bob bob--gate" viewBox="0 0 90 470" aria-hidden="true"><path class="bob__string" d="M45-900V300"/><path class="bob__body" d="M36 296h18v16h14v50l18 0-41 104L4 362l18-30v-20h14z"/><path class="bob__light" d="M30 336h9l-8 26 12 82L14 362z"/><path class="bob__ring" d="M4 362h82"/></svg>',
  'words': art('tile__art tile__words', '<span>Distinct <mark>accounts</mark> with at least one session in the last 7 days<mark>, counted on the account, not the user</mark></span>'),
  'states': art('tile__art', '<span class="tile__state">Data as of 2:05 PM, 20 minutes ago</span><span class="tile__state" data-kind="down">Source is down</span><span class="tile__state" data-kind="changed">The definition changed after this link was made</span>'),
  'owner': art('tile__art', '<span class="tile__owner" data-initials="DR"><span><b>Dana Reyes</b>Defined on August 3</span></span>'),
@@ -182,6 +185,20 @@ def edits(name, t):
     if name in ('define-metric-editing.html', 'define-metric-delete.html', 'define-metric-ran.html', 'connect-source-connected.html'):   # Save is open and closes when what was tried changes, _ctx.js. The words are those of the closed one
         why = 'Test the connection once to save this source.' if name[0] == 'c' else 'Run the query once to save this metric.'
         t, k = re.subn(r'(<(?:p|div) class="wf-(?:actions wf-form__actions|formacts)">)', lambda x: x[1] + '\n          <span class="wf-hint actions__why" id="save-note" hidden>' + why + '</span>', t, count=1); assert k == 1 and t.count('id="save-note"') == 1, name
+    if name.startswith('sign-in'):   # the owner, 2026-12-29: a person who agrees to the terms can open them
+        sub('agree to the Terms of service,', 'agree to the <a href="terms.html">Terms of service</a>,')
+        sub('type="email"\n', 'type="email" required\n')
+        if 'loading' in name:   # the message stands above the field, rule of use 8. The owner, 2026-12-26
+            say = re.search(r'\s*<div class="wf-progress".*?</div>', t, re.S)[0]
+            t = t.replace(say, '', 1); sub('</h1>', '</h1>' + say)
+    if name == 'metric-registry-search.html':   # the case with no match has a page of its own since stage 12, so the two lists lose the frame that switched them
+        t, k = re.subn(r'<section id="wf-nomatch">.*?</section>', '', t, flags=re.S); assert k == 1
+        t, k = re.subn(r'<section id="wf-matches">(.*?)</section>', r'\1', t, flags=re.S); assert k == 1
+    if name == 'sources.html':   # voice.md, D6: a source has no time of data of its own. The heading is that of the registry
+        sub('As of 2:05 PM', 'Last successful run: 2:05 PM')
+        sub('Name, sorted A to Z', 'Name <span aria-hidden="true">&darr;</span>')
+    if name == 'sources-empty.html':   # the names of the columns stay over an empty list on a phone, as in the registry. The owner, 2026-12-28
+        t, k = re.subn(r'<tr>(\s*)<td class="wf-empty" colspan="3">', r'<tr class="wf-ghost" aria-hidden="true"><td>Name</td><td>Last known state</td><td>Metrics on it</td></tr>\1<tr class="wf-list__empty">\1<td colspan="3">', t); assert k == 1
     if name == 'privacy.html':
         sub('and the query behind each metric</li>', 'and the query behind each</li>')
         sub('<li>The owner and date of each definition, and a contact', '<li>The owner and date of each definition, who saved it, and a contact')   # the owner, 2026-12-29: the card names who changed it
@@ -218,7 +235,7 @@ def connect(name, m):
 
 def document(m):
     m = one(m, '<main class="page">', '<main class="page page--bands">').replace(' class="is-current"', '')
-    return one(m, 'and it is not kept afterwards.</p>', 'and it is not kept afterwards.</p>' + DECOR['transfer'].replace('class="transfer"', 'class="transfer transfer--sheet"'))
+    return m if 'and it is not kept afterwards.</p>' not in m else one(m, 'and it is not kept afterwards.</p>', 'and it is not kept afterwards.</p>' + DECOR['transfer'].replace('class="transfer"', 'class="transfer transfer--sheet"'))
 
 def settings(m):   # the sheets have headings of their own; a label holds its field
     m = one(m, '<main class="page">', '<main class="page page--wide">').replace('<h2 class="caption">', '<h2>').replace(' class="caption" scope="col"', ' scope="col"')
@@ -259,8 +276,10 @@ def build(name):
     m = re.sub(r'\n\s*<!--.*?-->', '', re.search(r'<main.*?</main>', src, re.S)[0], flags=re.S)
     m = re.sub(r'<!--.*?-->', '', m, flags=re.S)
     m = edits(name, re.sub(NOWHERE, '', m))
-    if name.startswith('metric-registry'):
-        m = one(m, '<div id="wf-header"></div>', head('Metrics'))
+    if name.startswith(('metric-registry', 'sources')):
+        m = one(m, '<div id="wf-header"></div>', head('Metrics' if name[0] == 'm' else 'Sources'))
+        m = m.replace('class="wf-btn" href="connect-source.html"', 'class="wf-btn wf-btn--full" href="connect-source.html"').replace('wf-list__total wf-muted', 'wf-list__total')
+        m = re.sub(r'(<span class="wf-list__frag">.*?)<mark>(.*?</span>)', r'\1<mark class="mark mark--found">\2', m, flags=re.S)
         m = re.sub(r'<div id="wf-footer"[^>]*></div>', APPFOOT, m)
         def row(x):
             s = x[1]
@@ -272,11 +291,14 @@ def build(name):
         m = re.sub(r'<td class="wf-list__owner">((\w)\w* (\w)\w*)</td>', r'<td class="wf-list__owner" data-initials="\2\3">\1</td>', m)
         m = roles(m)
         state = 'registry'
-    elif name.startswith('error-404'):
+    elif name.startswith('error-'):   # 7.2 has no place for a header: it is the same page for everybody
         m = m.replace('<div id="wf-header"></div>', head(None))
         m = re.sub(r'<div id="wf-footer"[^>]*></div>', APPFOOT if 'signed-in' in name else FOOT, m)
         state = 'plain'
-    elif name == 'privacy.html':
+    elif name.startswith('sign-in'):   # no bar: its button would lead to this page
+        m = re.sub(r'<div id="wf-footer"[^>]*></div>', FOOT, m).replace('wf-caps wf-gate__brand', 'wf-gate__brand')
+        state = 'plain'
+    elif name in ('privacy.html', 'terms.html'):
         m = one(m, '<div id="wf-publicbar"></div>', BAR)
         m = re.sub(r'<div id="wf-footer"[^>]*></div>', FULLFOOT, m)
         state = 'plain'
@@ -309,14 +331,15 @@ def build(name):
     m = re.sub(r'(href|action)="([^"]+)"', link, m)
     m = to_kit(m)
     if name.startswith('product-page'): m = product(m)
-    if name == 'privacy.html': m = document(m)
+    if name in ('privacy.html', 'terms.html'): m = document(m)
+    if name.startswith('sign-in'): m = one(one(m, '<main class="page">', '<main class="page page--bands page--gate">'), '<div class="gate">', DECOR['gate'] + '<div class="gate">')
     if name.startswith('workspace'): m = settings(m)
+    if name.startswith('error-'): m = one(m, '<main class="page">', '<main class="page page--bands">')
     if name.startswith('error-404'):
-        m = one(m, '<main class="page">', '<main class="page page--bands">')
         m = one(m, 'pointed to a number card.</p>', 'pointed to a number card.</p>' + DECOR['lost'])
     if name.startswith('connect-source'): m = connect(name, m)
     if name.startswith('define-metric'): m = define(name, m)
-    if name.startswith('error-404'): m = re.sub(r'class="(banner|panel)(?= |")', r'class="\1 \1--large', m)
+    if name.startswith('error-'): m = re.sub(r'class="(banner|panel)(?= |")', r'class="\1 \1--large', m)
     if name == 'metric-registry-saved.html': m = one(m, SAVED[0], SAVED[1])
     m = re.sub(r'(class="attribution attribution--contact">(?:(?!</p>).)*</p>\s*<div class="definition)"', r'\1 definition--before"', m, flags=re.S)
     if state == 'loading': m = one(m, '<p class="state" data-kind="time"', '<p class="state" role="status" data-kind="time"')
@@ -351,7 +374,7 @@ def skeleton(t, strip, name=''):
     t = re.sub(r'<h3 class="wf-card__name">(.*?)</h3>', r'<h2>\1</h2>', t)
     for d in DECOR.values(): t = t.replace(d, '')
     t = re.sub(r'<div id="wf-(footer|header|publicbar)"[^>]*></div>|<footer.*?</footer>|<header class="(bar|header|pp-bar)".*?</header>', '', t, flags=re.S)
-    if strip: t = re.sub(r'</?mark>', '', t)
+    t = re.sub(r'</?mark\b[^>]*>', '', t)   # both sides: the grey search marks the words it found
     t = re.sub(r' role="(table|rowgroup|row|columnheader|cell)"', '', t)
     t = re.sub(r' data-(kind|run|now|initials|age)="[^"]*"| aria-current="step"', '', t).replace(f'../{W}/', '')
     t = re.sub(r' role="status"| aria-describedby="key-msg"', '', t)   # announcements, tied here after the critique

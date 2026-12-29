@@ -534,3 +534,10 @@ The plan, in Russian: `docs/plan-stage-12.html`. 17 grey pages, about 38 new one
 - **Postgres gets its form only.** Its test and its errors follow Snowflake.
 - **The look of sign-in is decided on a picture** at the start of batch 2.
 - **The answer after "Update seats" leaves stage 12.** It waits for the price of a seat, question 9 in `research/docs/research.md`. A rough analysis, with nothing decided in it: `docs/analysis-update-seats.html`.
+
+### Stage 12 opened without the interviews, 2026-12-29
+
+- **The five interviews are not held and stage 12 begins now.** The owner cannot do research of this kind. This replaces "The stage begins after the fifth interview" above. *Price:* the look and the words of the card go on unread by anybody outside the project, and a later talk may ask for repairs on more pages. *Kept:* the interview kit, and the card as the last batch.
+- **The case "nothing found" is a page of its own,** `metric-registry-search-none.html`, grey and in colour. *Why:* the frozen page held two renderings with two live main buttons, against rule of use 1, and in colour every state is a page.
+- **Signing in is a yellow page with a plumb bob,** variant C of three. *Rejected:* a band with a white sheet, quiet as the forms inside; the yellow page alone, a colour without an idea. *Price:* on a phone the heading takes three lines. The string is ink, because orange marks a changed definition only.
+- **"Terms of service" on sign-in is a link.** *Why:* a person agrees to them there.

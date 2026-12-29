@@ -92,7 +92,7 @@ The show of the product page costs more, 908 paints on a scroll through the page
 
 ## Moments
 
-Taken from all 69 grey pages, `ia/docs/flows.md` and the states of all 51 components. Accepted by the owner, 2026-12-28.
+Taken from all 69 grey pages, `ia/docs/flows.md` and the states of all 52 components. Accepted by the owner, 2026-12-28.
 
 | No | Moment | Job | Component | Level | Duration | Found in | Done |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -120,11 +120,11 @@ What moves on each of the 21 screens, for whoever builds the next one. The compo
 
 | Node | Screen | Moments | Look |
 | --- | --- | --- | --- |
-| 1.1 | Sign in | 7 when the provider is asked or refuses, 12. 6 for "You are signed out", which has its words and no drawing yet | Grey |
+| 1.1 | Sign in | 7 when the provider is asked or refuses, 12. 6 for "You are signed out", which has its words and no drawing yet | Colour |
 | 2.1 | The number card | 12. While the number loads 8 and 9, then 11 | Colour |
 | 2.7 | Where this number came from | 2, 12 | Colour |
 | 2.8 | Send this number | 1, 6 after Copy link, 12 | Colour |
-| 3.1 | Sources | 3, 12 | Grey |
+| 3.1 | Sources | 3, 12 | Colour |
 | 3.2 | Connect a source | 3, 5, 7, 10, 12, 13, and 1 for a deletion, not drawn yet | Colour |
 | 4.1 | Metric registry | 3, 6 after a save, 12 | Colour |
 | 4.4 | Define a metric | 3, 5, 7, 8, 10, 11, 12, and 1 for a deletion | Colour |
@@ -135,10 +135,10 @@ What moves on each of the 21 screens, for whoever builds the next one. The compo
 | 6.3 | Pricing | 4, 12 | Grey |
 | 6.4 | Documentation | 4, 12 | Grey |
 | 6.5 | Privacy policy | 4, 12 | Colour |
-| 6.6 | Terms of service | 4, 12 | Grey |
+| 6.6 | Terms of service | 4, 12 | Colour |
 | 6.7 | Support and contact | 4, 6 after it is sent, 12 | Grey |
 | 7.1 | 404 | 3 and 12 when signed in. Without an account nothing: it has links only | Colour |
-| 7.2 | 500 | 12 | Grey |
+| 7.2 | 500 | 12 | Colour |
 | 7.3 | Maintenance | 12 | Grey |
 | 7.4 | Cookie notice | 4, 12. The notice itself is there when the page opens | Grey |
 
@@ -152,7 +152,7 @@ Stage 11, steps 3 and 4. Every component of the inventory has a verdict, and the
 | --- | --- | --- | --- |
 | atoms | 14 | 7: Button, Disclosure, Field, Radio, Select, Tape, Value | 7, and one of them has a part in the show: Owner's mark |
 | molecules | 23 | 3: Banner, Connection, Toast | 20, and three of them have a part in the show: Slips, Tiles, Transfer |
-| organisms | 14 | 3: Dialog, Source section, Analyst header | 11, and three of them have a part in the show: Hero, Page section, Number card |
+| organisms | 15 | 3: Dialog, Source section, Analyst header | 12, and three of them have a part in the show: Hero, Page section, Number card |
 
 **Why the rest stays still:** it has no state of its own, or its answer is an underline or a ring, which has to be there at once.
 

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Sign in, a variant - Plumb</title>
+<link rel="stylesheet" href="../../design/system/index.css">
+<style>
+/* A sketch for the choice of the owner. Variant C was chosen and lives in design/system/components/gate.css. This page stays as the record of the choice. */
+body{background:var(--bg-page)}
+.g{display:flex;flex-direction:column;min-height:100vh}
+.g h1{font:900 clamp(3.25rem,2.6rem + 3vw,4.5rem)/.9 var(--font-display);text-wrap:balance}
+.g form{display:grid;gap:var(--space-8)}.g form .btn{margin-top:var(--space-12)}
+.g .banner{margin-bottom:var(--space-20)}
+.legal{margin-top:var(--space-20);font-size:var(--size-small)}
+.g>.footer{margin-top:auto;width:100%}
+/* A: the band of the product and a sheet under it, as on the forms of the analyst */
+[data-v=a] .top{padding:var(--space-16) var(--space-16) var(--space-24);background:var(--bg-band)}
+[data-v=a] .top>*,[data-v=a] .body,[data-v=a] .footer>*{width:100%;max-width:30rem;margin-inline:auto}
+[data-v=a] .wordmark{display:flex}
+[data-v=a] .body{margin-top:var(--space-24);padding:var(--space-24) var(--space-20);border-radius:var(--radius-card);background:var(--bg-surface);box-shadow:var(--lift-page)}
+[data-v=a] main{padding-inline:0}
+@media(max-width:33rem){[data-v=a] .body{width:calc(100% - 24px)}}
+/* B: the whole page is the yellow of the brand, one column in the middle */
+[data-v=b],[data-v=c]{background:var(--bg-band)}
+:is([data-v=b],[data-v=c]) main{flex:1;display:grid;align-content:center;justify-content:center;grid-template-columns:minmax(0,30rem);padding:var(--space-24) var(--space-16)}
+:is([data-v=b],[data-v=c]) h1{margin:var(--space-8) 0 var(--space-24)}
+/* C: the same, and the plumb bob hangs from the top edge beside the column. The string is black: orange marks a changed definition only */
+.bob{display:none;pointer-events:none;overflow:visible}
+[data-v=c] .bob{position:absolute;display:block;z-index:0;top:0;right:16px;width:44px;height:230px}
+.bob__string{fill:none;stroke:var(--fill-drawing);stroke-width:4}.bob__body{fill:var(--fill-drawing)}.bob__light{fill:var(--color-soft)}.bob__ring{fill:none;stroke:var(--fill-drawing);stroke-width:3}
+[data-v=c] main{align-content:start;padding-top:96px}
+[data-v=c] h1{padding-right:64px}
+@media(min-width:43.75rem){[data-v=c] main{align-content:center;padding-top:var(--space-24)}[data-v=c] h1{padding-right:0}
+[data-v=c] .bob{right:auto;left:calc(50% - 15rem - 150px);width:90px;height:470px;top:max(0px,50vh - 300px)}}
+@media(min-width:43.75rem) and (max-width:52rem){[data-v=c] .bob{left:12px;width:60px}}
+</style></head><body>
+<div class="g"><main id="main"></main>
+<footer class="footer footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span><span class="footer__links"><a href="../../design/product-page.html">What Plumb is</a><a href="../../design/privacy.html">Privacy</a><a href="../../design/terms.html">Terms</a></span></footer></div>
+<script>
+var q=new URLSearchParams(location.search),v=q.get('v')||'b',s=q.get('s')||'';document.body.dataset.v=v;
+var bob='<svg class="bob" viewBox="0 0 90 470" aria-hidden="true"><path class="bob__string" d="M45-900V300"/><path class="bob__body" d="M36 296h18v16h14v50l18 0-41 104L4 362l18-30v-20h14z"/><path class="bob__light" d="M30 336h9l-8 26 12 82L14 362z"/><path class="bob__ring" d="M4 362h82"/></svg>';
+var say={loading:'<div class="banner" role="status"><b>Waiting for Okta at northwind.com.</b><p>This can take a few seconds. If nothing happens after 30 seconds, come back to this page and try again.</p></div>',error:'<div class="banner" role="alert"><b>Okta declined this sign-in.</b><p>Your email address was not the problem. Try again. If Okta keeps declining, ask the person who set up Plumb at your company to check the connection to Okta.</p></div>'}[s]||'';
+var top_='<p class="wordmark">Plumb</p><h1>Sign in to your workspace</h1>',body=say+'<form onsubmit="return false"><label class="label" for="e">Work email</label><input class="field" id="e" type="email" autocomplete="email" placeholder="you@company.com" value="'+(s?'dana@northwind.com':'')+'"><button class="btn btn--main btn--large btn--wide" type="submit">Continue with SSO</button></form><p class="legal">By signing in you agree to the <a href="../../design/terms.html">Terms of service</a>, unless a prior agreement is in effect.</p>';
+document.getElementById('main').innerHTML=v==='a'?'<div class="top">'+top_+'</div><div class="body">'+body+'</div>':(v==='c'?bob:'')+'<div>'+top_+body+'</div>';
+</script></body></html>

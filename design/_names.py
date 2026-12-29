@@ -54,6 +54,8 @@ def to_system(t):
         t = re.sub(r'<tr role="row" class="list__empty">(\s*<td role="cell" colspan="3">)(.*?)</td>',
                    lambda x: f'<tr role="row" class="list__blank">{x[1]}<p class="list__ghost" aria-hidden="true">{names}</p><div class="empty">{tape("tape tape--blank")}<p>{x[2]}</p></div></td>', t, flags=re.S)
 
+    t = t.replace('<div class="empty empty--alone">', '<div class="empty empty--alone">' + tape('tape tape--blank'))   # nothing found: the same tape without a print
+
     # words
     t = inside(t, r'<p class="tile[ "]', 'p', lambda b: b.replace('<mark>', '<mark class="mark mark--plain">'))
     t = t.replace('<mark>Later', '<mark class="mark mark--late">Later').replace('<mark>', '<mark class="mark">')

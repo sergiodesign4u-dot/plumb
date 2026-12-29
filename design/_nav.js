@@ -13,18 +13,18 @@ window.DESIGN_NAV = [
     "label": "Sign in through SSO",
     "node": "1.1",
     "file": "sign-in.html",
-    "done": false,
+    "done": true,
     "later": false,
     "states": [
      {
       "label": "Loading: the provider answers",
       "file": "sign-in-loading.html",
-      "done": false
+      "done": true
      },
      {
       "label": "Error: authentication failed",
       "file": "sign-in-error.html",
-      "done": false
+      "done": true
      }
     ]
    }
@@ -184,13 +184,13 @@ window.DESIGN_NAV = [
     "label": "Sources",
     "node": "3.1",
     "file": "sources.html",
-    "done": false,
+    "done": true,
     "later": false,
     "states": [
      {
       "label": "Empty: no sources connected",
       "file": "sources-empty.html",
-      "done": false
+      "done": true
      }
     ]
    },
@@ -248,7 +248,12 @@ window.DESIGN_NAV = [
      {
       "label": "Search results",
       "file": "metric-registry-search.html",
-      "done": false
+      "done": true
+     },
+     {
+      "label": "Search found nothing",
+      "file": "metric-registry-search-none.html",
+      "done": true
      },
      {
       "label": "A metric was just saved",
@@ -369,7 +374,7 @@ window.DESIGN_NAV = [
     "label": "Terms of service",
     "node": "6.6",
     "file": "terms.html",
-    "done": false,
+    "done": true,
     "later": false,
     "states": []
    },
@@ -440,7 +445,7 @@ window.DESIGN_NAV = [
     "label": "500",
     "node": "7.2",
     "file": "error-500.html",
-    "done": false,
+    "done": true,
     "later": false,
     "states": []
    },
@@ -470,7 +475,7 @@ window.DESIGN_NAV = [
   var wide = window.matchMedia('(min-width:1000px)'), now = 'Kit of components', grey = 'overview.html';
   /* A run or a test that a person has started goes on to its good answer by itself, as in the product. Opened from this list it stands still.
      The note is taken off at once and lives on in the history entry of the page, so a reload goes on and a later visit does not. */
-  var NEXT = { 'connect-source-testing.html': 'connect-source-connected.html', 'define-metric-running.html': 'define-metric-ran.html' };
+  var NEXT = { 'sign-in-loading.html': 'metric-registry.html', 'connect-source-testing.html': 'connect-source-connected.html', 'define-metric-running.html': 'define-metric-ran.html' };
   function starts(to) { to = to && to.split(/[?#]/)[0].split('/').pop(); if (NEXT[to]) try { sessionStorage.setItem('plumb.started', to); } catch (e) {} }
   document.addEventListener('click', function (e) { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; var a = e.target.closest && e.target.closest('main a[href]'); if (a) starts(a.getAttribute('href')); });
   document.addEventListener('submit', function (e) { if (!e.defaultPrevented) starts(e.target.getAttribute('action')); });

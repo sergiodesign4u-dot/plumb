@@ -10,7 +10,7 @@ Stage 04, step 1. Built from `ia/docs/sitemap.md`, `ia/docs/flows.md`, `ia/docs/
 
 **Flow 1 in `ia/docs/flows.md` is the reader's path to the main job**, and it is the only flow whose closing node is the job this product exists for. It walks node 2.1 and node 2.7. Node 2.8 joins them because `CLAUDE.md` already fixes the build order: **the first test of the riskiest assumption needs six capabilities and touches exactly three screens, the card, its source layer and sending it as a link.** The six are the card at a permanent URL, the value with its age and expected cadence, the named states, the visible definition with name and date, the source on request, and the link that sends it. No source connection, registry, search or snapshot. That decision was taken at the CJM and repeated in the IA, so this stage inherits it instead of picking a starting point of its own.
 
-The analyst's three screens (3.1, 3.2, 4.1, 4.4 and their states) are what make these work against real data. They are not in this round, and they are not forgotten: they are the estimate at step 8.
+The analyst's screens (3.1, 3.2, 4.1, 4.4 and their states) are what make these work against real data. They were not in the first round. They were drawn at step 8 and stand in the tables below.
 
 | Screen | Node | Job it closes | Place in the flow | Scope |
 | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Base file is the ordinary condition; every other state is its own page so the pr
 | `number-card-definition-changed.html` | 2.5 | Current value, the change, the previous definition, who changed it and when | 2.7 |
 | `number-card-empty.html` | 2.6 | **Never a zero.** The time it ran and the reason in words | 2.7 |
 | `number-card-overdue.html` | 2.3, overdue | The value, its age, and "Later than expected" beside it | 2.7 |
-| `number-card-analyst.html` | 2.1, role | The reader's card plus one affordance, "Edit metric", beside the definition block | The definition editor, which is node 4.7 and is not in this round |
+| `number-card-analyst.html` | 2.1, role | The reader's card plus one affordance, "Edit metric", beside the definition block | The definition editor, node 4.7 |
 | `number-card-down-and-changed.html` | 2.4 + 2.5 | Both, source down first. From the combination rules at node 0.4 | 2.7 |
 | `number-card-empty-and-changed.html` | 2.6 + 2.5 | Both, empty first | 2.7 |
 
@@ -123,7 +123,7 @@ Step 1 filled this file for the main flow only, and from here it is read as the 
 | **Sign in through SSO** | 1.1 | Precondition of R5 and R2 | MVP | 1.2 the provider is answering, **with no cancel by decision**; 1.3 authentication failed, which names three different failures with the fix in a different place each time | 3 |
 | **Sources** | 3.1 | The main job as a precondition | MVP | 3.5 no sources connected, **a recovery state and not an onboarding one** | 2 |
 | **Connect a source** | 3.2 | R5, and the precondition | MVP | 3.3 testing, naming which half is being tried; 3.4 failed, where the node found three failures where the map said two; **the test passed; a source that exists; a source that exists and is down** | 6 |
-| **Metric registry** | 4.1 | R2 and R5 | MVP | 4.2 no metrics yet, which is the first screen of every workspace; 4.3 search results, including the no-match case that carries the query into the primary action; **a metric was just saved** | 4 |
+| **Metric registry** | 4.1 | R2 and R5 | MVP | 4.2 no metrics yet, which is the first screen of every workspace; 4.3 search results; the no-match case that carries the query into the primary action, a page of its own since stage 12; **a metric was just saved** | 5 |
 | **Define a metric** | 4.4 | R5 and R3 | MVP | 4.5 running against the source; 4.6 does not run, three named failure modes of which one does not block; 4.7 editing with the previous version and the consequence banner; **the query returned a value; the delete confirmation** | 6 |
 
 ### The public surface
@@ -149,7 +149,7 @@ Step 1 filled this file for the main flow only, and from here it is read as the 
 | Workspace and people | 5.1 | **No job.** Tenancy | ПОТІМ | The last administrator, blocked inline; invitation pending; no seats left | 4 |
 | Plan and seats | 5.2 | **No job.** Business model | ПОТІМ | None | 1 |
 
-**One global component is still to be built and it is not a screen:** node 0.1, the analyst's header with Metrics, Sources, persistent search and the account corner. It is rendered by the registry, the sources list and both forms, so it becomes a render function in `wireframes/_nav.js` at the start of the round, exactly as the footer did. **The reader never sees it**, and that is the largest single decision in this IA.
+**One global component is not a screen:** node 0.1, the analyst's header with Metrics, Sources, persistent search and the account corner. It is a render function in `wireframes/_nav.js`, as the footer is, and stands on every analyst page. **The reader never sees it**, and that is the largest single decision in this IA.
 
 ## Repairs made upwards, because a wireframe may not invent
 

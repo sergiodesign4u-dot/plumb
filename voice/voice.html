@@ -469,7 +469,7 @@
 <tr><td class=neg>Work email</td><td class=pos>unchanged</td><td>field label is a noun</td><td><code>sign-in</code>, <code>sign-in-loading</code>, <code>sign-in-error</code></td></tr>
 <tr><td class=neg>you@company.com</td><td class=pos>unchanged</td><td>placeholder shows the format</td><td><code>sign-in</code></td></tr>
 <tr><td class=neg>Continue with SSO</td><td class=pos>unchanged</td><td>fixed wording</td><td><code>sign-in</code>, <code>sign-in-loading</code>, <code>sign-in-error</code></td></tr>
-<tr><td class=neg>By signing in you agree to the Terms of Service, unless a prior agreement is in effect.</td><td class=pos>By signing in you agree to the Terms of service, unless a prior agreement is in effect.</td><td>D18 sentence case</td><td><code>sign-in</code>, <code>sign-in-loading</code>, <code>sign-in-error</code></td></tr>
+<tr><td class=neg>By signing in you agree to the Terms of Service, unless a prior agreement is in effect.</td><td class=pos>By signing in you agree to the Terms of service, unless a prior agreement is in effect.</td><td>D18 sentence case. "Terms of service" is a link, stage 12</td><td><code>sign-in</code>, <code>sign-in-loading</code>, <code>sign-in-error</code></td></tr>
 <tr><td class=neg>Waiting for Okta at northwind.com.</td><td class=pos>unchanged</td><td>loading names what is asked</td><td><code>sign-in-loading</code></td></tr>
 <tr><td class=neg>This can take a few seconds. If nothing happens in thirty, come back here and try again.</td><td class=pos>This can take a few seconds. If nothing happens after 30 seconds, come back to this page and try again.</td><td>plain English: number with its unit; D11</td><td><code>sign-in-loading</code></td></tr>
 <tr><td class=neg>Okta declined this sign-in.</td><td class=pos>unchanged</td><td>error: what happened</td><td><code>sign-in-error</code></td></tr>
@@ -531,13 +531,13 @@
 <tr><td class=neg>Sources - Plumb</td><td class=pos>unchanged</td><td>vocabulary D1, noindex</td><td><code>sources</code>, <code>sources-empty</code></td></tr>
 <tr><td class=neg>Sources</td><td class=pos>unchanged</td><td>fixed heading (count is data)</td><td><code>sources</code>, <code>sources-empty</code></td></tr>
 <tr><td class=neg>Connect a source</td><td class=pos>unchanged</td><td>D9, fixed button</td><td><code>sources</code>, <code>sources-empty</code></td></tr>
-<tr><td class=neg>Name, sorted A to Z</td><td class=pos>Name</td><td>the arrow shows the order, as in the registry; the words of the order stay for assistive technology. The frozen wireframe keeps the old words until stage 12</td><td><code>sources</code></td></tr>
+<tr><td class=neg>Name, sorted A to Z</td><td class=pos>Name</td><td>the arrow shows the order, as in the registry; the words of the order stay for assistive technology. The wireframe keeps the old words</td><td><code>sources</code></td></tr>
 <tr><td class=neg>Name</td><td class=pos>unchanged</td><td>fixed column name</td><td><code>sources-empty</code></td></tr>
 <tr><td class=neg>State at last run</td><td class=pos>Last known state</td><td>D6: "last run" is dropped</td><td><code>sources</code>, <code>sources-empty</code></td></tr>
 <tr><td class=neg>Metrics on it</td><td class=pos>unchanged</td><td>fits voice.md</td><td><code>sources</code>, <code>sources-empty</code></td></tr>
 <tr><td class=neg>metrics on it</td><td class=pos>unchanged</td><td>phone label for the count</td><td><code>sources</code></td></tr>
 <tr><td class=neg>Source is down. Last run 07:40</td><td class=pos>Source is down. Last successful run: 7:40 AM</td><td>D6, D18 time format</td><td><code>sources</code></td></tr>
-<tr><td class=neg>As of 2:05 PM, 20 minutes ago</td><td class=pos>Last successful run: 2:05 PM, 20 minutes ago</td><td>D6: a source has no time of data of its own. Owner, 2026-12-26; the frozen wireframe keeps the old words until stage 12</td><td><code>sources</code></td></tr>
+<tr><td class=neg>As of 2:05 PM, 20 minutes ago</td><td class=pos>Last successful run: 2:05 PM, 20 minutes ago</td><td>D6: a source has no time of data of its own. Owner, 2026-12-26; the wireframe keeps the old words</td><td><code>sources</code></td></tr>
 <tr><td class=neg>2 of 2</td><td class=pos>unchanged</td><td>fits voice.md</td><td><code>sources</code></td></tr>
 <tr><td class=neg>0 of 0</td><td class=pos>unchanged</td><td>fits voice.md</td><td><code>sources-empty</code></td></tr>
 <tr><td class=neg>Nothing is connected, so no metric can answer. Connecting a warehouse is the one thing this page does.</td><td class=pos>No source is connected, so no metric can show a number. Connect a Snowflake, BigQuery or Postgres source.</td><td>D1, X1, empty list: what is missing, then the next step</td><td><code>sources-empty</code></td></tr>
@@ -591,11 +591,12 @@
 <tr><td class=neg>0000000000000000</td><td class=pos>not ours</td><td>customer content</td><td><code>connect-source</code></td></tr>
 </tbody></table></div>
 </details>
-<details class="inv"><summary>Metric registry<span>39</span></summary>
+<details class="inv"><summary>Metric registry<span>40</span></summary>
 <div class="tw" role="region" aria-label="Table" tabindex="0"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
 <tr><td class=neg>Metrics - Plumb</td><td class=pos>unchanged</td><td>vocabulary D17</td><td><code>metric-registry</code></td></tr>
 <tr><td class=neg>Metrics, none defined yet - Plumb</td><td class=pos>unchanged</td><td>vocabulary D17</td><td><code>metric-registry-empty</code></td></tr>
 <tr><td class=neg>Metrics, search results - Plumb</td><td class=pos>unchanged</td><td>vocabulary D17</td><td><code>metric-registry-search</code></td></tr>
+<tr><td class=neg>(nothing)</td><td class=pos>Metrics, nothing found - Plumb</td><td>the title of the page says what happened, stage 12</td><td><code>metric-registry-search-none</code></td></tr>
 <tr><td class=neg>Metrics 12</td><td class=pos>unchanged</td><td>D17</td><td><code>metric-registry</code>, <code>metric-registry-search</code></td></tr>
 <tr><td class=neg>Metrics 0</td><td class=pos>unchanged</td><td>D17</td><td><code>metric-registry-empty</code></td></tr>
 <tr><td class=neg>Search names and definition text</td><td class=pos>unchanged</td><td>field label says what is searched</td><td><code>metric-registry</code>, <code>metric-registry-empty</code>, <code>metric-registry-search</code></td></tr>
@@ -611,13 +612,13 @@
 <tr><td class=neg>Snowflake is connected and no metric is defined yet. The first one takes a name, a sentence saying what it means, and the query you already have.</td><td class=pos>No metrics yet. Snowflake is connected. Define the first one: you need a name, a sentence saying what it means, and the query you already have.</td><td>Empty list: what is missing, then the next step</td><td><code>metric-registry-empty</code></td></tr>
 <tr><td class=neg>12 of 12</td><td class=pos>unchanged</td><td>count line</td><td><code>metric-registry</code></td></tr>
 <tr><td class=neg>0 of 0</td><td class=pos>unchanged</td><td>count line</td><td><code>metric-registry-empty</code></td></tr>
-<tr><td class=neg>Define “pipeline coverage”</td><td class=pos>unchanged</td><td>D7, verb plus object</td><td><code>metric-registry-search</code></td></tr>
-<tr><td class=neg>No metric matches “pipeline coverage”.</td><td class=pos>unchanged</td><td>Nothing found: what was searched</td><td><code>metric-registry-search</code></td></tr>
-<tr><td class=neg>Search looks at names and at what each definition says. Try a shorter phrase, or define it.</td><td class=pos>unchanged</td><td>Nothing found: two ways out</td><td><code>metric-registry-search</code></td></tr>
-<tr><td class=neg>Clear the search</td><td class=pos>unchanged</td><td>neutral secondary action</td><td><code>metric-registry-search</code></td></tr>
-<tr><td class=neg>0 of 12</td><td class=pos>unchanged</td><td>count line</td><td><code>metric-registry-search</code></td></tr>
+<tr><td class=neg>Define “pipeline coverage”</td><td class=pos>unchanged</td><td>D7, verb plus object</td><td><code>metric-registry-search</code>, <code>metric-registry-search-none</code></td></tr>
+<tr><td class=neg>No metric matches “pipeline coverage”.</td><td class=pos>unchanged</td><td>Nothing found: what was searched</td><td><code>metric-registry-search</code>, <code>metric-registry-search-none</code></td></tr>
+<tr><td class=neg>Search looks at names and at what each definition says. Try a shorter phrase, or define it.</td><td class=pos>unchanged</td><td>Nothing found: two ways out</td><td><code>metric-registry-search</code>, <code>metric-registry-search-none</code></td></tr>
+<tr><td class=neg>Clear the search</td><td class=pos>unchanged</td><td>neutral secondary action</td><td><code>metric-registry-search</code>, <code>metric-registry-search-none</code></td></tr>
+<tr><td class=neg>0 of 12</td><td class=pos>unchanged</td><td>count line</td><td><code>metric-registry-search</code>, <code>metric-registry-search-none</code></td></tr>
 <tr><td class=neg>2 of 12</td><td class=pos>unchanged</td><td>count line</td><td><code>metric-registry-search</code></td></tr>
-<tr><td class=neg>pipeline coverage</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry-search</code></td></tr>
+<tr><td class=neg>pipeline coverage</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry-search</code>, <code>metric-registry-search-none</code></td></tr>
 <tr><td class=neg>seven day</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry-search</code></td></tr>
 <tr><td class=neg>Seven day retention</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry</code>, <code>metric-registry-search</code></td></tr>
 <tr><td class=neg>Priya Raman</td><td class=pos>not ours</td><td>customer content</td><td><code>metric-registry</code>, <code>metric-registry-search</code>, <code>workspace</code>, <code>workspace-invitation-pending</code>, <code>workspace-last-admin</code>, <code>workspace-no-seats</code></td></tr>

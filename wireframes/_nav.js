@@ -77,6 +77,7 @@ window.WF_NAV = [
   { cluster:'4. Registry and definition', label:'Metric registry', node:'4.1', scope:'MVP', file:'metric-registry.html', spec:'metric-registry.html', status:'built', states:[
     { label:'Empty: no metrics yet', node:'4.2', file:'metric-registry-empty.html' },
     { label:'Search results', node:'4.3', file:'metric-registry-search.html' },
+    { label:'Search found nothing', node:'4.3', file:'metric-registry-search-none.html' },
     { label:'A metric was just saved', node:'0.3', file:'metric-registry-saved.html' }
   ] },
   { cluster:'4. Registry and definition', label:'Define a metric', node:'4.4', scope:'MVP', file:'define-metric.html', spec:'define-metric.html', status:'built', states:[
