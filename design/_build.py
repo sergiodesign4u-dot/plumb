@@ -91,6 +91,7 @@ for look in ('none', 'try', 'on', 'off'):   # the line from the source to Plumb:
     for source in ('Snowflake', 'BigQuery', 'Postgres'): DECOR[f'line {look} {source}'] = art('connection', f'<b>{source}</b><i></i><b>Plumb</b>', 'div').replace(' aria', f' data-line="{look}" aria')
 
     DECOR[f'query {look}'] = art('connection', '<b>Snowflake</b><i></i><b class="connection__value">' + ('<span class="value--came">18,432</span><span>Queried 2:25&nbsp;PM</span>' if look == 'on' else '<span class="skeleton"></span>') + '</b>', 'div').replace(' aria', f' data-line="{look}" aria', 1)
+DECOR['query empty'] = art('connection connection--empty', '<b>Snowflake</b><i></i><b class="connection__value"><span>Queried 2:25&nbsp;PM</span></b>', 'div').replace(' aria', ' data-line="on" aria', 1)   # the source answered, and there is no value to show
 # after the critique of 2026-12-24: the message names the metric and leads to its card, where Send is
 SAVED = ('<p class="toast" role="status">Metric saved</p>', '<p class="toast toast--strip" role="status">Weekly active accounts is saved. <a href="number-card-analyst.html">Open the card</a></p>')
 DECOR['lost'] = art('connection connection--plain connection--lost', '<b>plumb.app/m/8f2c41</b><i></i><b></b>', 'div').replace(' aria', ' data-line="off" aria')
@@ -157,15 +158,19 @@ def edits(name, t):
         if 'delete' in name: sub('href="define-metric-editing.html">Cancel', 'href="define-metric-editing.html" data-wf-back>Cancel')   # back to the form with what was typed in it
         t, k = re.subn(r'(<(?:input|select|textarea)[^>]*id="f-(?:name|owner|source|query)")(?![^>]*required)', r'\1 required', t); assert k == 4, (name, k)   # node 4.4: all but the contact
         if name == 'define-metric-running.html': sub('Run the query once to save this metric.', 'You can save this metric after the query runs.')
+        if name == 'define-metric-running.html': sub('<button class="wf-btn wf-btn--quiet" type="button" disabled>Running</button>', '<a class="wf-btn wf-btn--quiet" href="define-metric-stopped.html">Stop the query</a>')   # stage 12: a query that runs can be stopped
+        if not has('finance-prod'): sub('<option selected>Snowflake, ANALYTICS.PROD</option>', '<option selected>Snowflake, ANALYTICS.PROD</option>\n            <option>BigQuery, finance-prod</option>')   # both sources of the workspace
+        t, k = re.subn(r'(id="f-query".*?</textarea>(?:\s*<p class="wf-hint wf-hint--bad".*?</p>)?)', r'\1\n          <p class="wf-hint">To show how old the number is, return the time of its data as a second column. Without it, cards say only when the number was queried.</p>', t, count=1, flags=re.S); assert k == 1, name
         form = '<div class="wf-formacts">'
         sub(form, '<p class="wf-hint">Anyone with the link can open the card. They do not need an account.</p>\n        ' + form)
         t = re.sub(r'<p class="wf-hint">(Run the query once|You can save this metric)', r'<p class="wf-hint" id="save-note">\1', t)
         note = '<p class="wf-hint">A new query counts as a new definition. If you change it, run it once before you save.</p>'
-        saved = name in ('define-metric-editing.html', 'define-metric-delete.html')
+        saved = name.startswith(('define-metric-editing', 'define-metric-delete'))
         if saved: t = re.sub(r'(id="f-query".*?</textarea>)', r'\1\n          ' + note, t, count=1, flags=re.S)
         elif name != 'define-metric.html':   # the consequence stays through a run started from an existing metric
             t = re.sub(r'(<form class="wf-form")', '<p class="wf-banner wf-banner--info" data-wf-when="edit" hidden>\n        ' + IF_SAVED + r'\n      </p>\n      \1', t, count=1)
-        if saved: sub(SHOWN, IF_SAVED); sub(BOTH, '')
+        if saved:
+            if has(SHOWN): sub(SHOWN, IF_SAVED); sub(BOTH, '')
         elif name != 'define-metric.html':   # and so does the previous definition, node 4.7
             t, k = re.subn(r'(<textarea class="wf-field wf-field--big".*?</textarea>)', lambda x: '<div class="wf-versions">' + x[1] + PREVIOUS % EDIT + '</div>', t, count=1, flags=re.S); assert k == 1
         # a deletion is not a step of the form: it stands under the sheet, as for a source. The owner, 2026-12-28
@@ -194,7 +199,7 @@ def edits(name, t):
         t, k = re.subn(r'(<(?:p|div) class="wf-(?:actions wf-form__actions|formacts)">)', lambda x: x[1] + '\n          <span class="wf-hint actions__why" id="save-note">' + note[2] + '</span>', t, count=1); assert k == 1, name
     if name.startswith(('connect-source', 'define-metric')) and 'id="save-note"' in t:
         t = re.sub(r'type="submit" disabled>Save', 'type="submit" aria-describedby="save-note" disabled>Save', t)
-    if name in ('define-metric-editing.html', 'define-metric-delete.html', 'define-metric-ran.html') or name.startswith('connect-source-connected'):   # Save is open and closes when what was tried changes, _ctx.js. The words are those of the closed one
+    if name in ('define-metric-editing.html', 'define-metric-delete.html', 'define-metric-ran.html', 'define-metric-ran-empty.html') or name.startswith('connect-source-connected'):   # Save is open and closes when what was tried changes, _ctx.js. The words are those of the closed one
         why = 'Test the connection once to save this source.' if name[0] == 'c' else 'Run the query once to save this metric.'
         t, k = re.subn(r'(<(?:p|div) class="wf-(?:actions wf-form__actions|formacts)">)', lambda x: x[1] + '\n          <span class="wf-hint actions__why" id="save-note" hidden>' + why + '</span>', t, count=1); assert k == 1 and t.count('id="save-note"') == 1, name
     if name.startswith('sign-in'):   # the owner, 2026-12-29: a person who agrees to the terms can open them
@@ -254,7 +259,7 @@ def sheet(m):
     return re.sub(r'(<main[^>]*>.*?<(?:div|p) class="banner)(?= |")', r'\1 banner--sheet', m, count=1, flags=re.S) if re.search(r'\n      <(?:div|p) class="banner', m) else m
 
 def define(name, m):   # the slot at the end of the line waits for the number the query returns; a saved metric runs nothing yet
-    look = {'define-metric': 'none', 'define-metric-running': 'try', 'define-metric-ran': 'on', 'define-metric-error': 'off'}.get(name[:-5])
+    look = {'define-metric': 'none', 'define-metric-running': 'try', 'define-metric-ran': 'on', 'define-metric-ran-empty': 'empty', 'define-metric-error': 'off', 'define-metric-error-values': 'empty', 'define-metric-stopped': 'none'}.get(name[:-5])
     if look: m = one(m, '</h1>', '</h1>' + DECOR[f'query {look}'])
     if 'Definition before August 3' in m: m = one(m, '<p>Distinct users with', '<p>Distinct <mark>users</mark> with')
     return sheet(one(m, '<main class="page">', '<main class="page page--wide page--form page--column">').replace('<label for=', '<label class="label" for='))
@@ -460,9 +465,15 @@ def words(t):   # the initials of an owner are drawn, so they are not words of t
 RULES = set(re.findall(r'\.([a-zA-Z][\w-]*)', ''.join(open(f).read() for f in glob.glob(f'{D}/system/**/*.css', recursive=True))))
 def tie(row):   # a hint is read out together with its field
     c = re.search(r'<(?:input|select|textarea)(?![^>]*type="radio")[^>]*\bid="([\w-]+)"[^>]*>', row)
-    if not c or 'aria-describedby' in c[0] or row.count('<p class="hint">') != 1: return row
-    row = row.replace(c[0], re.sub(r'^<(\w+)', rf'<\1 aria-describedby="{c[1]}-hint"', c[0]), 1)
-    return row.replace('<p class="hint">', f'<p class="hint" id="{c[1]}-hint">')
+    if not c: return row
+    own, end, rest = row.partition('\n        </div>')   # what stands after the row belongs to the form
+    n = own.count('<p class="hint">')
+    if not n or (n > 1 and not end): return row
+    ids = [c[1] + '-hint' + (f'-{i + 1}' if i else '') for i in range(n)]
+    for i in ids: own = own.replace('<p class="hint">', f'<p class="hint" id="{i}">', 1)
+    if 'aria-describedby' in c[0]: new = re.sub(r'aria-describedby="([^"]*)"', lambda x: f'aria-describedby="{x[1]} {" ".join(ids)}"', c[0])   # the error first
+    else: new = re.sub(r'^<(\w+)', rf'<\1 aria-describedby="{" ".join(ids)}"', c[0])
+    return own.replace(c[0], new, 1) + end + rest
 def shell(t):   # the header and the footer stand beside main, not in it; a page with a header gets a way past it
     rows = t.split('<div class="field-row">'); t = '<div class="field-row">'.join([rows[0]] + [tie(r) for r in rows[1:]])
     m = re.search(r'<main class="([^"]*)">(\s*<header class="(?:header|bar)".*?</header>)?(.*?)(<footer.*?</footer>)?\s*</main>', t, re.S)

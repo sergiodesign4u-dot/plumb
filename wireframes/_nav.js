@@ -98,9 +98,14 @@ window.WF_NAV = [
   ] },
   { cluster:'4. Registry and definition', label:'Define a metric', node:'4.4', scope:'MVP', file:'define-metric.html', spec:'define-metric.html', status:'built', states:[
     { label:'Loading: the definition runs', node:'4.5', file:'define-metric-running.html' },
+    { label:'The query was stopped', node:'4.5', file:'define-metric-stopped.html' },
     { label:'The query returned a value', node:'4.5', file:'define-metric-ran.html' },
     { label:'Error: the definition does not run', node:'4.6', file:'define-metric-error.html' },
+    { label:'Error: more than one value', node:'4.6', file:'define-metric-error-values.html' },
+    { label:'The query returned nothing', node:'4.6', file:'define-metric-ran-empty.html' },
     { label:'Editing, previous version retained', node:'4.7', file:'define-metric-editing.html' },
+    { label:'Editing, only the query changed', node:'4.7', file:'define-metric-editing-query.html' },
+    { label:'Editing, only the source changed', node:'4.7', file:'define-metric-editing-source.html' },
     { label:'Deleting, the confirmation', node:'4.4', file:'define-metric-delete.html' }
   ] },
 
@@ -323,7 +328,7 @@ window.WF_GLOBALS = {
      one. The context comes from the body of the page that starts it, travels in ?ctx=, and
      switches the elements that carry data-wf-when. */
   var FAMILY = { analyst:/^(number-card|source-layer|send)(-|\.)/,
-                 edit:/^(define-metric-(running|ran|error|delete|editing)|connect-source-(testing|connected|error|stopped)[a-z-]*)\./ };
+                 edit:/^(define-metric-(running|stopped|ran|error|delete|editing)[a-z-]*|connect-source-(testing|connected|error|stopped)[a-z-]*)\./ };
   var ctx = document.body.getAttribute('data-wf-ctx') ||
             new URLSearchParams(location.search).get('ctx') || '';
   if (!FAMILY.hasOwnProperty(ctx)) ctx = '';

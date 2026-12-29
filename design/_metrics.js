@@ -123,7 +123,8 @@ var METRICS = {
     root.querySelectorAll('.owner-mark').forEach(function (i) { i.textContent = m.owner.replace(/(\w)\w* (\w)\w*/, '$1$2'); });
   }
   if (m && !/^metric-registry/.test(here)) {
-    become(main); document.title = document.title.split('Weekly active accounts').join(m.name);
+    become(main); var other = main.querySelector('#f-source') && main.querySelector('#f-source').options[1]; if (other && m.source === 'BigQuery') other.text = 'Snowflake, ANALYTICS.PROD';
+    document.title = document.title.split('Weekly active accounts').join(m.name);
     var old = main.querySelector('.versions .definition--before'), sql = main.querySelector('#f-query');
     if (old) old.remove();   /* the previous definition is that of the drawn metric */
     if (sql) sql.textContent = 'select value, data_time from ' + m.table.toLowerCase() + '_' + id.replace(/-/g, '_');
@@ -172,4 +173,64 @@ var METRICS = {
     body.replaceChildren.apply(body, rows.map(function (r) { return document.importNode(r, true); }));
     if (!deleted) { main.querySelector('[type=search]').value = asked; main.querySelector('.list-count').textContent = rows.length + ' of ' + all.length; }
   }).catch(function () {});   /* opened as a file: the page as it is drawn */
+})();
+
+/* The form of a saved metric says what changed in it, node 4.7: the definition, only its query or only its source.
+   Both at once are a changed definition. The answer goes with the person through a run, ?changed=. */
+(function () {
+  var here = location.pathname.split('/').pop(), main = document.querySelector('main'), f = main.querySelector('form.form'), q = new URLSearchParams(location.search);
+  if (!/^define-metric-/.test(here)) return;
+
+  /* the way back leads to the card the person came from, in the state it had */
+  var crumb = main.querySelector('.crumb a[href^=number-card]'), from = '';
+  try { from = sessionStorage.getItem('plumb.card') || ''; } catch (e) {}
+  if (crumb && from && new URL(from, location.href).searchParams.get('metric') === q.get('metric')) crumb.href = from;
+
+  if (document.body.getAttribute('data-wf-ctx') !== 'edit' && q.get('ctx') !== 'edit') return;
+  var say = [].filter.call(main.querySelectorAll('.banner b'), function (b) { return /^If you save, cards/.test(b.textContent); })[0];
+  if (!f || !say) return;
+  var base = q.get('changed') || (/editing-(query|source)/.exec(here) || [])[1] || '';
+  var pick = f.elements.source, names = [].map.call(pick.options, function (o) { return o.text; });
+  if (q.get('changed') === 'source') {   /* the run asks the new source */
+    var a = names[0], b = names[1], walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), n;
+    while ((n = walk.nextNode())) if (!n.parentNode.closest('select')) n.data = n.data.split(a).join(b).split(a.split(',')[0]).join(b.split(',')[0]).split(a.split(', ')[1]).join(b.split(', ')[1]);
+    pick.options[0].defaultSelected = false; pick.options[1].defaultSelected = true; pick.selectedIndex = 1;
+  }
+  var other = function (i) { return i.options ? ![].every.call(i.options, function (o) { return o.selected === o.defaultSelected; }) : i.value !== i.defaultValue; };
+  var tell = function () {
+    var what = {}; if (base) what[base] = 1;
+    if (other(f.elements.definition)) what.definition = 1;
+    if (other(f.elements.query)) what.query = 1;
+    if (other(pick)) what.source = 1;
+    var k = Object.keys(what), one = k.length === 1 && k[0] !== 'definition' ? k[0] : '';
+    var text = 'If you save, cards already sent will show that ' + (one ? 'the ' + one : 'this definition') + ' changed.';
+    if (say.textContent !== text) say.textContent = text;
+    main.querySelectorAll('a[href*="define-metric-running"], a[href*="define-metric-stopped"]').forEach(function (l) {
+      var u = new URL(l.getAttribute('href'), location.href); u.searchParams.delete('changed'); if (one) u.searchParams.set('changed', one);
+      l.setAttribute('href', u.pathname.split('/').pop() + u.search);
+    });
+  };
+  f.addEventListener('input', tell); window.addEventListener('pageshow', tell); tell();
+})();
+
+/* The card a person edits from, for the way back. The source section stands under its card, so its Close names it. */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('main a[href^=define-metric-editing]') : null, close = document.querySelector('.source-section [data-wf-back]');
+  if (a) try { sessionStorage.setItem('plumb.card', /\/number-card/.test(location.pathname) ? location.href : close ? close.href : ''); } catch (x) {}
+});
+
+/* A metric saved without a value stands in the list as one. */
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (/\/define-metric-ran-empty/.test(location.pathname)) {
+    var i = document.createElement('input'); i.type = 'hidden'; i.name = 'returned'; i.value = 'nothing'; document.querySelector('main form.form').appendChild(i);
+  }
+  if (!/\/metric-registry-(saved|first)/.test(location.pathname) || q.get('returned') !== 'nothing') return;
+  var id = q.get('metric'), name = METRICS.hasOwnProperty(id) ? METRICS[id].name : 'Weekly active accounts', to = 'number-card-empty.html?ctx=analyst' + (id ? '&metric=' + id : '');
+  document.querySelectorAll('.list-row').forEach(function (r) {
+    var a = r.querySelector('.list__name a'); if (a.textContent !== name) return;
+    var c = r.querySelector('.list__state'), t = c.querySelector('.tape'); a.setAttribute('href', to);
+    t.setAttribute('data-state', 'empty'); c.replaceChildren('The query ran and returned nothing. Queried at 2:25 PM', t);
+  });
+  var open = document.querySelector('.toast a'); if (open) open.setAttribute('href', to);
 })();

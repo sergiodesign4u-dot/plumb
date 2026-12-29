@@ -22,7 +22,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
 | The card of a changed definition as a signed-in analyst sees it, with the date of the change. The words are in `microcopy.md` | 2.5 | Stage 12 |
-| A way to stop a query that is running, as a test since batch 5. Decided: a button that returns to the form with what was typed. The words are accepted, in `microcopy.md` | 4.5 | Stage 12 |
 | Headings inside white sheets have different sizes | Forms, People, source section | Stage 12 |
 | The source section repeats what the card above it says | 2.7 | Stage 12 |
 | One sentence that says an invitation takes a seat | 5.1 | Stage 12 |
@@ -33,7 +32,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
 | A person who widens the space between letters by a browser extension loses a part of the last digit: 25px at 360, 52px at 1280. The size cannot know about it | Value | Stage 13, a line of the handoff: css cannot read this setting, the product measures the number with a script. Looked at by stage 10 |
-| The path over an edited metric always leads to the card with a number. Somebody who came from the card of a source that is down lands on another state than the one they left | 4.7 | Stage 12 |
 | States with no screen yet. The full list is two lists together: the table in `wireframes/docs/screens.md` says what each shows, "States with no screen yet" in `microcopy.md` holds the words. Neither is complete alone | All nodes | Stage 12 |
 | The source section when the query returned no time: both rows, "Data as of" and "Expected update", are taken out and "Queried at" stays. Owner, 2026-12-28 | 2.7 | Stage 12 |
 | A class for the length of a number is chosen by the count of characters. The product has to do it by itself | Value | Stage 12 |
@@ -42,7 +40,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
-| When only the query changed, the banner still says that the definition changed. The words are in `microcopy.md` | 4.7 | Stage 12 |
 | Run and Test do not carry what was typed to the next page and start with empty fields. The product has to keep the text and ask for the fields | 3.2, 4.4 | Stage 13, a line of the handoff |
 
 **Found by the sixth full audit, 2026-12-29.** The report, in Russian: `docs/audit-2026-12-29.html`. What had an answer was repaired the same day.

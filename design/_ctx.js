@@ -1,7 +1,7 @@
 /* Who opened the page. Same rule as wireframes/_nav.js: the card family is shared by the reader and the signed-in analyst,
    the running and error states by a new record and a saved one. The context travels in ?ctx=. */
 (function () {
-  var FAMILY = { analyst: /^(number-card|source-layer|send)(-|\.)/, edit: /^(define-metric-(running|ran|error|delete|editing)|connect-source-(testing|connected|error|stopped)[a-z-]*)\./, freed: /^workspace\./ };
+  var FAMILY = { analyst: /^(number-card|source-layer|send)(-|\.)/, edit: /^(define-metric-(running|stopped|ran|error|delete|editing)[a-z-]*|connect-source-(testing|connected|error|stopped)[a-z-]*)\./, freed: /^workspace\./ };
   var ctx = document.body.getAttribute('data-wf-ctx') || new URLSearchParams(location.search).get('ctx') || '';
   if (!FAMILY.hasOwnProperty(ctx)) ctx = '';
   document.querySelectorAll('[data-wf-when]').forEach(function (e) { var w = e.getAttribute('data-wf-when'); e.hidden = w === 'new' ? ctx === 'edit' || ctx === 'freed' : w !== ctx; });

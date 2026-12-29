@@ -9,6 +9,7 @@ Being tested | <code>data-line=try</code> | The dashes run | <div class="connect
 Connected | <code>data-line=on</code> | A solid line | <div class="connection" data-line="on" aria-hidden="true"><b>Snowflake</b><i></i><b>Plumb</b></div>
 Broken | <code>data-line=off</code> | The test failed or the source is down | <div class="connection" data-line="off" aria-hidden="true"><b>Snowflake</b><i></i><b>Plumb</b></div>
 With a slot for the number | <code>connection__value</code> | Defining a metric: the query ran, the number stands in the slot | <div class="connection" data-line="on" aria-hidden="true"><b>Snowflake</b><i></i><b class="connection__value">18,432<span>Queried 2:25&nbsp;PM</span></b></div>
+With an empty slot | <code>connection--empty</code> | The source answered and there is no value to show: nothing returned, or more than one | <div class="connection connection--empty" data-line="on" aria-hidden="true"><b>Snowflake</b><i></i><b class="connection__value"><span>Queried 2:25&nbsp;PM</span></b></div>
 A lost link | <code>connection--lost</code> | 404: an address, and an empty outline where the card was | <div class="connection connection--lost" data-line="off" aria-hidden="true"><b>plumb.app/m/8f2c41</b><i></i><b></b></div>
 }}
 <!-- section use | When to use it -->

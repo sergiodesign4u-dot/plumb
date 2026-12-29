@@ -56,13 +56,15 @@
           <label class="label" for="f-source"><b>Source</b></label>
           <select class="field select" id="f-source" required name="source">
             <option selected>Snowflake, ANALYTICS.PROD</option>
+            <option>BigQuery, finance-prod</option>
           </select>
         </div>
 
         <div class="field-row">
           <label class="label" for="f-query"><b>Query</b> <span>returns one value</span></label>
-          <textarea class="field field--text field--code" id="f-query" required name="query" rows="3" spellcheck="false">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</textarea>
-          <p class="hint">A new query counts as a new definition. If you change it, run it once before you save.</p>
+          <textarea aria-describedby="f-query-hint f-query-hint-2" class="field field--text field--code" id="f-query" required name="query" rows="3" spellcheck="false">select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</textarea>
+          <p class="hint" id="f-query-hint">A new query counts as a new definition. If you change it, run it once before you save.</p>
+          <p class="hint" id="f-query-hint-2">To show how old the number is, return the time of its data as a second column. Without it, cards say only when the number was queried.</p>
         </div>
         <p class="hint">Anyone with the link can open the card. They do not need an account.</p>
         <div class="actions actions--sticky">

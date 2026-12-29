@@ -101,8 +101,7 @@ Listed 2026-12-24 after the full audit. The product needs them and no page carri
 | State | Node | What it has to show |
 | --- | --- | --- |
 | **The definition changed, only the query** | 2.5 | "Dana Reyes changed the query on August 3. The text is the same." No previous text |
-| **Editing a metric, only the query or the source changed** | 4.7 | "Cards already sent will show that the query changed." A changed source needs its own words, here and on the card |
-| **A value with no time from the query** | 2.3, 2.7. The row of 4.1 is drawn | "Queried at 2:25 PM" and nothing more: no age, no expected cadence, no "Later than expected". With it, a hint under Query at 4.4 about returning the time |
+| **A value with no time from the query** | 2.3, 2.7. The row of 4.1 is drawn | "Queried at 2:25 PM" and nothing more: no age, no expected cadence, no "Later than expected". The hint under Query is in the colour copies |
 | **A link older than the previous definition** | 2.5 | "The definition changed more than once since this link was made", who changed it last and when, and the current definition only |
 | **From a card whose source is down to that source** | 2.4, then 3.2 | A route for a signed-in analyst only. The reader's card does not change |
 
@@ -120,7 +119,7 @@ Step 1 filled this file for the main flow only, and from here it is read as the 
 | **Sources** | 3.1 | The main job as a precondition | MVP | 3.5 no sources connected, **a recovery state and not an onboarding one**; **a source was deleted**, since stage 12 | 3 |
 | **Connect a source** | 3.2 | R5, and the precondition | MVP | 3.3 testing, naming which half is being tried; 3.4 failed, where the node found three failures where the map said two; **the test passed; a source that exists; a source that exists and is down**. Since stage 12: the other two failures of 3.4; the test was stopped; the form, the test, its good answer, its refusal and its stop for BigQuery; the form of Postgres, whose test follows Snowflake; a source that no metric reads from, and its deletion | 17 |
 | **Metric registry** | 4.1 | R2 and R5 | MVP | 4.2 no metrics yet, which is the first screen of every workspace; 4.3 search results; the no-match case that carries the query into the primary action, a page of its own since stage 12; **a metric was just saved**. Since stage 12: the first metric was saved; a metric was deleted; every state of a row; the metrics did not load | 9 |
-| **Define a metric** | 4.4 | R5 and R3 | MVP | 4.5 running against the source; 4.6 does not run, three named failure modes of which one does not block; 4.7 editing with the previous version and the consequence banner; **the query returned a value; the delete confirmation** | 6 |
+| **Define a metric** | 4.4 | R5 and R3 | MVP | 4.5 running against the source; 4.6 does not run, three named failure modes of which one does not block; 4.7 editing with the previous version and the consequence banner; **the query returned a value; the delete confirmation**. Since stage 12: the query was stopped; more than one value; nothing returned; only the query changed; only the source changed | 11 |
 
 ### The public surface
 
@@ -182,4 +181,4 @@ Added 2026-12-24. **The card, its source section and its send dialog are one fil
 
 **Total after the repair round of 2026-12-24: 21 screens, 69 pages.** One page left, seventeen arrived.
 
-**Since stage 12, 2026-12-29: 21 screens, 86 pages.** One came with batch 1, "Search found nothing", twelve with batch 5, the states of connecting a source, and four with batch 6, the states of the registry.
+**Since stage 12, 2026-12-29: 21 screens, 91 pages.** One came with batch 1, "Search found nothing", twelve with batch 5, the states of connecting a source, four with batch 6, the states of the registry, and five with batch 7, the states of defining a metric.

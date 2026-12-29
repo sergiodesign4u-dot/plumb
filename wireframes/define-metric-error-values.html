@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Define a metric, the query did not run - Plumb</title>
+<!-- SEO layer 2, validation only. Node 4.4: noindex, no schema and no SEO text, because
+     this page is private and transactional and nothing on it is ours to publish.
+     nofollow because every link leaving it goes to another screen behind sign-in.
+     No og tags: a private form has no unfurl. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="_wf.css"></head>
+<body>
+<div class="wf-shell">
+
+  <details class="wf-nav" id="wf-navshell" open>
+    <summary>Screens</summary>
+    <div id="wf-sidebar"></div>
+  </details>
+
+  <div class="wf-main">
+    <main class="wf-screen">
+      <!-- Node 0.1, the analyst's header. Rendered by the global component -->
+      <div id="wf-header"></div>
+
+      <nav class="wf-crumb" aria-label="Breadcrumb" data-wf-when="new">
+        <a href="metric-registry.html">Metrics</a> › Define a metric
+      </nav>
+      <nav class="wf-crumb" aria-label="Breadcrumb" data-wf-when="edit" hidden>
+        <a href="metric-registry.html">Metrics</a> ›
+        <a href="number-card-analyst.html">Weekly active accounts</a> › Edit metric
+      </nav>
+      <h1><span data-wf-when="new">Define a metric</span><span data-wf-when="edit" hidden>Edit metric</span></h1>
+
+      <!-- 4.6, first of the three parts: the banner at the top of the form -->
+      <p class="wf-banner" role="alert">
+        <b>The query returned more than one value.</b> Your definition is unchanged and nothing was saved.
+      </p>
+
+      <!-- Second part: the form still filled in, every field exactly as it was left -->
+      <form class="wf-form">
+        <div class="wf-fld">
+          <label for="f-name"><b>Name</b></label>
+          <input class="wf-field" id="f-name" name="name" type="text" value="Weekly active accounts">
+        </div>
+
+        <div class="wf-fld">
+          <label for="f-def"><b>Definition</b></label>
+          <textarea class="wf-field wf-field--big" id="f-def" name="definition" rows="4" required>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</textarea>
+          <p class="wf-hint">This is what the reader sees. Write it for somebody who did not build it.</p>
+        </div>
+
+        <div class="wf-fld">
+          <label for="f-owner"><b>Owner</b></label>
+          <input class="wf-field" id="f-owner" name="owner" type="text" value="Dana Reyes">
+          <p class="wf-hint">Their name and the date appear on every card for this metric. It can be somebody other than you.</p>
+        </div>
+
+        <!-- 3. The contact, second half of the owner block. Optional, chosen by the analyst:
+             the card has no account in front of it, so what is typed here is public to
+             anyone who holds the link, and the hint says so -->
+        <div class="wf-fld">
+          <label for="f-ask"><b>Contact for questions</b> <span>optional</span></label>
+          <input class="wf-field" id="f-ask" name="contact" type="text" value="analytics@northwind.com">
+          <p class="wf-hint">Anyone who opens the card sees this. Use an address your team shares.</p>
+        </div>
+
+        <div class="wf-fld">
+          <label for="f-source"><b>Source</b></label>
+          <select class="wf-field" id="f-source" name="source">
+            <option selected>Snowflake, ANALYTICS.PROD</option>
+          </select>
+        </div>
+
+        <!-- Third part: the inline message, on the field that caused it, in the
+             warehouse's own words. The three parts are not alternatives -->
+        <div class="wf-fld">
+          <label for="f-query"><b>Query</b> <span>returns one value</span></label>
+          <textarea class="wf-field wf-field--code wf-field--bad" id="f-query" name="query" rows="3" spellcheck="false" aria-describedby="f-query-msg" aria-invalid="true">select plan, count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date) group by plan</textarea>
+          <p class="wf-hint wf-hint--bad" id="f-query-msg">The query returned more than one value. Change it to return one.</p>
+        </div>
+
+        <p class="wf-hint">You can save this metric after the query runs.</p>
+        <div class="wf-formacts">
+          <a class="wf-btn" href="define-metric-running.html">Run again</a>
+          <button class="wf-btn" type="submit" disabled>Save metric</button>
+          <span class="wf-formacts__gap"></span>
+        </div>
+      </form>
+
+      <div id="wf-footer" data-variant="app"></div>
+    </main>
+
+    <p class="wf-note">Node 4.6, the second named failure: a metric is one value. It blocks Save, and the field to repair says so.</p>
+
+    <div class="wf-routes" data-wf-when="new"><span class="wf-caps">Back to</span><a href="define-metric.html">4.4 the form</a><a href="metric-registry.html">4.1 the registry, without saving</a></div>
+    <div class="wf-routes" data-wf-when="edit" hidden><span class="wf-caps">Back to</span><a href="define-metric-editing.html">4.7 the form</a><a href="metric-registry.html">4.1 the registry, without saving</a></div>
+
+  </div>
+</div>
+
+<script>
+  (function(){
+    var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('wf-navshell');
+    var sync = function(){ el.open = mq.matches; };
+    sync();
+    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  })();
+</script>
+<script src="_nav.js"></script>
+</body>
+</html>

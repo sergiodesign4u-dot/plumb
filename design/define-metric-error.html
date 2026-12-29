@@ -58,12 +58,14 @@
           <label class="label" for="f-source"><b>Source</b></label>
           <select class="field select" id="f-source" required name="source">
             <option selected>Snowflake, ANALYTICS.PROD</option>
+            <option>BigQuery, finance-prod</option>
           </select>
         </div>
         <div class="field-row">
           <label class="label" for="f-query"><b>Query</b> <span>returns one value</span></label>
-          <textarea class="field field--text field--code field--error" id="f-query" required name="query" rows="3" spellcheck="false" aria-describedby="f-query-msg" aria-invalid="true">select count(distinct account_id) from fact_session where ts &gt; dateadd(day, -7, current_date)</textarea>
+          <textarea class="field field--text field--code field--error" id="f-query" required name="query" rows="3" spellcheck="false" aria-describedby="f-query-msg f-query-hint" aria-invalid="true">select count(distinct account_id) from fact_session where ts &gt; dateadd(day, -7, current_date)</textarea>
           <p class="hint hint--error" id="f-query-msg">Table FACT_SESSION was not found in ANALYTICS.PROD. Check the table name.</p>
+          <p class="hint" id="f-query-hint">To show how old the number is, return the time of its data as a second column. Without it, cards say only when the number was queried.</p>
         </div>
         <p class="hint">Anyone with the link can open the card. They do not need an account.</p>
         <div class="actions actions--sticky">

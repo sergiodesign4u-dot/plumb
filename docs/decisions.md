@@ -554,3 +554,7 @@ The plan, in Russian: `docs/plan-stage-12.html`. 17 grey pages, about 38 new one
 - **When the metrics did not load there is no count and no list,** and the search is blocked with the reason. Accepted by the owner.
 - **"Define the first one" in the empty registry is a link** and not a second button. *Why:* the sheet had no way forward, and rule of use 1 allows one main button. Accepted by the owner.
 - **The prototype has twelve cards on the pages of one.** `design/_metrics.js` takes the metric from the address, through the card, its source section, its dialog, its form, saving and deletion. The search answers what is typed. The names of the tables are illustrative.
+- **Batch 7 has five pages:** the query was stopped, more than one value, nothing returned, only the query changed, only the source changed. Accepted by the owner.
+- **The banner of an edited metric names what changed while the person types.** Only the query, only the source, or "this definition" when the text or more than one of the three changed. *Why:* a changed query or source is a changed definition, so the last sentence is true of any mix and needs no new words. Accepted by the owner.
+- **When the source answered and there is no value, the slot of the drawing is a dashed outline with the time of the query.** *Why:* the line is whole, because the source is not down. The same look for nothing and for more than one value; the words tell them apart. Accepted by the owner.
+- **Both sources of the workspace stand in the field Source,** so the choice can be tried in the prototype.

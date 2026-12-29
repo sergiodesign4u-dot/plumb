@@ -355,6 +355,11 @@ window.DESIGN_NAV = [
       "done": true
      },
      {
+      "label": "The query was stopped",
+      "file": "define-metric-stopped.html",
+      "done": true
+     },
+     {
       "label": "The query returned a value",
       "file": "define-metric-ran.html",
       "done": true
@@ -365,8 +370,28 @@ window.DESIGN_NAV = [
       "done": true
      },
      {
+      "label": "Error: more than one value",
+      "file": "define-metric-error-values.html",
+      "done": true
+     },
+     {
+      "label": "The query returned nothing",
+      "file": "define-metric-ran-empty.html",
+      "done": true
+     },
+     {
       "label": "Editing, previous version retained",
       "file": "define-metric-editing.html",
+      "done": true
+     },
+     {
+      "label": "Editing, only the query changed",
+      "file": "define-metric-editing-query.html",
+      "done": true
+     },
+     {
+      "label": "Editing, only the source changed",
+      "file": "define-metric-editing-source.html",
       "done": true
      },
      {
@@ -563,7 +588,7 @@ window.DESIGN_NAV = [
     var started = ''; try { started = sessionStorage.getItem('plumb.started'); sessionStorage.removeItem('plumb.started'); } catch (e) {}
     var on = started === here || (history.state && history.state.plumbStarted === here);
     if (on) history.replaceState({ plumbStarted: here }, '');
-    var next = here === 'connect-source-testing-bigquery.html' && /connect-source-existing-down/.test(document.referrer) ? 'connect-source-error-bigquery.html' : here === 'define-metric-running.html' && /[?&]metric=/.test(location.search) && !(METRICS[new URLSearchParams(location.search).get('metric')] || { number: 1 }).number ? 'define-metric-error.html' : NEXT[here];   /* the source that is down fails its first test */
+    var next = here === 'connect-source-testing-bigquery.html' && /connect-source-existing-down/.test(document.referrer) ? 'connect-source-error-bigquery.html' : here === 'define-metric-running.html' && /[?&]metric=/.test(location.search) && !/changed=source/.test(location.search) && !(METRICS[new URLSearchParams(location.search).get('metric')] || { number: 1 }).number ? 'define-metric-error.html' : NEXT[here];   /* the source that is down fails its first test */
     if (on) {
       var wait = setTimeout(function () { location.replace(next + location.search); }, 2000);
       document.addEventListener('click', function (e) { if (e.target.closest('main a[href]')) clearTimeout(wait); });   /* "Stop the test" wins over the answer */

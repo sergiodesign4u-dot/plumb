@@ -39,7 +39,7 @@ Composition from `ia/docs/blocks.md`, type T3. Single centred column, every fiel
 | 3 | **Owner** | Yes | Defaults to the person writing, and can be somebody else |
 | 3a | **Contact for questions** | No | **Decided by the owner on 2026-12-24.** Shown beside the owner on every card. The card has no account in front of it, so the hint says that anyone who opens it sees this, and suggests a shared address. Empty means no line on the card, never a placeholder |
 | 4 | **Source** | Yes | Which connection, from node 3.1 |
-| 5 | **The query** | Yes | One field. See the decision below. While editing, the hint under it says: "A new query counts as a new definition. If you change it, run it once before you save." A hint about returning the time of the data waits for stage 12 |
+| 5 | **The query** | Yes | One field. See the decision below. While editing, the hint under it says: "A new query counts as a new definition. If you change it, run it once before you save." A second hint says how to return the time of the data |
 | 6 | **Run it**, then **Save** | | Testing before saving, taken from R7 in the bank. **Before Save, one line says who will be able to read the card:** "Anyone with the link can open the card. They do not need an account." |
 | 7 | **Delete**, apart from both, under the form, outside its sheet | Only in edit | Destructive and primary actions at opposite ends |
 
@@ -90,7 +90,7 @@ A definition in words does not compute anything. Something has to make the metri
 
 | Node | State | What happens |
 | --- | --- | --- |
-| **4.5** | **The definition runs against the source** | **Progress in place, naming what is being tried**, not a modal and not a progress bar over a one-step form. The form stays filled and visible behind it. **When it returns a value, the form shows the value and the time it was queried, and only then can the metric be saved**: the analyst sees the number before their name goes on it. An empty answer is the one exception, it warns and does not block Save. The value is not stored |
+| **4.5** | **The definition runs against the source** | **Progress in place, naming what is being tried**, not a modal and not a progress bar over a one-step form. The form stays filled and visible behind it. **When it returns a value, the form shows the value and the time it was queried, and only then can the metric be saved**: the analyst sees the number before their name goes on it. An empty answer is the one exception, it warns and does not block Save. The value is not stored. **"Stop the query" stands where Run was**; it leads back to the form with what was typed, and an info message says that the metric, or the change, is not saved. Owner, 2026-12-29 |
 | **4.6** | **The definition does not run** | Banner at the top saying the attempt failed, **inline message on the field that caused it**, and **the form still filled in**. Both, and they are not alternatives |
 | **4.7** | **Editing, previous version retained** | The same form, plus the previous version visible, plus the consequence banner. **The banner stays through running, ran and error. When the query or the source changed, Save waits for a run.** See below |
 | | Saved | Returns to node 4.1 with a toast. The analyst's toast, not the reader's |
@@ -111,7 +111,7 @@ A definition in words does not compute anything. Something has to make the metri
 
 **A changed query is a changed definition, decided 2026-12-24.** It makes a new version even when the text is the same, so cards already sent show state 2.5. The hint under Query says so: "A new query counts as a new definition. If you change it, run it once before you save." **Save waits for a run**, for the same reason as on a new metric: the analyst sees the number before their name goes on it.
 
-A changed source under the same query is treated the same way: a new version, and Save waits for a run. When the text did not change, the banner reads "If you save, cards already sent will show that the query changed." and promises no previous text. The words for a changed source are written with its screen, at stage 12.
+A changed source under the same query is treated the same way: a new version, and Save waits for a run. When the text did not change, the banner reads "If you save, cards already sent will show that the query changed." and promises no previous text. When only the source changed, it says "the source changed". When more than one of the three changed, it says "this definition changed".
 
 **The consequence banner stays through running, ran and error while editing.** The consequence is true until the metric is saved, so the banner does not leave with the first press of Run.
 
