@@ -190,7 +190,7 @@ Every role of colour has a pair in the dark theme, and the pair is counted again
 | Body | `--size-body` | 17px / 400 | 17px / 400 | Everything read, the owner line included; buttons at 600 |
 | Small | `--size-small` | 14px / 400 | 14px / 400 | Captions, hints, the second line of a state, footer |
 
-On the product page the number is `--size-figure-card`, counted from its card, and on a slip `--size-figure`. Three more have names: `--size-head` (page heading, 56 to 96px), `--size-name` (metric name in a row, 28px), `--size-lede` (lede and card name). Stage 08 named the rest: `--size-wordmark` 32px, `--size-tape` 26px, `--size-initials-large`, `--size-initials` and `--size-initials-small` 52, 22 and 16px, `--size-state` 17 to 19px, `--size-strong` 18px, `--size-tile` 30 to 48px. **A number is never cut and never broken in two:** from 7 characters it takes `value--long`, from 10 `value--longest`, from 13 `value--most`. The four `--fit` numbers say how wide each length is.
+On the product page the number is `--size-figure-card`, counted from its card, and on a slip `--size-figure`. Three more have names: `--size-head` (page heading, 56 to 96px), `--size-name` (metric name in a row, 28px), `--size-lede` (lede and card name). Stage 08 named the rest: `--size-wordmark` 32px, `--size-tape` 26px, `--size-initials-large`, `--size-initials` and `--size-initials-small` 52, 22 and 16px, `--size-state` 17 to 19px, `--size-strong` 18px, `--size-tile` 30 to 48px. **A number is never cut and never broken in two:** from 7 characters it takes `value--long`, from 10 `value--longest`, from 13 `value--most`. `design/system/scripts/value-length.js` counts them and gives the class, `value--sign` too. The four `--fit` numbers say how wide each length is.
 
 ## Layout
 

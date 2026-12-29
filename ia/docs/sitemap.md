@@ -109,7 +109,7 @@ The reader's whole product. **Every node here is MVP except two**, because the c
 | 2.4 | State: source is down | state | pages | No value at all, definition, owner, contact, last successful run | 2.7 | P1, and the node where the main job and R1 join | MVP |
 | 2.5 | State: definition changed after this link was made | state | pages | The change, who saved it (E2, not always the owner) and when, and the previous definition when the link was made with it | 2.7 | P1, R4, and R3 from the other side | MVP |
 | 2.6 | Empty: the query returned nothing | state | pages | The reason in words. **Never a zero** | 2.7 | P1 | MVP |
-| 2.7 | Where this number came from | section | pages | Source, the time of the data, the definition it ran against. One hop, in words | 2.1 | P1 | MVP |
+| 2.7 | Where this number came from | section | pages | Source, table, the time of the data. One hop, in words | 2.1 | P1 | MVP |
 | 2.8 | Send this number | dialog | pages | The permanent link, one action, the moment of reading and the version of the definition carried in it | 0.3 | Both. Delivery, not recruitment | MVP |
 | 2.9 | State: not readable without an account | state | pages | What is missing and why, no login wall theatre | 2.10 or a dead end | P1 | **ПОТІМ, changed at step 8** |
 | 2.10 | State: the owner is named, the number is not shown | state | pages | The reason, name and date, no value | End, partial close | P1, R1 | **ПОТІМ, changed 2026-12-24** |

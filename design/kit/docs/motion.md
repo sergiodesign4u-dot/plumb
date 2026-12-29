@@ -31,7 +31,7 @@ Three speeds are the ceiling. The turn of a repeat is not a speed: nobody waits 
 | `--ease-enter` | cubic-bezier(0,0,.2,1) | Something appears | Starts at once and slows down, as a tape that is pulled out and stops. It never passes its place |
 | `--ease-even` | linear | The line while a connection is tested | It runs one way without an end, so any other curve would show a jerk at each turn |
 
-No spring and no bounce: beside "Source is down" they read as an alarm or as a joke. **No curve for leaving:** nothing in the product leaves by itself yet. It comes with the toast that goes away, stage 12.
+No spring and no bounce: beside "Source is down" they read as an alarm or as a joke. **No curve for leaving:** nothing in the product leaves by itself yet. It comes with a toast that goes away, and in the MVP none does.
 
 ## Distances
 
@@ -167,7 +167,7 @@ Each state against the tone of its words. The words are from `voice/docs/microco
 | Error | "Snowflake refused the sign-in." | `--dur-base` | enter | `--move-sm` | From above, from the drawing of the connection | Yes. No shake and no red, as the words give no alarm |
 | Success | "Snowflake is connected." | `--dur-base` | enter | `--move-sm` | From above, the same as the error | Yes. The voice says the fact and does not celebrate |
 | The number has come | The number itself | `--dur-base` | enter | 0 | In its own place | Yes. It never counts up |
-| Empty, nothing returned, source is down, definition changed | "Source is down" | None | None | 0 | It is there when the page opens | Yes. A state that moves reads as an incident, principle 2 |
+| Empty, nothing returned, source is down, definition changed | "The query ran and returned nothing", "Source is down", "The definition changed after this link was made" | None | None | 0 | It is there when the page opens | Yes. A state that moves reads as an incident, principle 2 |
 
 **Good and bad news move alike, on purpose.** Plumb never gives a verdict on a number, and a different movement for each would be one.
 
@@ -208,7 +208,7 @@ Why each component stays still is in the column "Movement" of `inventory.md` and
 
 - **GSAP 3.15.1,** with ScrollTrigger and SplitText, from our own folder `design/system/vendor/gsap/`. No address of a visitor goes to a third party. 50 KB compressed
 - **The script is `design/system/scripts/public-motion.js`,** and its own numbers stand in one line at its top. They are seconds of the show and never go into the product
-- **The card a reader opens by a link never loads it.** `_system.py` stops when another page does. Another public page is a decision of the owner at stage 12
+- **The card a reader opens by a link never loads it.** `_system.py` stops when another page does. Another public page is a decision of the owner
 - **The first screen waits for its entrance** from the first paint, `public-motion-first.js`, and shows itself after 2 seconds whatever happens. Shown once, it is not taken away again when GSAP comes later
 - **Without the script the page is whole.** Less motion asked for: the script does nothing. A part that waits below comes in by scrolling, by the keyboard and for printing. The browser itself says when a part is reached, so a turned tablet or a folded panel leaves nothing empty
 - **The number stays a number:** it never counts up, on this page too

@@ -194,7 +194,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | (nothing) | 9:05 AM today | D18 time format. Missing here until the technical audit of 2026-12-24 | `source-layer-overdue` |
 | Expected cadence | Expected update | vocabulary: nobody outside a data team says cadence | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
 | Hourly | unchanged | plain word | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
-| The definition it ran against | unchanged | says which definition produced the reading | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |
+| The definition it ran against | unchanged | on a bare address only: elsewhere the card above says the definition. Owner, 2026-12-29 | `source-layer-bare-url` |
 | Distinct accounts with at least one session in the last 7 days. Declared by Dana Reyes, 3 August | Distinct accounts with at least one session in the last 7 days, counted on the account, not the user. Owner: Dana Reyes. Defined on August 3. | D2, D18 | `source-layer`, `source-layer-source-down` |
 | The current definition. This address carries no earlier reading to compare with | The current definition. This link does not say when it was made, so there is nothing to compare it with | D5 link not address, D14, plain words | `source-layer-bare-url` |
 | Queried at | unchanged | D6 | `source-layer`, `source-layer-bare-url`, `source-layer-source-down` |

@@ -39,12 +39,12 @@
 | --- | --- | --- | --- |
 | 1 | **The trigger line**, always visible on the card | Source system, one line. The last run is on the state line and in the rows | This is block 6 of node 2.1, and it is the part that satisfies "explanation in place" |
 | 2 | **Heading**, one H2 | "Where this number came from" | Appears only when open |
-| 3 | **Label and value rows** | Six rows, listed below. Four when the query returned no time | Form taken from R2 in the block bank, which collapses to one column at 360 |
+| 3 | **Label and value rows** | Five rows, listed below. Three when the query returned no time, six on a bare address | Form taken from R2 in the block bank, which collapses to one column at 360 |
 | 4 | **Close**, returning to the card | | The URL returns with it |
 
 **Composition source.** T1 in `ia/docs/blocks.md`, the R2 row: grouped sections with two-column label and value rows, taken for exactly this node. Nothing here is outside the bank.
 
-### The six rows, and why each one earns its place
+### The five rows, and why each one earns its place
 
 | Row | Example | Why it is here |
 | --- | --- | --- |
@@ -52,8 +52,9 @@
 | **Table or view** | `FACT_SESSIONS` | The most specific thing a reader can quote back to an analyst. **See the permission note below** |
 | **Data as of**, or **Last successful run** when the card has no number | 2:05 PM today | The freshness of the data, as distinct from the freshness of our reading of it. The name follows rule D6 of `voice/docs/voice.md`, since 2026-12-26: beside a fresh number "Last successful run" read as if later runs had failed. If the query returned no time, this row and the next one are not there, and "Queried at" is the only time. Owner, 2026-12-28 |
 | **Expected update** | Hourly | Configured on the connection at node 3.2, not discovered. Without it, "as of 2:05 PM" has nothing to be measured against. It goes with the time of the data: a value with no time from the query has no cadence, and a card with no value keeps it |
-| **The definition it ran against** | The text, who declared it and when | **The row that makes the state at 2.5 meaningful.** It shows the current definition, the one this reading used |
 | **Queried at** | "2:25 PM ET, when you opened this page": the time with its zone, and what came back when that was not a value: "The query returned nothing", "The source did not answer" | **We hold no copy.** This row is the one place the product's central constraint becomes visible to the reader, and it is a claim we can actually make |
+
+**"The definition it ran against" is not a row since 2026-12-29, the owner.** A number is always queried with the current definition, and the card above says it with its owner and date, so the row said the same twice and took a quarter of the section on a phone. **One exception, the bare address:** there the row does not repeat the card, it says that this link does not carry its date.
 
 **"Queried at" is not a technical detail.** Every competitor in this research either caches, imports or refreshes on a schedule. This row says the number in front of you was asked for a moment ago, and it is the difference between reading a number and reading a record of a number.
 
@@ -82,10 +83,10 @@ Each refusal has a source, because each one is something a competitor does.
 
 | State | What is shown |
 | --- | --- |
-| **Open, ordinary** | All six rows |
-| **Open, the query returned a value and no time of its data** | **Four rows.** "Data as of" and "Expected update" are not there, "Queried at" is the only time. Owner, 2026-12-28 |
-| **Open while the source is down** (from 2.4) | **All six rows still, and this is the state where they matter most.** The value is missing; the definition, the owner, the last successful run and what it ran against are all still true |
-| **Open on a bare URL** (no sent-link parameters) | **Six rows, the same six.** "The definition it ran against" is the current one and says so, because there is no earlier reading to compare with. **Corrected at stage 04 step 6:** this row said five rows and then described six, dropping none, and no row can be defended as absent on a bare address. The count was the error, not the description |
+| **Open, ordinary** | All five rows |
+| **Open, the query returned a value and no time of its data** | **Three rows.** "Data as of" and "Expected update" are not there, "Queried at" is the only time. Owner, 2026-12-28 |
+| **Open while the source is down** (from 2.4) | **All five rows still, and this is the state where they matter most.** The value is missing; the source, the table and the last successful run are all still true |
+| **Open on a bare URL** (no sent-link parameters) | **Six rows: the five and "The definition it ran against",** which is the current one and says so, because there is no earlier reading to compare with. **Corrected at stage 04 step 6:** this row said five rows and then described six, dropping none, and no row can be defended as absent on a bare address. The count was the error, not the description |
 | **Open with restricted visibility** | The table or view row is withheld with a stated reason, not silently dropped. Everything else stays |
 | Loading | Not a state. The rows are metadata we already hold, so they render with the card. **Only the value is ever queried at read time** |
 

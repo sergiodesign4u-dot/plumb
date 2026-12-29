@@ -213,3 +213,41 @@ Five readings. **Own:** the computed style of 52 coloured pages and 70 pages of 
 | Movement of each of the 21 screens, for stage 12 | Done |
 | A real iPhone, a weak phone, a screen reader | **Not done** |
 | Wireframes untouched, no new screens | Done |
+
+## Stage 12, 2026-12-29
+
+Four readings of the whole product after nine accepted batches. **Own:** the third census, every page in two engines, axe, the walks, a look at all 113 pages side by side. **Codex,** read-only, on the source. **Detector** of `impeccable`. **Helper** with no context, after batch 1. The report shown to the owner before the repairs, in Russian: `docs/audit-stage-12.html`.
+
+### Defects
+
+| # | Defect | Found by | What became of it |
+| --- | --- | --- | --- |
+| 1 | The source section repeats the definition and its owner | Second full audit | Repaired, one row fewer |
+| 2 | At text of 200% the time on the tape is cut | Own | Repaired |
+| 3 | The size of a long number depends on a class somebody has to write | Second full audit | Repaired, a script counts |
+| 4 | One heading is 20px before a form is sent and 17px after | Own, census | Repaired |
+| 5 | Three sizes of headings in white sheets and no rule | Full audit | The rule is written |
+| 6 | `.bullets` is worn by nobody | Own, census | Taken off |
+| 7 | Seven places in four documents speak of grey screens that wait | Own, Codex | Repaired |
+| 8 | "Try again" on 7.2 and 7.3 leads nowhere | Codex | Taken off: an empty address loads the page again, which is the job |
+| 9 | "Last successful run" over an empty answer | Codex | Taken off: the row names the run before, which returned a value |
+| 10 | Black text outside the palette, a flat hierarchy | Detector | False, it does not follow the stylesheet |
+
+### The contract of the stage
+
+| Line | Answer |
+| --- | --- |
+| The estimate shown before the work, nodes without a grey page named | Done: 2.9 and 2.10 are out |
+| Three debts closed before the first batch | **Done differently:** the rows of the backlog went into the batches, by the accepted plan |
+| Batches by flow, canonical data named once | Done, nine |
+| Contract in a file | Done, `rollout.md` |
+| One helper for one screen | **Done differently:** one session, because one script writes every page |
+| The guide tested by somebody else | Done once, after batch 1 |
+| No styles in a screen, no class outside the system | Done, counted on 113 pages |
+| New components with file, page, registry, `@import` and row | Done, the script stops at a missing one |
+| Why the inventory did not see it, on every addition | Done |
+| Every page accepted: 360px, both themes, both engines | Done. **`/impeccable critique` for each batch: not done,** the eye and the measurements stood in for it |
+| Third census, controls without a form | Done, none |
+| Every entry of the registry opens | Done: 113 of 113, in the panel and on the hub |
+| Wireframes untouched | **Done differently:** opened by the owner for new pages; no old page changed |
+| A real iPhone, a screen reader, a living reader | **Not done** |

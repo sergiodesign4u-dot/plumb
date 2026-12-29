@@ -127,7 +127,7 @@ Rules from stage 03a, not a retelling of the map. The map itself is `ia/docs/sit
 
 ## Wireframes
 
-**`wireframes/` is grey and frozen since stage 05 closed; opening it is the owner's decision only.** Decided 2026-12-29: at the start of stage 12 it opens for new grey pages of the undrawn states and three outdated lines of `screens.md`; the old screens stay as they are. Later stages work on copies in `design/` and take the words from `microcopy.md`, including the states that have words and no screen yet. *Forbids:* painting a wireframe, and editing a screen's structure in a colour copy instead of at its source.
+**`wireframes/` is grey and frozen since stage 05 closed; opening it is the owner's decision only.** It opened at stage 12 for new pages of the undrawn states and is frozen again. A new state gets a grey page first, with that decision. Later stages work on copies in `design/` and take the words from `microcopy.md`. *Forbids:* painting a wireframe, and editing a screen's structure in a colour copy instead of at its source.
 
 **The reference screen, the contrast screen and the first flow are recorded at the top of `wireframes/docs/screens.md`**, and that path is what later stages read. *Forbids:* a second edition of any of the names anywhere else, including here.
 

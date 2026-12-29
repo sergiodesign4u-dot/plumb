@@ -115,7 +115,7 @@ The critique found rules that changed a component because of where it stood. Eac
 
 ## One-off
 
-Not components: they have no level and are not counted among the 43 of 2026-12-24, nor among the 54 of today. Where one is already coloured, its classes stand in the system, because a coloured page has no styles of its own. One that is still grey gets its class at stage 12 in the file of the component it stands in.
+Not components: they have no level and are not counted among the 43 of 2026-12-24, nor among the 54 of today. Where one is already coloured, its classes stand in the system, because a coloured page has no styles of its own.
 
 The permanent link box in the send dialog (2.8), the steps of a connection test (3.3, inside Banner). The Members table and Kept and not kept left this list when they got files of their own, and so did the Sign-in gate and the Cookie notice at stage 12. A price not set yet, on 5.2 and 6.3, wears `standing__item--not`. The certification badges are `standing` in the file of the Page section.
 
@@ -123,14 +123,14 @@ The permanent link box in the send dialog (2.8), the steps of a connection test 
 
 **Screens of eight components that came after the tables above.** Read by stage 10: these are the pages to look at when one of them changes its width.
 
-| Component | Screens in colour | Grey, waits for stage 12 |
-| --- | --- | --- |
-| Connection | 3.2, 4.4, 7.1 | none |
-| Kept and not kept | 6.5 | 6.2 |
-| Seats used | 5.1 | 5.2 |
-| Slips, Tiles, Hero | 6.1 | none |
-| Transfer | 6.1, 6.2, 6.5 | none |
-| Source section | 2.7 | none |
+| Component | Screens in colour |
+| --- | --- |
+| Connection | 3.2, 4.4, 6.7, 7.1 |
+| Kept and not kept | 6.2, 6.3 |
+| Seats used | 5.1, 5.2 |
+| Slips, Tiles, Hero | 6.1 |
+| Transfer | 6.1, 6.2, 6.5, 7.4 |
+| Source section | 2.7 |
 
 **What each screen does at each width is already decided** in the section "Responsive" of 14 node pages in `ia/docs/pages/`: `connect-source`, `define-metric`, `legal-and-content`, `metric-registry`, `number-card`, `pricing`, `product-page`, `send`, `sign-in`, `source-layer`, `sources`, `system-pages`, `trust-security`, `workspace`.
 

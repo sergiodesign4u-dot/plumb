@@ -129,6 +129,8 @@ def edits(name, t):
             sub('href="send-copied.html">Share', 'href="send-clipboard-unavailable.html">Share')
             sub('<p class="wf-dialog__link">', '<p class="wf-dialog__link" role="textbox" aria-readonly="true" aria-labelledby="send-title" tabindex="0">')   # node 2.8: the link is selected and the keyboard reaches it
     if has('changed it on August 3</span>') and '18,432' in t: sub('changed it on August 3</span>', 'changed it on August 3</span>\n          <span>The number above uses the new definition.</span>')
+    if name.startswith('source-layer') and 'bare-url' not in name:   # the card above says the definition and its owner. On a bare address the row says something else and stays. The owner, 2026-12-29
+        t, k = re.subn(r'\n\s*<div class="wf-row"><dt>The definition it ran against</dt>.*?</div>', '', t); assert k == 1, name
     if name in ('source-layer.html', 'source-layer-source-down.html', 'source-layer-untimed.html'):   # the analyst keeps Edit metric when the section opens
         t = edit_line(t)
     if name.startswith(('number-card', 'source-layer')) and has('<b>Source is down</b>') and not has('Check the source'):   # node 2.4: an analyst has a step, a reader does not
@@ -296,7 +298,7 @@ def trust(m):   # each ground changes with the thought, as on the product page
     looks = iter(['band--split band--ink', '', 'band--split band--concrete', 'band--split', 'band--concrete', 'band--split', 'band--split band--tape', 'band--split band--concrete'])
     m = re.sub(r'<section class="section"', lambda x: f'<section class="{("section band " + next(looks)).strip()}"', m)
     m = one(m, 'before you have seen the product.</p>', 'before you have seen the product.</p>' + DECOR['transfer']).replace('<p class="muted"><a href="product-page', '<p><a href="product-page')
-    m = m.replace('<div class="tp-box">', '<div class="panel panel--paper">')
+    m = re.sub(r'<div class="tp-box">(?=\s*<h3)', '<div class="panel panel--paper panel--sheet">', m).replace('<div class="tp-box">', '<div class="panel panel--paper">')
     m = re.sub(r'<label class="field-row">(\s*)<span>', r'<label class="field-row">\1<span class="label">', m)
     return roles(m)
 
@@ -330,6 +332,7 @@ def settings(m):   # the sheets have headings of their own; a label holds its fi
 
 SHOW = ''.join(f'\n<script src="system/{x}.js"></script>' for x in ('vendor/gsap/gsap.min', 'vendor/gsap/ScrollTrigger.min', 'vendor/gsap/SplitText.min', 'scripts/public-motion'))   # the show of a public page, motion.md
 FIRST = '\n<script src="system/scripts/public-motion-first.js"></script>'
+LENGTH = '\n<script src="system/scripts/value-length.js"></script>'   # before _metrics.js, which puts another number on the page
 METRIC = '\n<script src="_metrics.js"></script>'
 PEOPLE = '<script src="_people.js"></script>\n'   # before _ctx.js, which gives the focus back to a row this script draws
 PRODUCT = ('product-page', 'cookie-notice')   # 7.4 is a part of the product page, not a page
@@ -457,7 +460,7 @@ def build(name):
 </head>
 {body}
 {m}
-{PEOPLE if name.startswith(("workspace", "sign-in")) else ''}<script src="_ctx.js"></script>{METRIC if name.startswith(("number-card", "source-layer", "send", "define-metric", "metric-registry")) else ''}{SHOW if name.startswith(PRODUCT) else ''}
+{PEOPLE if name.startswith(("workspace", "sign-in")) else ''}<script src="_ctx.js"></script>{LENGTH if name.startswith(("number-card", "source-layer", "send")) or name.startswith(PRODUCT) else ''}{METRIC if name.startswith(("number-card", "source-layer", "send", "define-metric", "metric-registry")) else ''}{SHOW if name.startswith(PRODUCT) else ''}
 <script src="_nav.js"></script>
 </body>
 </html>

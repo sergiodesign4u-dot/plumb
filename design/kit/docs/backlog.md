@@ -20,8 +20,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
-| Headings inside white sheets have different sizes | Forms, People, source section | Stage 12 |
-| The source section repeats what the card above it says | 2.7 | Stage 12 |
 | Whether "The query ran and returned nothing" is read as zero, and whether "Send this number" makes sense on a card with no number | 2.4, 2.6 | The test with people |
 
 **Found by the second full audit, 2026-12-26.** The report, in Russian: `docs/audit-2026-12-26-second.html`. What had an answer was repaired the same day.
@@ -29,7 +27,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
 | A person who widens the space between letters by a browser extension loses a part of the last digit: 25px at 360, 52px at 1280. The size cannot know about it | Value | Stage 13, a line of the handoff: css cannot read this setting, the product measures the number with a script. Looked at by stage 10 |
-| A class for the length of a number is chosen by the count of characters. The product has to do it by itself | Value | Stage 12 |
 
 **Found by the third full audit, 2026-12-27.** The report, in Russian: `docs/audit-2026-12-27.html`. What had an answer was repaired the same day.
 

@@ -6,7 +6,7 @@
   background-color:var(--tape-fill);background-repeat:no-repeat;
   background-image:linear-gradient(var(--tape-line),var(--tape-line)),repeating-linear-gradient(90deg,var(--tape-line) 0 2px,transparent 2px var(--major)),repeating-linear-gradient(90deg,var(--tape-line) 0 1px,transparent 1px calc(var(--major)/5));
   background-position:var(--at) 0,0 0,0 0;background-size:var(--age) 100%,100% 1.5rem,100% .8125rem}   /* 70 minutes across: 20 minutes of age is 28.6 percent */
-.tape::before,.tape::after{position:absolute;white-space:nowrap}
+.tape::before,.tape::after{position:absolute;font-size:min(var(--size-tape),9cqi);white-space:nowrap}   /* 9cqi: at text of 200% the longest time still fits the card. The words above the tape grow in full */
 .tape::before{content:attr(data-run) / "";bottom:.5rem;left:calc(var(--run) + 10px);color:var(--text-label-on-inverse)}
 .tape::after{content:attr(data-now) / "";top:2.625rem;left:calc(var(--run) + var(--age) + 8px)}
 

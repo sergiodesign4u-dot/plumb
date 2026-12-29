@@ -42,7 +42,14 @@ def became():
     fig = ''.join(f'<div class="o-pair{" is-wide" if k == "saved" else ""}"><h3>{e(h)}</h3><p>{e(d)}</p><div><figure><img src="screens/{k}-was.jpg" alt="{e(h)}, before" loading="lazy"><figcaption>Was</figcaption></figure><figure><img src="screens/{k}-now.jpg" alt="{e(h)}, now" loading="lazy"><figcaption>Is now</figcaption></figure></div></div>' for k, h, d in PAIRS)
     return ('<section id="became"><div class="sec-head"><h2>Was and is now</h2></div><p>What the critique and the technical audit of the stage found, by class. The rows are on <a href="concept/critique.html">the page of the critique</a>.</p>'
             f'<div class="o-scroll">{tab}</div><p>Every repair went into the kit, the generator or the documents. None was made on a screen by hand.</p><div class="o-pairs">{fig}</div></section>')
-sections = json.dumps([dict(id=sid(g['group']), label=g['group']) for g in reg] + [dict(id='kit', label='Kit and tokens'), dict(id='became', label='Was and is now')])
+def rollout():   # the journal of stage 12, kit/docs/rollout.md
+    t = open('design/kit/docs/rollout.md').read()
+    cells = lambda h: [[c.strip() for c in l.strip('|').split(' | ')] for l in t.split(h)[1].split('\n## ')[0].split('\n') if l.startswith('|') and '| --- |' not in l]
+    say = lambda x: re.sub(r'`([^`]*)`', r'<code>\1</code>', e(x.strip(' |')))
+    tab = lambda rows: '<div class="o-scroll"><table><thead><tr>' + ''.join(f'<th>{say(x)}</th>' for x in rows[0]) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{say(x)}</td>' for x in r) + '</tr>' for r in rows[1:]) + '</tbody></table></div>'
+    a, b = cells('## Batches'), cells('## Additions to the system')
+    return f'<section id="rollout"><div class="sec-head"><h2>Rollout</h2></div><p>Stage 12 took the product from 10 screens in colour to {len(col)}, in {len(a) - 1} batches, each accepted by the owner. {len(b) - 1} things were added to the system on the way.</p>{tab(a)}<h3>What the system lacked, and why nobody saw it</h3>{tab(b)}</section>'
+sections = json.dumps([dict(id=sid(g['group']), label=g['group']) for g in reg] + [dict(id='rollout', label='Rollout'), dict(id='kit', label='Kit and tokens'), dict(id='became', label='Was and is now')])
 page = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -77,9 +84,10 @@ page = f'''<!doctype html>
   <details class="nav-shell" id="navshell" open><summary>Contents</summary><aside id="sidebar"></aside></details>
   <main class="main">
   <header class="masthead"><p class="kicker">Plumb &middot; Stage 07 &middot; UI + Visual</p><h1>All screens</h1>
-  <p class="standfirst lede">A yellow card is ready and opens the product in colour, with the list of screens beside it. A dashed one is still grey, opens its wireframe and waits for stage 12, Rollout.</p>
+  <p class="standfirst lede">A yellow card is ready and opens the product in colour, with the list of screens beside it. Since stage 12 there are no grey ones left.</p>
   <div class="dateline"><span>{len(col)} of {len(every)} screens ready</span><span>{pages} pages with their states</span><span>Stage closed December 24, 2026</span></div></header>
 {chr(10).join(map(group, reg))}
+{rollout()}
 <section id="kit"><div class="sec-head"><h2>Kit and tokens</h2></div><ul class="o-cards"><li class="o-card is-colour"><p class="o-top"><span>System</span><span>Ready</span></p><h3><a href="kit/overview.html">Tokens and components</a></h3><p class="o-meta">{len(glob.glob("design/system/components/*.css"))} components with their states, colours, sizes and spaces, in one system</p></li></ul></section>
 {became()}
   </main>

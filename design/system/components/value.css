@@ -4,7 +4,7 @@
 .value--figure{--size:var(--size-figure-card)}   /* the card shares its row */
 .value--absent{white-space:normal;padding-block:var(--space-12) var(--space-16);font-size:var(--size-absent);line-height:.95;text-wrap:balance}
 
-/* a number is never cut and never broken: either reads as another number. The class follows the count of characters, signs and commas included.
+/* a number is never cut and never broken: either reads as another number. The class follows the count of characters, signs and commas included, and scripts/value-length.js gives it.
    The width of the card is the ceiling, and in a low window its height, so larger text in the browser cannot push the last digit out */
 .value--long{--em:var(--fit-long)}   /* 7 to 9 characters */
 .value--longest{--em:var(--fit-longest)}   /* 10 to 12 */

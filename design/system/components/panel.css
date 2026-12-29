@@ -4,7 +4,7 @@
 .panel h2,.panel h3{margin:0 0 var(--space-8);font-size:var(--size-body);font-weight:600}
 .panel p+p{margin-top:var(--space-8)}
 .panel--large{padding:var(--space-inset)}
-.panel--sheet{container-type:inline-size}.panel--sheet>h2{margin-bottom:var(--space-16);font-size:var(--size-lede);line-height:1.25}   /* a part of a page: its heading is larger than the labels under it, and what stands inside answers to its width */
+.panel--sheet{container-type:inline-size}.panel--sheet>:is(h2,h3){margin-bottom:var(--space-16);font-size:var(--size-lede);line-height:1.25}   /* a part of a page: its heading is larger than the labels under it, and what stands inside answers to its width */
 .panel--paper{background:var(--bg-surface)}   /* on a grey page */
 
 /* a plan and its price; plans stand in a row while there is room */

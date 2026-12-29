@@ -159,6 +159,18 @@ Then these scripts, in this order:
 
 `python3 design/_stand.py` rebuilds the page of the concept. It is needed after a change of a colour or of a text in `design/concept/docs/`.
 
+## Headings inside a sheet
+
+Three sizes, by what the heading names. Accepted by the owner, 2026-12-29. The sizes are the first and the last of a phone and a wide window.
+
+| Size | It names | Where |
+| --- | --- | --- |
+| 28 to 40px, `--size-title` | A thing to read or to answer: a dialog, a part of a document, a plan, the source section, the form of Support | `dialog`, `document`, `panel--plan`, `source-section`, `panel--large` |
+| 20px, `--size-lede` | A part of a page that is worked with, larger than the labels under it: settings, the request of a document | `panel--sheet`, the heading of a form in a sheet |
+| 17px, `--size-body` | A note beside the main thing | `panel` |
+
+The name of the metric on a card is 20px and is not one of these: the number is the heading there.
+
 ## Frame of a page
 
 `<div class="page">` holds three neighbours: the header or the public bar, `<main id="main">`, the footer. A page with a header starts with the link `skip`, "Skip to content": it is seen only when the keyboard reaches it. A card for a reader has no header and no such link.

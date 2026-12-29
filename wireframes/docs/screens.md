@@ -89,7 +89,7 @@ Base file is the ordinary condition; every other state is its own page so the pr
 | `send-source-down.html` | Sending a card that is in the source-down state. Allowed, and the recipient gets the same honest state | Back to the card |
 | `send-overdue.html`, `-definition-changed`, `-empty`, `-down-and-changed`, `-empty-and-changed` | The dialog over a card in that state. "Link copied" appears in place | Back to that same card |
 
-**Twenty-six pages for these three screens, counted 2026-12-24.** Nine for the card, eight for the source layer, nine for the send dialog. The deferred ones below are not in the count, and neither are the nine that stage 12 added. Over those cards the section and the dialog have no pages of their own: in the prototype they take the card by its address.
+**Twenty-six pages for these three screens, counted 2026-12-24.** Nine for the card, eight for the source layer, nine for the send dialog. The deferred ones below are not in the count, and neither are the nine that stage 12 added. Over those cards the section and the dialog have no pages of their own: in the prototype they take the card by its address. In colour the section has one row fewer than here since 2026-12-29: the card says the definition, so the section does not. The bare address keeps the row.
 
 ---
 

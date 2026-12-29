@@ -84,7 +84,7 @@
 
   <!-- Rows .............................................................. -->
   <section id="rows">
-    <div class="sec-head"><span class="sec-num">02</span><h2>Six rows, each earning its place</h2></div>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Five rows, each earning its place</h2></div>
 
     <div class="tw">
       <table>
@@ -94,11 +94,12 @@
           <tr><td><strong>Table or view</strong></td><td><code>FACT_SESSIONS</code></td><td>The most specific thing a reader can quote back to an analyst. See the permission note below</td></tr>
           <tr><td><strong>Data as of</strong>, or <strong>Last successful run</strong> when the card has no number</td><td>2:05 PM today</td><td>The freshness of the data, as distinct from the freshness of our reading of it. Beside a fresh number "Last successful run" read as if later runs had failed. If the query returned no time, this row and the next one are not there, and "Queried at" is the only time. Owner, 2026-12-28</td></tr>
           <tr><td><strong>Expected update</strong></td><td>Hourly</td><td>Configured on the connection at node 3.2, not discovered. Without it, "as of 2:05 PM" has nothing to be measured against. It goes with the time of the data: a value with no time from the query has no cadence, and a card with no value keeps it</td></tr>
-          <tr><td><strong>The definition it ran against</strong></td><td>Text, who, when</td><td><strong>The row that makes state 2.5 meaningful.</strong> It shows the current definition, the one this reading used</td></tr>
           <tr><td><strong>Queried at</strong></td><td>"2:25 PM ET, when you opened this page": the time with its zone, and what came back when that was not a value</td><td><strong>We hold no copy.</strong> The one place the product's central constraint becomes visible to the reader</td></tr>
         </tbody>
       </table>
     </div>
+
+    <p><strong>"The definition it ran against" is not a row since 2026-12-29.</strong> The card above says the definition, its owner and its date, so the row said the same twice. <strong>One exception, the bare address:</strong> there it says that the link does not carry its date.</p>
 
     <p><strong>"Queried at" is not a technical detail.</strong> Every competitor in this research either caches, imports, or refreshes on a schedule. This row says the number in front of you was asked for a moment ago, and that is the difference between reading a number and reading a record of a number.</p>
 
@@ -119,7 +120,6 @@
               <div class="row"><span class="k">Table or view</span><span class="v">FACT_SESSIONS</span></div>
               <div class="row"><span class="k">Data as of</span><span class="v">2:05 PM today</span></div>
               <div class="row"><span class="k">Expected update</span><span class="v">Hourly</span></div>
-              <div class="row"><span class="k">Definition it ran against</span><span class="v">Distinct accounts with a session in the last 7 days. Owner: Dana Reyes, Analytics. Defined on August 3.</span></div>
               <div class="row"><span class="k">Queried at</span><span class="v">2:25 PM ET, when you opened this page</span></div>
             </div>
             <div class="close"><span class="btn">Close</span></div>
@@ -141,7 +141,6 @@
               <div class="row"><span class="k">Table or view</span><span class="v">FACT_SESSIONS</span></div>
               <div class="row"><span class="k">Data as of</span><span class="v">2:05 PM today</span></div>
               <div class="row"><span class="k">Expected update</span><span class="v">Hourly</span></div>
-              <div class="row"><span class="k">Definition it ran against</span><span class="v">Distinct accounts with a session in the last 7 days. Owner: Dana Reyes. Defined on August 3.</span></div>
               <div class="row"><span class="k">Queried at</span><span class="v">2:25 PM ET, when you opened this page</span></div>
             </div>
             <div class="close"><span class="btn">Close</span></div>
@@ -186,11 +185,11 @@
       <table>
         <thead><tr><th>State</th><th>What is shown</th></tr></thead>
         <tbody>
-          <tr><td>Open, ordinary</td><td>All six rows</td></tr>
-          <tr><td>Open, the query returned a value and no time of its data</td><td><strong>Four rows.</strong> "Data as of" and "Expected update" are not there, "Queried at" is the only time. Owner, 2026-12-28</td></tr>
+          <tr><td>Open, ordinary</td><td>All five rows</td></tr>
+          <tr><td>Open, the query returned a value and no time of its data</td><td><strong>Three rows.</strong> "Data as of" and "Expected update" are not there, "Queried at" is the only time. Owner, 2026-12-28</td></tr>
           <tr><td><strong>Open on a card in any other state</strong></td><td><strong>The section inherits that state</strong>, set 2026-12-24: the card above stays as it was, the rows say what is true for it, and Close returns to that same card. <strong>One named exception, the loading card (2.2):</strong> its action opens the ordinary section on purpose: the query may have finished by the time of the tap, and then the value is there.</td></tr>
-          <tr><td><strong>Open while the source is down</strong> (from 2.4)</td><td><strong>All six rows still, and this is where they matter most.</strong> The value is missing; the definition, the owner, the last successful run and what it ran against are all still true</td></tr>
-          <tr><td>Open on a bare URL</td><td><strong>Six rows, the same six.</strong> "The definition it ran against" is the current one and says so, because there is no earlier reading to compare with. Corrected at stage 04 step 6: this row said five and described six</td></tr>
+          <tr><td><strong>Open while the source is down</strong> (from 2.4)</td><td><strong>All five rows still, and this is where they matter most.</strong> The value is missing; the source, the table and the last successful run are all still true</td></tr>
+          <tr><td>Open on a bare URL</td><td><strong>Six rows: the five and "The definition it ran against",</strong> which is the current one and says so, because there is no earlier reading to compare with. Corrected at stage 04 step 6: this row said five and described six</td></tr>
           <tr><td>Open with restricted visibility</td><td>The table or view row is withheld <strong>with a stated reason, not silently dropped</strong>. Everything else stays</td></tr>
           <tr><td>Loading</td><td><strong>Not a state.</strong> These rows are metadata we already hold, so they render with the card. Only the value is ever queried at read time</td></tr>
         </tbody>
@@ -225,7 +224,7 @@
   window.NAV_ACTIVE_LABEL = '2.7 Where this number came from';
   window.NAV_SECTIONS = [
     { id:'reach',     label:'Where it sits' },
-    { id:'rows',      label:'Six rows and wireframes' },
+    { id:'rows',      label:'Five rows and wireframes' },
     { id:'refusals',  label:'What it does not show' },
     { id:'states',    label:'States and SEO' }
   ];

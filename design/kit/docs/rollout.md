@@ -22,6 +22,8 @@ A gate of the owner stands after each batch.
 
 Out of the stage: the restricted card, nodes 2.9 and 2.10, which cannot happen in the MVP; the answer after "Update seats"; the send dialog over every new state of the card.
 
+**Closed 2026-12-29.** 113 of 113 pages in colour, 21 of 21 screens. In scope 113 = done 113 + left out 0.
+
 ## Contract
 
 One session builds, because `design/_build.py` writes every coloured page. The steps are "A new screen in colour" in `architecture.md`. Canonical data: `wireframes/docs/conventions.md`, "The canonical illustrative data". Words: `voice/docs/microcopy.md`.
@@ -54,6 +56,7 @@ A batch is ready when:
 | 4 | `form--short`: a short number beside its button | 5.2 | It put the field into the form of one line, which stretches |
 | 4 | `form--quiet`: a form inside a text | 6.7 | It read the block as a panel |
 | 5 | The buttons of a dialog stand one under another when large text needs the width, `actions--dialog` | 2.8, 3.2, 4.4, 7.4 | Nobody measured a dialog at text of 200% on a phone |
+| Closing | `value-length.js`, the class for the length of a number | 2.1, 6.1 | It named the classes and not who gives them |
 | 9 | Tape of the card with no time of the data, `data-state="untimed"` | 2.3 | The grey card always had an age |
 | 9 | `toast--alert` and `toast--card`: trouble, and a message over a card | 0.3, 2.1 | The toast was drawn for good news only |
 | 9 | A step inside the state line, for an analyst | 2.4 | It read the card as the reader sees it |

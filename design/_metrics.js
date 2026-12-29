@@ -118,6 +118,7 @@ var METRICS = {
     var say = function (t) { return pairs.reduce(function (s, p) { return s.split(p[0]).join(p[1]); }, t); };
     var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
     while ((n = walk.nextNode())) { var t = say(n.data); if (t !== n.data) n.data = n.parentNode.closest('.source-section') ? t.replace('7:40 AM', '7:40 AM today') : t; }
+    if (window.fitValue) window.fitValue(root);   /* value-length.js */
     root.querySelectorAll('input[value]').forEach(function (i) { i.setAttribute('value', say(i.getAttribute('value'))); });
     root.querySelectorAll('.tape[data-run]').forEach(function (i) { i.setAttribute('data-run', say(i.getAttribute('data-run'))); });
     root.querySelectorAll('.owner-mark').forEach(function (i) { i.textContent = m.owner.replace(/(\w)\w* (\w)\w*/, '$1$2'); });

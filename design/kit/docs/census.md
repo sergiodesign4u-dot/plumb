@@ -103,3 +103,21 @@ Heights of pages move by 2 to 60px. Checked by element on four form pages: every
 **Unexplained difference: one.** Small text of the strip "Later than expected" is white, it was `--color-on-ink`. Step 5 missed it. The owner keeps white, 2026-12-25.
 
 **The lists of that day live elsewhere now:** what is missing in `backlog.md`, old and new names in "Map of renames" of `inventory.md`, the full tables in `design/kit/reconcile.html`.
+
+## Measured on the WHOLE product (stage 12), 2026-12-29
+
+**How.** Playwright, for the first time all 113 coloured pages, at 360 and 1280px, the panel of the prototype blocked, the width read on every page. The same definition of a control. Two buttons count as one form when text size, side padding, minimal height, ground, text colour, border colour and line height agree.
+
+| Measure | 48 pages, stage 08 | 113 pages, stage 12 |
+| --- | --- | --- |
+| Controls at each width | 654 | 1840, 1750 of them visible |
+| Buttons at each width | 112 | 267 |
+| Forms of a button at 360px | 14 | 22 |
+| Forms of a button at 1280px | 12 | 17 |
+| Pages wider than the window | 0 | 0 |
+
+**1. One job, several forms.** "Close", "Cancel", "Delete metric", "Run", "Test the connection", "Try again": the size follows the container, the rank follows the next step, as decided at stage 08. One drift was found, a heading and not a control: "Request a document under NDA" was 20px in the form and 17px in the answer. Repaired.
+
+**2. Control without a form.** None. The fourteen rows of step 1 are all drawn.
+
+**3. Class that nobody wears.** `.bullets`, taken off. `value--long`, `value--longest`, `value--most` and `value--sign` stay: no metric of the example has a long number, and a real one will. `show-waits` is set by a script.

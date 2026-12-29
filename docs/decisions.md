@@ -571,3 +571,15 @@ The plan, in Russian: `docs/plan-stage-12.html`. 17 grey pages, about 38 new one
 - **"Definition changed August 3" stands under the definition of the analyst's card** with the orange mark of the registry. Accepted by the owner.
 - **Trouble in a toast is black, news is white.** "You are offline" over a card is white, because the number on the page stays true, and it goes when the connection is back. Accepted by the owner.
 - **The section and the dialog over the new cards take the card by its address,** `?card=`, `design/_metrics.js`. *Rejected:* twelve more pages that differ in their card only.
+
+## Closing stage 12, 2026-12-29
+
+The owner chose from a table before any repair: `docs/audit-stage-12.html`, in Russian. Seven findings, all repaired as advised.
+
+- **The source section no longer repeats the definition and its owner.** *Why:* a number is always queried with the current definition, and the card says it right above; the row took 178 of 753px on a phone. *Exception:* on a bare address the row says that the link does not carry its date, which the card does not say, so it stays there.
+- **The length of a number is counted by a script,** `design/system/scripts/value-length.js`. *Rejected:* a class written by a person, because no person stands between a query and a card.
+- **The time printed on the tape stops growing at 9% of the card.** *Why:* at text of 200% it was cut, and the same time stands in words above it, which grow in full.
+- **Three sizes of a heading inside a sheet stay, with a rule,** `architecture.md`, "Headings inside a sheet". *Rejected:* one size, because a dialog and a note are not of one rank.
+- **`.bullets` is taken off.** Nobody wore it.
+- **One session built the stage, not a helper for each screen.** *Why:* `design/_build.py` writes every coloured page, so twenty helpers would edit one file. A helper tested the guide after batch 1.
+- **The grey folder is frozen again.** It got 44 new pages at this stage, and no old page was changed.
