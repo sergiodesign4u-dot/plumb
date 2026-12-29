@@ -800,9 +800,9 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 | (nothing), a changed query with the same text, node 2.5 | Dana Reyes changed the query on August 3. The text is the same. | the second line of the changed state; no previous text is shown | not drawn |
 | (nothing), editing a metric when only the query changed, node 4.7 | If you save, cards already sent will show that the query changed. | the consequence, without a promise of a previous text. Owner, 2026-12-24 | not drawn |
 | (nothing), a link older than the previous definition, node 2.5 | The definition changed more than once since this link was made. Dana Reyes changed it last on August 3. | the changed state when the text of the link is no longer kept. Only the current definition is shown. Owner, 2026-12-26 | not drawn, stage 12 |
-| (nothing), the query returned no time of its data, nodes 2.3, 2.7 and 4.1 | Queried at 2:25 PM | the only time we know. No age, no expected cadence, no "Later than expected"; in the source section no rows "Data as of" and "Expected update". Owner, 2026-12-26 and 2026-12-28 | not drawn, stage 12 |
-| (nothing), a row of a metric whose query returned nothing, node 4.1 | The query ran and returned nothing. Queried at 2:25 PM | an empty metric must not look healthy. Owner, 2026-12-27 | not drawn, stage 12 |
-| (nothing), an overdue row, node 4.1 | As of 9:05 AM, 5 hours ago. Later than expected. Queried at 2:25 PM | late at the last query, not at the moment of reading. Owner, 2026-12-27 | not drawn, stage 12 |
+| (nothing), the query returned no time of its data, nodes 2.3, 2.7 and 4.1 | Queried at 2:25 PM | the only time we know. No age, no expected cadence, no "Later than expected"; in the source section no rows "Data as of" and "Expected update". Owner, 2026-12-26 and 2026-12-28 | the row: `metric-registry-states`; the card and its source section: not drawn, stage 12 |
+| (nothing), a row of a metric whose query returned nothing, node 4.1 | The query ran and returned nothing. Queried at 2:25 PM | an empty metric must not look healthy. Owner, 2026-12-27 | `metric-registry-states` |
+| (nothing), an overdue row, node 4.1 | As of 9:05 AM, 5 hours ago. Later than expected. Queried at 2:25 PM | late at the last query, not at the moment of reading. Owner, 2026-12-27 | every page of the registry with this row |
 | (nothing), the form when somebody comes from "Ask for a workspace", node 6.7 | Ask for a workspace. Work email. Company. What you need. Send request | the words of the button they pressed; the fields as on Trust and security. Accepted by the owner, 2026-12-29 | not drawn, stage 12 |
 | (nothing), after it is sent, node 6.7 | Your request was sent. A person replies to the address you gave, and the reply carries their name. | as after a message, with no promise of a time | not drawn, stage 12 |
 | (nothing), after "Request the document", node 6.2 | Your request was sent. A person writes to the address you gave about the NDA and the document. | the fact, then what comes next. Owner, 2026-12-29 | not drawn, stage 12 |
@@ -812,8 +812,8 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 
 | Was | Became | Rule | Pages |
 | --- | --- | --- | --- |
-| (nothing), the registry cannot be reached, node 4.1 | Plumb could not load your metrics. Try again. Search does not work until they load. | what happened, then the step. Never an empty result | none yet, stage 12 |
-| (nothing), the registry after a metric was deleted, node 4.1 | Weekly active accounts is deleted. Its links now say who deleted it and when. | toast: the fact, then what a reader will see | none yet, stage 12 |
+| (nothing), the registry cannot be reached, node 4.1 | Plumb could not load your metrics. Try again. Search does not work until they load. | what happened, then the step. Never an empty result | `metric-registry-unreachable`. "Try again" is the button |
+| (nothing), the registry after a metric was deleted, node 4.1 | Weekly active accounts is deleted. Its links now say who deleted it and when. | toast: the fact, then what a reader will see | `metric-registry-deleted` |
 | (nothing), confirming the deletion of a source with no metrics, node 3.2 | Delete Snowflake, ANALYTICS.PROD? No metric reads from this source. Plumb will delete its connection settings and its key. This cannot be undone. Delete source. Cancel | the question names the object, then the consequence | `connect-source-delete` |
 | (nothing), after it, node 3.1 | Snowflake, ANALYTICS.PROD is deleted. | toast: the fact | `sources-deleted` |
 | (nothing), testing BigQuery, node 3.3 | Reaching BigQuery. Signing in as plumb-reader. Looking for finance-prod | the three steps of Snowflake in BigQuery's own names | `connect-source-testing-bigquery` |
@@ -849,21 +849,21 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 | (nothing), under the password of Postgres, node 3.2 | Nobody can read this password back. Plumb never shows it again. | the sentence of the private key with the word of this source. Accepted by the owner, 2026-12-29 | `connect-source-postgres` |
 | (nothing), the test of BigQuery passed, node 3.3 | BigQuery is connected. Plumb reached BigQuery, signed in as plumb-reader and found finance-prod. You can save this source. | the sentence of Snowflake in BigQuery's names. Accepted by the owner, 2026-12-29 | `connect-source-connected-bigquery` |
 
-**The cards of the other eleven metrics, accepted by the owner, 2026-12-29.** One page of the card takes the metric from its address. Names, owners and states are those of the registry. The numbers and the definitions are illustrative.
+**The cards of the other eleven metrics, accepted by the owner, 2026-12-29.** One page of the card takes the metric from its address. Names, owners and states are those of the registry. The numbers and the definitions are illustrative, and so are the names of the tables, added by batch 6. `design/_build.py` reads this table and writes it into `design/_metrics.js`.
 
-| Metric | Number | Definition | Owner | Source |
-| --- | --- | --- | --- | --- |
-| Activation rate | 41.6% | Share of new accounts that connected a source within 7 days of signing up. | Dana Reyes | Snowflake |
-| Average contract value | not shown, the source is down | Yearly value of all signed contracts, divided by the number of contracts. | Priya Raman | BigQuery |
-| Churned accounts | not shown, the source is down | Accounts whose paid plan ended this month and was not renewed. | Priya Raman | BigQuery |
-| Expansion revenue | not shown, the source is down | Extra monthly revenue this month from accounts that already paid last month. | Priya Raman | BigQuery |
-| Gross margin | not shown, the source is down | Revenue less the direct cost of the service, as a share of revenue, last full month. | Priya Raman | BigQuery |
-| Monthly active accounts | 24,910 | Distinct accounts with at least one session in the last 30 days, counted on the account, not the user. | Dana Reyes | Snowflake |
-| Net revenue retention | 108% | Monthly revenue today from accounts that paid 12 months ago, divided by their revenue then. | Dana Reyes | Snowflake |
-| New accounts | 312 | Accounts created in the last 7 days, without test accounts. | Dana Reyes | Snowflake |
-| Paid seats | 96,240 | Seats on paid plans today, used or not. | Priya Raman | Snowflake |
-| Qualified leads | 1,274 | Leads that sales accepted in the last 30 days, each person counted once. | Priya Raman | Snowflake |
-| Seven day retention | 63.2% | Share of new accounts with a session on the seventh day after signing up. | Priya Raman | Snowflake |
+| Metric | Number | Definition | Owner | Source | Table or view |
+| --- | --- | --- | --- | --- | --- |
+| Activation rate | 41.6% | Share of new accounts that connected a source within 7 days of signing up. | Dana Reyes | Snowflake | FACT_ACCOUNTS |
+| Average contract value | not shown, the source is down | Yearly value of all signed contracts, divided by the number of contracts. | Priya Raman | BigQuery | CONTRACTS |
+| Churned accounts | not shown, the source is down | Accounts whose paid plan ended this month and was not renewed. | Priya Raman | BigQuery | SUBSCRIPTIONS |
+| Expansion revenue | not shown, the source is down | Extra monthly revenue this month from accounts that already paid last month. | Priya Raman | BigQuery | SUBSCRIPTIONS |
+| Gross margin | not shown, the source is down | Revenue less the direct cost of the service, as a share of revenue, last full month. | Priya Raman | BigQuery | LEDGER |
+| Monthly active accounts | 24,910 | Distinct accounts with at least one session in the last 30 days, counted on the account, not the user. | Dana Reyes | Snowflake | FACT_SESSIONS |
+| Net revenue retention | 108% | Monthly revenue today from accounts that paid 12 months ago, divided by their revenue then. | Dana Reyes | Snowflake | FACT_SUBSCRIPTIONS |
+| New accounts | 312 | Accounts created in the last 7 days, without test accounts. | Dana Reyes | Snowflake | FACT_ACCOUNTS |
+| Paid seats | 96,240 | Seats on paid plans today, used or not. | Priya Raman | Snowflake | FACT_SEATS |
+| Qualified leads | 1,274 | Leads that sales accepted in the last 30 days, each person counted once. | Priya Raman | Snowflake | FACT_LEADS |
+| Seven day retention | 63.2% | Share of new accounts with a session on the seventh day after signing up. | Priya Raman | Snowflake | FACT_SESSIONS |
 
 **A sketch for "Update seats", node 5.2. Not accepted and not for stage 12.** It shows what the price of a seat has to decide. The analysis, in Russian: `docs/analysis-update-seats.html`. Dates and numbers are examples.
 

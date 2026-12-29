@@ -15,6 +15,10 @@ p.banner{padding-right:max(var(--space-20),calc(var(--sheet,100%) - 56ch))}   /*
 .banner--large{padding:var(--space-inset)}.banner--large strong{font-size:var(--size-lede);line-height:1.25}
 .banner--sheet{padding-inline:var(--space-card)}   /* in line with the text of the form under it */
 
+/* in place of a list that did not load */
+.banner--list{margin:var(--space-24) var(--space-side)}.banner--list .actions{margin-top:var(--space-16)}
+@container(width>=47.5rem){.banner--list{width:min(var(--container-page),100% - 2*var(--space-side));margin-inline:auto}}
+
 /* steps of a test that is running */
 .steps{margin:var(--space-12) 0;padding:0;list-style:none}
 .steps li{padding:var(--space-8) 0;border-top:var(--border-hair) solid var(--line-hair);color:var(--text-secondary)}

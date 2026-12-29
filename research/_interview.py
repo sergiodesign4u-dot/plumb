@@ -39,6 +39,7 @@ while todo:
     cut(r'\s*<nav class="crumb"[^>]*hidden>.*?</nav>') if 'class="crumb"' in t else None
     t = re.sub(r'\s*<p class="actions" data-wf-when="analyst" hidden>.*?</p>', '', t, flags=re.S)
     t = re.sub(r'<a href="mailto:[^"]*">(.*?)</a>', r'<a href="#main">\1</a>', t)   # the address is invented: no letter may leave
+    t = t.replace('\n<script src="_metrics.js"></script>', '')   # a participant sees one metric
     t = t.replace('href="system/', 'href="../../design/system/').replace('src="system/', 'src="../../design/system/').replace('src="_ctx.js"', 'src="../../design/_ctx.js"')
     for h in re.findall(r'href="([^"#]+\.html)"', t):
         assert re.match(r'(number-card|source-layer|send)', h), f'{f}: leads out of the card to {h}'

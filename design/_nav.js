@@ -319,6 +319,26 @@ window.DESIGN_NAV = [
       "label": "A metric was just saved",
       "file": "metric-registry-saved.html",
       "done": true
+     },
+     {
+      "label": "The first metric was saved",
+      "file": "metric-registry-first.html",
+      "done": true
+     },
+     {
+      "label": "A metric was deleted",
+      "file": "metric-registry-deleted.html",
+      "done": true
+     },
+     {
+      "label": "Every state of a row",
+      "file": "metric-registry-states.html",
+      "done": true
+     },
+     {
+      "label": "Error: the metrics did not load",
+      "file": "metric-registry-unreachable.html",
+      "done": true
      }
     ]
    },
@@ -543,7 +563,7 @@ window.DESIGN_NAV = [
     var started = ''; try { started = sessionStorage.getItem('plumb.started'); sessionStorage.removeItem('plumb.started'); } catch (e) {}
     var on = started === here || (history.state && history.state.plumbStarted === here);
     if (on) history.replaceState({ plumbStarted: here }, '');
-    var next = here === 'connect-source-testing-bigquery.html' && /connect-source-existing-down/.test(document.referrer) ? 'connect-source-error-bigquery.html' : NEXT[here];   /* the source that is down fails its first test */
+    var next = here === 'connect-source-testing-bigquery.html' && /connect-source-existing-down/.test(document.referrer) ? 'connect-source-error-bigquery.html' : here === 'define-metric-running.html' && /[?&]metric=/.test(location.search) && !(METRICS[new URLSearchParams(location.search).get('metric')] || { number: 1 }).number ? 'define-metric-error.html' : NEXT[here];   /* the source that is down fails its first test */
     if (on) {
       var wait = setTimeout(function () { location.replace(next + location.search); }, 2000);
       document.addEventListener('click', function (e) { if (e.target.closest('main a[href]')) clearTimeout(wait); });   /* "Stop the test" wins over the answer */

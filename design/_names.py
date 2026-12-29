@@ -2,7 +2,7 @@
 Used by _build.py: a copy is checked against its wireframe first and translated here after that."""
 import re
 
-STATE = {'overdue': 'late', 'down': 'down', 'empty': 'empty', 'loading': 'loading'}
+STATE = {'untimed': 'untimed', 'overdue': 'late', 'down': 'down', 'empty': 'empty', 'loading': 'loading'}
 OLD = ('header__mark', 'header__search-route', 'choice__item', 'connection--plain', 'source-line--last', 'attribution--contact', 'document__body', 'list__empty', 'section')
 
 def tape(c='tape', **data):

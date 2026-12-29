@@ -2,11 +2,11 @@
 connecting a source (3.2), defining a metric (4.4), the metric registry with its search (4.1), the sources (3.1), the product page (6.1), signing in (1.1), the privacy policy (6.5), the terms (6.6), the documentation (6.4), trust and security (6.2), the 404 (7.1), our failure (7.2), maintenance (7.3), support (6.7), pricing (6.3), the plan (5.2), the cookie notice (7.4) and the people of the workspace (5.1) from the frozen wireframes. Run from the repository root: python3 design/_build.py
 The copy owns the visual layer only. It takes its classes from the system (design/system/), adds data attributes
 for the tape, one element, <mark>, and the drawings of DECOR, which are hidden from assistive technology."""
-import collections, glob, html, os, re
+import collections, glob, html, os, re, hashlib, json
 from _names import to_system
 
 W, D = 'wireframes', 'design'
-files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send', 'product-page', 'connect-source', 'define-metric') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html', 'metric-registry-empty.html', 'metric-registry-saved.html', 'metric-registry-search.html', 'metric-registry-search-none.html', 'sources.html', 'sources-empty.html', 'sources-deleted.html', 'privacy.html', 'terms.html', 'documentation.html', 'support.html', 'support-sent.html', 'pricing.html', 'plan-and-seats.html', 'cookie-notice.html', 'trust-security.html', 'trust-security-document.html', 'maintenance.html', 'sign-in.html', 'sign-in-loading.html', 'sign-in-error.html', 'error-500.html', 'error-404.html', 'error-404-signed-in.html',
+files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send', 'product-page', 'connect-source', 'define-metric') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html', 'metric-registry-empty.html', 'metric-registry-saved.html', 'metric-registry-first.html', 'metric-registry-deleted.html', 'metric-registry-states.html', 'metric-registry-unreachable.html', 'metric-registry-search.html', 'metric-registry-search-none.html', 'sources.html', 'sources-empty.html', 'sources-deleted.html', 'privacy.html', 'terms.html', 'documentation.html', 'support.html', 'support-sent.html', 'pricing.html', 'plan-and-seats.html', 'cookie-notice.html', 'trust-security.html', 'trust-security-document.html', 'maintenance.html', 'sign-in.html', 'sign-in-loading.html', 'sign-in-error.html', 'error-500.html', 'error-404.html', 'error-404-signed-in.html',
     'workspace.html', 'workspace-invitation-pending.html', 'workspace-last-admin.html', 'workspace-no-seats.html']
 STATE = [('down', 'Source is down'), ('empty', 'The query ran and returned nothing'), ('loading', 'wf-skeleton'), ('overdue', '<b>Later than expected</b>')]
 FOOT = ('<footer class="wf-footer wf-footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span>'
@@ -117,6 +117,11 @@ ANA = '''<tr data-wf-when="freed" hidden>
                 <td class="wf-members__act"><button class="wf-btn wf-btn--quiet" type="button">Remove</button></td>
               </tr>
               </tbody>'''
+slug = lambda n: n.lower().replace(' ', '-')
+METRICS = {}   # the other eleven metrics, from the table in microcopy.md. Written into _metrics.js for the pages that take the metric from their address
+for n, number, text, owner, source, table in re.findall(r'(?m)^\| ([^|]+) \| ([^|]+) \| ([^|]+) \| (Dana Reyes|Priya Raman) \| (Snowflake|BigQuery) \| (\w+) \|$', open('voice/docs/microcopy.md').read()):
+    METRICS[n] = dict(name=n, number='' if 'not shown' in number else number, definition=text, owner=owner, source=source, table=table, link=hashlib.sha1(n.encode()).hexdigest()[:6])
+assert len(METRICS) == 11, len(METRICS)
 def edits(name, t):
     has = lambda a: a in t
     def sub(a, b, n=1):
@@ -148,6 +153,7 @@ def edits(name, t):
         t = t.replace(' You can save the source after the test passes.</p>', ' <span id="save-note">You can save the source after the test passes.</span></p>') if 'id="save-note"' not in t else t
     if name.startswith('define-metric'):
         if name == 'define-metric-delete.html': sub('its name, its owner and the date you deleted it', 'its name, its owner, your name and the date you deleted it')
+        if 'delete' in name: sub('href="metric-registry.html">Delete metric', 'href="metric-registry-deleted.html">Delete metric')
         if 'delete' in name: sub('href="define-metric-editing.html">Cancel', 'href="define-metric-editing.html" data-wf-back>Cancel')   # back to the form with what was typed in it
         t, k = re.subn(r'(<(?:input|select|textarea)[^>]*id="f-(?:name|owner|source|query)")(?![^>]*required)', r'\1 required', t); assert k == 4, (name, k)   # node 4.4: all but the contact
         if name == 'define-metric-running.html': sub('Run the query once to save this metric.', 'You can save this metric after the query runs.')
@@ -197,6 +203,10 @@ def edits(name, t):
         if 'loading' in name:   # the message stands above the field, rule of use 8. The owner, 2026-12-26
             say = re.search(r'\s*<div class="wf-progress".*?</div>', t, re.S)[0]
             t = t.replace(say, '', 1); sub('</h1>', '</h1>' + say)
+    if name.startswith('metric-registry'):   # each row opens its own card: one page takes the metric from its address, _metrics.js. The owner, 2026-12-29
+        t = t.replace('Later than expected</td>', 'Later than expected. Queried at 2:25 PM</td>')   # late at the last query, not at the moment of reading. The owner, 2026-12-27
+        t = re.sub(r'href="(number-card[\w-]*\.html)(\?ctx=analyst)?">([^<]+)</a>', lambda x: x[0] if x[3] not in METRICS else f'href="{x[1]}{x[2] + "&amp;" if x[2] else "?"}metric={slug(x[3])}">{x[3]}</a>', t)
+        if name == 'metric-registry-empty.html': sub('Define the first one:', '<a href="define-metric.html">Define the first one</a>:')
     if name == 'metric-registry-search.html':   # the case with no match has a page of its own since stage 12, so the two lists lose the frame that switched them
         t, k = re.subn(r'<section id="wf-nomatch">.*?</section>', '', t, flags=re.S); assert k == 1
         t, k = re.subn(r'<section id="wf-matches">(.*?)</section>', r'\1', t, flags=re.S); assert k == 1
@@ -300,6 +310,7 @@ def settings(m):   # the sheets have headings of their own; a label holds its fi
 
 SHOW = ''.join(f'\n<script src="system/{x}.js"></script>' for x in ('vendor/gsap/gsap.min', 'vendor/gsap/ScrollTrigger.min', 'vendor/gsap/SplitText.min', 'scripts/public-motion'))   # the show of a public page, motion.md
 FIRST = '\n<script src="system/scripts/public-motion-first.js"></script>'
+METRIC = '\n<script src="_metrics.js"></script>'
 PRODUCT = ('product-page', 'cookie-notice')   # 7.4 is a part of the product page, not a page
 def product(m):
     m = re.sub(r'<h3 class="card__name">(.*?)</h3>', r'<h2 class="card__name">\1</h2>', m)   # no level is skipped after the h1
@@ -341,7 +352,7 @@ def build(name):
         def row(x):
             s = x[1]
             if s == 'Last known state': return x[0]   # the ghost row of the empty list has a label here, not a state
-            age = 'down' if 'down' in s else 'overdue' if 'Later' in s else 'asof'
+            age = 'empty' if 'returned nothing' in s else 'untimed' if s.startswith('Queried') else 'down' if 'down' in s else 'overdue' if 'Later' in s else 'asof'
             s = re.sub(r'(Definition changed August 3|Later than expected)', r'<mark>\1</mark>', s)
             return f'<td class="wf-list__state" data-age="{age}">{s}</td>'
         m = re.sub(r'<td class="wf-list__state">([^<]*)</td>', row, m)
@@ -401,10 +412,11 @@ def build(name):
     if name.startswith('connect-source'): m = connect(name, m)
     if name.startswith('define-metric'): m = define(name, m)
     if name.startswith(('error-', 'maintenance')): m = re.sub(r'class="(banner|panel)(?= |")', r'class="\1 \1--large', m)
-    if name == 'metric-registry-saved.html': m = one(m, SAVED[0], SAVED[1])
-    if name == 'sources-deleted.html': m = one(m, 'class="toast"', 'class="toast toast--strip"')
+    if name in ('metric-registry-saved.html', 'metric-registry-first.html'): m = one(m, SAVED[0], SAVED[1])
+    if name in ('metric-registry-deleted.html', 'sources-deleted.html'): m = one(m, 'class="toast"', 'class="toast toast--strip"')
     m = re.sub(r'(class="attribution attribution--contact">(?:(?!</p>).)*</p>\s*<div class="definition)"', r'\1 definition--before"', m, flags=re.S)
     if state == 'loading': m = one(m, '<p class="state" data-kind="time"', '<p class="state" role="status" data-kind="time"')
+    if name == 'metric-registry-unreachable.html': m = one(one(m, 'class="banner"', 'class="banner banner--large banner--list"'), 'class="btn" href="metric-registry.html"', 'class="btn btn--inverse" href="metric-registry.html"')
     title = re.search(r'<title>.*?</title>', src)[0]
     ctx = re.search(r'<body[^>]*data-wf-ctx="(\w+)"', src)
     body = f'<body data-state="{state}"' + (f' data-wf-ctx="{ctx[1]}"' if ctx else '') + '>'
@@ -421,7 +433,7 @@ def build(name):
 </head>
 {body}
 {m}
-<script src="_ctx.js"></script>{SHOW if name.startswith(PRODUCT) else ''}
+<script src="_ctx.js"></script>{METRIC if name.startswith(("number-card", "source-layer", "send", "define-metric", "metric-registry")) else ''}{SHOW if name.startswith(PRODUCT) else ''}
 <script src="_nav.js"></script>
 </body>
 </html>
@@ -494,6 +506,8 @@ for f in files:   # the rules of use that can be counted, architecture.md. Rules
     assert len(dialogs) == has('dialog') <= 1 and not (dialogs and has('source-section')), f'{f}: two layers over the page, rule of use 10'
     assert not has('btn--danger-main', rest), f'{f}: a full red button outside a dialog, rule of use 11'
     bare = [x for x in re.findall(r'<td[^>]*class="list__state"[^>]*>.*?</td>', t, re.S) if 'class="tape' not in x]; assert not bare, f'{f}: a row says how old a number is and has no tape: {bare[0][:120]}. Give the cell data-age in the branch of this screen, as the registry does'
+js = open(f'{D}/_metrics.js').read()
+open(f'{D}/_metrics.js', 'w').write(re.sub(r'(/\* metrics:start.*?\*/\n).*?(\n/\* metrics:end \*/)', lambda x: x[1] + 'var METRICS = ' + json.dumps({slug(n): v for n, v in METRICS.items()}, indent=1) + ';' + x[2], js, flags=re.S))
 open(f'{D}/index.html', 'w').write('''<!doctype html>
 <html lang="en">
 <head>

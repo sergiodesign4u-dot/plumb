@@ -21,14 +21,10 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
-| Each row of the registry opens its own card. Today every row opens Weekly active accounts, so a person who tries the prototype gets lost. Decided: one page takes the metric from its address. The definitions are accepted, in `microcopy.md` | 4.1 | Stage 12 |
-| The search answers with the same two metrics whatever is typed, and only the panel leads to "Search found nothing". Found by batch 1 | 4.3 | Stage 12, together with the row above |
 | The card of a changed definition as a signed-in analyst sees it, with the date of the change. The words are in `microcopy.md` | 2.5 | Stage 12 |
 | A way to stop a query that is running, as a test since batch 5. Decided: a button that returns to the form with what was typed. The words are accepted, in `microcopy.md` | 4.5 | Stage 12 |
-| The registry after the first metric is saved: it shows 12 rows, and the new metric says "Definition changed August 3" | 4.1 | Stage 12 |
 | Headings inside white sheets have different sizes | Forms, People, source section | Stage 12 |
 | The source section repeats what the card above it says | 2.7 | Stage 12 |
-| An empty registry has no button inside its sheet | 4.2 | Stage 12 |
 | One sentence that says an invitation takes a seat | 5.1 | Stage 12 |
 | Whether "The query ran and returned nothing" is read as zero, and whether "Send this number" makes sense on a card with no number | 2.4, 2.6 | The test with people |
 
@@ -47,7 +43,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
 | When only the query changed, the banner still says that the definition changed. The words are in `microcopy.md` | 4.7 | Stage 12 |
-| A row of an empty metric, "Queried at" beside "Later than expected". The words are in `microcopy.md` | 4.1 | Stage 12 |
 | Run and Test do not carry what was typed to the next page and start with empty fields. The product has to keep the text and ask for the fields | 3.2, 4.4 | Stage 13, a line of the handoff |
 
 **Found by the sixth full audit, 2026-12-29.** The report, in Russian: `docs/audit-2026-12-29.html`. What had an answer was repaired the same day.
@@ -63,6 +58,7 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
+| On "Every state of a row" the metric with no time of its data opens a card that still says an age. The card of that state comes with batch 9 | 4.1, 2.3 | Stage 12, batch 9 |
 | Two messages: an action failed, and no connection, for the analyst and for a reader with a card open. Neither has a screen or a state in the list. The words are accepted, in `microcopy.md` | Node 0.3, 2.1 | Stage 12 |
 | "Later than expected" and "Definition changed" together. The rule is in node 0.4 | 2.3 with 2.5 | Stage 12 |
 | The card under the open send dialog loses its two buttons and becomes 128px shorter. The grey page is built so | 2.8 | Stage 13, a line of the handoff |

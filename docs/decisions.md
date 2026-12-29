@@ -549,3 +549,8 @@ The plan, in Russian: `docs/plan-stage-12.html`. 17 grey pages, about 38 new one
 - **"Stop the test" takes the place of "Test the connection" while the test runs.** *Rejected:* a third button in the row, which on a phone holds two. Accepted by the owner, 2026-12-29.
 - **No field is marked when the host was not reached or the database is not visible.** *Why:* the fix is in their network or in a grant, node 3.4, and a mark would send somebody to retype a correct key. Accepted by the owner, 2026-12-29.
 - **The choice of a source changes its fields in place** and keeps the name and the cadence. **Tab reaches a blocked "Save"** on both forms, so its reason is heard.
+- **Batch 6 has four pages, not five.** The two new states of a row stand on one page with all the others, "Every state of a row". Accepted by the owner.
+- **A row with no time of its data has a yellow tape without marks.** *Why:* the value is there, so the ground is yellow; no age is known, so nothing is measured. *Rejected:* no tape, because a row without one looks like a mistake. Accepted by the owner.
+- **When the metrics did not load there is no count and no list,** and the search is blocked with the reason. Accepted by the owner.
+- **"Define the first one" in the empty registry is a link** and not a second button. *Why:* the sheet had no way forward, and rule of use 1 allows one main button. Accepted by the owner.
+- **The prototype has twelve cards on the pages of one.** `design/_metrics.js` takes the metric from the address, through the card, its source section, its dialog, its form, saving and deletion. The search answers what is typed. The names of the tables are illustrative.

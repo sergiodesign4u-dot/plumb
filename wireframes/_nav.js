@@ -90,7 +90,11 @@ window.WF_NAV = [
     { label:'Empty: no metrics yet', node:'4.2', file:'metric-registry-empty.html' },
     { label:'Search results', node:'4.3', file:'metric-registry-search.html' },
     { label:'Search found nothing', node:'4.3', file:'metric-registry-search-none.html' },
-    { label:'A metric was just saved', node:'0.3', file:'metric-registry-saved.html' }
+    { label:'A metric was just saved', node:'0.3', file:'metric-registry-saved.html' },
+    { label:'The first metric was saved', node:'4.1', file:'metric-registry-first.html' },
+    { label:'A metric was deleted', node:'4.1', file:'metric-registry-deleted.html' },
+    { label:'Every state of a row', node:'4.1', file:'metric-registry-states.html' },
+    { label:'Error: the metrics did not load', node:'4.1', file:'metric-registry-unreachable.html' }
   ] },
   { cluster:'4. Registry and definition', label:'Define a metric', node:'4.4', scope:'MVP', file:'define-metric.html', spec:'define-metric.html', status:'built', states:[
     { label:'Loading: the definition runs', node:'4.5', file:'define-metric-running.html' },

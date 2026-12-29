@@ -26,6 +26,8 @@
 @media(forced-colors:active){.tape--small{display:none}}   /* its ground is taken away there and every age would look alike. The words beside it stay */
 .tape--small[data-state=late]{--w:66.7%}
 .tape--small[data-state=down]{background:repeating-linear-gradient(-45deg,var(--line-strong) 0 3px,var(--bg-surface) 3px 9px)}
+.tape--small[data-state=empty]{background-size:100% 7px,100% 7px;background-image:repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px 12.5%)}
+.tape--small[data-state=untimed]{background-image:none}   /* yellow, because the value is there; no marks, because its data has no time */
 .tape--small[data-state=changed]{border-color:transparent;background:var(--bg-changed)}
 
 /* blank: over an empty list, nothing to measure yet */

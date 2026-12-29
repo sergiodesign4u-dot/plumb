@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metrics - Plumb</title>
+<!-- SEO layer 2, validation only. Decided at node 4.1: noindex, no schema and no SEO
+     text, because this page sits behind sign-in and the rows are the customer's own
+     metrics. Nothing to unfurl either, so no og block. -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="_wf.css"></head>
+<body>
+<div class="wf-shell">
+
+  <details class="wf-nav" id="wf-navshell" open>
+    <summary>Screens</summary>
+    <div id="wf-sidebar"></div>
+  </details>
+
+  <div class="wf-main">
+    <main class="wf-screen wf-screen--wide">
+
+      <!-- 0. The analyst's header, node 0.1, rendered by the global component -->
+      <div id="wf-header"></div>
+
+      <!-- Feedback, node 0.3 -->
+      <p class="wf-toast" role="status">Metric saved</p>
+
+      <div class="wf-listhead">
+        <!-- 1. Title with a count. The count is the block that carries R5 -->
+        <h1>Metrics <span class="wf-listhead__count">1</span></h1>
+        <!-- 2. Search field. The placeholder names what is searched -->
+        <form class="wf-listhead__search" role="search" action="metric-registry-search.html" method="get">
+          <input class="wf-field" type="search" name="q" value=""
+                 placeholder="Search names and definition text"
+                 aria-label="Search names and definition text">
+        </form>
+        <!-- 3. The primary action. Third at 360, beside the title from 700 -->
+        <p class="wf-listhead__action">
+          <a class="wf-btn wf-btn--full" href="define-metric.html">Define a metric</a>
+        </p>
+      </div>
+
+      <!-- 4. The list. Three columns, sorted by name, and the fourth column is refused
+           by name at the node: popularity is a proxy for authority. The state comes
+           from our own store at the last successful run, never from the warehouse,
+           which is why there is no loading state for this table. -->
+      <table class="wf-list">
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="ascending">Name <span aria-hidden="true">&darr;</span></th>
+            <th scope="col">Last known state</th>
+            <th scope="col">Owner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="wf-list__name"><a href="number-card-analyst.html">Weekly active accounts</a></td>
+            <td class="wf-list__state">As of 2:05 PM, 20 minutes ago</td>
+            <td class="wf-list__owner">Dana Reyes</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 5. Result count line -->
+      <p class="wf-tail">1 of 1</p>
+
+      <!-- Node 0.2 gives a signed-in screen the APP variant of the footer, the bottom
+           line only, and the component in _nav.js renders the reader's minimal variant.
+           No mount here rather than the wrong footer. Reported to the reconcile pass. -->
+      <div id="wf-footer" data-variant="app"></div>
+    </main>
+
+    <p class="wf-note">Node 4.1 after the first metric of a workspace is saved: one row, and nothing in it says "changed", because there was no definition before this one.</p>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('wf-navshell');
+    var sync = function(){ el.open = mq.matches; };
+    sync();
+    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  })();
+</script>
+<script src="_nav.js"></script>
+</body>
+</html>

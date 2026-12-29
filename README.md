@@ -85,7 +85,7 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Rollout | In progress. Batches 1 to 5 of 9 are accepted: sources and search; signing in, our failure and the terms; trust and security, documentation, maintenance; support, pricing, plan and seats, cookies; new states of connecting a source. All 21 screens are in colour |
 | Handoff | Not started |
 
-**Where we are, 2026-12-29.** Eleven stages of thirteen are closed, 01 to 11. **Stage 12, Rollout, is open.** All 21 screens are in colour, 82 pages with their states. Batch 6 is next, new states of the registry.
+**Where we are, 2026-12-29.** Eleven stages of thirteen are closed, 01 to 11. **Stage 12, Rollout, is open.** All 21 screens are in colour, 86 pages with their states. Batch 6 is accepted: four new states of the registry, a card for each metric, a search that answers. Batch 7 is next, defining a metric.
 
 - **The interviews were not held.** The owner cannot hold them and opened stage 12 without them, 2026-12-29. So nobody outside the project has read the card, and the riskiest assumption is untested. The script and the cards stay ready in `research/interview.html`; before a first talk its section "Before the first talk" applies.
 - **For stage 12:** batches, contract and additions are in `design/kit/docs/rollout.md`; what is missing is in `design/kit/docs/backlog.md`, what moves on each screen in `design/kit/docs/motion.md`, "Screens". `wireframes/` is open for new grey pages of the undrawn states only. The accepted plan: [docs/plan-stage-12.html](docs/plan-stage-12.html), in Russian.
