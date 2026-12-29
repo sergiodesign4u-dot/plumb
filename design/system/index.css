@@ -44,6 +44,7 @@
 @import url("components/tiles.css");
 @import url("components/toast.css");
 @import url("components/transfer.css");
+@import url("components/crowd.css");
 
 /* organisms: contain molecules or frame a page; one that contains another organism goes last */
 @import url("components/source-section.css");
@@ -57,6 +58,7 @@
 @import url("components/section.css");
 @import url("components/system.css");
 @import url("components/gate.css");
+@import url("components/notice.css");
 @import url("components/card.css");
 @import url("components/document.css");
 @import url("components/settings.css");

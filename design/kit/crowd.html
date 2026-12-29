@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seats and readers - Plumb system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<style>/* states drawn from the css of the system */
+.skip:not([data-show~=focus]){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden}
+.skip[data-show~=focus]{outline-color:var(--line-focus-on-inverse);box-shadow:none;outline-offset:calc(-1*var(--space-4))}
+[data-show~=focus]{outline:var(--border-focus) solid var(--line-focus);outline-offset:var(--border-focus);box-shadow:0 0 0 var(--border-focus) var(--line-focus-gap)}
+a[data-show~=hover],a[data-show~=active]{text-decoration-thickness:var(--space-4)}
+</style>
+<script src="_theme.js"></script>
+</head>
+<!-- Built by python3 design/_system.py. Do not edit by hand. -->
+<body data-state="plain">
+<nav id="kit-panel" aria-label="Pages of the system"></nav>
+<main class="kit">
+<header class="kit-top"><h1>Seats and readers</h1><p>A few people pay, any number read. The price model in one drawing.</p></header>
+<section class="kit-sheet" id="anatomy"><h2>Anatomy</h2><div class="kit-box"><div class="kit-inkbox"><div class="crowd" aria-hidden="true"><div class="crowd__seats"><b>Needs a seat</b></div><div class="crowd__readers"><b>Readers</b></div></div></div></div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>People with a seat, filled</td><td><code>.crowd__seats</code>, <code>--fill-drawing-on-inverse</code></td></tr><tr><td>Readers, outlined, as many as fit</td><td><code>.crowd__readers</code>, <code>--fill-drawing-on-inverse</code></td></tr><tr><td>Size of a circle, 48px</td><td><code>--disc</code></td></tr></tbody></table></div>
+<h3>Behaviour at width</h3><p>As many circles in a row as fit. In a split band it stands beside the text.</p><p><a href="responsive.html">All points and thresholds</a></p></section>
+<section class="kit-sheet" id="variants"><h2>Variants and sizes</h2><div class="kit-case"><h3>On a black band</h3><p><small><code>crowd</code>. Pricing</small></p><div class="kit-box"><div class="kit-inkbox"><div class="crowd" aria-hidden="true"><div class="crowd__seats"><b>Needs a seat</b></div><div class="crowd__readers"><b>Readers</b></div></div></div></div></div></section>
+<section class="kit-sheet" id="use"><h2>When to use it</h2><p>Beside the words that say what is never charged for. The words say the same, so the drawing is hidden from assistive technology.</p></section>
+<section class="kit-sheet" id="rule"><h2>Rule and counter-rule</h2><div class="kit-rule"><div><h3>Do</h3><div class="kit-box"><div class="kit-inkbox"><div class="crowd" aria-hidden="true"><div class="crowd__seats"><b>Needs a seat</b></div><div class="crowd__readers"><b>Readers</b></div></div></div></div><p>Readers go to the edge of the place: there is no limit.</p></div><div><h3>Do not</h3><div class="kit-box"><div class="kit-inkbox"><div class="crowd" aria-hidden="true"><div class="crowd__seats"><b>Needs a seat</b></div><div class="crowd__readers"><b>48 readers</b></div></div></div></div><p>The circles are not a count, and no number stands beside them.</p></div></div>
+<p>What is kept and what is not is shown by <b>Kept and not kept</b>.</p></section>
+<section class="kit-sheet" id="states"><h2>States</h2><p>Not interactive: nobody points at it or presses it.</p>
+<div class="kit-theme-box" data-theme="light"><h3>Light</h3><p class="kit-name"><small>On black</small></p><div class="kit-box"><div class="kit-inkbox"><div class="crowd" aria-hidden="true"><div class="crowd__seats"><b>Needs a seat</b></div><div class="crowd__readers"><b>Readers</b></div></div></div></div></div><div class="kit-theme-box" data-theme="dark"><h3>Dark</h3><p class="kit-name"><small>On black</small></p><div class="kit-box"><div class="kit-inkbox"><div class="crowd" aria-hidden="true"><div class="crowd__seats"><b>Needs a seat</b></div><div class="crowd__readers"><b>Readers</b></div></div></div></div></div></section>
+<section class="kit-sheet" id="code"><h2>Code</h2><pre class="kit-pre" tabindex="0"><code>&lt;div class="crowd" aria-hidden="true"&gt;
+  &lt;div class="crowd__seats"&gt;&lt;b&gt;Needs a seat&lt;/b&gt;&lt;/div&gt;
+  &lt;div class="crowd__readers"&gt;&lt;b&gt;Readers&lt;/b&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3>File</h3><p><code>design/system/components/crowd.css</code></p><h3>Roles it reads</h3><div class="kit-scroll" tabindex="0"><table class=""><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody><tr><td><code>--text-on-inverse</code></td><td>paper</td><td>paper</td></tr><tr><td><code>--fill-drawing-on-inverse</code></td><td>tape</td><td>tape</td></tr></tbody></table></div><p><small>Read directly: <code>--space-32</code>, <code>--space-12</code>, <code>--size-name</code>, <code>--font-display</code>, <code>--disc</code>, <code>--disc-look</code>.</small></p><h3>Where it stands</h3><details class="kit-where"><summary>1 coloured pages</summary><ul><li><a href="../pricing.html">pricing</a></li></ul></details></section>
+</main>
+<script>window.KIT_SECTIONS=[["anatomy","Anatomy"],["variants","Variants and sizes"],["use","When to use it"],["rule","Rule and counter-rule"],["states","States"],["code","Code"]]</script>
+<script src="_nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!-- lead -->One sentence and two equal answers at the bottom of the window. Only on the public pages, never on a card.
+<!-- section anatomy | Anatomy -->
+<div class="kit-box">{{frame 1200 | 0 | light | plain | Cookie notice | <div class="page page--bands"><main><section class="band band--concrete"><h2>Questions</h2></section><section class="notice" aria-label="Cookie notice"><p>Plumb uses cookies on this page to measure how the site is used.</p><form class="actions actions--dialog"><button class="btn btn--snug" type="button">Accept cookies</button><button class="btn btn--snug" type="button">Decline cookies</button></form></section></main></div>}}</div>
+<div class="kit-scroll" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Where to change it</th></tr></thead><tbody><tr><td>Strip</td><td><code>.notice</code>, <code>--bg-surface</code></td></tr><tr><td>Two buttons of one width</td><td><a href="actions.html">Action row</a>, <code>actions--dialog</code></td></tr></tbody></table></div>
+<!-- section variants | Variants and sizes -->
+{{cases
+On a computer | <code>notice</code> | In a line | {{frame 1000 | 0 | light | plain | On a computer | <div class="page page--bands"><main><section class="band band--concrete"><h2>Questions</h2></section><section class="notice" aria-label="Cookie notice"><p>Plumb uses cookies on this page to measure how the site is used.</p><form class="actions actions--dialog"><button class="btn btn--snug" type="button">Accept cookies</button><button class="btn btn--snug" type="button">Decline cookies</button></form></section></main></div>}}
+On a phone | <code>notice</code> | The buttons go under the sentence | {{frame 360 | 0 | light | plain | On a phone | <div class="page page--bands"><main><section class="band band--concrete"><h2>Questions</h2></section><section class="notice" aria-label="Cookie notice"><p>Plumb uses cookies on this page to measure how the site is used.</p><form class="actions actions--dialog"><button class="btn btn--snug" type="button">Accept cookies</button><button class="btn btn--snug" type="button">Decline cookies</button></form></section></main></div>}}
+}}
+<!-- section use | When to use it -->
+<p>On a public page that measures how the site is used, until the person answers. It stands last in <code>main</code>: the bottom of the window holds it, and at the end of the page it lies above the footer and covers nothing.</p>
+<!-- section rule | Rule and counter-rule -->
+<div class="kit-rule"><div><h3>Do</h3><div class="kit-box">{{frame 700 | 0 | light | plain | Right example | <div class="page page--bands"><main><section class="band band--concrete"><h2>Questions</h2></section><section class="notice" aria-label="Cookie notice"><p>Plumb uses cookies on this page to measure how the site is used.</p><form class="actions actions--dialog"><button class="btn btn--snug" type="button">Accept cookies</button><button class="btn btn--snug" type="button">Decline cookies</button></form></section></main></div>}}</div><p>Both answers weigh the same.</p></div><div><h3>Do not</h3><div class="kit-box">{{frame 700 | 0 | light | plain | Wrong example | <div class="page page--bands"><main><section class="band band--concrete"><h2>Questions</h2></section><section class="notice" aria-label="Cookie notice"><p>Plumb uses cookies on this page to measure how the site is used.</p><form class="actions actions--dialog"><button class="btn btn--main btn--snug" type="button">Accept cookies</button><button class="btn btn--snug" type="button">Decline cookies</button></form></section></main></div>}}</div><p>A main button pushes towards one answer.</p></div></div>
+<p>The card sets nothing on the device of a reader, so it never carries this notice.</p>
+<!-- section states | States -->
+<p>It has no states of its own. The buttons have theirs, on their own page.</p>
+{{themes
+Notice | {{frame 900 | 0 | #k | plain | Notice, #k theme | <div class="page page--bands"><main><section class="band band--concrete"><h2>Questions</h2></section><section class="notice" aria-label="Cookie notice"><p>Plumb uses cookies on this page to measure how the site is used.</p><form class="actions actions--dialog"><button class="btn btn--snug" type="button">Accept cookies</button><button class="btn btn--snug" type="button">Decline cookies</button></form></section></main></div>}}
+}}
+<!-- section code | Code -->
+<pre class="kit-pre"><code>&lt;main id="main" tabindex="-1"&gt;
+  ...
+  &lt;section class="notice" aria-label="Cookie notice"&gt;
+    &lt;p&gt;...&lt;/p&gt;
+    &lt;form class="actions actions--dialog"&gt;...two buttons...&lt;/form&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+{{tech}}

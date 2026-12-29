@@ -88,7 +88,7 @@ There are more `@container` than before, because lists and fields asked the wind
 
 ## Audit of the screens
 
-All 21 screens of the product. **Same:** the layout does not change, only sizes follow. **Wider:** the same blocks take another order. **New:** something the phone does not have. Source: the sections "Responsive" of `ia/docs/pages/`, checked in the browser for the seventeen coloured screens. For a grey screen the row is what stage 12 has to build.
+All 21 screens of the product. **Same:** the layout does not change, only sizes follow. **Wider:** the same blocks take another order. **New:** something the phone does not have. Source: the sections "Responsive" of `ia/docs/pages/`, checked in the browser for all of them in colour since 2026-12-29.
 
 | Node | Screen | In colour | Decision | At 360px | On a wide window | What does it |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -101,18 +101,18 @@ All 21 screens of the product. **Same:** the layout does not change, only sizes 
 | 4.1 | Registry | yes | Wider | Rows of three lines, no sideways scroll | A table of three columns | Listing, List row, List head, 47.5rem |
 | 4.4 | Define a metric | yes | Same | One column, the row of actions held at the bottom | The same column, capped at 58rem. Two columns would make the query equal to the definition. Only two versions of a definition stand side by side | Form, `--container-form` |
 | 5.1 | People | yes | Wider | The list of sections in one line, a member in two lines | The list beside the sheets, members in a table where the sheet has 40rem | Page with a side list, Members table |
-| 5.2 | Plan and seats | no | Wider | As 5.1 | As 5.1 | Page with a side list |
+| 5.2 | Plan and seats | yes | Wider | As 5.1 | As 5.1 | Page with a side list |
 | 6.1 | Product page | yes | Wider | Promise, card, everything one under another | The promise beside the card, split bands, tiles in two rows | Hero, Page section, Tiles, Slips |
 | 6.2 | Trust and security | yes | Wider | The table as two lists | The table as a table | Comparison table, 40rem |
-| 6.3 | Pricing | no | Wider | Plans one under another | Plans in a row | Comparison table, 40rem. The plans in a row have no component yet: stage 12 makes it, with `auto-fit` and `--grid-col-min` as in `holds.css` |
+| 6.3 | Pricing | yes | Wider | Plans one under another | Plans in a row | Comparison table, 40rem. The plans are `plans` in the file of the Panel: as many in a row as fit |
 | 6.4 | Documentation | yes | Wider | The list in one line above the text | The list beside the text | Page with a side list |
 | 6.5 | Privacy policy | yes | Wider | As 6.4 | As 6.4 | Page with a side list, Kept and not kept |
 | 6.6 | Terms of service | yes | Wider | As 6.4 | As 6.4 | Page with a side list |
-| 6.7 | Support and contact | no | Same | One column, a form | The same, the form capped | Document shell, Form |
+| 6.7 | Support and contact | yes | Same | One column, a form | The same, the form capped | Document shell, Form |
 | 7.1 | Not found | yes | Wider | One column | Two sheets side by side | System page, 40rem |
 | 7.2 | Our failure | yes | Same | One column | The same, capped | System page |
 | 7.3 | Maintenance | yes | Same | One column | The same, capped | System page |
-| 7.4 | Cookie notice | no | Same | A strip with two equal buttons at the bottom | The same strip | Waits for stage 12, `backlog.md` |
+| 7.4 | Cookie notice | yes | Same | A strip with two equal buttons at the bottom | The same strip | Cookie notice: the sentence and the buttons wrap by themselves |
 
 7 same, 14 wider, none new.
 

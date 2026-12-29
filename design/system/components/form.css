@@ -1,5 +1,5 @@
 /* Form. Organism. Page: design/kit/form.html.
-   Reads: bg-surface, lift-page. */
+   Reads: bg-surface, bg-quiet, lift-page. */
 .form{container-type:inline-size;padding:var(--space-card);border-radius:var(--radius-card);background:var(--bg-surface);box-shadow:var(--lift-page)}
 .form>h3{margin-bottom:var(--space-8);font-size:var(--size-lede);font-weight:600;line-height:1.25}.form>h3+p{margin-bottom:var(--space-20)}
 .form>.hint{margin-bottom:var(--space-16)}
@@ -24,6 +24,12 @@
 .form--line>.field-row{margin:0}
 .form--line+.banner{margin-top:var(--space-16)}   /* a refusal under the line does not touch it */
 @container(width>=40rem){.form--line{display:flex}.form--line>.field-row{flex:1}}
+
+/* a short number and its button, side by side */
+.form--short{display:flex;flex-wrap:wrap;margin-top:var(--space-20)}.form--short>*{max-width:100%}.form--short>.field-row{flex:0 1 auto;min-width:0}
+
+/* inside a text, which is a white sheet already */
+.form--quiet{background:var(--bg-quiet);box-shadow:none}
 
 /* the page of a form: the heading and the connection on the yellow band, sheets on concrete */
 .page--form>:is(.banner,.form,.actions),.page--form>main>:is(.banner,.form,.actions),.page--form .behind>:is(.form,.actions){--sheet:min(var(--container-page),100% - 2*var(--space-side));width:var(--sheet);margin:var(--space-24) auto 0}

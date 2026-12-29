@@ -3,7 +3,7 @@
 .band{padding:var(--space-band) var(--space-gutter);background:var(--bg-surface)}
 .band h2{margin-bottom:var(--space-16);font:900 min(var(--size-absent),22cqi)/1 var(--font-display);text-wrap:balance}   /* 22cqi: at text of 200% the longest word still fits a phone */
 .band>p{max-width:var(--container-text)}.band>:is(p,.compare)+p{margin-top:var(--space-16)}
-.band>:is(.slips,.tiles,.transfer,.compare){margin-top:var(--space-40)}
+.band>:is(.slips,.tiles,.transfer,.crowd,.plans,.compare){margin-top:var(--space-40)}
 
 /* emphasis: the ground */
 .band--concrete{background:var(--bg-page)}
@@ -12,18 +12,19 @@
 
 /* what stands under the heading of a split band, in one column */
 .band__body>p{max-width:var(--container-text)}.band__body>*+*{margin-top:var(--space-16)}.band__body>:is(.form,.panel){margin-top:var(--space-32)}.band__body>.panel>.actions{margin-top:var(--space-20)}
-.band__list{padding:0;list-style:none}.band__list li{padding:var(--space-12) 0;border-top:var(--border-hair) solid var(--line-strong)}
+.band__list{margin-bottom:0;padding:0;list-style:none}.band__list li{padding:var(--space-12) 0;border-top:var(--border-hair) solid var(--line-strong)}
+.band--ink .band__list li{border-color:var(--line-hair-on-inverse)}.band__body+p{margin-top:var(--space-20)}
 .band__links{display:flex;flex-wrap:wrap;gap:0 var(--space-32);font-weight:600}.band__links a{display:inline-flex;align-items:center;min-height:var(--control-small)}
 
 /* a short statement: held, or not held yet and drawn empty, as in Kept and not kept */
 .standing{display:flex;flex-wrap:wrap;gap:var(--space-12)}
-.standing__item{padding:var(--space-12) var(--space-16);border:var(--border-control) solid transparent;border-radius:var(--radius-card);background:var(--bg-accent);color:var(--text-primary);font-weight:600}
+.standing__item{display:inline-block;padding:var(--space-12) var(--space-16);border:var(--border-control) solid transparent;border-radius:var(--radius-card);background:var(--bg-accent);color:var(--text-primary);font-weight:600}
 .standing__item--not{border:var(--border-control) dashed var(--line-strong);background:none}
 
 /* two columns where there is room: heading and text, text and drawing, heading and questions */
 @container(width>=56.25rem){
   .band--split{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--space-80);align-content:start}
   .band--split>.slips,.band--split>.slips~*{grid-column:1/-1}.band--split>.slips{margin-top:var(--space-64)}
-  .band--split:has(>.transfer)>:not(.transfer){grid-column:1}.band--split>.transfer{grid-column:2;grid-row:1/span 4;align-self:center;margin:0}
+  .band--split:has(>:is(.transfer,.crowd))>:not(.transfer,.crowd){grid-column:1}.band--split>:is(.transfer,.crowd){grid-column:2;grid-row:1/span 4;align-self:center;margin:0}
   .band--split:has(>.faq){grid-template-columns:4fr 8fr}
 }

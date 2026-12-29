@@ -329,7 +329,7 @@ window.DESIGN_NAV = [
     "label": "Plan and seats",
     "node": "5.2",
     "file": "plan-and-seats.html",
-    "done": false,
+    "done": true,
     "later": true,
     "states": []
    }
@@ -396,7 +396,7 @@ window.DESIGN_NAV = [
     "label": "Pricing",
     "node": "6.3",
     "file": "pricing.html",
-    "done": false,
+    "done": true,
     "later": true,
     "states": []
    },
@@ -412,13 +412,13 @@ window.DESIGN_NAV = [
     "label": "Support and contact",
     "node": "6.7",
     "file": "support.html",
-    "done": false,
+    "done": true,
     "later": true,
     "states": [
      {
       "label": "Message sent",
       "file": "support-sent.html",
-      "done": false
+      "done": true
      }
     ]
    }
@@ -461,7 +461,7 @@ window.DESIGN_NAV = [
     "label": "Cookie notice",
     "node": "7.4",
     "file": "cookie-notice.html",
-    "done": false,
+    "done": true,
     "later": true,
     "states": []
    }

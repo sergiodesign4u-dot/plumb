@@ -542,3 +542,6 @@ The plan, in Russian: `docs/plan-stage-12.html`. 17 grey pages, about 38 new one
 - **Signing in is a yellow page with a plumb bob,** variant C of three. *Rejected:* a band with a white sheet, quiet as the forms inside; the yellow page alone, a colour without an idea. *Price:* on a phone the heading takes three lines. The string is ink, because orange marks a changed definition only.
 - **"Terms of service" on sign-in is a link.** *Why:* a person agrees to them there.
 - **"Request a document" on Trust and security is an ordinary button,** not a filled one as on the grey page. *Why:* node 6.2 says that the page has no primary action, the act is reading. Accepted by the owner, 2026-12-29.
+- **Pricing carries a drawing of seats and readers:** a few filled circles and many outlined ones. *Why:* the page stood on type alone, and the model is easier to see than to read. The circles are not a count. Accepted by the owner, 2026-12-29.
+- **The addresses on Support are links that open an email.** *Why:* the page exists to reach a person. The email and the message are required. Accepted by the owner, 2026-12-29.
+- **"Ask for a workspace" opens the ordinary form of Support until batch 8** draws the form with the field "Company".

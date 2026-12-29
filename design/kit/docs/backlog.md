@@ -4,9 +4,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 | What is missing | Where it shows | Why it waits | Who closes it |
 | --- | --- | --- | --- |
-| Bar of the cookie notice | 7.4, 1 grey page | After the MVP. The two buttons exist | Stage 12 |
-| Two plans side by side | 6.3, 1 grey page | One place. The paper panel is the nearest relative | Stage 12 |
-| Look of a value that is not set yet, such as "Price not set yet" | 5.2, 1 grey page | Found by the dry run of step 9. One screen, and it goes when the price is set | Stage 12 |
 | One stylesheet instead of 57 requests for a page | Every page | The parts are separate on purpose while the system is built; the product joins them in its build | Stage 13, a line of the handoff |
 
 **Found by the People screen, step 5 of stage 09, 2026-12-26.** The four pages of 5.1 were built from the system alone. Nothing was drawn on the screen by hand. Six of its twelve gaps were closed in the system the same day: the Members table with its refusal, the room under a form in one line, the heading of a sheet, a table that keeps to its sheet, a blocked field that the keyboard reaches. The rows below wait for stage 12. Priority 1 harms a person, 2 slows them down, 3 is a detail.
@@ -42,7 +39,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
 | A person who widens the space between letters by a browser extension loses a part of the last digit: 25px at 360, 52px at 1280. The size cannot know about it | Value | Stage 13, a line of the handoff: css cannot read this setting, the product measures the number with a script. Looked at by stage 10 |
-| The short number field of the seats and its button stand 570px apart in a form of one line | 5.2 | Stage 12 |
 | The path over an edited metric always leads to the card with a number. Somebody who came from the card of a source that is down lands on another state than the one they left | 4.7 | Stage 12 |
 | States with no screen yet. The full list is two lists together: the table in `wireframes/docs/screens.md` says what each shows, "States with no screen yet" in `microcopy.md` holds the words. Neither is complete alone | All nodes | Stage 12 |
 | The source section when the query returned no time: both rows, "Data as of" and "Expected update", are taken out and "Queried at" stays. Owner, 2026-12-28 | 2.7 | Stage 12 |
@@ -55,16 +51,13 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | Testing the BigQuery source opens the pages of the Snowflake one | 3.3 and 3.4, with the fields of BigQuery | Stage 12 |
 | When only the query changed, the banner still says that the definition changed. The words are in `microcopy.md` | 4.7 | Stage 12 |
 | A row of an empty metric, "Queried at" beside "Later than expected". The words are in `microcopy.md` | 4.1 | Stage 12 |
-| New words of the button "Sign in to start a workspace". In the MVP we create the first workspace on request. Decided: "Ask for a workspace", and it leads to Support and contact, 6.7. Owner, 2026-12-28 | 6.3 | Stage 12 |
 | Run and Test do not carry what was typed to the next page and start with empty fields. The product has to keep the text and ask for the fields | 3.2, 4.4 | Stage 13, a line of the handoff |
-| A form inside a text. `.form` is a white sheet, and on Support it lands on the white sheet of the text. It needs a variant with no sheet of its own | 6.7 | Stage 12, before Support is coloured |
 
 **Found by the sixth full audit, 2026-12-29.** The report, in Russian: `docs/audit-2026-12-29.html`. What had an answer was repaired the same day.
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
-| "Ask for a workspace" on the form of Support: its heading and the field "Company". The words are in `microcopy.md` | 6.7 | Stage 12, together with Pricing |
-| Under the button of Pricing only the link to the Privacy policy stays. Owner, 2026-12-29 | 6.3 | Stage 12 |
+| "Ask for a workspace" on the form of Support: its heading and the field "Company". The words are in `microcopy.md` | 6.7 | Stage 12, batch 8. Until then the button of Pricing opens the ordinary form |
 | The answer after "Request the document": we write to the address. The words are in `microcopy.md`. Owner, 2026-12-29 | 6.2 | Stage 12 |
 | A jump to the very end right after the page loads stops 7 to 12px short in Safari, sometimes. Nothing stays hidden after a scroll. It was so before the sixth audit too | 6.1 | Look again when the show is next changed |
 | The answer after "Update seats". A rough analysis: `docs/analysis-update-seats.html`. It waits for the price of a seat, question 9 in `research/docs/research.md`. Owner, 2026-12-29 | 5.2 | With the price, not at stage 12 |

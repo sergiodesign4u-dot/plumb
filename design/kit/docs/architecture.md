@@ -16,8 +16,8 @@ There is no third level. A token of one component appears only when one of its s
 | Level | Rule | Count |
 | --- | --- | --- |
 | Atoms | Contain nothing from the system | 14 |
-| Molecules | Contain atoms | 23 |
-| Organisms | Contain molecules, or frame a page. This is the ceiling | 15 |
+| Molecules | Contain atoms | 24 |
+| Organisms | Contain molecules, or frame a page. This is the ceiling | 16 |
 
 Patterns stand above them: see "Patterns" below.
 
@@ -82,9 +82,9 @@ A pattern is a composition that already stands on three screens or more. Its fil
 
 | Pattern | File | Classes | Built from | Screens | In colour |
 | --- | --- | --- | --- | --- | --- |
-| Frame of a page | `page-frame.css` | `.page`, `.page--wide`, `.page--bands` | Analyst header or Public bar, Footer | All but 7.3 | 16 |
-| Heading with a way back | `way-back.css` | `.crumb--flush` in a `.page-heading` | Breadcrumb, Page heading | 3.2, 4.4, 5.1, 5.2, 6.5, 6.6 | 5 |
-| Page with a side list | `side-page.css` | `.side-page`, `.side-page--end`, `.side-page__main` | Page heading, Side list, Document shell or Settings shell | 5.1, 5.2, 6.4, 6.5, 6.6 | 4 |
+| Frame of a page | `page-frame.css` | `.page`, `.page--wide`, `.page--bands` | Analyst header or Public bar, Footer | All but 7.3 | 20 |
+| Heading with a way back | `way-back.css` | `.crumb--flush` in a `.page-heading` | Breadcrumb, Page heading | 3.2, 4.4, 5.1, 5.2, 6.5, 6.6 | 6 |
+| Page with a side list | `side-page.css` | `.side-page`, `.side-page--end`, `.side-page__main` | Page heading, Side list, Document shell or Settings shell | 5.1, 5.2, 6.4, 6.5, 6.6 | 5 |
 
 In colour the page with a side list has both forms since step 5: the list before the content on 5.1, after it on 6.5.
 
@@ -100,7 +100,7 @@ In colour the page with a side list has both forms since step 5: the list before
 4. A row in the table "Consolidation" of `design/kit/docs/inventory.md`, with its level and its behaviour at width, and the new count of that level in "Ladder of components" above
 5. An `@import` in the group of its level in `index.css`, not at the end of the file
 
-**Counts about movement change by hand,** whether it moves or not: its level in the table "Components" of `motion.md`, the words "all 52 components" there under "Moments", and the same words in `README.md`, in the rows Responsive and Animation. **If it moves,** also the column "Move" of that table, the row of the moment in "Moments", and "13 moments" in `README.md`.
+**Counts about movement change by hand,** whether it moves or not: its level in the table "Components" of `motion.md`, the words "all 54 components" there under "Moments", and the same words in `README.md`, in the rows Responsive and Animation. **If it moves,** also the column "Move" of that table, the row of the moment in "Moments", and "13 moments" in `README.md`.
 
 Three places nobody checks, so go through them by hand: the counts of components, tokens and rules in the status table of `README.md`, the measures of the component in `DESIGN.md`, and the sentence with the total under "Consolidation" in `inventory.md`. A new threshold also changes the count of thresholds in `README.md`.
 

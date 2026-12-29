@@ -1,12 +1,12 @@
 """Builds the colour copies of the number card (2.1), its source section (2.7), the send dialog (2.8),
-connecting a source (3.2), defining a metric (4.4), the metric registry with its search (4.1), the sources (3.1), the product page (6.1), signing in (1.1), the privacy policy (6.5), the terms (6.6), the documentation (6.4), trust and security (6.2), the 404 (7.1), our failure (7.2), maintenance (7.3) and the people of the workspace (5.1) from the frozen wireframes. Run from the repository root: python3 design/_build.py
+connecting a source (3.2), defining a metric (4.4), the metric registry with its search (4.1), the sources (3.1), the product page (6.1), signing in (1.1), the privacy policy (6.5), the terms (6.6), the documentation (6.4), trust and security (6.2), the 404 (7.1), our failure (7.2), maintenance (7.3), support (6.7), pricing (6.3), the plan (5.2), the cookie notice (7.4) and the people of the workspace (5.1) from the frozen wireframes. Run from the repository root: python3 design/_build.py
 The copy owns the visual layer only. It takes its classes from the system (design/system/), adds data attributes
 for the tape, one element, <mark>, and the drawings of DECOR, which are hidden from assistive technology."""
 import collections, glob, html, os, re
 from _names import to_system
 
 W, D = 'wireframes', 'design'
-files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send', 'product-page', 'connect-source', 'define-metric') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html', 'metric-registry-empty.html', 'metric-registry-saved.html', 'metric-registry-search.html', 'metric-registry-search-none.html', 'sources.html', 'sources-empty.html', 'privacy.html', 'terms.html', 'documentation.html', 'trust-security.html', 'trust-security-document.html', 'maintenance.html', 'sign-in.html', 'sign-in-loading.html', 'sign-in-error.html', 'error-500.html', 'error-404.html', 'error-404-signed-in.html',
+files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send', 'product-page', 'connect-source', 'define-metric') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html', 'metric-registry-empty.html', 'metric-registry-saved.html', 'metric-registry-search.html', 'metric-registry-search-none.html', 'sources.html', 'sources-empty.html', 'privacy.html', 'terms.html', 'documentation.html', 'support.html', 'support-sent.html', 'pricing.html', 'plan-and-seats.html', 'cookie-notice.html', 'trust-security.html', 'trust-security-document.html', 'maintenance.html', 'sign-in.html', 'sign-in-loading.html', 'sign-in-error.html', 'error-500.html', 'error-404.html', 'error-404-signed-in.html',
     'workspace.html', 'workspace-invitation-pending.html', 'workspace-last-admin.html', 'workspace-no-seats.html']
 STATE = [('down', 'Source is down'), ('empty', 'The query ran and returned nothing'), ('loading', 'wf-skeleton'), ('overdue', '<b>Later than expected</b>')]
 FOOT = ('<footer class="wf-footer wf-footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span>'
@@ -25,7 +25,7 @@ def head(on, v='page'):   # a page inside a section marks the section, not itsel
         '<details class="wf-header__account"><summary>Dana R.</summary><div class="wf-header__menu"><a href="sign-in.html">Sign out</a></div></details></header>')
 
 # wireframe class -> kit class. Longer names first where one starts another.
-KIT = {'sys__lead': 'lede', 'sys__said': 'banner', 'sys__tomb': 'panel panel--gone', 'sys': 'system', 'wf-ghost': 'list__ghost',
+KIT = {'sys__banner': 'notice', 'wf-contact': 'form form--quiet', 'wf-formrow': 'field-row', 'tp-plans': 'plans', 'tp-plan': 'panel panel--paper panel--large panel--plan', 'tp-price': 'plan__price', 'tp-faq': 'faq', 'sys__lead': 'lede', 'sys__said': 'banner', 'sys__tomb': 'panel panel--gone', 'sys': 'system', 'wf-ghost': 'list__ghost',
        'wf-doc__head': 'page-heading', 'wf-doc__date': 'caption', 'wf-doc': 'document', 'wf-rail__item': '', 'wf-rail__out': 'side-list__out', 'wf-rail': 'side-list', 'wf-prose': 'section prose',
        'wf-hold': 'holds', 'wf-mark': 'panel', 'wf-field--big': 'field--text field--definition', 'wf-field--code': 'field--text field--code', 'wf-field--bad': 'field--error', 'wf-hint--bad': 'hint--error', 'wf-fld': 'field-row',
        'wf-formacts': 'actions', 'wf-run': 'banner banner--info', 'wf-versions': 'versions', 'wf-prev': 'definition--before',
@@ -51,7 +51,7 @@ def kit_class(c):
     raise SystemExit(f'no kit class for {c}')
 
 # the container of a button sets its size and ground, its wireframe rank sets the emphasis
-PLACE = {'sys': 'btn--large', 'wf-gate': 'btn--large', 'wf-invite': 'btn--large', 'tp-box': 'btn--row', 'tp-sec': '', 'wf-members': 'btn--small', 'wf-card': 'btn--wide', 'wf-def': 'btn--small', 'wf-src': 'btn--wide', 'wf-layer': 'btn--inverse btn--small', 'wf-dialog': 'btn--snug', 'wf-listhead': 'btn--large', 'wf-listing__bar': 'btn--large', 'pp-strip': 'btn--large', 'pp-bar': 'btn--small',
+PLACE = {'wf-contact': 'btn--row', 'sys__banner': 'btn--snug', 'sys': 'btn--large', 'wf-gate': 'btn--large', 'wf-invite': 'btn--large', 'tp-box': 'btn--row', 'tp-sec': '', 'wf-members': 'btn--small', 'wf-card': 'btn--wide', 'wf-def': 'btn--small', 'wf-src': 'btn--wide', 'wf-layer': 'btn--inverse btn--small', 'wf-dialog': 'btn--snug', 'wf-listhead': 'btn--large', 'wf-listing__bar': 'btn--large', 'pp-strip': 'btn--large', 'pp-bar': 'btn--small',
          'wf-secret': 'btn--small', 'wf-form__actions': 'btn--row', 'wf-formacts': 'btn--row', 'wf-form': '', 'wf-screen': ''}
 VOID = {'input', 'br', 'img', 'hr', 'meta', 'link'}
 
@@ -84,6 +84,8 @@ DECOR = {
  'states': art('tile__art', '<span class="tile__state">Data as of 2:05 PM, 20 minutes ago</span><span class="tile__state" data-kind="down">Source is down</span><span class="tile__state" data-kind="changed">The definition changed after this link was made</span>'),
  'owner': art('tile__art', '<span class="tile__owner" data-initials="DR"><span><b>Dana Reyes</b>Defined on August 3</span></span>'),
  'link': art('tile__art', '<span class="tile__link">plumb.app/m/8f2c41</span>'),
+ 'crowd': art('crowd', '<div class="crowd__seats"><b>Needs a seat</b></div><div class="crowd__readers"><b>Readers</b></div>', 'div'),
+ 'reply': art('connection', '<b>You</b><i></i><b>A person</b>', 'div').replace(' aria', ' data-line="on" aria'),
  'transfer': art('transfer', '<div class="transfer__rows"><b>Your source</b></div><div class="transfer__way"></div><div class="transfer__words"><b>Plumb</b>Definitions<br>Owners<br>Connection settings</div>', 'div')}
 for look in ('none', 'try', 'on', 'off'):   # the line from the source to Plumb: not tested, being tested, answers, does not answer
     for source in ('Snowflake', 'BigQuery'): DECOR[f'line {look} {source}'] = art('connection', f'<b>{source}</b><i></i><b>Plumb</b>', 'div').replace(' aria', f' data-line="{look}" aria')
@@ -208,6 +210,12 @@ def edits(name, t):
         sub('who sign in, and how often a metric is opened, without who opened it</td>', 'who sign in. How often a metric is opened, the state it showed and how often its source was opened, without who opened it</td>')
         sub('We keep only the time of the last successful run for each metric, and the next one replaces it', 'We keep only two times for each metric, the last successful run and the time of its data, and the next ones replace them')
         if 'document' in name: t, k = re.subn(r'(<input class="wf-field" type="(?:text|email)")', r'\1 required', t); assert k == 3
+    if name == 'pricing.html':   # microcopy.md, the owner, 2026-12-28 and 2026-12-29: in the MVP the first workspace is made on request, and people agree to the terms on sign-in
+        sub('href="sign-in.html">Sign in to start a workspace', 'href="support.html">Ask for a workspace')
+        t, k = re.subn(r'You sign in through your identity provider\..*?What we keep is in the (<a[^>]*>Privacy policy</a>)', r'What we keep is in the \1', t, flags=re.S); assert k == 1
+    if name.startswith('support'):
+        t = re.sub(r'<b>((?:support|security)@plumb\.app)</b>', r'<b><a href="mailto:\1">\1</a></b>', t)
+        if name == 'support.html': t, k = re.subn(r'(<(?:input|textarea) class="wf-field")', r'\1 required', t); assert k == 2
     if name == 'maintenance.html': sub('3:00 AM UTC</h1>', '3:00&nbsp;AM&nbsp;UTC</h1>')
     if name == 'documentation.html':   # microcopy.md, the owner, 2026-12-27
         sub('When the definition changes, a link made before the change shows what the definition said before.', 'When the definition changes, the card says so to anyone with an earlier link.')
@@ -247,7 +255,7 @@ def connect(name, m):
         m = one(m, 'type="button">Replace', 'type="button" aria-describedby="key-msg">Replace')
     return sheet(m).replace('<legend class="caption">', '<legend class="label">').replace('<li class="is-now">', '<li aria-current="step">')
 
-DOCS = ('privacy.html', 'terms.html', 'documentation.html')
+DOCS = ('privacy.html', 'terms.html', 'documentation.html', 'support.html', 'support-sent.html')
 def trust(m):   # each ground changes with the thought, as on the product page
     m = one(m, '<main class="page">', '<main class="page page--bands">')
     m = re.sub(r'<header>(\s*<h1>)', r'<header class="page-heading page-heading--band page-heading--open">\1', m)
@@ -258,20 +266,37 @@ def trust(m):   # each ground changes with the thought, as on the product page
     m = re.sub(r'<label class="field-row">(\s*)<span>', r'<label class="field-row">\1<span class="label">', m)
     return roles(m)
 
+def pricing(m):   # few pay and any number read: the grounds and the drawing say it before the words do
+    m = one(m, '<main class="page">', '<main class="page page--bands">')
+    m = re.sub(r'<header>(\s*<h1>)', r'<header class="page-heading page-heading--band page-heading--open">\1', m)
+    looks = iter(['band--concrete', 'band--split band--ink', '', 'band--split band--concrete', 'band--tape'])
+    m = re.sub(r'<section class="section"', lambda x: f'<section class="{("section band " + next(looks)).strip()}"', m)
+    m = one(m, '<div class="tp-box">', '<div class="band__body">')
+    m = one(m, '<p class="caption">Never charged for', '<p class="caption caption--display">Never charged for')
+    m = one(m, 'Neither does defining more metrics.</p>', 'Neither does defining more metrics.</p>' + DECOR['crowd'])
+    m = one(m, 'class="plan__price">Seat', 'class="plan__price standing__item standing__item--not">Seat')
+    m = one(m, '<p class="muted"><a href="product-page', '<p><a href="product-page')
+    m = one(m, 'class="btn btn--main"', 'class="btn btn--main btn--large"')
+    m = one(m, '<p class="muted">What we keep', '<p>What we keep')
+    return roles(m.replace('<details>', '<details class="disclosure">'))
+
 def document(m):
     kinds = {'Later than expected': 'overdue', 'Source is down': 'down', 'Definition changed': 'changed', 'The query ran and returned nothing': 'empty', 'Data as of': 'asof'}
     m = re.sub(r'<dt>(.*?)</dt>', lambda x: f'<dt data-kind="{kinds[x[1]]}">{x[1]}</dt>', m)   # the states of a number, each with its tape
     m = one(m, '<main class="page">', '<main class="page page--bands">').replace(' class="is-current"', '')
+    m = m.replace('<label for=', '<label class="label" for=').replace('<textarea class="field"', '<textarea class="field field--text"').replace('<div class="form form--quiet">', '<div class="panel panel--large">').replace('<p class="toast">', '<p class="toast" role="status">')   # 6.7
+    if '<h1>Support and contact</h1>' in m: m = one(m, 'the date it was written.</p>', 'the date it was written.</p>' + DECOR['reply'])
     if '<h1>Documentation</h1>' in m: m = m.replace('class="page-heading"', 'class="page-heading page-heading--long"')
     return m if 'and it is not kept afterwards.</p>' not in m else one(m, 'and it is not kept afterwards.</p>', 'and it is not kept afterwards.</p>' + DECOR['transfer'].replace('class="transfer"', 'class="transfer transfer--sheet"'))
 
 def settings(m):   # the sheets have headings of their own; a label holds its field
     m = one(m, '<main class="page">', '<main class="page page--wide">').replace('<h2 class="caption">', '<h2>').replace(' class="caption" scope="col"', ' scope="col"')
-    m = re.sub(r'<p><a (href="[^"]*plan-and-seats.html">)', r'<p><a class="link" \1', m)   # a link on a line of its own
+    m = re.sub(r'<p><a (href="(?:[^"]*plan-and-seats|workspace).html">)', r'<p><a class="link" \1', m).replace('<dd><span>', '<dd><span class="standing__item standing__item--not">')   # a link on a line of its own
     return re.sub(r'<label>(\s*)<span class="caption">', r'<label class="field-row">\1<span class="label">', m)
 
 SHOW = ''.join(f'\n<script src="system/{x}.js"></script>' for x in ('vendor/gsap/gsap.min', 'vendor/gsap/ScrollTrigger.min', 'vendor/gsap/SplitText.min', 'scripts/public-motion'))   # the show of a public page, motion.md
 FIRST = '\n<script src="system/scripts/public-motion-first.js"></script>'
+PRODUCT = ('product-page', 'cookie-notice')   # 7.4 is a part of the product page, not a page
 def product(m):
     m = re.sub(r'<h3 class="card__name">(.*?)</h3>', r'<h2 class="card__name">\1</h2>', m)   # no level is skipped after the h1
     m = m.replace('class="value"', 'class="value value--figure"').replace('class="source-line"', 'class="source-line source-line--last"')
@@ -326,11 +351,11 @@ def build(name):
     elif name.startswith('sign-in'):   # no bar: its button would lead to this page
         m = re.sub(r'<div id="wf-footer"[^>]*></div>', FOOT, m).replace('wf-caps wf-gate__brand', 'wf-gate__brand')
         state = 'plain'
-    elif name in DOCS or name.startswith('trust-security'):
+    elif name in DOCS or name.startswith(('trust-security', 'pricing')):
         m = one(m, '<div id="wf-publicbar"></div>', BAR)
         m = re.sub(r'<div id="wf-footer"[^>]*></div>', FULLFOOT, m)
         state = 'plain'
-    elif name.startswith('workspace'):
+    elif name.startswith(('workspace', 'plan-and-seats')):
         m = one(m, '<div id="wf-header"></div>', head(None))
         m = re.sub(r'<div id="wf-footer"[^>]*></div>', APPFOOT, m)
         m = re.sub(r'<td class="wf-members__person">((\w)\w* (\w)\w*)</td>', r'<td class="wf-members__person" data-initials="\2\3">\1</td>', m)
@@ -340,7 +365,7 @@ def build(name):
         m = re.sub(r'<div id="wf-footer"[^>]*></div>', APPFOOT, m)
         state = 'plain'
     else:
-        foot = FULLFOOT if name.startswith('product-page') else FOOT
+        foot = FULLFOOT if name.startswith(PRODUCT) else FOOT
         if name in ('product-page-analyst.html', 'product-page-no-workspace.html'): foot = foot.replace('href="product-page.html"', f'href="{name}"')   # still signed in
         m = re.sub(r'<div id="wf-footer"[^>]*></div>', foot, m)
         state = next((s for s, k in STATE if k in m), 'asof')
@@ -359,11 +384,13 @@ def build(name):
     m = re.sub(r'(href|action)="([^"]+)"', link, m)
     m = m.replace('"tp-box tp-box--gate tp-form"', '"wf-form"').replace('"tp-box tp-box--gate"', '"tp-box"').replace('"tp-field"', '"wf-field-row"').replace('class="wf-btn" href="trust-security-document.html"', 'class="wf-btn wf-btn--quiet" href="trust-security-document.html"')   # node 6.2: no primary action, the act is reading
     m = to_kit(m)
-    if name.startswith('product-page'): m = product(m)
+    if name.startswith(PRODUCT): m = product(m)
+    if name == 'cookie-notice.html': m = one(m, '<form class="actions"', '<form class="actions actions--dialog"')
     if name in DOCS: m = document(m)
     if name.startswith('trust-security'): m = trust(m)
     if name.startswith('sign-in'): m = one(one(m, '<main class="page">', '<main class="page page--bands page--gate">'), '<div class="gate">', DECOR['gate'] + '<div class="gate">')
-    if name.startswith('workspace'): m = settings(m)
+    if name.startswith(('workspace', 'plan-and-seats')): m = settings(m)
+    if name == 'pricing.html': m = pricing(m)
     if name.startswith(('error-', 'maintenance')): m = one(m, '<main class="page">', '<main class="page page--bands">')
     if name.startswith('error-404'):
         m = one(m, 'pointed to a number card.</p>', 'pointed to a number card.</p>' + DECOR['lost'])
@@ -385,11 +412,11 @@ def build(name):
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="system/index.css">
 <link rel="stylesheet" href="_nav.css">
-<script src="_panel.js"></script>{FIRST if name.startswith('product-page') else ''}
+<script src="_panel.js"></script>{FIRST if name.startswith(PRODUCT) else ''}
 </head>
 {body}
 {m}
-<script src="_ctx.js"></script>{SHOW if name.startswith('product-page') else ''}
+<script src="_ctx.js"></script>{SHOW if name.startswith(PRODUCT) else ''}
 <script src="_nav.js"></script>
 </body>
 </html>

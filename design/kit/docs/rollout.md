@@ -13,7 +13,7 @@ A gate of the owner stands after each batch.
 | 1 | Sources and search | 3.1 with 3.5, 4.3 with its no-match case | 4, planned 3 | Accepted by the owner, 2026-12-29 |
 | 2 | Signing in, failure, terms | 1.1, 7.2, 6.6 | 5 | Accepted by the owner, 2026-12-29. Look of 1.1: variant C |
 | 3 | Trust, documentation, maintenance | 6.2, 6.4, 7.3 | 4 | Accepted by the owner, 2026-12-29 |
-| 4 | Support, pricing, plan, cookies | 6.7, 6.3, 5.2, 7.4 | 5 | |
+| 4 | Support, pricing, plan, cookies | 6.7, 6.3, 5.2, 7.4 | 5 | Accepted by the owner, 2026-12-29 |
 | 5 | Connecting a source, new states | 3.2 to 3.5 | about 9 | |
 | 6 | Registry, new states | 4.1 | about 5 | |
 | 7 | Defining a metric, new states | 4.4 to 4.7 | about 5 | |
@@ -48,6 +48,11 @@ A batch is ready when:
 | 3 | `standing`, a short statement: held, or not held yet | 6.2 | It called the badges one-off |
 | 3 | A tape over the name of a state in Key and value rows | 6.4 | It read the page as text |
 | 3 | Transfer stands one under another at text of 200% on a phone | 6.1, 6.2, 6.5 | A drawing is hidden from assistive technology, so nobody measured it |
+| 4 | Cookie notice, an organism | 7.4 | It called the strip one-off |
+| 4 | Seats and readers, a drawing | 6.3 | The wireframes hold no drawings, and the page stood on type alone |
+| 4 | `plans` and `panel--plan` in the Panel | 6.3 | It saw a panel and not the row of two |
+| 4 | `form--short`: a short number beside its button | 5.2 | It put the field into the form of one line, which stretches |
+| 4 | `form--quiet`: a form inside a text | 6.7 | It read the block as a panel |
 
 ## Questions of the helpers
 

@@ -84,6 +84,7 @@ def to_system(t):
         t = re.sub(r'"member-row"(>(?:(?!</tr>).)*</tr>\s*<tr role="row" class="member-row member-row--why")', r'"member-row member-row--refused"\1', t, flags=re.S)
         t = re.sub(r'"member-row"(>\s*<td role="cell" class="members__person">[^<@]*@)', r'"member-row member-row--invited"\1', t)
         t = re.sub(r' disabled (?=aria-describedby="(?:last-admin|no-seats)")', ' aria-disabled="true" ', t)   # the keyboard reaches it, so the reason is heard; design/_ctx.js holds it still
+        t = re.sub(r'<p class="actions">(\s*)<label class="(?:caption|label)" for="seats">(.*?)</label>(\s*)<input class="field[^"]*"(.*?)<button class="btn"(.*?)</p>', r'<div class="form form--line form--short">\1<div class="field-row"><label class="label" for="seats">\2</label>\3<input class="field field--number"\4</div><button class="btn btn--large"\5</div>', t, flags=re.S)   # a short number and its button stand side by side
         crumb = re.search(r'<nav class="crumb".*?</nav>\s*', t, re.S)[0]; h1 = re.search(r'<h1>.*?</h1>\s*', t)[0]
         t = t.replace(crumb, '').replace(h1, '')
         t = inside(t, r'<div class="settings">', 'div', lambda b: b[:-6] + '</div></div>')
@@ -101,7 +102,7 @@ def to_system(t):
 
     # a split band holds its text in one column, unless a drawing or the questions stand there
     t = re.sub(r'<dt data-kind="(\w+)">(.*?)</dt>', lambda x: f'<dt>{tape("tape tape--small", state="changed" if x[1] == "changed" else STATE.get(x[1]))}{x[2]}</dt>', t)
-    t = inside(t, r'<section class="section band band--split', 'section', lambda b: b if re.search('class="(?:transfer|slips|faq)', b) else re.sub(r'(</h2>)(.*)(</section>)', r'\1<div class="band__body">\2</div>\3', b, flags=re.S))
+    t = inside(t, r'<section class="section band band--split', 'section', lambda b: b if re.search('class="(?:transfer|crowd|slips|faq)', b) else re.sub(r'(</h2>)(.*)(</section>)', r'\1<div class="band__body">\2</div>\3', b, flags=re.S))
 
     t = inside(t, r'<table role="table" class="compare"', 'table', lambda b: b.replace(' class="list-row"', ''))   # a pair is not a row of a list
 

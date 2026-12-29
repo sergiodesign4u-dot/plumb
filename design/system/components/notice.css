@@ -1,0 +1,5 @@
+/* Cookie notice. Organism. Page: design/kit/notice.html.
+   Reads: bg-surface, line-strong. It stands last in <main>, so it stays at the bottom of the window and never covers the footer. */
+.notice{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-12) var(--space-32);padding:var(--space-16) var(--space-gutter);border-top:var(--border-control) solid var(--line-strong);background:var(--bg-surface)}
+.notice>.actions{flex:0 1 20rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr))}   /* one under another at text of 200% on a phone */
+html:has(.notice){scroll-padding-bottom:9rem}   /* a link in focus stops above it */

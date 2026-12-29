@@ -1,0 +1,7 @@
+/* Seats and readers. Molecule. Page: design/kit/crowd.html.
+   Reads: text-on-inverse, fill-drawing-on-inverse. A drawing: aria-hidden. It always stands on black. */
+.crowd{display:grid;gap:var(--space-32);color:var(--text-on-inverse);--disc:48px}
+.crowd b{display:block;margin-bottom:var(--space-12);font:800 var(--size-name)/1 var(--font-display)}
+.crowd>div::after{content:"";display:block;height:var(--disc);background:radial-gradient(circle,var(--disc-look)) 0 0/var(--disc) var(--disc) round}
+.crowd__seats{--disc-look:var(--fill-drawing-on-inverse) 19px,transparent 20px}.crowd>.crowd__seats::after{width:calc(3*var(--disc))}
+.crowd__readers{--disc-look:transparent 16px,var(--fill-drawing-on-inverse) 17px 19px,transparent 20px}.crowd>.crowd__readers::after{height:calc(4*var(--disc))}   /* as many as fit: there is no limit */

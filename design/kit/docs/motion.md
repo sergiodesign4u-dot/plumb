@@ -92,7 +92,7 @@ The show of the product page costs more, 908 paints on a scroll through the page
 
 ## Moments
 
-Taken from all 69 grey pages, `ia/docs/flows.md` and the states of all 52 components. Accepted by the owner, 2026-12-28.
+Taken from all 69 grey pages, `ia/docs/flows.md` and the states of all 54 components. Accepted by the owner, 2026-12-28.
 
 | No | Moment | Job | Component | Level | Duration | Found in | Done |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -129,18 +129,18 @@ What moves on each of the 21 screens, for whoever builds the next one. The compo
 | 4.1 | Metric registry | 3, 6 after a save, 12 | Colour |
 | 4.4 | Define a metric | 3, 5, 7, 8, 10, 11, 12, and 1 for a deletion | Colour |
 | 5.1 | Workspace and people | 3, 5, 12, and 1 for the question before a person is removed, 6 after an invitation: neither is drawn yet | Colour |
-| 5.2 | Plan and seats | 3, 12 | Grey |
+| 5.2 | Plan and seats | 3, 12 | Colour |
 | 6.1 | Product page | 4, 12 and the show, "Public pages" | Colour |
 | 6.2 | Trust and security | 4, 12, and 5 in the request for a document | Colour |
-| 6.3 | Pricing | 4, 12 | Grey |
+| 6.3 | Pricing | 4, 12 | Colour |
 | 6.4 | Documentation | 4, 12 | Colour |
 | 6.5 | Privacy policy | 4, 12 | Colour |
 | 6.6 | Terms of service | 4, 12 | Colour |
-| 6.7 | Support and contact | 4, 6 after it is sent, 12 | Grey |
+| 6.7 | Support and contact | 4, 6 after it is sent, 12 | Colour |
 | 7.1 | 404 | 3 and 12 when signed in. Without an account nothing: it has links only | Colour |
 | 7.2 | 500 | 12 | Colour |
 | 7.3 | Maintenance | 12 | Colour |
-| 7.4 | Cookie notice | 4, 12. The notice itself is there when the page opens | Grey |
+| 7.4 | Cookie notice | 4, 12. The notice itself is there when the page opens | Colour |
 
 **Moment 4 on a public page** is a question or a column of the full footer that a person opens on a phone. From `--bp-shell-wide` the script opens the columns, so there they are simply there. **The show does not spread by itself:** another public page gets it only when the owner says so.
 
@@ -151,8 +151,8 @@ Stage 11, steps 3 and 4. Every component of the inventory has a verdict, and the
 | Level | All | Move | Do not move in the product |
 | --- | --- | --- | --- |
 | atoms | 14 | 7: Button, Disclosure, Field, Radio, Select, Tape, Value | 7, and one of them has a part in the show: Owner's mark |
-| molecules | 23 | 3: Banner, Connection, Toast | 20, and three of them have a part in the show: Slips, Tiles, Transfer |
-| organisms | 15 | 3: Dialog, Source section, Analyst header | 12, and three of them have a part in the show: Hero, Page section, Number card |
+| molecules | 24 | 3: Banner, Connection, Toast | 21, and three of them have a part in the show: Slips, Tiles, Transfer |
+| organisms | 16 | 3: Dialog, Source section, Analyst header | 13, and three of them have a part in the show: Hero, Page section, Number card |
 
 **Why the rest stays still:** it has no state of its own, or its answer is an underline or a ring, which has to be there at once.
 

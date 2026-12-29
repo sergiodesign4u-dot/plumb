@@ -6,4 +6,4 @@
 .prose h2{margin-bottom:var(--space-16);font:900 var(--size-title)/1 var(--font-display);text-wrap:balance}
 .prose>h2:not(:first-child){margin-top:clamp(48px,7cqi,80px)}
 .prose p{max-width:var(--container-text)}.prose>p+p{margin-top:var(--space-16)}
-.prose>:is(.transfer,.holds,.rows){margin-top:var(--space-24)}.prose>.rows+p{margin-top:var(--space-24)}.prose>.panel{margin-top:var(--space-40)}
+.prose>:is(.transfer,.holds,.rows){margin-top:var(--space-24)}.prose>.rows+p{margin-top:var(--space-24)}.prose>.connection{margin-top:var(--space-24)}.prose>:is(.panel,.form){margin-top:var(--space-40)}

@@ -51,7 +51,8 @@ window.KIT_NAV = [
     { file: 'state.html', label: 'State line', blurb: 'What is known right now' },
     { file: 'tiles.html', label: 'Tiles', blurb: 'A drawing and a sentence' },
     { file: 'toast.html', label: 'Toast', blurb: 'It is done' },
-    { file: 'transfer.html', label: 'Transfer', blurb: 'Rows stay, words move' }
+    { file: 'transfer.html', label: 'Transfer', blurb: 'Rows stay, words move' },
+    { file: 'crowd.html', label: 'Seats and readers', blurb: 'Few pay, any number read' }
   ] },
   { group: 'Organisms', pages: [
     { file: 'source-section.html', label: 'Source section', blurb: 'Where the number came from' },
@@ -65,6 +66,7 @@ window.KIT_NAV = [
     { file: 'section.html', label: 'Page section', blurb: 'Paper, grey, black, yellow' },
     { file: 'system.html', label: 'System page', blurb: 'No number at this link' },
     { file: 'gate.html', label: 'Sign-in gate', blurb: 'One field on a yellow page' },
+    { file: 'notice.html', label: 'Cookie notice', blurb: 'One sentence, two equal answers' },
     { file: 'card.html', label: 'Number card', blurb: 'The number and all about it' },
     { file: 'document.html', label: 'Document shell', blurb: 'A long text and its neighbours' },
     { file: 'settings.html', label: 'Settings shell', blurb: 'People, plan and seats' },

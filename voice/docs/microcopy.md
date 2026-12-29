@@ -617,10 +617,10 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | trust and security | unchanged | says where it goes | `pricing` |
 | What counts as a seat? | unchanged | plain | `pricing` |
 | A person who connects a source, writes a definition or puts their name on one. Opening a card, reading its definition, checking where the figure came from and passing it on is not a seat and never becomes one. | A person who connects a source, defines a metric or owns one. Opening a card, reading its definition, seeing where the number came from and sending it on never takes a seat. | D2, D3, D15 | `pricing` |
-| Sign in to start a workspace | unchanged until stage 12, then "Ask for a workspace" | verb and object. In the MVP Plumb creates the first workspace on request, so the button leads to Support and contact, 6.7. Owner, 2026-12-28 | `pricing` |
-| Sign-in is through your identity provider. By signing in you agree to the  | You sign in through your identity provider. By signing in you agree to the  | person as the actor. Goes at stage 12, when the button becomes "Ask for a workspace": the agreement lives on sign-in. Owner, 2026-12-29 | `pricing` |
-| Terms of service | unchanged | sentence case | `pricing` |
-| , and what we store is set out in the  | . What we keep is in the  | D16. From stage 12 the line under the button is only "What we keep is in the Privacy policy." Owner, 2026-12-29 | `pricing` |
+| Sign in to start a workspace | Ask for a workspace | verb and object. In the MVP Plumb creates the first workspace on request, so the button leads to Support and contact, 6.7. Owner, 2026-12-28 | `pricing` |
+| Sign-in is through your identity provider. By signing in you agree to the  | (nothing) | person as the actor. The button is "Ask for a workspace" now, and the agreement lives on sign-in. Owner, 2026-12-29 | `pricing` |
+| Terms of service | (nothing) | goes with the sentence above it | `pricing` |
+| , and what we store is set out in the  | What we keep is in the  | D16. The line under the button is only "What we keep is in the Privacy policy." Owner, 2026-12-29 | `pricing` |
 | Privacy policy | unchanged | sentence case | `pricing` |
 
 ### Documentation
