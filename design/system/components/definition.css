@@ -2,6 +2,7 @@
    Reads: bg-quiet for the one before a change. */
 .definition__text{font-size:var(--size-def);font-weight:500;line-height:1.32;text-wrap:pretty}   /* the main object of the card */
 .definition>.actions{margin-top:var(--space-12)}
+.definition>.muted{margin-top:var(--space-8)}   /* the date of a change, for an analyst */
 
 /* the definition before a change: smaller, on a quiet sheet */
 .definition--before{padding:var(--space-12) var(--space-16) var(--space-16);border-radius:var(--radius-card);background:var(--bg-quiet)}

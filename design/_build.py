@@ -8,7 +8,7 @@ from _names import to_system
 W, D = 'wireframes', 'design'
 files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send', 'product-page', 'connect-source', 'define-metric') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html', 'metric-registry-empty.html', 'metric-registry-saved.html', 'metric-registry-first.html', 'metric-registry-deleted.html', 'metric-registry-states.html', 'metric-registry-unreachable.html', 'metric-registry-search.html', 'metric-registry-search-none.html', 'sources.html', 'sources-empty.html', 'sources-deleted.html', 'privacy.html', 'terms.html', 'documentation.html', 'support.html', 'support-sent.html', 'pricing.html', 'plan-and-seats.html', 'cookie-notice.html', 'trust-security.html', 'trust-security-document.html', 'maintenance.html', 'sign-in.html', 'sign-in-loading.html', 'sign-in-error.html', 'error-500.html', 'error-404.html', 'error-404-signed-in.html',
     'workspace.html', 'workspace-invitation-pending.html', 'workspace-last-admin.html', 'workspace-no-seats.html', 'sign-in-error-domain.html', 'sign-in-error-provider.html', 'sign-in-signed-out.html', 'support-workspace.html', 'support-workspace-sent.html', 'trust-security-sent.html', 'workspace-remove.html', 'workspace-remove-owner.html', 'workspace-removed.html', 'workspace-role-changed.html', 'workspace-invite-error.html']
-STATE = [('down', 'Source is down'), ('empty', 'The query ran and returned nothing'), ('loading', 'wf-skeleton'), ('overdue', '<b>Later than expected</b>')]
+STATE = [('down', 'Source is down'), ('empty', 'The query ran and returned nothing'), ('loading', 'wf-skeleton'), ('overdue', '<b>Later than expected</b>'), ('untimed', '<b>Queried at 2:25 PM</b>')]
 FOOT = ('<footer class="wf-footer wf-footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span>'
         '<span class="wf-footer__links"><a href="product-page.html">What Plumb is</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></footer>')
 FULLFOOT = '''<footer class="footer footer--full"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span><div class="footer__columns">
@@ -129,8 +129,10 @@ def edits(name, t):
             sub('href="send-copied.html">Share', 'href="send-clipboard-unavailable.html">Share')
             sub('<p class="wf-dialog__link">', '<p class="wf-dialog__link" role="textbox" aria-readonly="true" aria-labelledby="send-title" tabindex="0">')   # node 2.8: the link is selected and the keyboard reaches it
     if has('changed it on August 3</span>') and '18,432' in t: sub('changed it on August 3</span>', 'changed it on August 3</span>\n          <span>The number above uses the new definition.</span>')
-    if name in ('source-layer.html', 'source-layer-source-down.html'):   # the analyst keeps Edit metric when the section opens
+    if name in ('source-layer.html', 'source-layer-source-down.html', 'source-layer-untimed.html'):   # the analyst keeps Edit metric when the section opens
         t = edit_line(t)
+    if name.startswith(('number-card', 'source-layer')) and has('<b>Source is down</b>') and not has('Check the source'):   # node 2.4: an analyst has a step, a reader does not
+        t, k = re.subn(r'(<span>Last successful run: [^<]*</span>)', r'\1\n          <a href="connect-source-existing-down.html" data-wf-when="analyst" hidden>Check the source</a>', t, count=1); assert k == 1, name
     if name == 'product-page-card-down.html': sub('href="number-card.html">Open an example card', 'href="number-card-source-down.html">Open an example card', 2)
     if name == 'number-card-loading.html': sub('class="wf-skeleton" aria-label', 'class="wf-skeleton" role="img" aria-label')
     if name == 'connect-source-error.html': sub('>Check this first. Plumb never shows', '>Snowflake refused the sign-in. Check this first. Plumb never shows')   # the banner may stand above the screen: the control names the reason too
@@ -204,7 +206,7 @@ def edits(name, t):
         t, k = re.subn(r'(<(?:p|div) class="wf-(?:actions wf-form__actions|formacts)">)', lambda x: x[1] + '\n          <span class="wf-hint actions__why" id="save-note">' + note[2] + '</span>', t, count=1); assert k == 1, name
     if name.startswith(('connect-source', 'define-metric')) and 'id="save-note"' in t:
         t = re.sub(r'type="submit" disabled>Save', 'type="submit" aria-describedby="save-note" disabled>Save', t)
-    if name in ('define-metric-editing.html', 'define-metric-delete.html', 'define-metric-ran.html', 'define-metric-ran-empty.html') or name.startswith('connect-source-connected'):   # Save is open and closes when what was tried changes, _ctx.js. The words are those of the closed one
+    if name in ('define-metric-editing.html', 'define-metric-delete.html', 'define-metric-ran.html', 'define-metric-ran-empty.html', 'define-metric-offline.html', 'define-metric-editing-failed.html') or name.startswith('connect-source-connected'):   # Save is open and closes when what was tried changes, _ctx.js. The words are those of the closed one
         why = 'Test the connection once to save this source.' if name[0] == 'c' else 'Run the query once to save this metric.'
         t, k = re.subn(r'(<(?:p|div) class="wf-(?:actions wf-form__actions|formacts)">)', lambda x: x[1] + '\n          <span class="wf-hint actions__why" id="save-note" hidden>' + why + '</span>', t, count=1); assert k == 1 and t.count('id="save-note"') == 1, name
     if name.startswith('sign-in'):   # the owner, 2026-12-29: a person who agrees to the terms can open them
@@ -216,6 +218,12 @@ def edits(name, t):
     if name.startswith('metric-registry'):   # each row opens its own card: one page takes the metric from its address, _metrics.js. The owner, 2026-12-29
         t = t.replace('Later than expected</td>', 'Later than expected. Queried at 2:25 PM</td>')   # late at the last query, not at the moment of reading. The owner, 2026-12-27
         t = re.sub(r'href="(number-card[\w-]*\.html)(\?ctx=analyst)?">([^<]+)</a>', lambda x: x[0] if x[3] not in METRICS else f'href="{x[1]}{x[2] + "&amp;" if x[2] else "?"}metric={slug(x[3])}">{x[3]}</a>', t)
+        def opens(x):   # a row opens the card in the state it names
+            b = x[0]
+            if 'Definition changed August 3' in b: b = b.replace('number-card-analyst.html', 'number-card-analyst-changed.html')
+            if '>Queried at' in b: b = re.sub(r'number-card-analyst\.html(\?)?', lambda y: 'number-card-untimed.html?ctx=analyst' + ('&amp;' if y[1] else ''), b)
+            return b
+        t = re.sub(r'<tr[^>]*>(?:(?!</tr>).)*</tr>', opens, t, flags=re.S)
         if name == 'metric-registry-empty.html': sub('Define the first one:', '<a href="define-metric.html">Define the first one</a>:')
     if name == 'metric-registry-search.html':   # the case with no match has a page of its own since stage 12, so the two lists lose the frame that switched them
         t, k = re.subn(r'<section id="wf-nomatch">.*?</section>', '', t, flags=re.S); assert k == 1
@@ -263,10 +271,10 @@ def edit_line(t):   # the same line as on the other cards, after the definition
 
 def sheet(m):
     m = m.replace('class="banner banner--info" data-wf-when="edit"', 'class="banner banner--sheet banner--info" data-wf-when="edit"')
-    return re.sub(r'(<main[^>]*>.*?<(?:div|p) class="banner)(?= |")', r'\1 banner--sheet', m, count=1, flags=re.S) if re.search(r'\n      <(?:div|p) class="banner', m) else m
+    return re.sub(r'(<main[^>]*>.*?<(?:div|p) class="banner)(?= |")(?! banner--sheet)', r'\1 banner--sheet', m, count=1, flags=re.S) if re.search(r'\n      <(?:div|p) class="banner', m) else m
 
 def define(name, m):   # the slot at the end of the line waits for the number the query returns; a saved metric runs nothing yet
-    look = {'define-metric': 'none', 'define-metric-running': 'try', 'define-metric-ran': 'on', 'define-metric-ran-empty': 'empty', 'define-metric-error': 'off', 'define-metric-error-values': 'empty', 'define-metric-stopped': 'none'}.get(name[:-5])
+    look = {'define-metric': 'none', 'define-metric-running': 'try', 'define-metric-ran': 'on', 'define-metric-offline': 'on', 'define-metric-ran-empty': 'empty', 'define-metric-error': 'off', 'define-metric-error-values': 'empty', 'define-metric-stopped': 'none'}.get(name[:-5])
     if look: m = one(m, '</h1>', '</h1>' + DECOR[f'query {look}'])
     if 'Definition before August 3' in m: m = one(m, '<p>Distinct users with', '<p>Distinct <mark>users</mark> with')
     return sheet(one(m, '<main class="page">', '<main class="page page--wide page--form page--column">').replace('<label for=', '<label class="label" for='))
@@ -397,11 +405,12 @@ def build(name):
         if name in ('product-page-analyst.html', 'product-page-no-workspace.html'): foot = foot.replace('href="product-page.html"', f'href="{name}"')   # still signed in
         m = re.sub(r'<div id="wf-footer"[^>]*></div>', foot, m)
         state = next((s for s, k in STATE if k in m), 'asof')
-        run, now = {'asof': ('2:05', '2:25'), 'overdue': ('9:05', '2:25'), 'down': ('2:05 PM yesterday', ''), 'empty': ('', '2:25'), 'loading': ('', '')}[state]
+        run, now = {'asof': ('2:05', '2:25'), 'overdue': ('9:05', '2:25'), 'down': ('2:05 PM yesterday', ''), 'empty': ('', '2:25'), 'loading': ('', ''), 'untimed': ('', '2:25')}[state]
+        if state == 'down': run = re.search(r'Last successful run: ([^<]+)<', m)[1]
         m = m.replace('<p class="wf-state">', f'<p class="wf-state" data-kind="time" data-run="{run}" data-now="{now}">', 1)
-        m = re.sub(r'<p class="wf-state">(\s*<b>The definition changed)', r'<p class="wf-state" data-kind="changed">\1', m)
+        m = re.sub(r'<p class="wf-state">(\s*<b>The definition changed)', r'<p class="wf-state" data-kind="changed">\1', m).replace('>Definition changed August 3</p>', '><mark>Definition changed August 3</mark></p>')
         m = re.sub(r'<p class="wf-state">(\s*<b>Later)', r'<p class="wf-state" data-kind="late">\1', m)
-        m = m.replace('<p class="wf-att">Owner: Dana Reyes', '<p class="wf-att" data-initials="DR">Owner: Dana Reyes')
+        m = re.sub(r'<p class="wf-att">(Owner: (\w)\w* (\w))', r'<p class="wf-att" data-initials="\2\3">\1', m)
         if 'Definition before August 3' in m:
             m = m.replace('<p>Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</p>',
                           '<p>Distinct <mark>accounts</mark> with at least one session in the last 7 days<mark>, counted on the account, not the user</mark>.</p>', 1)
@@ -427,6 +436,8 @@ def build(name):
     if name.startswith(('error-', 'maintenance')): m = re.sub(r'class="(banner|panel)(?= |")', r'class="\1 \1--large', m)
     if name in ('metric-registry-saved.html', 'metric-registry-first.html'): m = one(m, SAVED[0], SAVED[1])
     if name in ('metric-registry-deleted.html', 'sources-deleted.html', 'workspace-removed.html', 'workspace-invitation-pending.html'): m = one(m, 'class="toast"', 'class="toast toast--strip"')
+    if name == 'number-card-offline.html': m = one(m, 'class="toast"', 'class="toast toast--card"')
+    if name in ('define-metric-offline.html', 'define-metric-editing-failed.html'): m = one(m, 'class="toast"', 'class="toast toast--strip toast--alert"')
     m = re.sub(r'(class="attribution attribution--contact">(?:(?!</p>).)*</p>\s*<div class="definition)"', r'\1 definition--before"', m, flags=re.S)
     if state == 'loading': m = one(m, '<p class="state" data-kind="time"', '<p class="state" role="status" data-kind="time"')
     if name == 'metric-registry-unreachable.html': m = one(one(m, 'class="banner"', 'class="banner banner--large banner--list"'), 'class="btn" href="metric-registry.html"', 'class="btn btn--inverse" href="metric-registry.html"')

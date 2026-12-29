@@ -111,13 +111,13 @@ var METRICS = {
 
   /* the words of the drawn metric, changed for those of this one */
   function become(root) {
-    var full = { Snowflake: 'Snowflake, ANALYTICS.PROD', BigQuery: 'BigQuery, finance-prod' }[m.source], last = /^source-layer/.test(here) ? '7:40 AM today' : '7:40 AM';
+    var full = { Snowflake: 'Snowflake, ANALYTICS.PROD', BigQuery: 'BigQuery, finance-prod' }[m.source], last = '7:40 AM';
     var pairs = [['Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.', m.definition], ['Weekly active accounts', m.name], ['18,432', m.number || '18,432'],
       ['Dana Reyes', m.owner], ['Snowflake, ANALYTICS.PROD', full], ['Snowflake', m.source], ['FACT_SESSIONS', m.table], ['8f2c41', m.link]];
     if (m.source === 'BigQuery') pairs.push(['2:05 PM yesterday', last]);
     var say = function (t) { return pairs.reduce(function (s, p) { return s.split(p[0]).join(p[1]); }, t); };
     var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
-    while ((n = walk.nextNode())) { var t = say(n.data); if (t !== n.data) n.data = t; }
+    while ((n = walk.nextNode())) { var t = say(n.data); if (t !== n.data) n.data = n.parentNode.closest('.source-section') ? t.replace('7:40 AM', '7:40 AM today') : t; }
     root.querySelectorAll('input[value]').forEach(function (i) { i.setAttribute('value', say(i.getAttribute('value'))); });
     root.querySelectorAll('.tape[data-run]').forEach(function (i) { i.setAttribute('data-run', say(i.getAttribute('data-run'))); });
     root.querySelectorAll('.owner-mark').forEach(function (i) { i.textContent = m.owner.replace(/(\w)\w* (\w)\w*/, '$1$2'); });
@@ -133,6 +133,30 @@ var METRICS = {
     var goes = /^(number-card|source-layer|send|define-metric-|metric-registry-(saved|deleted))/;
     main.querySelectorAll('a[href]').forEach(function (a) { var h = a.getAttribute('href'); if (goes.test(h) && !/[?&]metric=/.test(h)) a.setAttribute('href', h.replace(/(#.*)?$/, (h.indexOf('?') < 0 ? '?' : '&') + 'metric=' + id + '$1')); });
     main.querySelectorAll('form[action]').forEach(function (f) { if (goes.test(f.getAttribute('action'))) { var i = document.createElement('input'); i.type = 'hidden'; i.name = 'metric'; i.value = id; f.appendChild(i); } });
+  }
+
+  /* The source section and the dialog keep the state of the card they open from, nodes 2.7 and 2.8. They are drawn over some cards; over the others
+     they take the card from its own page, ?card=. Opened as a file the page stays as it is drawn. */
+  var card = q.get('card');
+  if (/^number-card(-[a-z]+)*$/.test(card || '') && /^(source-layer|send)/.test(here)) {
+    var who = document.body.getAttribute('data-wf-ctx') || q.get('ctx') || '';
+    var carry = function (h) { return h + (who && !/[?&]ctx=/.test(h) ? (h.indexOf('?') < 0 ? '?' : '&') + 'ctx=' + who : '') + (m ? (h.indexOf('?') < 0 && !who ? '?' : '&') + 'metric=' + id : ''); };
+    main.querySelectorAll('.source-section a[href^=number-card], .dialog a[href^=number-card]').forEach(function (a) { a.setAttribute('href', carry(card + '.html')); });
+    fetch(card + '.html').then(function (x) { return x.text(); }).then(function (html) {
+      var from = new DOMParser().parseFromString(html, 'text/html').querySelector('.card'), line = main.querySelector('.card .source-line'), box = document.createElement('div');
+      if (!from || !line) return;
+      var go = from.querySelector(':scope > .actions a[href^=send]'), send = main.querySelector('.card > .actions a[href^=send]');
+      for (var k = from.firstElementChild; k && !k.matches('.source-line'); k = from.firstElementChild) box.appendChild(document.adoptNode(k));
+      box.querySelectorAll('[data-wf-when]').forEach(function (e) { e.hidden = e.getAttribute('data-wf-when') !== who; });
+      if (/^send/.test(here)) box.querySelectorAll('.definition > .actions, .state a').forEach(function (e) { e.remove(); });
+      box.querySelectorAll('a[href^=define-metric]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href') + (m ? '?metric=' + id : '')); });
+      if (m) become(box);
+      var at = main.querySelector('.source-section'), y = at && at.getBoundingClientRect().top;
+      while (line.previousElementSibling) line.previousElementSibling.remove();
+      line.before.apply(line, [].slice.call(box.children));
+      if (go && send) send.setAttribute('href', carry(go.getAttribute('href')));
+      if (at && scrollY) window.scrollBy(0, at.getBoundingClientRect().top - y);   /* the section stays where it was */
+    }).catch(function () {});
   }
 
   /* a definition starts with the words that were not found */
@@ -233,4 +257,27 @@ document.addEventListener('click', function (e) {
     t.setAttribute('data-state', 'empty'); c.replaceChildren('The query ran and returned nothing. Queried at 2:25 PM', t);
   });
   var open = document.querySelector('.toast a'); if (open) open.setAttribute('href', to);
+})();
+
+/* No connection, node 0.3. A card that is open says that its number stays true, with its time; a form says that nothing was saved. */
+(function () {
+  var here = location.pathname.split('/').pop(), main = document.querySelector('main'), value = main.querySelector('.card .value'), note;
+  var say = function (text, role) { var p = document.createElement('p'); p.className = 'toast ' + (role === 'alert' ? 'toast--strip toast--alert' : 'toast--card'); p.setAttribute('role', role); p.textContent = text; return p; };
+  if (/^(number-card|source-layer)/.test(here) && value && !value.matches('.value--absent, :has(.skeleton)')) {
+    window.addEventListener('offline', function () {
+      if (main.querySelector('.toast')) return;
+      var c = main.querySelector('.card'), y = c.getBoundingClientRect().top;
+      note = say('You are offline. This number was queried at 2:25 PM.', 'status'); main.prepend(note);
+      if (scrollY) window.scrollBy(0, c.getBoundingClientRect().top - y);   /* the number stays under the eye */
+    });
+    window.addEventListener('online', function () { if (note) note.remove(); note = null; });
+  }
+  var f = /^define-metric/.test(here) && main.querySelector('form.form');
+  if (f) f.addEventListener('submit', function (e) {
+    if (navigator.onLine || e.defaultPrevented) return;
+    e.preventDefault();
+    main.querySelectorAll('.toast, .banner[role=status], .banner[role=alert]').forEach(function (o) { o.remove(); });   /* one message at a time, rule of use 9 */
+    note = say('You are offline. The metric is not saved. Save it again when you are back online.', 'alert');
+    (main.querySelector('.connection') || main.querySelector('.page-heading')).after(note); note.scrollIntoView({ block: 'center' });
+  });
 })();

@@ -42,6 +42,14 @@ window.WF_NAV = [
     { label:'Signed in analyst', node:'2.1', file:'number-card-analyst.html' },
     { label:'Source down and changed', node:'2.4 + 2.5', file:'number-card-down-and-changed.html' },
     { label:'Empty and changed', node:'2.6 + 2.5', file:'number-card-empty-and-changed.html' },
+    { label:'Later than expected and changed', node:'2.3 + 2.5', file:'number-card-overdue-and-changed.html' },
+    { label:'No time of its data', node:'2.3', file:'number-card-untimed.html' },
+    { label:'Only the query changed', node:'2.5', file:'number-card-query-changed.html' },
+    { label:'Only the source changed', node:'2.5', file:'number-card-source-changed.html' },
+    { label:'Changed more than once', node:'2.5', file:'number-card-changed-twice.html' },
+    { label:'Offline with the card open', node:'2.1', file:'number-card-offline.html' },
+    { label:'Analyst, 30 days after a change', node:'2.1', file:'number-card-analyst-changed.html' },
+    { label:'Analyst, the source is down', node:'2.4', file:'number-card-analyst-down.html' },
     { label:'Not readable without an account', node:'2.9', file:null, deferred:true },
     { label:'Owner named, no value', node:'2.10', file:null, deferred:true }
   ] },
@@ -53,6 +61,7 @@ window.WF_NAV = [
     { label:'On a card down and changed', node:'2.7', file:'source-layer-down-and-changed.html' },
     { label:'On a card empty and changed', node:'2.7', file:'source-layer-empty-and-changed.html' },
     { label:'Open on a bare URL', node:'2.7', file:'source-layer-bare-url.html' },
+    { label:'On a card with no time of its data', node:'2.7', file:'source-layer-untimed.html' },
     { label:'Open with restricted visibility', node:'2.7', file:null, deferred:true }
   ] },
   { cluster:'2. The number card', label:'Send this number', node:'2.8', scope:'MVP', file:'send.html', spec:'send.html', status:'built', flow:1, states:[
@@ -109,7 +118,9 @@ window.WF_NAV = [
     { label:'Editing, previous version retained', node:'4.7', file:'define-metric-editing.html' },
     { label:'Editing, only the query changed', node:'4.7', file:'define-metric-editing-query.html' },
     { label:'Editing, only the source changed', node:'4.7', file:'define-metric-editing-source.html' },
-    { label:'Deleting, the confirmation', node:'4.4', file:'define-metric-delete.html' }
+    { label:'Deleting, the confirmation', node:'4.4', file:'define-metric-delete.html' },
+    { label:'Offline, the metric is not saved', node:'0.3', file:'define-metric-offline.html' },
+    { label:'The metric was not deleted', node:'0.3', file:'define-metric-editing-failed.html' }
   ] },
 
   { cluster:'5. Workspace', label:'Workspace and people', node:'5.1', scope:'ПОТІМ', file:'workspace.html', spec:'workspace.html', status:'built', states:[

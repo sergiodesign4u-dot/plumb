@@ -1,5 +1,7 @@
 /* Toast. Molecule. Page: design/kit/toast.html.
-   Reads: line-strong; the strip bg-surface, text-primary. */
+   Reads: line-strong; the strip bg-surface, text-primary; trouble bg-inverse, text-on-inverse. */
 .toast{--from:var(--move-sm);animation:appear var(--dur-base) var(--ease-enter);padding:var(--space-12) var(--space-16);border:var(--border-control) solid var(--line-strong);border-radius:var(--radius-card);font-weight:600;overflow-wrap:anywhere}
 .toast--strip{--from:calc(-1*var(--move-sm));padding:var(--space-12) var(--space-gutter);border-width:var(--border-control) 0;border-radius:0;background:var(--bg-surface);color:var(--text-primary)}   /* across the page, under the header. White, because it is good news: black says that something needs attention */
+.toast--card{--from:calc(-1*var(--move-sm));margin-bottom:var(--space-12);background:var(--bg-surface);color:var(--text-primary)}   /* over a number card, on its page */
+.toast--alert{--line-focus:var(--line-focus-on-inverse);--line-focus-gap:var(--bg-inverse);background:var(--bg-inverse);color:var(--text-on-inverse)}   /* what was asked for did not happen. role=alert */
 .toast--target{display:none}.toast--target:target{display:block}   /* prototype only: shown by a link, without a script */

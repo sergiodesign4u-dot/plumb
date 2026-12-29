@@ -50,7 +50,7 @@
 | --- | --- | --- |
 | **Source** | Snowflake, `ANALYTICS.PROD` | Which system answered. A reader who cannot name the system cannot ask a specific question |
 | **Table or view** | `FACT_SESSIONS` | The most specific thing a reader can quote back to an analyst. **See the permission note below** |
-| **Data as of**, or **Last successful run** when the card has no number | 2:05 PM today | The freshness of the data, as distinct from the freshness of our reading of it. The name follows rule D6 of `voice/docs/voice.md`, since 2026-12-26: beside a fresh number "Last successful run" read as if later runs had failed. If the query returned no time, this row and the next one are not there, and "Queried at" is the only time. Owner, 2026-12-28; drawn at stage 12 |
+| **Data as of**, or **Last successful run** when the card has no number | 2:05 PM today | The freshness of the data, as distinct from the freshness of our reading of it. The name follows rule D6 of `voice/docs/voice.md`, since 2026-12-26: beside a fresh number "Last successful run" read as if later runs had failed. If the query returned no time, this row and the next one are not there, and "Queried at" is the only time. Owner, 2026-12-28 |
 | **Expected update** | Hourly | Configured on the connection at node 3.2, not discovered. Without it, "as of 2:05 PM" has nothing to be measured against. It goes with the time of the data: a value with no time from the query has no cadence, and a card with no value keeps it |
 | **The definition it ran against** | The text, who declared it and when | **The row that makes the state at 2.5 meaningful.** It shows the current definition, the one this reading used |
 | **Queried at** | "2:25 PM ET, when you opened this page": the time with its zone, and what came back when that was not a value: "The query returned nothing", "The source did not answer" | **We hold no copy.** This row is the one place the product's central constraint becomes visible to the reader, and it is a claim we can actually make |
@@ -83,7 +83,7 @@ Each refusal has a source, because each one is something a competitor does.
 | State | What is shown |
 | --- | --- |
 | **Open, ordinary** | All six rows |
-| **Open, the query returned a value and no time of its data** | **Four rows.** "Data as of" and "Expected update" are not there, "Queried at" is the only time. Owner, 2026-12-28; drawn at stage 12 |
+| **Open, the query returned a value and no time of its data** | **Four rows.** "Data as of" and "Expected update" are not there, "Queried at" is the only time. Owner, 2026-12-28 |
 | **Open while the source is down** (from 2.4) | **All six rows still, and this is the state where they matter most.** The value is missing; the definition, the owner, the last successful run and what it ran against are all still true |
 | **Open on a bare URL** (no sent-link parameters) | **Six rows, the same six.** "The definition it ran against" is the current one and says so, because there is no earlier reading to compare with. **Corrected at stage 04 step 6:** this row said five rows and then described six, dropping none, and no row can be defended as absent on a bare address. The count was the error, not the description |
 | **Open with restricted visibility** | The table or view row is withheld with a stated reason, not silently dropped. Everything else stays |

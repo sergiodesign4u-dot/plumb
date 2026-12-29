@@ -20,7 +20,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
-| The card of a changed definition as a signed-in analyst sees it, with the date of the change. The words are in `microcopy.md` | 2.5 | Stage 12 |
 | Headings inside white sheets have different sizes | Forms, People, source section | Stage 12 |
 | The source section repeats what the card above it says | 2.7 | Stage 12 |
 | Whether "The query ran and returned nothing" is read as zero, and whether "Send this number" makes sense on a card with no number | 2.4, 2.6 | The test with people |
@@ -30,8 +29,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
 | A person who widens the space between letters by a browser extension loses a part of the last digit: 25px at 360, 52px at 1280. The size cannot know about it | Value | Stage 13, a line of the handoff: css cannot read this setting, the product measures the number with a script. Looked at by stage 10 |
-| States with no screen yet. The full list is two lists together: the table in `wireframes/docs/screens.md` says what each shows, "States with no screen yet" in `microcopy.md` holds the words. Neither is complete alone | All nodes | Stage 12 |
-| The source section when the query returned no time: both rows, "Data as of" and "Expected update", are taken out and "Queried at" stays. Owner, 2026-12-28 | 2.7 | Stage 12 |
 | A class for the length of a number is chosen by the count of characters. The product has to do it by itself | Value | Stage 12 |
 
 **Found by the third full audit, 2026-12-27.** The report, in Russian: `docs/audit-2026-12-27.html`. What had an answer was repaired the same day.
@@ -51,9 +48,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
-| On "Every state of a row" the metric with no time of its data opens a card that still says an age. The card of that state comes with batch 9 | 4.1, 2.3 | Stage 12, batch 9 |
-| Two messages: an action failed, and no connection, for the analyst and for a reader with a card open. Neither has a screen or a state in the list. The words are accepted, in `microcopy.md` | Node 0.3, 2.1 | Stage 12, batch 9 |
-| "Later than expected" and "Definition changed" together. The rule is in node 0.4 | 2.3 with 2.5 | Stage 12 |
 | The card under the open send dialog loses its two buttons and becomes 128px shorter. The grey page is built so | 2.8 | Stage 13, a line of the handoff |
 | A printed card has no date of printing | 2.1 | Stage 13, a line of the handoff |
 | Pages of the project, not of the product, move sideways on a phone with text of 200%: up to 237px at 360px, `kit/connection.html` the most | `ia/`, `voice/`, `design/kit/`, `research/` | No date. Rare |

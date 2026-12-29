@@ -18,7 +18,7 @@ A gate of the owner stands after each batch.
 | 6 | Registry, new states | 4.1 | 4, planned about 5 | Accepted |
 | 7 | Defining a metric, new states | 4.4 to 4.7 | 5 | Accepted |
 | 8 | Signing in, people, requests, new states | 1.1, 5.1, 6.2, 6.7 | 11, planned about 10 | Accepted |
-| 9 | Number card, new states | 2.1 to 2.7 | about 9 | |
+| 9 | Number card, new states | 2.1 to 2.7 | 11, planned about 9 | Accepted |
 
 Out of the stage: the restricted card, nodes 2.9 and 2.10, which cannot happen in the MVP; the answer after "Update seats"; the send dialog over every new state of the card.
 
@@ -54,6 +54,9 @@ A batch is ready when:
 | 4 | `form--short`: a short number beside its button | 5.2 | It put the field into the form of one line, which stretches |
 | 4 | `form--quiet`: a form inside a text | 6.7 | It read the block as a panel |
 | 5 | The buttons of a dialog stand one under another when large text needs the width, `actions--dialog` | 2.8, 3.2, 4.4, 7.4 | Nobody measured a dialog at text of 200% on a phone |
+| 9 | Tape of the card with no time of the data, `data-state="untimed"` | 2.3 | The grey card always had an age |
+| 9 | `toast--alert` and `toast--card`: trouble, and a message over a card | 0.3, 2.1 | The toast was drawn for good news only |
+| 9 | A step inside the state line, for an analyst | 2.4 | It read the card as the reader sees it |
 | 8 | An error under one field of a form in one line | 5.1 | The invite row was drawn without an error |
 | 7 | `connection--empty`: the source answered, no value to show | 4.6 | The grey form named three failures and drew one |
 | 6 | Tape in a row: nothing returned, and no time of the data, `data-state="untimed"` | 4.1 | The grey rows held four states |

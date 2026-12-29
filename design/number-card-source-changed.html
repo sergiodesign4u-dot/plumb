@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly active accounts - Plumb</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="system/index.css">
+<link rel="stylesheet" href="_nav.css">
+<script src="_panel.js"></script>
+</head>
+<body data-state="asof">
+<div class="page">
+      <main id="main" tabindex="-1">
+      <nav class="crumb" aria-label="Breadcrumb" data-wf-when="analyst" hidden>
+        <a href="metric-registry.html">Metrics</a> › Weekly active accounts
+      </nav>
+
+      <article class="card">
+        <h1 class="card__name">Weekly active accounts</h1>
+        <p class="value">18,432</p>
+        <p class="state">
+          <b>Data as of 2:05 PM, 20 minutes ago</b>
+          <span>Expected hourly. Queried at 2:25 PM</span>
+        </p><span class="tape" data-run="2:05" data-now="2:25" aria-hidden="true"></span>
+        <p class="state" data-kind="changed">
+          <b>The definition changed after this link was made</b>
+          <span>Dana Reyes changed the source on August 3. The text is the same.</span>
+          <span>Now: Snowflake, ANALYTICS.PROD</span>
+          <span>Before: BigQuery, finance-prod</span>
+          <span>The number above uses the new definition.</span>
+        </p>
+        <div class="definition">
+          <p class="caption">Definition</p>
+          <p class="definition__text">Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.</p>
+          <p class="actions" data-wf-when="analyst" hidden><a class="btn btn--small" href="define-metric-editing.html">Edit metric</a></p>
+        </div>
+        <div class="attribution"><span class="owner-mark" aria-hidden="true">DR</span><div><p>Owner: Dana Reyes, Analytics. Defined on August 3.</p><p>Questions: <a href="mailto:analytics@northwind.com">analytics@northwind.com</a></p></div></div>
+        <p class="source-line">
+          <span>From Snowflake</span>
+          <a class="btn btn--wide" href="source-layer-definition-changed.html?card=number-card-source-changed">Where this number came from</a>
+        </p>
+        <p class="actions">
+          <a class="btn btn--wide" href="send-definition-changed.html?card=number-card-source-changed">Send this number</a>
+        </p>
+
+      </article>
+      </main>
+      <footer class="footer footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span><span class="footer__links"><a href="product-page.html">What Plumb is</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></footer>
+</div>
+<script src="_ctx.js"></script>
+<script src="_metrics.js"></script>
+<script src="_nav.js"></script>
+</body>
+</html>

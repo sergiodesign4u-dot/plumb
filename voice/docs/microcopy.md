@@ -784,9 +784,9 @@ Hidden from assistive technology. The rest of their words repeat strings above.
 | --- | --- | --- | --- |
 | (nothing) | Skip to content | first stop of the keyboard on a page with a header, seen only then | every page in `design/` with a header or the public bar |
 
-### States with no screen yet
+### States drawn at stage 12
 
-Written at step 8 for states the IA names and stage 04 did not draw. No page carries them, so whoever draws the state takes the words from here. Names and addresses are examples.
+Written at step 8 for states the IA names and stage 04 did not draw. They got their pages at stage 12, and the last column names the page. Names and addresses are examples.
 
 | Was | Became | Rule | Pages |
 | --- | --- | --- | --- |
@@ -797,18 +797,18 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 | The identity provider did not answer, node 1.3 | Okta did not answer. Your email address is not the cause. Try again in a few minutes. | what happened, then the fix | `sign-in-error-provider` |
 | The query returned more than one value, node 4.6 | The query returned more than one value. Change it to return one. | what happened, then the fix | `define-metric-error-values` |
 | The query returned nothing in the form, node 4.6 | The query ran and returned nothing. Check it before you save. | a warning, saving stays possible | `define-metric-ran-empty` |
-| (nothing), a changed query with the same text, node 2.5 | Dana Reyes changed the query on August 3. The text is the same. | the second line of the changed state; no previous text is shown | not drawn |
+| (nothing), a changed query with the same text, node 2.5 | Dana Reyes changed the query on August 3. The text is the same. | the second line of the changed state; no previous text is shown | `number-card-query-changed` |
 | (nothing), editing a metric when only the query changed, node 4.7 | If you save, cards already sent will show that the query changed. Your name and the date will appear on them. | the consequence, without a promise of a previous text. Owner, 2026-12-24 | `define-metric-editing-query` |
-| (nothing), a link older than the previous definition, node 2.5 | The definition changed more than once since this link was made. Dana Reyes changed it last on August 3. | the changed state when the text of the link is no longer kept. Only the current definition is shown. Owner, 2026-12-26 | not drawn, stage 12 |
-| (nothing), the query returned no time of its data, nodes 2.3, 2.7 and 4.1 | Queried at 2:25 PM | the only time we know. No age, no expected cadence, no "Later than expected"; in the source section no rows "Data as of" and "Expected update". Owner, 2026-12-26 and 2026-12-28 | the row: `metric-registry-states`; the card and its source section: not drawn, stage 12 |
+| (nothing), a link older than the previous definition, node 2.5 | The definition changed more than once since this link was made. Dana Reyes changed it last on August 3. | the changed state when the text of the link is no longer kept. Only the current definition is shown. Owner, 2026-12-26 | `number-card-changed-twice` |
+| (nothing), the query returned no time of its data, nodes 2.3, 2.7 and 4.1 | Queried at 2:25 PM | the only time we know. No age, no expected cadence, no "Later than expected"; in the source section no rows "Data as of" and "Expected update". Owner, 2026-12-26 and 2026-12-28 | the row: `metric-registry-states`; `number-card-untimed`, `source-layer-untimed` |
 | (nothing), a row of a metric whose query returned nothing, node 4.1 | The query ran and returned nothing. Queried at 2:25 PM | an empty metric must not look healthy. Owner, 2026-12-27 | `metric-registry-states` |
 | (nothing), an overdue row, node 4.1 | As of 9:05 AM, 5 hours ago. Later than expected. Queried at 2:25 PM | late at the last query, not at the moment of reading. Owner, 2026-12-27 | every page of the registry with this row |
 | (nothing), the form when somebody comes from "Ask for a workspace", node 6.7 | Ask for a workspace. Work email. Company. What you need. Send request | the words of the button they pressed; the fields as on Trust and security. Accepted by the owner, 2026-12-29 | `support-workspace` |
 | (nothing), after it is sent, node 6.7 | Your request was sent. A person replies to the address you gave, and the reply carries their name. | as after a message, with no promise of a time | `support-workspace-sent` |
 | (nothing), after "Request the document", node 6.2 | Your request was sent. A person writes to the address you gave about the NDA and the document. | the fact, then what comes next. Owner, 2026-12-29 | `trust-security-sent` |
-| (nothing), the card of a signed-in analyst for 30 days after a change, nodes 2.1 and 0.4 | Definition changed August 3 | the words of the registry, beside the definition. Owner, 2026-12-27 | not drawn, stage 12 |
+| (nothing), the card of a signed-in analyst for 30 days after a change, nodes 2.1 and 0.4 | Definition changed August 3 | the words of the registry, beside the definition. Owner, 2026-12-27 | `number-card-analyst-changed` |
 
-**Accepted by the owner, 2026-12-29, not drawn yet.** Written for the five states and two messages that had no words. They get their screens at stage 12.
+**Accepted by the owner, 2026-12-29, drawn at stage 12.** Written for the five states and two messages that had no words.
 
 | Was | Became | Rule | Pages |
 | --- | --- | --- | --- |
@@ -818,17 +818,17 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 | (nothing), after it, node 3.1 | Snowflake, ANALYTICS.PROD is deleted. | toast: the fact | `sources-deleted` |
 | (nothing), testing BigQuery, node 3.3 | Reaching BigQuery. Signing in as plumb-reader. Looking for finance-prod | the three steps of Snowflake in BigQuery's own names | `connect-source-testing-bigquery` |
 | (nothing), BigQuery refused, node 3.4 | BigQuery refused the sign-in. Plumb reached BigQuery, so your network is not the cause. Check the service account and its key, then test the connection again. | what happened, then the fix | `connect-source-error-bigquery` |
-| (nothing), from a card whose source is down, for a signed-in analyst, node 2.4 | Check the source | the step, beside "Source is down". The card of a reader does not change | none yet, stage 12 |
-| (nothing), an action failed, node 0.3 | Weekly active accounts was not deleted. Try again. | toast: what did not happen, by name, then one step | none yet, stage 12 |
-| (nothing), no connection while signed in, node 0.3 | You are offline. The metric is not saved. Save it again when you are back online. | toast: the cause, what did not happen, then the step | none yet, stage 12 |
-| (nothing), a card that is open when the connection goes, node 2.1 | You are offline. This number was queried at 2:25 PM. | for a reader: what is on the page stays true, with its time | none yet, stage 12 |
+| (nothing), from a card whose source is down, for a signed-in analyst, node 2.4 | Check the source | the step, beside "Source is down". The card of a reader does not change | `number-card-analyst-down`, and every card with "Source is down" for an analyst |
+| (nothing), an action failed, node 0.3 | Weekly active accounts was not deleted. Try again. | toast: what did not happen, by name, then one step | `define-metric-editing-failed`. "Try again" is the link |
+| (nothing), no connection while signed in, node 0.3 | You are offline. The metric is not saved. Save it again when you are back online. | toast: the cause, what did not happen, then the step | `define-metric-offline` |
+| (nothing), a card that is open when the connection goes, node 2.1 | You are offline. This number was queried at 2:25 PM. | for a reader: what is on the page stays true, with its time | `number-card-offline` |
 
-**Accepted by the owner, 2026-12-29, not drawn yet.** Written after the plan of stage 12 was accepted.
+**Accepted by the owner, 2026-12-29, drawn at stage 12.** Written after the plan of stage 12 was accepted.
 
 | Was | Became | Rule | Pages |
 | --- | --- | --- | --- |
 | (nothing), only the source changed, editing a metric, node 4.7 | If you save, cards already sent will show that the source changed. Your name and the date will appear on them. | R3: the consequence, as for a changed query | `define-metric-editing-source` |
-| (nothing), only the source changed, on the card, node 2.5 | The definition changed after this link was made. Dana Reyes changed the source on August 3. The text is the same. Now: Snowflake, ANALYTICS.PROD. Before: BigQuery, finance-prod | who, what and when; both sources by name, because the reader cannot see them otherwise | none yet, stage 12 |
+| (nothing), only the source changed, on the card, node 2.5 | The definition changed after this link was made. Dana Reyes changed the source on August 3. The text is the same. Now: Snowflake, ANALYTICS.PROD. Before: BigQuery, finance-prod | who, what and when; both sources by name, because the reader cannot see them otherwise | `number-card-source-changed` |
 | (nothing), names of the controls in a row of a person, node 5.1 | Role of Marcus Hale. Remove Marcus Hale. Cancel the invitation for sam@northwind.com | for assistive technology only; on the screen the words stay "Role", "Remove" and "Cancel" | every page of 5.1 |
 | (nothing), question before a person is removed, node 5.1 | Remove Marcus Hale? They will not be able to sign in to this workspace. Their seat becomes free. Remove Marcus Hale. Cancel | the question names the person, then the consequence. The red button repeats the name | `workspace-remove` |
 | (nothing), the same question for an owner of metrics, node 5.1 | Remove Priya Raman? They will not be able to sign in to this workspace. Their seat becomes free. They own 7 metrics. Cards keep their name until you choose another owner. Remove Priya Raman. Cancel | the number of their metrics, then what happens to the cards. Owner, 2026-12-29, node 5.1 | `workspace-remove-owner` |

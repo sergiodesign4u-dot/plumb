@@ -94,6 +94,46 @@ window.DESIGN_NAV = [
       "label": "Empty and changed",
       "file": "number-card-empty-and-changed.html",
       "done": true
+     },
+     {
+      "label": "Later than expected and changed",
+      "file": "number-card-overdue-and-changed.html",
+      "done": true
+     },
+     {
+      "label": "No time of its data",
+      "file": "number-card-untimed.html",
+      "done": true
+     },
+     {
+      "label": "Only the query changed",
+      "file": "number-card-query-changed.html",
+      "done": true
+     },
+     {
+      "label": "Only the source changed",
+      "file": "number-card-source-changed.html",
+      "done": true
+     },
+     {
+      "label": "Changed more than once",
+      "file": "number-card-changed-twice.html",
+      "done": true
+     },
+     {
+      "label": "Offline with the card open",
+      "file": "number-card-offline.html",
+      "done": true
+     },
+     {
+      "label": "Analyst, 30 days after a change",
+      "file": "number-card-analyst-changed.html",
+      "done": true
+     },
+     {
+      "label": "Analyst, the source is down",
+      "file": "number-card-analyst-down.html",
+      "done": true
      }
     ]
    },
@@ -137,6 +177,11 @@ window.DESIGN_NAV = [
      {
       "label": "Open on a bare URL",
       "file": "source-layer-bare-url.html",
+      "done": true
+     },
+     {
+      "label": "On a card with no time of its data",
+      "file": "source-layer-untimed.html",
       "done": true
      }
     ]
@@ -412,6 +457,16 @@ window.DESIGN_NAV = [
      {
       "label": "Deleting, the confirmation",
       "file": "define-metric-delete.html",
+      "done": true
+     },
+     {
+      "label": "Offline, the metric is not saved",
+      "file": "define-metric-offline.html",
+      "done": true
+     },
+     {
+      "label": "The metric was not deleted",
+      "file": "define-metric-editing-failed.html",
       "done": true
      }
     ]

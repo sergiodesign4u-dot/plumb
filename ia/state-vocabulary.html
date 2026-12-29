@@ -133,15 +133,15 @@
 
     <p><strong>"As of" is the ordinary condition.</strong> "Source is down" and "definition changed" can be true on top of it, and both at once. "Empty" is not a fourth state: it is an answer of the query, with words of its own.</p>
 
-    <p><strong>When only the query changed, decided 2026-12-24.</strong> A changed query makes a new version even when the text is the same, so "Definition changed" applies. Its second line reads "Dana Reyes changed the query on August 3. The text is the same." and no previous text is shown. It is a variant of the same state and not a new one, and it has no screen until stage 12.</p>
+    <p><strong>When only the query changed, decided 2026-12-24.</strong> A changed query makes a new version even when the text is the same, so "Definition changed" applies. Its second line reads "Dana Reyes changed the query on August 3. The text is the same." and no previous text is shown. It is a variant of the same state and not a new one.</p>
 
-    <p><strong>When the link is older than the previous definition, decided 2026-12-26.</strong> The link carries a version, and only the previous definition is kept. So the card says "The definition changed more than once since this link was made", names who changed it last and when, and shows the current definition. It never says "The text is the same", and never shows the previous text as the one the link was made with. It is a variant of the same state, and it has no screen until stage 12.</p>
+    <p><strong>When the link is older than the previous definition, decided 2026-12-26.</strong> The link carries a version, and only the previous definition is kept. So the card says "The definition changed more than once since this link was made", names who changed it last and when, and shows the current definition. It never says "The text is the same", and never shows the previous text as the one the link was made with. It is a variant of the same state.</p>
 
-    <p><strong>Where the time of the data comes from, decided 2026-12-26.</strong> "Data as of" is the time the data belongs to, and the query returns it: exactly one value, and optionally the time of its data beside it. A query that returns no time gives a card that says only "Queried at 2:25 PM". "Last successful run" is another fact, the last run that returned a value, and it is shown only when there is no value. <strong>An empty answer is not a successful run</strong>, decided 2026-12-27: the card says when it was queried and that nothing came back. Plumb keeps both times for each metric, each one overwritten, with no history. The card without a time of its data has no screen until stage 12.</p>
+    <p><strong>Where the time of the data comes from, decided 2026-12-26.</strong> "Data as of" is the time the data belongs to, and the query returns it: exactly one value, and optionally the time of its data beside it. A query that returns no time gives a card that says only "Queried at 2:25 PM". "Last successful run" is another fact, the last run that returned a value, and it is shown only when there is no value. <strong>An empty answer is not a successful run</strong>, decided 2026-12-27: the card says when it was queried and that nothing came back. Plumb keeps both times for each metric, each one overwritten, with no history.</p>
 
     <p><strong>The cadence stays where there is no value, decided 2026-12-27.</strong> A card with a value and no time of its data drops "Expected hourly", because there is no age to measure. An empty card and a loading card keep it: when to look again is the useful fact there.</p>
 
-    <p><strong>What the analyst sees after the registry, decided 2026-12-27.</strong> A row says "Definition changed August 3" for 30 days, so the card of a signed-in analyst says the same beside the definition for the same 30 days. It is a date on the claim, not the state: without a link there is nothing to compare, and no previous text is shown. No screen until stage 12.</p>
+    <p><strong>What the analyst sees after the registry, decided 2026-12-27.</strong> A row says "Definition changed August 3" for 30 days, so the card of a signed-in analyst says the same beside the definition for the same 30 days. It is a date on the claim, not the state: without a link there is nothing to compare, and no previous text is shown.</p>
 
     <div class="tw">
       <table>
@@ -150,7 +150,7 @@
         <tbody>
           <tr><td>Source down and definition changed</td><td><strong>Both are shown</strong>, source down first</td><td>Different facts. Hiding one would mean choosing which truth the reader gets</td></tr>
           <tr><td>Empty and definition changed</td><td>Both, empty first</td><td>The absent value is the more immediate answer to "can I use this"</td></tr>
-          <tr><td>Later than expected and definition changed</td><td>Both. The lateness first, nearer to the number, the change under it</td><td>The first is about the data, the second about the meaning. No screen until stage 12</td></tr>
+          <tr><td>Later than expected and definition changed</td><td>Both. The lateness first, nearer to the number, the change under it</td><td>The first is about the data, the second about the meaning.</td></tr>
           <tr><td>Source down and empty</td><td>Impossible</td><td>An unreachable source cannot return an empty result</td></tr>
         </tbody>
       </table>

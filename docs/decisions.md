@@ -565,3 +565,9 @@ The plan, in Russian: `docs/plan-stage-12.html`. 17 grey pages, about 38 new one
 - **A person who removes themselves is signed out.** Accepted by the owner.
 - **The people of the prototype travel in the address,** `design/_people.js`. It replaces the context `freed`. An address of a domain other than northwind.com leads to "no workspace for this address".
 - **The messages "an action failed" and "you are offline" move to batch 9,** because the second one also concerns a reader with a card open.
+- **Batch 9 has eleven pages:** eight cards, the source section with no time of the data, and two messages on the form of a metric. Accepted by the owner.
+- **A card with no time of its data has a yellow tape with the time of the query and no marks,** as its row in the registry. *Why:* the value is there and no age is known. Accepted by the owner.
+- **A changed source is named in the orange strip, now and before,** in two lines. *Rejected:* a grey sheet as for a previous definition, because the text of the definition did not change. Accepted by the owner.
+- **"Definition changed August 3" stands under the definition of the analyst's card** with the orange mark of the registry. Accepted by the owner.
+- **Trouble in a toast is black, news is white.** "You are offline" over a card is white, because the number on the page stays true, and it goes when the connection is back. Accepted by the owner.
+- **The section and the dialog over the new cards take the card by its address,** `?card=`, `design/_metrics.js`. *Rejected:* twelve more pages that differ in their card only.

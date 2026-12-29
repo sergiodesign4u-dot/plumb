@@ -1,7 +1,7 @@
 /* Who opened the page. Same rule as wireframes/_nav.js: the card family is shared by the reader and the signed-in analyst,
    the running and error states by a new record and a saved one. The context travels in ?ctx=. */
 (function () {
-  var FAMILY = { analyst: /^(number-card|source-layer|send)(-|\.)/, edit: /^(define-metric-(running|stopped|ran|error|delete|editing)[a-z-]*|connect-source-(testing|connected|error|stopped)[a-z-]*)\./ };
+  var FAMILY = { analyst: /^(number-card|source-layer|send)(-|\.)/, edit: /^(define-metric-(running|stopped|ran|error|delete|editing|offline)[a-z-]*|connect-source-(testing|connected|error|stopped)[a-z-]*)\./ };
   var ctx = document.body.getAttribute('data-wf-ctx') || new URLSearchParams(location.search).get('ctx') || '';
   if (!FAMILY.hasOwnProperty(ctx)) ctx = '';
   document.querySelectorAll('[data-wf-when]').forEach(function (e) { var w = e.getAttribute('data-wf-when'); e.hidden = w === 'new' ? ctx === 'edit' : w !== ctx; });
@@ -9,7 +9,7 @@
   if (ctx === 'edit') document.querySelectorAll('[data-wf-edit-value]').forEach(function (e) { e.value = e.getAttribute('data-wf-edit-value'); });
   document.querySelectorAll('.page a[href]').forEach(function (a) {
     var h = a.getAttribute('href');
-    if (FAMILY[ctx].test(h) && h.indexOf('?') === -1) a.setAttribute('href', h + '?ctx=' + ctx);
+    if (FAMILY[ctx].test(h) && !/[?&]ctx=/.test(h)) a.setAttribute('href', h + (h.indexOf('?') < 0 ? '?' : '&') + 'ctx=' + ctx);
   });
   document.querySelectorAll('main form[action]').forEach(function (f) {
     if (!FAMILY[ctx].test(f.getAttribute('action'))) return;

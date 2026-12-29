@@ -40,15 +40,15 @@ Three states, and **there is no fourth**. "Healthy" is not a state in this produ
 
 **Six rows and three states, and the difference is deliberate.** The overdue row is "as of" with one more true sentence, so it gets no node, no list and no name in the registry beyond those three words. "As of" is the ordinary condition. "Source is down" and "definition changed" can be true on top of it, and both at once. "Empty" is not a fourth state: it is an answer of the query, with words of its own.
 
-**When only the query changed, decided 2026-12-24.** A changed query makes a new version even when the text is the same, so "Definition changed" applies. Its second line reads "Dana Reyes changed the query on August 3. The text is the same." and no previous text is shown. It is a variant of the same state and not a new one, and it has no screen until stage 12.
+**When only the query changed, decided 2026-12-24.** A changed query makes a new version even when the text is the same, so "Definition changed" applies. Its second line reads "Dana Reyes changed the query on August 3. The text is the same." and no previous text is shown. It is a variant of the same state and not a new one.
 
-**When the link is older than the previous definition, decided 2026-12-26.** The link carries a version, and only the previous definition is kept. So the card says "The definition changed more than once since this link was made", names who changed it last and when, and shows the current definition. It never says "The text is the same", and never shows the previous text as the one the link was made with. It is a variant of the same state, and it has no screen until stage 12.
+**When the link is older than the previous definition, decided 2026-12-26.** The link carries a version, and only the previous definition is kept. So the card says "The definition changed more than once since this link was made", names who changed it last and when, and shows the current definition. It never says "The text is the same", and never shows the previous text as the one the link was made with. It is a variant of the same state.
 
-**Where the time of the data comes from, decided 2026-12-26.** "Data as of" is the time the data belongs to, and the query returns it: exactly one value, and optionally the time of its data beside it. A query that returns no time gives a card that says only "Queried at 2:25 PM". "Last successful run" is another fact, the last run that returned a value, and it is shown only when there is no value. **An empty answer is not a successful run**, decided 2026-12-27: the card says when it was queried and that nothing came back. Plumb keeps both times for each metric, each one overwritten, with no history. The card without a time of its data has no screen until stage 12.
+**Where the time of the data comes from, decided 2026-12-26.** "Data as of" is the time the data belongs to, and the query returns it: exactly one value, and optionally the time of its data beside it. A query that returns no time gives a card that says only "Queried at 2:25 PM". "Last successful run" is another fact, the last run that returned a value, and it is shown only when there is no value. **An empty answer is not a successful run**, decided 2026-12-27: the card says when it was queried and that nothing came back. Plumb keeps both times for each metric, each one overwritten, with no history.
 
 **The cadence stays where there is no value, decided 2026-12-27.** A card with a value and no time of its data drops "Expected hourly", because there is no age to measure. An empty card and a loading card keep it: when to look again is the useful fact there.
 
-**What the analyst sees after the registry, decided 2026-12-27.** A row says "Definition changed August 3" for 30 days, so the card of a signed-in analyst says the same beside the definition for the same 30 days. It is a date on the claim, not the state: without a link there is nothing to compare, and no previous text is shown. No screen until stage 12.
+**What the analyst sees after the registry, decided 2026-12-27.** A row says "Definition changed August 3" for 30 days, so the card of a signed-in analyst says the same beside the definition for the same 30 days. It is a date on the claim, not the state: without a link there is nothing to compare, and no previous text is shown.
 
 ### Combination rules, because they will happen
 
@@ -56,7 +56,7 @@ Three states, and **there is no fourth**. "Healthy" is not a state in this produ
 | --- | --- | --- |
 | Source down and definition changed | **Both are shown**, source down first | They are different facts, and hiding one would mean choosing which truth the reader gets |
 | Empty and definition changed | Both, empty first | The absent value is the more immediate answer to "can I use this" |
-| Later than expected and definition changed | Both. The lateness first, nearer to the number, the change under it | The first is about the data, the second about the meaning. No screen until stage 12. 2026-12-29 |
+| Later than expected and definition changed | Both. The lateness first, nearer to the number, the change under it | The first is about the data, the second about the meaning. 2026-12-29 |
 | Source down and empty | Impossible | An unreachable source cannot return an empty result |
 
 **No state is ever collapsed into a single worst-case indicator**, and no aggregate score is ever computed from them. `CLAUDE.md` design principle 2 forbids both by name.
