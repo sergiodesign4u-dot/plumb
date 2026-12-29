@@ -821,3 +821,43 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 | (nothing), an action failed, node 0.3 | Weekly active accounts was not deleted. Try again. | toast: what did not happen, by name, then one step | none yet, stage 12 |
 | (nothing), no connection while signed in, node 0.3 | You are offline. The metric is not saved. Save it again when you are back online. | toast: the cause, what did not happen, then the step | none yet, stage 12 |
 | (nothing), a card that is open when the connection goes, node 2.1 | You are offline. This number was queried at 2:25 PM. | for a reader: what is on the page stays true, with its time | none yet, stage 12 |
+
+**Draft for stage 12, waits for the owner's word.** Written on 2026-12-29 after the plan of the stage was accepted. Nothing below is accepted yet.
+
+| Was | Became | Rule | Pages |
+| --- | --- | --- | --- |
+| (nothing), only the source changed, editing a metric, node 4.7 | If you save, cards already sent will show that the source changed. Your name and the date will appear on them. | R3: the consequence, as for a changed query | draft |
+| (nothing), only the source changed, on the card, node 2.5 | The definition changed after this link was made. Dana Reyes changed the source on August 3. The text is the same. Now: Snowflake, ANALYTICS.PROD. Before: BigQuery, finance-prod | who, what and when; both sources by name, because the reader cannot see them otherwise | draft |
+| (nothing), names of the controls in a row of a person, node 5.1 | Role of Marcus Hale. Remove Marcus Hale. Cancel the invitation for sam@northwind.com | for assistive technology only; on the screen the words stay "Role", "Remove" and "Cancel" | draft |
+| (nothing), question before a person is removed, node 5.1 | Remove Marcus Hale? They will not be able to sign in to this workspace. Their seat becomes free. Remove Marcus Hale. Cancel | the question names the person, then the consequence. The red button repeats the name | draft |
+| (nothing), the same question for an owner of metrics, node 5.1 | Remove Priya Raman? They will not be able to sign in to this workspace. Their seat becomes free. They own 7 metrics. Cards keep their name until you choose another owner. Remove Priya Raman. Cancel | the last two sentences depend on a decision of the owner about the metrics of a removed person | draft |
+| (nothing), after a person is removed, node 5.1 | Marcus Hale is removed. 1 more seat is free. | toast: the fact | draft |
+| (nothing), after an invitation is sent, node 5.1 | Invitation sent to sam@northwind.com. | toast: the fact | draft |
+| (nothing), after a role is changed, node 5.1 | Marcus Hale is now an Admin. | toast: the fact | draft |
+| (nothing), the email field is empty, node 5.1 | Enter the email address of the person you invite. | what to do, beside the field | draft |
+| (nothing), the email is not an address, node 5.1 | This address is not complete. Write it like sam@northwind.com. | what is wrong, then the fix | draft |
+| (nothing), the email is already invited, node 5.1 | sam@northwind.com was invited on August 12. The invitation is still waiting. | the fact with its date | draft |
+| (nothing), the email belongs to a member, node 5.1 | ana@northwind.com belongs to Ana Ferreira, who is already in this workspace. | the fact, with a name | draft |
+| (nothing), an invitation takes a seat, under Send invitation, node 5.1 | An invitation holds a seat until it is accepted. 3 of 5 seats used. | the first sentence stands on two pages already; here it comes before the action | draft |
+| (nothing), stop a running test, node 3.3 | Stop the test. Then: You stopped the test. The source is not saved. | verb and object, then the fact | draft |
+| (nothing), stop a running query, node 4.5 | Stop the query. Then: You stopped the query. The metric is not saved. | the same | draft |
+| (nothing), the same two for an object already saved, nodes 3.3 and 4.5 | You stopped the test. Your changes are not saved. You stopped the query. Your changes are not saved. | "not saved" alone would be false for a saved source or metric | draft |
+| (nothing), the time of the data, a hint under Query, node 4.4 | To show how old the number is, return the time of its data as a second column. Without it, cards say only when the number was queried. | what to do, then what happens without it | draft |
+| (nothing), Postgres on a new source, what you will need, node 3.2 | A host, a database, a user with read access, and a password. | as for Snowflake | draft |
+| (nothing), fields of Postgres, node 3.2 | Host. Port. Database. User name. Password | the names Postgres uses | draft |
+
+**Draft, the cards of the other eleven metrics.** One page of the card takes the metric from its address. Names, owners and states are those of the registry. The numbers and the definitions are illustrative.
+
+| Metric | Number | Definition | Owner | Source |
+| --- | --- | --- | --- | --- |
+| Activation rate | 41.6% | Share of new accounts that connected a source within 7 days of signing up. | Dana Reyes | Snowflake |
+| Average contract value | not shown, the source is down | Yearly value of all signed contracts, divided by the number of contracts. | Priya Raman | BigQuery |
+| Churned accounts | not shown, the source is down | Accounts whose paid plan ended this month and was not renewed. | Priya Raman | BigQuery |
+| Expansion revenue | not shown, the source is down | Extra monthly revenue this month from accounts that already paid last month. | Priya Raman | BigQuery |
+| Gross margin | not shown, the source is down | Revenue less the direct cost of the service, as a share of revenue, last full month. | Priya Raman | BigQuery |
+| Monthly active accounts | 24,910 | Distinct accounts with at least one session in the last 30 days, counted on the account, not the user. | Dana Reyes | Snowflake |
+| Net revenue retention | 108% | Monthly revenue today from accounts that paid 12 months ago, divided by their revenue then. | Dana Reyes | Snowflake |
+| New accounts | 312 | Accounts created in the last 7 days, without test accounts. | Dana Reyes | Snowflake |
+| Paid seats | 96,240 | Seats on paid plans today, used or not. | Priya Raman | Snowflake |
+| Qualified leads | 1,274 | Leads that sales accepted in the last 30 days, each person counted once. | Priya Raman | Snowflake |
+| Seven day retention | 63.2% | Share of new accounts with a session on the seventh day after signing up. | Priya Raman | Snowflake |

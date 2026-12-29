@@ -53,8 +53,8 @@ for m in re.finditer(r'^### Principle (\d)\. (.+?)\n(.*?)(?=^### |\Z)',sec(V,'Pr
 </article>''')
 assert len(cards)==4
 def grp(title,body,op=False): 
-    n=len([l for l in body.split('\n') if l.startswith('| ')])-2
-    return f'<details class="inv"{" open" if op else ""}><summary>{title}<span>{n}</span></summary>\n{table([l for l in body.strip().split(chr(10)) if l.startswith("|")],"strings")}\n</details>'
+    n=len([l for l in body.split('\n') if l.startswith('| ')])-2*len(re.findall(r'(?m)^[|] ---',body))
+    return f'<details class="inv"{" open" if op else ""}><summary>{title}<span>{n}</span></summary>\n{md(body,"strings") if len(re.findall(r"(?m)^[|] ---",body))>1 else table([l for l in body.strip().split(chr(10)) if l.startswith("|")],"strings")}\n</details>'
 scr=[(a,b) for a,b in re.findall(r'^### (.+?)\n(.*?)(?=^### |\Z)',sec(M,'By screen'),re.S|re.M)]
 S=lambda n,i,t,b:f'''
   <section id="{i}">

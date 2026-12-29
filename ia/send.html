@@ -209,7 +209,7 @@
         <thead><tr><th>State</th><th>What happens</th></tr></thead>
         <tbody>
           <tr><td>Open</td><td>The link is visible and the focus stands on "Copy link", so one key copies it. Where the button cannot copy, the link itself is selected</td></tr>
-          <tr><td>Copied</td><td>Toast from node 0.3. It may auto-dismiss, because nothing is lost: the link is in the clipboard and still on screen</td></tr>
+          <tr><td>Copied</td><td>Toast from node 0.3. It stays until the next page. The link is in the clipboard and still on screen</td></tr>
           <tr><td><strong>Clipboard unavailable</strong></td><td><strong>No error toast.</strong> The link is on screen and selectable, so the fallback is already in view</td></tr>
           <tr><td>Sending a card in any state. <strong>The dialog inherits the state of its card</strong>, and Close returns to it</td><td>Set 2026-12-24. Copying never swaps the card behind the dialog for the ordinary one. <strong>One named exception, the loading card (2.2):</strong> its action opens the ordinary dialog on purpose: the query may have finished by the time of the tap, and then the value is there.</td></tr>
           <tr><td>Sending a card whose source is down</td><td>Allowed, and the link works. The recipient gets the same honest state. <strong>Nothing is blocked here because the number is inconvenient</strong></td></tr>

@@ -29,11 +29,10 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
-| Each row of the registry opens its own card. Today every row opens Weekly active accounts, so a person who tries the prototype gets lost. Needs a definition for each metric | 4.1 | Stage 12 |
-| A toast that goes away by itself. Node 0.3 allows it, nobody drew the state, so it has no movement and no curve for leaving | Node 0.3 | Stage 12 |
+| Each row of the registry opens its own card. Today every row opens Weekly active accounts, so a person who tries the prototype gets lost. Decided: one page takes the metric from its address. The definitions are a draft in `microcopy.md` | 4.1 | Stage 12 |
 | Fields of BigQuery on a new source and in the test, and fields of Postgres anywhere. BigQuery is drawn for a saved source only | 3.2 to 3.4 | Stage 12 |
 | The card of a changed definition as a signed-in analyst sees it, with the date of the change. The words are in `microcopy.md` | 2.5 | Stage 12 |
-| A way to stop a test or a query that is running | 3.3, 4.6 | Stage 12 |
+| A way to stop a test or a query that is running. Decided: a button that returns to the form with what was typed. Words: a draft in `microcopy.md` | 3.3, 4.6 | Stage 12 |
 | New words on the grey page: "its name, its owner, who deleted it and the date", `microcopy.md` | 6.2 | Stage 12 |
 | The registry after the first metric is saved: it shows 12 rows, and the new metric says "Definition changed August 3" | 4.1 | Stage 12 |
 | Headings inside white sheets have different sizes | Forms, People, source section | Stage 12 |
@@ -76,7 +75,7 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | Heading of a public page with no breadcrumb. `page-heading--band` has no air above, so the heading touches the bar. A named variant with the air of the hero, and room between its paragraphs. Found by building Pricing on a copy | 6.2, 6.3 | Stage 12, before Pricing is coloured |
 | The answer after "Request the document": we write to the address. The words are in `microcopy.md`. Owner, 2026-12-29 | 6.2 | Stage 12 |
 | A jump to the very end right after the page loads stops 7 to 12px short in Safari, sometimes. Nothing stays hidden after a scroll. It was so before the sixth audit too | 6.1 | Look again when the show is next changed |
-| The answer after "Update seats". It waits for the price of a seat, question 9 in `research/docs/research.md`. Owner, 2026-12-29 | 5.2 | Stage 12, or later with the price |
+| The answer after "Update seats". It waits for the price of a seat, question 9 in `research/docs/research.md`. Owner, 2026-12-29 | 5.2 | With the price, not at stage 12 |
 
 **Found by the seventh full audit, 2026-12-29.** The report, in Russian: `docs/audit-2026-12-29-second.html`. What had an answer was repaired the same day.
 

@@ -518,3 +518,18 @@ The report, in Russian: `docs/audit-2026-12-29-second.html`, 28 findings. The ow
 - **Scripts count what can be counted:** rules of use 1 to 5 and 9 to 11, a row without its tape, a look given through a container, sizes past the tokens, red outside a deletion, a lost `noindex`. Rules 6 to 8 stay with the eye.
 - **In a window lower than 740px the number is smaller,** `--cap-value`, so the owner line stays on the first screen at 1366 by 650. *Rejected:* an accepted exception.
 - **Assumptions of the audit, not checked:** a loading card becomes "Source is down" after 30 seconds; with fewer than five talks nothing is decided.
+
+### Plan of stage 12, 2026-12-29
+
+The plan, in Russian: `docs/plan-stage-12.html`. 17 grey pages, about 38 new ones, nine batches. The owner took every recommendation. The stage itself has not begun.
+
+- **The stage begins after the fifth interview.** *Why:* new parts change `design/system/`, and the cards of the interviews read it live. Until then only words are written.
+- **The new states of the card are the last batch,** because the interviews may change the card.
+- **One session builds the screens, one batch after another; helpers only check.** *Why:* `design/_build.py` makes every coloured page, so two builders would write one file.
+- **The missing words are drafted now** in `voice/docs/microcopy.md` and wait for the owner's word.
+- **One page of the card takes the metric from its address,** so every row of the registry opens its own card. *Rejected:* eleven more pages.
+- **A running test and a running query can be stopped.** The person returns to the form with what they typed.
+- **No toast goes away by itself in the MVP.** It stays until the next page, so everybody has time to read it.
+- **Postgres gets its form only.** Its test and its errors follow Snowflake.
+- **The look of sign-in is decided on a picture** at the start of batch 2.
+- **The answer after "Update seats" leaves stage 12.** It waits for the price of a seat, question 9 in `research/docs/research.md`.

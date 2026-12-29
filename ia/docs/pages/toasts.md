@@ -46,7 +46,7 @@ WCAG 2.2 SC 2.2.1 Timing Adjustable is **Level A**, and it requires that for eac
 What that means here:
 
 - **A toast that carries an action does not auto-dismiss.** If there is an "Undo", removing it on a timer removes the only route to it.
-- **A toast that only confirms may auto-dismiss**, and the same information stays available: the copied link is in the clipboard, the saved definition is on the screen behind it. Nothing is lost when the toast goes, which is what makes the timer defensible.
+- **In the MVP no toast goes away by itself**, owner, 2026-12-29. Later a toast that only confirms may auto-dismiss, and the same information stays available: the copied link is in the clipboard, the saved definition is on the screen behind it. Nothing is lost when the toast goes, which is what makes the timer defensible.
 - **No toast is the only copy of anything.** That is the rule the criterion turns into a design constraint.
 
 ---

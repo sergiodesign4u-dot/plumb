@@ -110,7 +110,7 @@ Taken from all 69 grey pages, `ia/docs/flows.md` and the states of all 51 compon
 | 12 | A control is pointed at | Answer | Button, Field, Select, Radio | atom | fast | states | Yes |
 | 13 | A radio is chosen | Answer | Radio | atom | fast | states | Yes |
 
-**Needs a state first:** the toast that goes away by itself. Node 0.3 allows it and nobody drew it. Stage 12, the owner, 2026-12-28. Until then every toast stays until the next page, on every screen.
+**No toast goes away by itself in the MVP.** The owner, 2026-12-29. Every toast stays until the next page, on every screen.
 
 **Moment 6, from where:** a plain `.toast` comes from below, in a dialog and in the place of a form that was sent. `toast--strip` under the header comes from above.
 
