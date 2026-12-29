@@ -526,10 +526,11 @@ The plan, in Russian: `docs/plan-stage-12.html`. 17 grey pages, about 38 new one
 - **The stage begins after the fifth interview.** *Why:* new parts change `design/system/`, and the cards of the interviews read it live. Until then only words are written.
 - **The new states of the card are the last batch,** because the interviews may change the card.
 - **One session builds the screens, one batch after another; helpers only check.** *Why:* `design/_build.py` makes every coloured page, so two builders would write one file.
-- **The missing words are drafted now** in `voice/docs/microcopy.md` and wait for the owner's word.
+- **The missing words and the eleven definitions are accepted,** `voice/docs/microcopy.md`, the same day.
+- **A person who owns metrics can be removed.** The question says how many metrics they own, and the cards keep their name until an Admin chooses another owner. *Why:* a card without a name breaks principle 5, and a blocked removal keeps somebody who left the company in the workspace.
 - **One page of the card takes the metric from its address,** so every row of the registry opens its own card. *Rejected:* eleven more pages.
 - **A running test and a running query can be stopped.** The person returns to the form with what they typed.
 - **No toast goes away by itself in the MVP.** It stays until the next page, so everybody has time to read it.
 - **Postgres gets its form only.** Its test and its errors follow Snowflake.
 - **The look of sign-in is decided on a picture** at the start of batch 2.
-- **The answer after "Update seats" leaves stage 12.** It waits for the price of a seat, question 9 in `research/docs/research.md`.
+- **The answer after "Update seats" leaves stage 12.** It waits for the price of a seat, question 9 in `research/docs/research.md`. A rough analysis, with nothing decided in it: `docs/analysis-update-seats.html`.

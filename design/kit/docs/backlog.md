@@ -16,10 +16,10 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 | What is missing | What it was needed for | What closes it | Priority |
 | --- | --- | --- | --- |
-| Names of the controls in a row | Every field is called "Role" and every button "Remove". By ear nobody knows whom they remove | Words in `microcopy.md` | 1 |
-| Question before a person is removed | The node asks for a dialog. There is no text and no grey page. "Remove" stays ordinary on the page, the button of the question is red: the owner, 2026-12-26 | State and words | 1 |
-| Answer after an invitation is sent or a role is changed | The toast exists, its words do not | Words in `microcopy.md` | 2 |
-| Error of the email: empty, wrong, already invited | An empty invitation is sent. The look of an error exists, the words do not | State and words | 2 |
+| Names of the controls in a row | Every field is called "Role" and every button "Remove". By ear nobody knows whom they remove | The words are accepted, in `microcopy.md`. The screen | 1 |
+| Question before a person is removed | The node asks for a dialog. The words are accepted, there is no grey page. "Remove" stays ordinary on the page, the button of the question is red: the owner, 2026-12-26 | State and words | 1 |
+| Answer after an invitation is sent or a role is changed | The toast exists, its words are accepted | State | 2 |
+| Error of the email: empty, wrong, already invited | An empty invitation is sent. The look of an error exists, the words are accepted | State | 2 |
 | Seats in sight while inviting | The node wants the number at that moment. On a phone it stands below all the members | Order of blocks in the node 5.1 | 2 |
 | Mark of a person who has not come yet | The email starts to the left of the names above it | Variant of Owner's mark | 3 |
 | Reason of a blocked "Save" for the keyboard | Both forms, 3.2 and 4.4: Tab skips the button, as it did on People. The look is ready, the screens still use `disabled` | Two screens | 2 |
@@ -29,10 +29,10 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
-| Each row of the registry opens its own card. Today every row opens Weekly active accounts, so a person who tries the prototype gets lost. Decided: one page takes the metric from its address. The definitions are a draft in `microcopy.md` | 4.1 | Stage 12 |
+| Each row of the registry opens its own card. Today every row opens Weekly active accounts, so a person who tries the prototype gets lost. Decided: one page takes the metric from its address. The definitions are accepted, in `microcopy.md` | 4.1 | Stage 12 |
 | Fields of BigQuery on a new source and in the test, and fields of Postgres anywhere. BigQuery is drawn for a saved source only | 3.2 to 3.4 | Stage 12 |
 | The card of a changed definition as a signed-in analyst sees it, with the date of the change. The words are in `microcopy.md` | 2.5 | Stage 12 |
-| A way to stop a test or a query that is running. Decided: a button that returns to the form with what was typed. Words: a draft in `microcopy.md` | 3.3, 4.6 | Stage 12 |
+| A way to stop a test or a query that is running. Decided: a button that returns to the form with what was typed. The words are accepted, in `microcopy.md` | 3.3, 4.6 | Stage 12 |
 | New words on the grey page: "its name, its owner, who deleted it and the date", `microcopy.md` | 6.2 | Stage 12 |
 | The registry after the first metric is saved: it shows 12 rows, and the new metric says "Definition changed August 3" | 4.1 | Stage 12 |
 | Headings inside white sheets have different sizes | Forms, People, source section | Stage 12 |
@@ -75,7 +75,7 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | Heading of a public page with no breadcrumb. `page-heading--band` has no air above, so the heading touches the bar. A named variant with the air of the hero, and room between its paragraphs. Found by building Pricing on a copy | 6.2, 6.3 | Stage 12, before Pricing is coloured |
 | The answer after "Request the document": we write to the address. The words are in `microcopy.md`. Owner, 2026-12-29 | 6.2 | Stage 12 |
 | A jump to the very end right after the page loads stops 7 to 12px short in Safari, sometimes. Nothing stays hidden after a scroll. It was so before the sixth audit too | 6.1 | Look again when the show is next changed |
-| The answer after "Update seats". It waits for the price of a seat, question 9 in `research/docs/research.md`. Owner, 2026-12-29 | 5.2 | With the price, not at stage 12 |
+| The answer after "Update seats". A rough analysis: `docs/analysis-update-seats.html`. It waits for the price of a seat, question 9 in `research/docs/research.md`. Owner, 2026-12-29 | 5.2 | With the price, not at stage 12 |
 
 **Found by the seventh full audit, 2026-12-29.** The report, in Russian: `docs/audit-2026-12-29-second.html`. What had an answer was repaired the same day.
 
