@@ -1,9 +1,11 @@
 /* Number card. Organism. Page: design/kit/card.html.
    Reads: bg-surface; no value lift-page. */
-.card{position:relative;overflow:hidden;border-radius:var(--radius-card);background:var(--bg-surface);box-shadow:var(--shadow-card)}
+.card{print-color-adjust:exact;-webkit-print-color-adjust:exact;position:relative;overflow:hidden;border-radius:var(--radius-card);background:var(--bg-surface);box-shadow:var(--shadow-card)}
 .card:has(>.value--absent,>.value>.skeleton,>.behind>.value--absent){box-shadow:var(--lift-page)}   /* no value: the page is concrete, and so is the shadow */
 .card:not(:has(>.dialog)),.card>.behind{container-type:inline-size}   /* the number answers to the width of its card. Not around a dialog: there it would hold the dialog inside */
 .card__name{padding:var(--space-24) var(--space-card) 0;font-size:var(--size-lede);font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+
+/* on paper a browser drops the grounds: here they carry the tape and the light text on black, so the card keeps them, print-color-adjust above */
 
 /* places of the parts. The state, the tape and the source section run from edge to edge */
 .card .definition:not(.definition--before){padding:var(--space-24) var(--space-card) 0}

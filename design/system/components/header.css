@@ -14,6 +14,8 @@ html:has(.header){scroll-padding-top:4.5rem}   /* a field in focus stops below t
 .header__nav a:hover,.header__menu a:hover,.header__route:hover,.header__account summary:hover{text-decoration:underline;text-decoration-thickness:var(--border-control)}
 .header__nav a[aria-current]:focus-visible{box-shadow:inset 0 -4px var(--line-current),0 0 0 var(--border-focus) var(--line-focus-gap)}
 
+@media(forced-colors:active){.header__nav a[aria-current]{text-decoration:underline;text-decoration-thickness:var(--border-focus)}}   /* a shadow is not drawn there */
+
 /* a narrow window: the name and the account in one line, the places in the next. The first line leaves with the page, the places stay, node 0.1 */
 @media(width<43.75rem){
   .header{top:calc(-1*(var(--space-8) + max(var(--control-small),var(--size-wordmark))));flex-wrap:wrap;gap:0 var(--space-16)}

@@ -1,6 +1,6 @@
 # Five short interviews
 
-Prepared 2026-12-28, repaired after the sixth audit 2026-12-29. The owner has no way to three analysts yet, so the first test in `lean-ux-canvas.md`, block 8, waits. These five talks come before it and before stage 12.
+Prepared 2026-12-28, repaired after the sixth and the seventh audit, 2026-12-29. The owner has no way to three analysts yet, so the first test in `lean-ux-canvas.md`, block 8, waits. These five talks come before it and before stage 12.
 
 Status: nobody has been interviewed yet.
 
@@ -39,7 +39,12 @@ Change the days to your own: in the week of the New Year most people are away. D
 
 The five parts take 25 minutes, the beginning and the sharing of the screen take the rest. Read the lines aloud as they are.
 
-**Before the call:** open the two links below on your side and keep them ready. Ask the person to join from a computer or to share the screen of the phone, otherwise you will not see whether the link is opened.
+**Before the first talk, once:**
+
+- Go through the whole script aloud with a shared screen, with somebody who is not one of the five. Nobody has done it since the last repairs.
+- Check the law on recording a talk where you are and where the person is. It has not been checked yet. Until it is, do not record: write notes by hand and leave the question about recording out.
+
+**Before each call:** open the two links below on your side and keep them ready. Ask the person to join from a computer or to share the screen of the phone, otherwise you will not see whether the link is opened.
 
 - **Begin, in English:** "Thank you for the time. I test my own work today and not you, so there are no wrong answers. May I record this? The recording includes your screen while you share it. Only I will see it, and I will delete it after I have written my notes. May I also publish short quotes, without your name or your company?"
 - **Початок, українською:** «Дякую за ваш час. Сьогодні я випробовую свою роботу, а не вас, тож неправильних відповідей немає. Чи можна записати розмову? Екран, коли ви його покажете, теж потрапить у запис. Дивитимуся тільки я і видалю запис, щойно зроблю нотатки. І чи можна я опублікую короткі цитати без вашого імені й компанії?»
@@ -73,7 +78,7 @@ Then be silent. **Do not mention the link in the message.** Write down whether i
 
 If the link was not opened, ask: "What do you think is behind the link?" / «Як гадаєте, що там за посиланням?» Then: "Please open it now." / «Відкрийте його, будь ласка».
 
-**The page is a prototype.** "Copy link" says "Link copied" and copies nothing, and the address of the owner opens no letter. If the person tries either, say: "At work this would do it. Go on." / «На роботі це спрацювало б. Продовжуймо».
+**The page is a prototype.** "Copy link" says "Link copied" and copies nothing, "Share" does the same, and the address of the owner opens no letter. If the person tries either, say: "At work this would do it. Go on." / «На роботі це спрацювало б. Продовжуймо».
 
 ### 3. The card, 5 minutes
 
@@ -95,9 +100,9 @@ Send [the second card](../interview/number-card-2.html), `https://sergiodesign4u
 
 - What is different? / Що змінилося?
 - Can you compare this number with the one from last week? / Чи можна порівняти цю цифру з тією, що була тиждень тому?
-- Why is this block coloured? Point at the block "The definition changed after this link was made". / Чому цей блок виділено кольором?
+- Why is this block coloured? / Чому цей блок виділено кольором? The person shares the screen, so you cannot point. If they ask which one: "The one that begins with The definition changed." / «Той, що починається словами The definition changed».
 
-**Only the first question counts**, before you ask the second. Understood: any words for "it is counted in another way now", for example users before and accounts now. Not understood: "nothing changed", or "only the number is different". The orange is taken for an error only when they say that something is broken or wrong; "something changed here" is right.
+**Only the first question counts**, before you ask the second. Understood: they say what is counted now, or compare users with accounts, in any words. **Reading the heading aloud, "The definition changed", does not count,** as repeating the title did not on the first card: write "read the heading only". You may repeat the question once, word for word. Not understood: "nothing changed", or "only the number is different". The orange is taken for an error only when they say that something is broken or wrong; "something changed here" is right.
 
 ### 5. The end, 2 minutes
 
@@ -119,20 +124,22 @@ One table for each person, right after the talk. **This repository is public.** 
 | Did anybody ask about it, who answered and how long it took | In their words. Or nobody asked |
 | Was there a number that turned out to be different, and what happened | In their words. Or none |
 | Did they open the link before saying the sentence | Yes or no |
+| What they thought was behind the link, if they had not opened it | Word for word. Or "opened it" |
 | The sentence before the card, and after it | Word for word. With "opened first" or "no sentence, would ask Alex" where that is what happened |
+| What they named first on the card | In their words |
 | Said without help: what is counted | Yes or no |
 | Said without help: how old it is | Yes or no |
 | Said without help: whom to ask | Yes or no |
 | Can the two numbers be compared | Yes or no, and why |
 | How they took "Later than expected" | The data is old, the number is wrong, the page is broken, did not notice |
 | What they said about the drawing under the number | Age of the data, or something else |
-| How they took the changed definition | Counted in another way, or something else |
+| How they took the changed definition | Said what is counted now, read the heading only, or something else |
 | Did they take the orange for an error | Yes or no |
 | What they missed | Word for word |
 
 ## What we decide by it
 
-Written before the first talk, so that the result does not choose its own measure. The thresholds are ours: five people give a direction, not a statistic.
+Written before the first talk, so that the result does not choose its own measure. The thresholds are ours: five people give a direction, not a statistic. **With fewer than five talks nothing below is decided:** invite more people.
 
 **"Checked" means one thing:** with the last real number, before showing it, the person did something. They opened the source, compared it with another number or asked somebody. "I looked at it and it seemed right" is not checking, and neither is a story about another time or about what they usually do. If the person tells such a story, bring them back once: "And with the last number, what did you do before showing it?" / «А з останньою цифрою: що ви робили, перш ніж її показати?»
 
@@ -141,8 +148,9 @@ Written before the first talk, so that the result does not choose its own measur
 | At least 4 of 5 named all three things without help | The card goes into stage 12 as it is, unless a row below says to repair a part of it |
 | 3 or fewer named all three | The part they missed is repaired before stage 12 |
 | 2 or more thought that "Later than expected" means a wrong number or a broken page | Its words and look are repaired before stage 12 |
-| 2 or more did not see that the way of counting had changed | The same for the state "Definition changed" |
-| 2 or more took the orange for an error, or the drawing for something other than age | The owner decides: a sign beside it, other words, or another look |
+| 2 or more did not say what had changed in the counting. "Read the heading only" is one of them | The same for the state "Definition changed" |
+| 2 or more took the orange for an error | The owner decides: a sign beside it, other words, or another look |
+| 2 or more took the drawing for something other than age | The same, counted by itself: one person with the orange and one with the drawing are not two |
 | At least 2 of 5 checked the last real number before showing it | The habit exists. Stage 12 goes on, and we look for analysts for the real test |
 | 1 of 5 | No clear answer. Five more talks, or the owner decides |
 | Nobody did | A warning about the riskiest assumption. The owner decides whether stage 12 starts before the real test |

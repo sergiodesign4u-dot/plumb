@@ -7,7 +7,7 @@
 Field | <code>field-row</code> | Both forms | <div class="field-row"><label class="label" for="fb">User name</label><input class="field" id="fb" type="text" value="plumb_reader"></div>
 Group of radios | <code>choice</code> | Three in a row where there is room, a column on a phone. Connecting a source | <fieldset class="field-row"><legend class="label">Source</legend><div class="choice"><label class="radio"><input type="radio" name="w1" checked> Snowflake</label><label class="radio"><input type="radio" name="w1"> BigQuery</label><label class="radio"><input type="radio" name="w1"> Postgres</label></div></fieldset>
 Secret already set | <code>secret</code> | A key that Plumb keeps and never shows. Editing a source | <div class="field-row"><span class="label">Private key</span><div class="secret"><span>Set, not shown</span><button type="button" class="btn btn--small">Replace</button></div><p class="hint">Nobody can read this key back. Plumb never shows it again.</p></div>
-Secret with an error | <code>secret--error</code> | The bar and the edge of a field with an error | <div class="field-row"><span class="label">Private key</span><div class="secret secret--error"><span>Set, not shown</span><button type="button" class="btn btn--small">Replace</button></div><p class="hint hint--error">Check this first. Plumb never shows a saved key, so select Replace to enter it again.</p></div>
+Secret with an error | <code>secret--error</code> | The bar and the edge of a field with an error | <div class="field-row"><span class="label">Private key</span><div class="secret secret--error"><span>Set, not shown</span><button type="button" class="btn btn--small">Replace</button></div><p class="hint hint--error">Snowflake refused the sign-in. Check this first. Plumb never shows a saved key, so select Replace to enter it again.</p></div>
 }}
 <!-- section use | When to use it -->
 <p>The analyst goes down the rows with the Tab key. A problem is described in the row where it is repaired.</p>
@@ -19,7 +19,7 @@ Secret with an error | <code>secret--error</code> | The bar and the edge of a fi
 {{themes
 Group of radios | <fieldset class="field-row"><legend class="label">Source</legend><div class="choice"><label class="radio"><input type="radio" name="#k" checked> Snowflake</label><label class="radio"><input type="radio" name="#k"> BigQuery</label><label class="radio"><input type="radio" name="#k"> Postgres</label></div></fieldset>
 Secret already set | <div class="field-row"><span class="label">Private key</span><div class="secret"><span>Set, not shown</span><button type="button" class="btn btn--small">Replace</button></div><p class="hint">Nobody can read this key back. Plumb never shows it again.</p></div>
-Secret with an error | <div class="field-row"><span class="label">Private key</span><div class="secret secret--error"><span>Set, not shown</span><button type="button" class="btn btn--small">Replace</button></div><p class="hint hint--error">Check this first. Plumb never shows a saved key, so select Replace to enter it again.</p></div>
+Secret with an error | <div class="field-row"><span class="label">Private key</span><div class="secret secret--error"><span>Set, not shown</span><button type="button" class="btn btn--small">Replace</button></div><p class="hint hint--error">Snowflake refused the sign-in. Check this first. Plumb never shows a saved key, so select Replace to enter it again.</p></div>
 }}
 <!-- section code | Code -->
 <pre class="kit-pre"><code>&lt;div class="field-row"&gt;

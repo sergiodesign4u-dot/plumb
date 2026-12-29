@@ -272,12 +272,6 @@ The usual rules for errors and empty screens assume the person can act. **The re
 
 ### One main action per screen
 
-`wireframes/docs/conventions.md` allows at most one main action, and wording can quietly create a second. All 53 pages were read for buttons drawn as main. **Text rule:** the main action keeps the verb and its object, everything beside it is named neutrally.
-
-| Screen | Two buttons drawn as main | Verdict |
-| --- | --- | --- |
-| Define a metric, all four pages | "Run it" and "Save" | **A drawing error, not a wording one.** Node 4.4 says "Primary: save. Secondary: run", and Connect a source draws its test button correctly. Wording: "Run" stays short, "Save metric" carries the object. **Repaired at step 5:** "Run it" is drawn as secondary in the wireframes and in the node render |
-| Cookie notice | "Open a live example card" and "Accept" | The banner is a layer over the page, so the page keeps its own action. **But "Accept" is drawn louder than "Decline",** which pushes the person toward one answer. Wording: "Accept cookies" and "Decline cookies", equal in form. **Repaired at step 5:** node 7.4 now asks for equal weight and the wireframe draws it |
-| Search results | "Define "pipeline coverage"" and "Define a metric" | Not a pair. One page draws two states, found and not found, and each has one action |
+`wireframes/docs/conventions.md` allows at most one main action, and wording can quietly create a second. **Text rule:** the main action keeps the verb and its object, everything beside it is named neutrally: "Save metric" beside "Run". Two answers of equal right are equal in form: "Accept cookies" and "Decline cookies", node 7.4.
 
 The card has no main action at all, by the decision at node 2.1. "Where this number came from" and "Send this number" stay equal and quiet.

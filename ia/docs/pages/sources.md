@@ -42,7 +42,7 @@
 
 ### Block 2 is dropped, and the global component agrees
 
-**A US B2B company of 50 to 300 people has one to three warehouse connections.** Search over a list of three is dead weight, and a search field that returns everything it is given teaches the analyst that search here is pointless, which is a bad thing to teach on the same product where search is the mechanism that closes R2.
+**A US B2B company of 50 to 300 people has one to three warehouse connections `[?]`.** An assumption with no source; the decision stands on it until somebody is asked. Search over a list of three is dead weight, and a search field that returns everything it is given teaches the analyst that search here is pointless, which is a bad thing to teach on the same product where search is the mechanism that closes R2.
 
 **This is not a deviation from the global bar, it is an agreement with it.** Node 0.1 already says search is a persistent affordance **over the registry**, not a global find-anything. Sources were never in its scope, and this node is where that decision becomes visible.
 

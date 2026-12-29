@@ -81,6 +81,51 @@ for f in glob.glob('design/*.html'):
 t = open('design/_ctx.js').read(); assert not re.search(r'\bgsap\b|\.animate\(|\.style\.(?:transition|animation)|behavior:\s*.smooth', t, re.I), 'design/_ctx.js: moves something. A movement lives in the component, motion.md'
 for f, x in (('public-motion.js', "matchMedia().add('(prefers-reduced-motion: no-preference)'"), ('public-motion-first.js', "matchMedia('(prefers-reduced-motion: reduce)').matches) return")): assert x in open('design/system/scripts/' + f).read(), f'{f}: does not ask about less motion any more'
 for n in MOVES: assert any(f'var(--{n})' in t for t in CSS.values()), f'--{n}: no component reads it'
+# a look belongs to the file of its component: another file may place it and nothing more, architecture.md, "What a component reads"
+def flat(t):   # the rules of a file one by one, the ones inside @media and @container too, without the steps of a movement
+    out, st, buf = [], [], ''
+    for c in t:
+        if c == '{': st.append(buf.strip()); buf = ''
+        elif c == '}':
+            s = st.pop()
+            if not s.startswith('@') and not any(x.startswith('@keyframes') for x in st): out.append((s, buf.strip()))
+            buf = ''
+        elif c == ';' and not st: buf = ''
+        else: buf += c
+    return out
+commas = lambda s: [x.strip() for x in re.split(r',(?![^()]*\))', s)]
+steps = lambda s: re.split(r'[\s>+~]+(?![^()]*\))', re.sub(r':(?:not|has)\((?:[^()]|\([^()]*\))*\)', '', s).strip())   # .a>.b:not(.c) is .a and .b
+base = lambda c: re.split('__|--', c)[0]
+OWN = {}
+for f, t in CSS.items():
+    if '/components/' in f:
+        for s, _ in flat(t):
+            for x in commas(s):
+                if len(steps(x)) == 1:
+                    for c in re.findall(r'\.([a-z][\w-]*)', steps(x)[0]): OWN.setdefault(base(c), set()).add(f)
+PLACES = r'margin(?:-\w+)*|padding(?:-\w+)*|(?:max-|min-)?width|grid(?:-\w+)*|flex|align-self|justify-self|order|position|clip-path|display|--sheet'
+MAY = {('connection.css', 'animation'), ('hero.css', 'opacity')}; met = set()   # the bars stand still in a drawing that waits for nothing; the show hides what it brings in
+for f, t in CSS.items():
+    if '/components/' not in f and '/patterns/' not in f: continue
+    for s, d in flat(t):
+        for x in commas(s):
+            if len(steps(x)) < 2 or not [c for c in re.findall(r'\.([a-z][\w-]*)', steps(x)[-1]) if f not in OWN.get(base(c), {f})]: continue
+            odd = {p.split(':')[0].strip() for p in d.split(';') if p.strip() and not re.fullmatch(PLACES, p.split(':')[0].strip())}
+            met |= {(f.split('/')[-1], p) for p in odd} & MAY; odd -= {p for g, p in MAY if g == f.split('/')[-1]}
+            assert not odd, f'{f}: "{x}" gives another component its look: {sorted(odd)}. A variant is a named modifier in the file of that component'
+assert met == MAY, f'an exception that nothing needs any more: {MAY - met}'
+# a size of text, a space, a corner: a name from tokens.css, not a number
+SIZED = r'(?:^|[;{\s])(font|font-size|(?:margin|padding)(?:-\w+)*|(?:row-|column-)?gap|border-radius):([^;}]+)'
+NUMBERS = {'attribution.css': {'-10px', '10px'}, 'breadcrumb.css': {'-.375rem', '.5rem', '.875rem'}, 'document.css': {'48px', '80px'}, 'form.css': {'2rem', '4.5rem'}, 'hero.css': {'56px', '140px'}, 'connection.css': {'-56px'}}   # optical corrections and three fluid gaps that were here before the check, 2026-12-29
+for f, t in CSS.items():
+    if '/components/' not in f and '/patterns/' not in f: continue
+    got = {n for _, v in re.findall(SIZED, t) for n in re.findall(r'(?<![\w.-])-?(?:\d+\.?\d*|\.\d+)(?:px|rem|pt)\b', v) if float(re.sub('[a-z]+', '', n))}; may = NUMBERS.get(f.split('/')[-1], set())
+    assert got == may, f'{f}: a size past tokens.css {sorted(got - may)}' if got - may else f'{f}: an exception in NUMBERS that nothing needs any more {sorted(may - got)}'
+# red deletes and does nothing else
+for f, t in CSS.items(): assert f.endswith(('/tokens.css', '/button.css')) or not re.search(r'--(?:bg|text|line)-delete\b|--color-(?:danger|rose)\b', t), f'{f}: red. It deletes and does nothing else, CLAUDE.md'
+for s, d in flat(CSS['design/system/components/button.css']): assert '-delete' not in d or all('.btn--danger' in x for x in commas(s)), f'button.css: "{s}" is red. Only a button that deletes is'
+# nothing here is for a search engine: these are drawings of the product
+for f in glob.glob('design/*.html') + glob.glob('design/kit/*.html') + glob.glob('research/interview/*.html'): assert '<meta name="robots" content="noindex">' in open(f).read(), f'{f}: lost its noindex'
 # width: two points, named in tokens.css; thresholds of containers, listed in responsive.md; nothing in the file of a screen
 RESP = open('design/kit/docs/responsive.md').read(); resp = dict(re.findall(r'^## (.+?)\n(.*?)(?=^## |\Z)', RESP, re.M | re.S))
 BP = {v for n, v in P.items() if n.startswith('bp-')}; assert len(BP) <= 2, 'a third point is a decision of the owner'

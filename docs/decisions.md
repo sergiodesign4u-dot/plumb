@@ -506,3 +506,15 @@ The report, in Russian: `docs/audit-2026-12-29.html`, 31 findings. The owner too
 - **The words of the request for a workspace and the answers after the two forms are accepted** as they stand in `voice/docs/microcopy.md`. They get their screens at stage 12.
 - **A new toast takes the place of the old one.** *Why:* rule of use 9, one message at a time.
 - **A number on a slip has the width of its slip as a ceiling,** as the number on the card has had since the second audit.
+
+### Seventh full audit, stages 01 to 11, 2026-12-29
+
+The report, in Russian: `docs/audit-2026-12-29-second.html`, 28 findings. The owner took every recommendation.
+
+- **On the second card of the interview, reading the heading aloud does not count.** The person says what is counted now, or compares users with accounts. *Why:* the heading already holds the answer, as the title did on the first card.
+- **The card names the person who saved the change, and the model keeps that name.** Privacy and Trust and security say so, and the form warns: "Your name and the date will appear on them." *Why:* the card promised who changed the definition, and only the owner was stored, who may be somebody else. *Rejected:* a card with the date and the owner only.
+- **`wireframes/` opens at the start of stage 12 for new grey pages of the undrawn states and three outdated lines of `screens.md`.** The old screens stay as they are. *Rejected:* a second source in `design/`, because then the build has nothing to compare with.
+- **The words for five states and two messages are accepted,** `voice/docs/microcopy.md`, ten rows. They get their screens at stage 12.
+- **Scripts count what can be counted:** rules of use 1 to 5 and 9 to 11, a row without its tape, a look given through a container, sizes past the tokens, red outside a deletion, a lost `noindex`. Rules 6 to 8 stay with the eye.
+- **In a window lower than 740px the number is smaller,** `--cap-value`, so the owner line stays on the first screen at 1366 by 650. *Rejected:* an accepted exception.
+- **Assumptions of the audit, not checked:** a loading card becomes "Source is down" after 30 seconds; with fewer than five talks nothing is decided.

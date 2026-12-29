@@ -183,7 +183,7 @@ Every role of colour has a pair in the dark theme, and the pair is counted again
 
 | Role | Token | Phone 360 | Desktop 1280 | Where |
 | --- | --- | --- | --- | --- |
-| Value | `--size-value` | 106px / 900 | 229px / 900 | The number. The width of the card is the ceiling |
+| Value | `--size-value` | 106px / 900 | 229px / 900 | The number. The width of the card is the ceiling, and in a window lower than 740px its height, `--cap-value` |
 | Absent value | `--size-absent` | 40px / 900 | 72px / 900 | The words in place of a number |
 | Section title | `--size-title` | 28px / 900 | 40px / 900 | Source section, send dialog |
 | Definition | `--size-def` | 20px / 500 | 26px / 500 | The current definition |

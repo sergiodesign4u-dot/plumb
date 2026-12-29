@@ -31,7 +31,7 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | --- | --- | --- |
 | Each row of the registry opens its own card. Today every row opens Weekly active accounts, so a person who tries the prototype gets lost. Needs a definition for each metric | 4.1 | Stage 12 |
 | A toast that goes away by itself. Node 0.3 allows it, nobody drew the state, so it has no movement and no curve for leaving | Node 0.3 | Stage 12 |
-| Fields of BigQuery and Postgres. The drawn form is Snowflake only | 3.2 to 3.4 | Stage 12 |
+| Fields of BigQuery on a new source and in the test, and fields of Postgres anywhere. BigQuery is drawn for a saved source only | 3.2 to 3.4 | Stage 12 |
 | The card of a changed definition as a signed-in analyst sees it, with the date of the change. The words are in `microcopy.md` | 2.5 | Stage 12 |
 | A way to stop a test or a query that is running | 3.3, 4.6 | Stage 12 |
 | New words on the grey page: "its name, its owner, who deleted it and the date", `microcopy.md` | 6.2 | Stage 12 |
@@ -77,3 +77,15 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | The answer after "Request the document": we write to the address. The words are in `microcopy.md`. Owner, 2026-12-29 | 6.2 | Stage 12 |
 | A jump to the very end right after the page loads stops 7 to 12px short in Safari, sometimes. Nothing stays hidden after a scroll. It was so before the sixth audit too | 6.1 | Look again when the show is next changed |
 | The answer after "Update seats". It waits for the price of a seat, question 9 in `research/docs/research.md`. Owner, 2026-12-29 | 5.2 | Stage 12, or later with the price |
+
+**Found by the seventh full audit, 2026-12-29.** The report, in Russian: `docs/audit-2026-12-29-second.html`. What had an answer was repaired the same day.
+
+| What is missing | Where it shows | Who closes it |
+| --- | --- | --- |
+| Two messages: an action failed, and no connection, for the analyst and for a reader with a card open. Neither has a screen or a state in the list. The words are accepted, in `microcopy.md` | Node 0.3, 2.1 | Stage 12 |
+| Three outdated lines in `wireframes/docs/screens.md`: 13, 60 and 152 speak of the forms and the header as not drawn yet | `wireframes/docs/screens.md` | Stage 12, when the owner opens the folder |
+| "Later than expected" and "Definition changed" together. The rule is in node 0.4 | 2.3 with 2.5 | Stage 12 |
+| The words "who saved it" on the grey page, as on Privacy | 6.2 | Stage 12 |
+| The card under the open send dialog loses its two buttons and becomes 128px shorter. The grey page is built so | 2.8 | Stage 13, a line of the handoff |
+| A printed card has no date of printing | 2.1 | Stage 13, a line of the handoff |
+| Pages of the project, not of the product, move sideways on a phone with text of 200%: up to 237px at 360px, `kit/connection.html` the most | `ia/`, `voice/`, `design/kit/`, `research/` | No date. Rare |

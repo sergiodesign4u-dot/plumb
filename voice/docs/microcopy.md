@@ -224,7 +224,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Sources - Plumb | unchanged | vocabulary D1, noindex | `sources`, `sources-empty` |
 | Sources | unchanged | fixed heading (count is data) | `sources`, `sources-empty` |
 | Connect a source | unchanged | D9, fixed button | `sources`, `sources-empty` |
-| Name, sorted A to Z | unchanged | fits voice.md | `sources` |
+| Name, sorted A to Z | Name | the arrow shows the order, as in the registry; the words of the order stay for assistive technology. The frozen wireframe keeps the old words until stage 12 | `sources` |
 | Name | unchanged | fixed column name | `sources-empty` |
 | State at last run | Last known state | D6: "last run" is dropped | `sources`, `sources-empty` |
 | Metrics on it | unchanged | fits voice.md | `sources`, `sources-empty` |
@@ -256,7 +256,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Written to us once. It is never shown back, here or anywhere else. | Nobody can read this key back. Plumb never shows it again. | hint says who will see it | `connect-source` |
 | Set, not shown | unchanged | fits voice.md | `connect-source-testing`, `connect-source-error` |
 | Replace | unchanged | neutral secondary button | `connect-source-testing`, `connect-source-error` |
-| Check this first. The key is never shown back, so replacing it is one action. | Check this first. Plumb never shows a saved key, so select Replace to enter it again. | error: what to fix beside the field | `connect-source-error` |
+| Check this first. The key is never shown back, so replacing it is one action. | Snowflake refused the sign-in. Check this first. Plumb never shows a saved key, so select Replace to enter it again. | error: what happened and what to fix, beside the field. The first sentence was added on 2026-12-29: on a phone the banner may stand above the screen. The frozen wireframe has no such sentence | `connect-source-error` |
 | Account identifier | unchanged | exact name on analyst screen | `connect-source`, `connect-source-testing`, `connect-source-error` |
 | Where do I find this? | unchanged | D18, fixed | `connect-source`, `connect-source-testing`, `connect-source-error` |
 | Database | unchanged | fits voice.md | `connect-source`, `connect-source-testing`, `connect-source-error` |
@@ -360,7 +360,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | The definition did not run. The source answered with an error. Your definition is unchanged and nothing has been saved. | The query did not run. Snowflake answered with an error. Your definition is unchanged and nothing was saved. | Error the person can fix: what happened, what is still true | `define-metric-error` |
 | Table FACT_SESSION was not found in ANALYTICS.PROD. | Table FACT_SESSION was not found in ANALYTICS.PROD. Check the table name. | Field error names the fix | `define-metric-error` |
 | Save stays closed until the definition runs. | You can save this metric after the query runs. | Say what is there. While it runs too, since 2026-12-27 | `define-metric-error`, `define-metric-running` |
-| Cards already sent will show that this definition changed. | If you save, cards already sent will show that this definition changed. | R3: names the consequence, and says when it comes. Changed by the owner on 2026-12-26: beside a failed run the old words read as already done | `define-metric-editing`, and running, ran and error while editing |
+| Cards already sent will show that this definition changed. | If you save, cards already sent will show that this definition changed. Your name and the date will appear on them. | R3: names the consequence, and says when it comes. Changed by the owner on 2026-12-26: beside a failed run the old words read as already done. The second sentence: the owner, 2026-12-29, because the card names who saved the change | `define-metric-editing`, and running, ran and error while editing |
 | Anyone who opens a link made before today will see what it used to say, next to what it says now. | (removed) | Not true of a link older than the previous definition. Owner, 2026-12-27 | `define-metric-editing` |
 | Previous, declared by Dana Reyes on 3 August | Definition before August 3 | D2, D14; same label as the card | `define-metric-editing` |
 | select count(distinct account_id) from fact_sessions where ts > dateadd(day, -7, current_date) | not ours | customer content | `define-metric`, `define-metric-editing`, `define-metric-running` |
@@ -477,7 +477,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Nothing that identifies you. A card is opened at a permanent link with no account. We count how often a metric is opened, and that count names nobody. | Anyone with the link can open the card. They do not need an account, and nothing that identifies them is kept. We count how often a metric is opened, the state it showed and how often its source was opened, without who opened it. For people who sign in, we keep their name and work email. | fixed reader wording; full list includes name and work email. Changed by the owner on 2026-12-26 after the second audit; the frozen wireframe keeps the old words | `privacy` |
 | What does Plumb hold, and what does it never hold? | What does Plumb keep, and what does it never keep? | D16: one verb, keeps | `privacy` |
 | Metric definitions, in words | Metric names and definitions, including the previous one, and the query behind each | brief: full list of what we keep, four items. Changed by the owner on 2026-12-24 after the full audit; the frozen wireframe keeps the old words | `privacy`, `trust-security`, `trust-security-document` |
-| Owners, and the date on each claim | The owner and date of each definition, and a contact for questions if the owner gave one. For a deleted metric: its name, its owner, who deleted it and the date | brief: full list of what we keep, four items. Changed by the owner on 2026-12-24 after the full audit; the frozen wireframe keeps the old words | `privacy`, `trust-security`, `trust-security-document` |
+| Owners, and the date on each claim | The owner and date of each definition, who saved it, and a contact for questions if the owner gave one. For a deleted metric: its name, its owner, who deleted it and the date | brief: full list of what we keep, four items. Changed by the owner on 2026-12-24 and 2026-12-29; the frozen wireframe keeps the old words | `privacy`, `trust-security`, `trust-security-document` |
 | Connection settings, with secrets write-only | Connection settings, with secrets nobody can read back, and the times of the last successful run and of its data | brief: full list of what we keep, four items. Changed by the owner on 2026-12-26 after the second audit; the frozen wireframe keeps the old words | `privacy`, `trust-security`, `trust-security-document` |
 | The link a card was sent as | The name and work email of people who sign in. How often a metric is opened, the state it showed and how often its source was opened, without who opened it | brief: full list of what we keep, four items; old item was false. Changed by the owner on 2026-12-26 after the second audit; the frozen wireframe keeps the old words | `privacy`, `trust-security`, `trust-security-document` |
 | We hold | We keep | D16 | `privacy`, `trust-security`, `trust-security-document` |
@@ -806,3 +806,18 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 | (nothing), after it is sent, node 6.7 | Your request was sent. A person replies to the address you gave, and the reply carries their name. | as after a message, with no promise of a time | not drawn, stage 12 |
 | (nothing), after "Request the document", node 6.2 | Your request was sent. A person writes to the address you gave about the NDA and the document. | the fact, then what comes next. Owner, 2026-12-29 | not drawn, stage 12 |
 | (nothing), the card of a signed-in analyst for 30 days after a change, nodes 2.1 and 0.4 | Definition changed August 3 | the words of the registry, beside the definition. Owner, 2026-12-27 | not drawn, stage 12 |
+
+**Accepted by the owner, 2026-12-29, not drawn yet.** Written for the five states and two messages that had no words. They get their screens at stage 12.
+
+| Was | Became | Rule | Pages |
+| --- | --- | --- | --- |
+| (nothing), the registry cannot be reached, node 4.1 | Plumb could not load your metrics. Try again. Search does not work until they load. | what happened, then the step. Never an empty result | none yet, stage 12 |
+| (nothing), the registry after a metric was deleted, node 4.1 | Weekly active accounts is deleted. Its links now say who deleted it and when. | toast: the fact, then what a reader will see | none yet, stage 12 |
+| (nothing), confirming the deletion of a source with no metrics, node 3.2 | Delete Snowflake, ANALYTICS.PROD? No metric reads from this source. Plumb will delete its connection settings and its key. This cannot be undone. Delete source. Cancel | the question names the object, then the consequence | none yet, stage 12 |
+| (nothing), after it, node 3.1 | Snowflake, ANALYTICS.PROD is deleted. | toast: the fact | none yet, stage 12 |
+| (nothing), testing BigQuery, node 3.3 | Reaching BigQuery. Signing in as plumb-reader. Looking for finance-prod | the three steps of Snowflake in BigQuery's own names | none yet, stage 12 |
+| (nothing), BigQuery refused, node 3.4 | BigQuery refused the sign-in. Plumb reached BigQuery, so your network is not the cause. Check the service account and its key, then test the connection again. | what happened, then the fix | none yet, stage 12 |
+| (nothing), from a card whose source is down, for a signed-in analyst, node 2.4 | Check the source | the step, beside "Source is down". The card of a reader does not change | none yet, stage 12 |
+| (nothing), an action failed, node 0.3 | Weekly active accounts was not deleted. Try again. | toast: what did not happen, by name, then one step | none yet, stage 12 |
+| (nothing), no connection while signed in, node 0.3 | You are offline. The metric is not saved. Save it again when you are back online. | toast: the cause, what did not happen, then the step | none yet, stage 12 |
+| (nothing), a card that is open when the connection goes, node 2.1 | You are offline. This number was queried at 2:25 PM. | for a reader: what is on the page stays true, with its time | none yet, stage 12 |

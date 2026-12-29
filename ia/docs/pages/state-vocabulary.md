@@ -56,6 +56,7 @@ Three states, and **there is no fourth**. "Healthy" is not a state in this produ
 | --- | --- | --- |
 | Source down and definition changed | **Both are shown**, source down first | They are different facts, and hiding one would mean choosing which truth the reader gets |
 | Empty and definition changed | Both, empty first | The absent value is the more immediate answer to "can I use this" |
+| Later than expected and definition changed | Both. The lateness first, nearer to the number, the change under it | The first is about the data, the second about the meaning. No screen until stage 12. 2026-12-29 |
 | Source down and empty | Impossible | An unreachable source cannot return an empty result |
 
 **No state is ever collapsed into a single worst-case indicator**, and no aggregate score is ever computed from them. `CLAUDE.md` design principle 2 forbids both by name.
@@ -78,7 +79,7 @@ Three states, and **there is no fourth**. "Healthy" is not a state in this produ
 | --- | --- |
 | The card (2.1) | In full, in words, beside the value. The primary place. **"Data as of" is the time the data belongs to, "Queried at" is when Plumb asked** |
 | Registry rows (4.1) | Compact: the state name and the age, no explanation. **The age is there whenever the query returned a time:** "Definition changed" and "Later than expected" are added after it and never replace it. With no time, the row says only "Queried at 2:25 PM". **An empty answer has its own words, decided 2026-12-27:** "The query ran and returned nothing. Queried at 2:25 PM", or an empty metric would look healthy. **"Later than expected" is judged at the moment of the last query** and "Queried at" stands beside it, because the row asks the source nothing and the data may be fresh by now. **"Definition changed August 3" stays for 30 days after the change**, counted from the change itself, because a list has no link to compare with. The 30 days are ours and untested. The row links to the card, where the full form lives |
-| Definition editor (4.7) | As a consequence: "If you save, cards already sent will show that this definition changed." |
+| Definition editor (4.7) | As a consequence: "If you save, cards already sent will show that this definition changed. Your name and the date will appear on them." |
 | Search results (4.3) | Same compact form as the registry |
 | Sources (3.1) | Compact: "Last successful run: 2:05 PM, 20 minutes ago", because a source has no time of data of its own, or "Source is down. Last successful run: 7:40 AM" |
 | Connection form (3.2) | "Source is down" on a connection that exists and does not answer |

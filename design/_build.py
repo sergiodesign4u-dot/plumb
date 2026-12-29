@@ -92,7 +92,7 @@ DECOR['lost'] = art('connection connection--plain connection--lost', '<b>plumb.a
 # Words and routes the owner changed after wireframes/ was frozen: the audit of 2026-12-24. The words live in voice/docs/microcopy.md.
 # They are applied to the wireframe text itself, so the check of differences below compares everything else.
 SHOWN = '<b>Cards already sent will show that this definition changed.</b>'
-IF_SAVED = '<b>If you save, cards already sent will show that this definition changed.</b>'
+IF_SAVED = '<b>If you save, cards already sent will show that this definition changed.</b> Your name and the date will appear on them.'   # the owner, 2026-12-29
 BOTH = ' Anyone who opens a link made before this change will see both the new definition and the previous one.'   # not true of a link older than the previous definition; out by the owner, 2026-12-27
 CADENCE = 'Choose how often this source actually updates.'
 AGAIN = 'The number is queried again when the card is opened, so it can differ from this one.'
@@ -127,6 +127,7 @@ def edits(name, t):
         t = edit_line(t)
     if name == 'product-page-card-down.html': sub('href="number-card.html">Open an example card', 'href="number-card-source-down.html">Open an example card', 2)
     if name == 'number-card-loading.html': sub('class="wf-skeleton" aria-label', 'class="wf-skeleton" role="img" aria-label')
+    if name == 'connect-source-error.html': sub('>Check this first. Plumb never shows', '>Snowflake refused the sign-in. Check this first. Plumb never shows')   # the banner may stand above the screen: the control names the reason too
     if name.startswith('connect-source'):
         sub(CADENCE, CADENCE + ' Cards say "Later than expected" when data is more than twice this old.')
         sub('Choose a name your team will recognize.', 'Readers see this name in the source section. Choose one your team will recognize.')
@@ -183,6 +184,7 @@ def edits(name, t):
         t, k = re.subn(r'(<(?:p|div) class="wf-(?:actions wf-form__actions|formacts)">)', lambda x: x[1] + '\n          <span class="wf-hint actions__why" id="save-note" hidden>' + why + '</span>', t, count=1); assert k == 1 and t.count('id="save-note"') == 1, name
     if name == 'privacy.html':
         sub('and the query behind each metric</li>', 'and the query behind each</li>')
+        sub('<li>The owner and date of each definition, and a contact', '<li>The owner and date of each definition, who saved it, and a contact')   # the owner, 2026-12-29: the card names who changed it
         sub('its name, owner and the date</li>', 'its name, its owner, who deleted it and the date</li>')
         sub('We count how often a metric is opened, without who opened it.', 'We count how often a metric is opened, the state it showed and how often its source was opened, without who opened it.')   # the owner, 2026-12-26
         sub('and the time of the last successful run</li>', 'and the times of the last successful run and of its data</li>')
@@ -382,6 +384,31 @@ for f in files:   # every label and every question has its look, a deletion is n
     bare = re.findall(r'<details(?![^>]*\bclass=)[^>]*>', t); assert not bare, f'{f}: a question without a class. Give it class="disclosure" in the branch of this screen, as product() does'
     assert not any('btn--danger' in x for x in re.findall(r'<form.*?</form>', t, re.S)), f'{f}: a deletion inside a form. It stands under the sheet, rule of use 11'
     for s in re.findall(r'<button[^>]*type="submit"[^>]*disabled>Save', t): assert 'aria-describedby="save-note"' in s and t.count('id="save-note"') == 1, f
+def whole(t, start, tag):   # the text of every element that opens with start, nesting counted
+    out = []
+    for m in re.finditer(start, t):
+        depth = 0
+        for x in re.finditer(rf'<(/?){tag}\b', t[m.start():]):
+            depth += -1 if x[1] else 1
+            if not depth: out.append(t[m.start():m.start() + x.start()]); break
+    return out
+KEEPS = ('If you save, cards already sent', 'read from this source')   # a banner that names a consequence stays beside an answer, rule of use 9
+for f in files:   # the rules of use that can be counted, architecture.md. Rules 6, 7 and 8 are for the eye
+    t = re.search(r'<div class="page.*(?=<script src="_ctx)', open(f'{D}/{f}').read(), re.S)[0]
+    has = lambda c, s=t: len(re.findall(rf'class="(?:[^"]* )?{c}(?: [^"]*)?"', s))
+    dialogs = whole(t, r'<section class="dialog[ "]', 'section'); rest = t
+    for d in dialogs: rest = rest.replace(d, '')
+    live = [x for x in re.findall(r'<(?:a|button)\b[^>]*class="[^"]*\bbtn--main(?![\w-])[^>]*>', t) if not re.search(r'\sdisabled\b|aria-disabled="true"', x)]
+    assert len(live) <= 1, f'{f}: {len(live)} main buttons that can be pressed, rule of use 1'
+    assert not any(has('btn--main', c) for c in whole(rest, r'<article class="card[ "]', 'article')), f'{f}: a main button on the card, rule of use 2'
+    assert has('value') == len(re.findall(r'<p class="value[ "](?:(?!</p>).)*</p>\s*<(?:p|div) class="state"', t, re.S)), f'{f}: a value without its state right after it, rule of use 3'
+    assert has('card') <= 1, f'{f}: two cards, rule of use 4'
+    assert not (has('header') and (has('card') or has('bar'))), f'{f}: the header of the analyst over a card or beside the public bar, rule of use 5'
+    said = [b for b in re.findall(r'<(?:p|div) class="banner[ "].*?</(?:p|div)>', t, re.S) if 'banner--blocked' not in b and not any(k in b for k in KEEPS)]
+    assert len(said) <= 1 and has('toast') <= 1 and not (said and has('toast')), f'{f}: {len(said)} banners and {has("toast")} toasts, rule of use 9'
+    assert len(dialogs) == has('dialog') <= 1 and not (dialogs and has('source-section')), f'{f}: two layers over the page, rule of use 10'
+    assert not has('btn--danger-main', rest), f'{f}: a full red button outside a dialog, rule of use 11'
+    bare = [x for x in re.findall(r'<td[^>]*class="list__state"[^>]*>.*?</td>', t, re.S) if 'class="tape' not in x]; assert not bare, f'{f}: a row says how old a number is and has no tape: {bare[0][:120]}. Give the cell data-age in the branch of this screen, as the registry does'
 open(f'{D}/index.html', 'w').write('''<!doctype html>
 <html lang="en">
 <head>

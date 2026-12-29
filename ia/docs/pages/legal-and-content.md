@@ -69,7 +69,7 @@ The live privacy notice writes its sections as questions: "What personal data do
 
 ### 6.6, terms of service
 
-**Standard US B2B terms, on the shell, with the date.** The only structural note: **the prior-agreement clause already used at node 1.1** ("unless a prior agreement is in effect") exists because in this market the contract is usually signed before anybody logs in, and the two places have to agree.
+**Standard US B2B terms, on the shell, with the date.** The only structural note: **the prior-agreement clause already used at node 1.1** ("unless a prior agreement is in effect") exists because in this market the contract is usually signed before anybody logs in `[?]`, and the two places have to agree.
 
 ### 6.7, support and contact, and it is the exception
 

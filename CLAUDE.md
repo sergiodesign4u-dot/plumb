@@ -40,7 +40,7 @@ Two behavioural groups, and the data does not give a third. Full detail with sou
 
 ## MVP scope
 
-**The core, what we have to win on:** the number card carrying provenance; three named states ("as of", "source is down", "definition changed after this was saved"); attribution on the claim, who declared the definition and when; the card readable with no account at one permanent URL per metric.
+**The core, what we have to win on:** the number card carrying provenance; three named states ("as of", "source is down", "definition changed after this link was made"); attribution on the claim, who declared the definition and when; the card readable with no account at one permanent URL per metric.
 
 **Necessary, but not the core:** one data source connection; metric registry with definition and owner; search and jump to a metric by name. These are here because the core cannot run without them, not because we win on them. The registry in particular is the one thing the market already closes.
 
@@ -66,14 +66,14 @@ What analysts pay is a hypothesis, open until question 9 in `research/docs/resea
 
 **Metadata only.** No copy of customer data rows. The number is pulled from the source at read time. This keeps the compliance surface on our own infrastructure rather than on someone else's rows, and it becomes a sales argument rather than an excuse. Honest cost: without a copy we cannot show what a value was a month ago unless the source itself provides it, which is consistent with deep version history already being out of MVP.
 
-**SOC 2 Type II** is the real purchasing gate in US B2B at this company size. Named as a later goal, not MVP, but it needs a trust surface in the IA. GDPR becomes a separate decision when the first EU customer appears. CCPA barely applies to B2B metadata. HIPAA out of scope.
+**SOC 2 Type II** is the real purchasing gate in US B2B at this company size `[?]`, from our brief. Named as a later goal, not MVP, but it needs a trust surface in the IA. GDPR becomes a separate decision when the first EU customer appears. CCPA: its exemption for business contacts expired on December 31, 2022 (`https://oag.ca.gov/privacy/ccpa`, read as a search excerpt, 2026-12-29). Whether Plumb falls under its thresholds is not checked `[?]`: check it before the full privacy policy. HIPAA out of scope `[?]`.
 
 ## Design principles
 
 A principle is useful only when it forbids something. Each of these carries what it forbids.
 
 1. **A number is never shown bare.** Freshness and source state sit beside the value where it is read, not one click away. *Forbids:* a large figure with no timestamp, freshness pushed into a footer or a tooltip.
-2. **Doubt is a state, not an error, and not an incident.** "Source is down", "definition changed", "data is stale" get full informational treatment with their own look. Ours is an annotation on a number: no assignee, no severity, nothing to close. *Forbids:* hiding a broken number, replacing it with a dash and no explanation, one red style for every kind of doubt, an incident workflow around a number, any aggregate trust score or health percentage.
+2. **Doubt is a state, not an error, and not an incident.** "Source is down", "definition changed" and the overdue "Later than expected" get full informational treatment with their own look. Ours is an annotation on a number: no assignee, no severity, nothing to close. *Forbids:* hiding a broken number, replacing it with a dash and no explanation, one red style for every kind of doubt, an incident workflow around a number, any aggregate trust score or health percentage.
 3. **The definition outweighs the visualisation.** The definition text is the main object on the screen, the chart illustrates it. *Forbids:* a screen that opens on a chart with the definition collapsed, any drift towards being another dashboard.
 4. **Explanation in place, depth on request.** One line of provenance is visible immediately, the source of the number opens on action, one hop and no further. *Forbids:* a dependency tree as the opening state, a modal as the only route to the source.
 5. **Every claim carries a name and a time.** Who declared the definition and when it last changed is always visible. *Forbids:* anonymous changes, "updated recently" instead of a date.
@@ -127,7 +127,7 @@ Rules from stage 03a, not a retelling of the map. The map itself is `ia/docs/sit
 
 ## Wireframes
 
-**`wireframes/` is grey and frozen since stage 05 closed; opening it is the owner's decision only.** Later stages work on copies in `design/` and take the words from `microcopy.md`, including the states that have words and no screen yet. *Forbids:* painting a wireframe, and editing a screen's structure in a colour copy instead of at its source.
+**`wireframes/` is grey and frozen since stage 05 closed; opening it is the owner's decision only.** Decided 2026-12-29: at the start of stage 12 it opens for new grey pages of the undrawn states and three outdated lines of `screens.md`; the old screens stay as they are. Later stages work on copies in `design/` and take the words from `microcopy.md`, including the states that have words and no screen yet. *Forbids:* painting a wireframe, and editing a screen's structure in a colour copy instead of at its source.
 
 **The reference screen, the contrast screen and the first flow are recorded at the top of `wireframes/docs/screens.md`**, and that path is what later stages read. *Forbids:* a second edition of any of the names anywhere else, including here.
 
@@ -143,7 +143,7 @@ Rules in `voice/docs/voice.md`, every string in `voice/docs/microcopy.md`. Say w
 
 **Colour copies are generated.** `python3 design/_build.py` rebuilds them from `wireframes/` with the classes of the system and must report no structural differences and no class without a rule. `python3 design/_system.py` rebuilds the showcase and stops when a pair of colours fails its contrast. `python3 design/_hub.py` rebuilds `design/overview.html` and the registry of the panel, after a new screen. *Forbids:* editing `design/*.html` or `design/kit/*.html` by hand, and a rule that restyles any component through its container: a variant is a named modifier.
 
-**A new screen follows the steps in `design/kit/docs/architecture.md`, "A new screen in colour",** and is then checked against the eleven rules of use there, one by one.
+**A new screen follows the steps in `design/kit/docs/architecture.md`, "A new screen in colour",** and is then checked against the eleven rules of use there: `_build.py` counts rules 1 to 5 and 9 to 11, the eye reads 6 to 8.
 
 **The system has two levels of tokens, not three,** a raw value and a role of colour, and a role lives in both themes or does not exist. The dark theme stays in the system and is not in the product for the MVP. Rules: `design/kit/docs/architecture.md`.
 
@@ -175,7 +175,7 @@ Rules in `voice/docs/voice.md`, every string in `voice/docs/microcopy.md`. Say w
 
 **Data:** Postgres for our own objects only (definitions with their queries, owners, connection settings, the previous definition). Customer rows are not stored. Queries go to the customer's source (Snowflake, BigQuery, Postgres) at read time through a query service. This follows from metadata only, so it is a requirement rather than a preference.
 
-**Auth:** OIDC / SAML SSO through a provider (WorkOS or Auth0). US B2B asks about SSO in the first call, and hand-rolled auth costs more here than it looks.
+**Auth:** OIDC / SAML SSO through a provider (WorkOS or Auth0). US B2B asks about SSO in the first call `[?]`, and hand-rolled auth costs more here than it looks.
 
 **Hosting:** GitHub and GitHub Pages hold the repository and every HTML page this pipeline produces. Static hosting cannot run the product; its runtime hosting is not decided.
 

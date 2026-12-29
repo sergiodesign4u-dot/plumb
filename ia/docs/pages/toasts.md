@@ -15,7 +15,7 @@ Design principle 2 in `CLAUDE.md` says doubt is a state and not an incident, and
 | Kind of thing | Where it goes | Why |
 | --- | --- | --- |
 | The source is unreachable | **State on the card** (2.4) | It is a fact about the number, not something that happened to the reader |
-| The definition changed after this was saved | **State on the card** (2.5) | Same |
+| The definition changed after this link was made | **State on the card** (2.5) | Same |
 | The query returned nothing | **State on the card** (2.6) | Same |
 | The link was copied | **Toast** | The person did it, it succeeded, and there is nothing left on screen to show it |
 | The definition was saved | **Toast** | Same |

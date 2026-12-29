@@ -118,7 +118,14 @@ document.addEventListener('click', function (e) {
 /* A form that came back with an error starts on the control to repair, unless the focus has just been given back to a button. The banner is read out as an alert. */
 (function () {
   var bad = document.querySelector('main [aria-invalid=true], main .secret--error .btn');
-  if (bad && !document.querySelector('.dialog') && document.activeElement === document.body) { bad.focus({ preventScroll: true }); (bad.closest('.field-row') || bad).scrollIntoView({ block: 'center' }); }
+  if (!bad || document.querySelector('.dialog') || document.activeElement !== document.body) return;
+  bad.focus({ preventScroll: true });
+  var row = bad.closest('.field-row') || bad, why = document.querySelector('main .banner[role=alert]');
+  /* the reason and the control on one screen where they fit, below the header and above the row of buttons that may hold to the bottom. Otherwise the control: its own message names the reason too */
+  var bar = document.querySelector('.header'), top = (bar ? bar.offsetHeight : 0) + 12, end = document.querySelector('main .actions--sticky');
+  var room = innerHeight - top - 12 - (end && getComputedStyle(end).position === 'sticky' ? end.offsetHeight : 0);
+  if (why && row.getBoundingClientRect().bottom - why.getBoundingClientRect().top <= room) window.scrollTo(0, scrollY + why.getBoundingClientRect().top - top);
+  else row.scrollIntoView({ block: 'center' });
 })();
 
 /* A tried form goes stale when what was tried changes: Save waits for a new run or a new test, nodes 3.3 and 4.7.
@@ -136,13 +143,16 @@ document.addEventListener('click', function (e) {
     return i.value === i.defaultValue;
   };
   var stale = function () {
+    var at = document.activeElement, y = f.contains(at) ? at.getBoundingClientRect().top : null;
     if (line) line.setAttribute('data-line', 'none');
     var slot = line && line.querySelector('.connection__value');
     if (slot) slot.innerHTML = '<span class="skeleton"></span>';
-    if (!save || !why.hidden) return;
+    var hold = function () { if (y !== null) window.scrollBy(0, at.getBoundingClientRect().top - y); };   /* the field stays under the hand: Safari does not hold the page by itself */
+    if (!save || !why.hidden) { hold(); return; }
     if (run) run.classList.add('btn--main');   /* the next step carries the weight, node 3.2 */
     why.hidden = false; save.setAttribute('aria-disabled', 'true'); save.setAttribute('aria-describedby', why.id);
     document.querySelectorAll('main .banner[role=status]').forEach(function (b) { b.hidden = true; });   /* the answer belonged to the old query */
+    hold();
   };
   f.addEventListener('input', function (e) { if (tried.indexOf(e.target) >= 0) stale(); });
   window.addEventListener('pageshow', function () { if (!tried.every(same)) stale(); });   /* the browser puts the typed text back, and nobody ran it */

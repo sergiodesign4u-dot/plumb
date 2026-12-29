@@ -45,6 +45,7 @@
 
   /* type: sizes that had a name */
   --size-value:clamp(6.75rem,1.475rem + 23.45vw,15rem);  /* tape direction, enlarged for the card alone. The width of the card is its ceiling. Stage 10: a straight line between the same ends */
+  --cap-value:max(6.75rem,100svh - 31.25rem);  /* owner, 2026-12-29: the ceiling of the same number in a low window, so the owner of the definition stays on the first screen at 1366 by 650. From 740px of height it changes nothing */
   --size-figure:clamp(6rem,.68rem + 13.46cqi,11.7rem);  /* tape direction: a number on a slip. Stage 10: grows by itself, was enlarged by 1.3 at 900px */
   --size-figure-card:clamp(6rem,.708rem + 25.8cqi,9rem);  /* technical, 2026-12-26: the same figure, counted from the width of its card. Stage 10: a straight line between the same ends */
   --fit:2.9;  /* technical, 2026-12-26: width in em of the widest number of up to 6 characters. Four numbers, one for each length */

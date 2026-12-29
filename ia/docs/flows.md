@@ -50,7 +50,7 @@ flowchart TD
 
 **Decisions.** Whether the card is readable without an account. Whether the source answers. Whether the definition changed after the link was made. Whether what is shown is enough to stand behind.
 
-**States.** Loading while the value is queried, because we store no rows and the number is pulled at read time. "Source is down", which still shows the definition, the owner and the last successful run. **"Empty", added at the critique: the query ran and returned nothing.** That is a different event from a source being down and it must never be rendered as a zero, which would be a bare figure of the worst kind. "Definition changed after this was saved", carrying the previous definition as a line. **A changed query counts as a changed definition even when the text is the same**, decided 2026-12-24. Then the state says so and shows no previous text. A link older than the previous definition gets a third wording, that the definition changed more than once, and no previous text either.
+**States.** Loading while the value is queried, because we store no rows and the number is pulled at read time. "Source is down", which still shows the definition, the owner and the last successful run. **"Empty", added at the critique: the query ran and returned nothing.** That is a different event from a source being down and it must never be rendered as a zero, which would be a bare figure of the worst kind. "Definition changed after this link was made", carrying the previous definition as a line. **A changed query counts as a changed definition even when the text is the same**, decided 2026-12-24. Then the state says so and shows no previous text. A link older than the previous definition gets a third wording, that the definition changed more than once, and no previous text either.
 
 **The dead end was narrowed at the first critique and corrected again at the second.** A reader who lands on a card they may not see still has nowhere to go, but naming a price is not the same as paying the smallest one. The route now asks a question first: **may the owner be shown on a card this reader cannot open?** If yes, the reader gets a name to ask. **That end is deliberately not the green one:** knowing who owns a card you cannot open is not knowing how far a number can be trusted, and the first repair routed it into the closed-job node, which overclaimed. It now ends at a partial close, somebody to ask and no number to use. If no, the dead end stands, red, and it is the direct price of flattening the reader's navigation to nothing. The question itself is open research, `research.md` OQ7, what a data lead considers safe to show.
 
@@ -123,7 +123,7 @@ flowchart TD
 
 **Decisions.** One: whether the definition, its text or its query, changed since the moment the link carries.
 
-**States.** Loading, "definition changed after this was saved" with the previous definition, or with none when only the query changed or when the link is older than the previous definition, and the ordinary "as of".
+**States.** Loading, "definition changed after this link was made" with the previous definition, or with none when only the query changed or when the link is older than the previous definition, and the ordinary "as of".
 
 ---
 
@@ -163,7 +163,7 @@ flowchart TD
     classDef neutral fill:#f6f5f1,stroke:#c9c6bf,color:#14161a;
     class S4,W4 success;
     class D1s,La,Auth,Er0,First,C3s,C1s,Lc,Conn,Er1,Emp,C2s,Lq,Q,Er2,Save,B1s neutral;
-    linkStyle 0,1,2,5,7,8,9,12,13,15,16,19,20,21 stroke:#1f5c4e,stroke-width:2px;
+    linkStyle 0,1,2,5,7,8,9,12,13,15,16,19,22,23 stroke:#1f5c4e,stroke-width:2px;
 ```
 
 **There is no red node in this flow, and that is not carelessness.** Every error recovers: failed sign-in returns to D1, a failed connection returns to C1, and a definition that does not run returns to C2. The analyst has credentials, an account and a way back, which is exactly what the reader in flow 1 does not have.

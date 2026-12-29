@@ -15,7 +15,7 @@ Objects first, screens second. Screens only show objects, and objects grow out o
 | # | Entity | What it is made of | The job that produces it |
 | --- | --- | --- | --- |
 | E1 | **Metric** | Name, a pointer to the current definition, a binding to a source, a permanent URL, an optional contact for questions, two overwritten times with no history (its last successful run and the time of its data), and three anonymous counts, kept by day: opens of the card, split into inside and outside the author's signed-in session, opens by the state it showed, openings of the source section | R5 produces it as an object, the main job reads it |
-| E2 | **Definition version** | The text in words, **the query and the source it runs against**, who declared it, when it was declared, a pointer to the previous one, and nothing older | R5 to write it once, R1 for the name and date on the claim, R3 for the correction travelling, R4 for having something to compare against |
+| E2 | **Definition version** | The text in words, **the query and the source it runs against**, who declared it (its owner), **who saved it** and when, a pointer to the previous one, and nothing older | R5 to write it once, R1 for the name and date on the claim, R3 for the correction travelling, R4 for having something to compare against |
 | E3 | **Source connection** | Warehouse type, reachability, expected cadence. **The time of the last successful run belongs to the metric, E1**, and the source row shows the latest one among its metrics | The main job **as a precondition**: with no source a number has no age and no state. The wording is inherited from `jtbd.md`, which already calls this a precondition rather than a job of its own |
 | E4 | **Owner of the claim** | Name, role | R1. Asking a specific person requires a route. **Decided 2026-12-24:** the route is the optional contact for questions, and it is held on the metric, E1 |
 | E5 | **Analyst account** | Name, email, SSO identity, workspace | R5 and R2: writing and owning definitions requires signing in |
@@ -26,7 +26,7 @@ Objects first, screens second. Screens only show objects, and objects grow out o
 
 **E2 holds the query as well as the text, decided 2026-12-24.** A changed query makes a new version even when the text is the same, because the number is no longer counted the same way. So cards already sent show the changed state, node 2.5. **A changed source under the same query is the same case**, decided by the owner on the same day.
 
-**E6 deserved its own paragraph, because it was the first real fork in this IA, and step 4 settled it.** The backlog requires a definition snapshot, stamped when Send is pressed, without which the state "definition changed after this was saved" has nothing to compare against. But T1 gave us **one permanent URL per metric**, not per reading. So either the snapshot is encoded in the link itself and there is no entity, or a reading is a stored object, and then we are storing something about a reader who has no account.
+**E6 deserved its own paragraph, because it was the first real fork in this IA, and step 4 settled it.** The backlog requires a definition snapshot, stamped when Send is pressed, without which the state "definition changed after this link was made" has nothing to compare against. But T1 gave us **one permanent URL per metric**, not per reading. So either the snapshot is encoded in the link itself and there is no entity, or a reading is a stored object, and then we are storing something about a reader who has no account.
 
 **Resolved in flow 3: the moment is carried in the link, and a reading is not an object.** The flow showed there is no third option. If the link does not carry the moment it was read, the state degrades to "the definition changed at some point", which asks the reader to remember when they took the number, and that is the very thing they came to us to avoid. Encoding it keeps the permanent URL per metric and adds no record about an accountless reader.
 
@@ -37,7 +37,7 @@ Objects first, screens second. Screens only show objects, and objects grow out o
 
 ### Deliberately not entities, each with its reason
 
-- **A state is not an entity, and this is the most important line in the inventory.** "As of", "source is down" and "definition changed after this was saved" are **computed** from E1, E2 and E3 and store nothing. Design principle 2 forbids them becoming an object with a lifecycle: ours is an annotation on a number, with no assignee, no severity and nothing to close. The moment a state gets its own entity it gets a list, a status and a queue, and we have built an incident tool.
+- **A state is not an entity, and this is the most important line in the inventory.** "As of", "source is down" and "definition changed after this link was made" are **computed** from E1, E2 and E3 and store nothing. Design principle 2 forbids them becoming an object with a lifecycle: ours is an annotation on a number, with no assignee, no severity and nothing to close. The moment a state gets its own entity it gets a list, a status and a queue, and we have built an incident tool.
 - **The registry is not an entity**, it is a view over E1. There is one object there, the metric.
 - **The reader has no user object at all.** The primary persona has no account by decision, so nothing in the product represents them. This is a consequence rather than an omission, and it lands in step 2: **no "my profile", no "my saved", no "my settings" for the person the interface is built around.**
 
@@ -107,7 +107,7 @@ The reader's whole product. **Every node here is MVP except two**, because the c
 | 2.2 | Loading: value queried at read time | state | pages | The value only; definition and attribution are already there | 2.3, 2.4, 2.6 | P1 | MVP |
 | 2.3 | State: as of, fresh | state | pages | The time of the data, relative age, expected cadence, or only when it was queried | 2.1 | P1 | MVP |
 | 2.4 | State: source is down | state | pages | No value at all, definition, owner, contact, last successful run | 2.7 | P1, and the node where the main job and R1 join | MVP |
-| 2.5 | State: definition changed after this was saved | state | pages | The change, who changed it and when, and the previous definition when the link was made with it | 2.7 | P1, R4, and R3 from the other side | MVP |
+| 2.5 | State: definition changed after this link was made | state | pages | The change, who saved it (E2, not always the owner) and when, and the previous definition when the link was made with it | 2.7 | P1, R4, and R3 from the other side | MVP |
 | 2.6 | Empty: the query returned nothing | state | pages | The reason in words. **Never a zero** | 2.7 | P1 | MVP |
 | 2.7 | Where this number came from | section | pages | Source, the time of the data, the definition it ran against. One hop, in words | 2.1 | P1 | MVP |
 | 2.8 | Send this number | dialog | pages | The permanent link, one action, the moment of reading and the version of the definition carried in it | 0.3 | Both. Delivery, not recruitment | MVP |

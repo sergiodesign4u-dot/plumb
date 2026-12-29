@@ -1,11 +1,11 @@
 /* Value. Atom. Page: design/kit/value.html. The largest thing on the card, or the words that stand in its place.
    Reads: bg-quiet for the bars of the wait. The colour is the text of the page. */
-.value{margin-left:-.02em;padding:var(--space-8) var(--space-card) .15em;font:900 min(var(--size)*var(--fit)/var(--em),(100cqi - 1.5*var(--space-card))/var(--em))/.86 var(--font-display);letter-spacing:-.01em;white-space:nowrap;--size:var(--size-value);--em:var(--fit)}
+.value{margin-left:-.02em;padding:var(--space-8) var(--space-card) .15em;font:900 min(var(--size)*var(--fit)/var(--em),(100cqi - 1.5*var(--space-card))/var(--em))/.86 var(--font-display);letter-spacing:-.01em;white-space:nowrap;--size:min(var(--size-value),var(--cap-value));--em:var(--fit)}
 .value--figure{--size:var(--size-figure-card)}   /* the card shares its row */
 .value--absent{white-space:normal;padding-block:var(--space-12) var(--space-16);font-size:var(--size-absent);line-height:.95;text-wrap:balance}
 
 /* a number is never cut and never broken: either reads as another number. The class follows the count of characters, signs and commas included.
-   The width of the card is the ceiling, so larger text in the browser cannot push the last digit out */
+   The width of the card is the ceiling, and in a low window its height, so larger text in the browser cannot push the last digit out */
 .value--long{--em:var(--fit-long)}   /* 7 to 9 characters */
 .value--longest{--em:var(--fit-longest)}   /* 10 to 12 */
 .value--most{--em:var(--fit-most)}   /* 13 to 18 */

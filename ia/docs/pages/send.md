@@ -95,7 +95,7 @@ The alternative is to propagate the original stamp down the chain, and it fails 
 
 | State | What happens |
 | --- | --- |
-| **Open** | The link is visible, selected on open so a keyboard user can copy without hunting |
+| **Open** | The link is visible and the focus stands on "Copy link", so one key copies it. Where the button cannot copy, the link itself is selected |
 | **Copied** | Toast from node 0.3. It may auto-dismiss, because nothing is lost: the link is in the clipboard and still on screen |
 | **Clipboard unavailable** | **No error toast.** The link is on screen and selectable, so the fallback is already visible. See below |
 | **Sending a card in the source-down state** (2.4) | Allowed, and the link works. What the recipient gets is the same honest state. Nothing is blocked here on the grounds that the number is inconvenient |

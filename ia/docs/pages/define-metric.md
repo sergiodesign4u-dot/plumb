@@ -115,7 +115,7 @@ A changed source under the same query is treated the same way: a new version, an
 
 **The consequence banner stays through running, ran and error while editing.** The consequence is true until the metric is saved, so the banner does not leave with the first press of Run.
 
-**The banner names the consequence and never a number.**
+**The banner names the consequence and never a number.** It also says whose name goes out: "Your name and the date will appear on them." Owner, 2026-12-29.
 
 **Corrected at step 7, and the correction makes the rule stronger rather than weaker.** This node first said we *cannot* count, which was stated too broadly: nothing that identifies a reader is stored, but an anonymous server-side counter on the metric holds no identity and is what makes the activation metric in `aarrr.md` measurable at all. **The reason no number appears here is better than "we cannot": a count of links minted is not a count of people who will see the change**, and putting it in front of the analyst invites them to read it as people. Node 7.1's settlement of the cookie question owns this correction.
 

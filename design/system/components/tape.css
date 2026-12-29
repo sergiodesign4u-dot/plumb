@@ -2,7 +2,7 @@
    Reads: bg-quiet, tape-fill, tape-line, text-on-tape, text-label-on-inverse, line-strong, bg-surface, text-primary, bg-changed.
    Markup: data-state (none is "as of", late, down, empty, loading), data-run and data-now for the printed times.
    The rulers keep their own numbers: 24 and 13px for the marks of the card, 18 and 10 of the empty list, 7 of the row. */
-.tape{--run:8%;--age:28.6%;--at:11.2%;--major:14.286%;position:relative;display:block;height:var(--space-tape);overflow:hidden;border-block:var(--border-control) solid var(--line-strong);color:var(--text-on-tape);font:800 var(--size-tape)/1 var(--font-display);
+.tape{print-color-adjust:exact;-webkit-print-color-adjust:exact;--run:8%;--age:28.6%;--at:11.2%;--major:14.286%;position:relative;display:block;height:var(--space-tape);overflow:hidden;border-block:var(--border-control) solid var(--line-strong);color:var(--text-on-tape);font:800 var(--size-tape)/1 var(--font-display);
   background-color:var(--tape-fill);background-repeat:no-repeat;
   background-image:linear-gradient(var(--tape-line),var(--tape-line)),repeating-linear-gradient(90deg,var(--tape-line) 0 2px,transparent 2px var(--major)),repeating-linear-gradient(90deg,var(--tape-line) 0 1px,transparent 1px calc(var(--major)/5));
   background-position:var(--at) 0,0 0,0 0;background-size:var(--age) 100%,100% 1.5rem,100% .8125rem}   /* 70 minutes across: 20 minutes of age is 28.6 percent */
@@ -23,6 +23,7 @@
 
 /* small: in a row of the registry and on a tile */
 .tape--small{--w:4.2%;height:var(--space-16);border:var(--border-hair) solid var(--line-strong);background-image:linear-gradient(var(--tape-line),var(--tape-line)),repeating-linear-gradient(90deg,var(--tape-line) 0 1px,transparent 1px 12.5%);background-position:100% 0,0 0;background-size:var(--w) 100%,100% 7px}
+@media(forced-colors:active){.tape--small{display:none}}   /* its ground is taken away there and every age would look alike. The words beside it stay */
 .tape--small[data-state=late]{--w:66.7%}
 .tape--small[data-state=down]{background:repeating-linear-gradient(-45deg,var(--line-strong) 0 3px,var(--bg-surface) 3px 9px)}
 .tape--small[data-state=changed]{border-color:transparent;background:var(--bg-changed)}

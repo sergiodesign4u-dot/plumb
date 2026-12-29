@@ -62,7 +62,7 @@ Linear's security page leads with a claim and puts certifications underneath. Mu
 | We hold | We do not hold |
 | --- | --- |
 | Metric names and definitions, including the previous one, and the query behind each | **Any copy of a customer's data rows** |
-| The owner and date of each definition, and a contact for questions if the owner gave one. For a deleted metric: its name, its owner, who deleted it and the date | Past values. There are two times per metric, the last successful run and the time of its data, both overwritten |
+| The owner and date of each definition, who saved it, and a contact for questions if the owner gave one. For a deleted metric: its name, its owner, who deleted it and the date | Past values. There are two times per metric, the last successful run and the time of its data, both overwritten |
 | Connection settings, with secrets nobody can read back, and the times of the last successful run and of its data | Any credential in readable form, including on our own screens |
 | The name and work email of people who sign in. How often a metric is opened, the state it showed and how often its source was opened, without who opened it | **Anything that identifies who opened it.** No cookie, no device identifier, no per-reader log. **One anonymous counter on the metric, naming nobody**, and it is never shown in the product |
 

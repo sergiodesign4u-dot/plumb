@@ -199,7 +199,7 @@ Order reasoned from 360, top to bottom.
 
 ### Corrected again at node 3.1, where the template was reused for the first time
 
-**The search field does not survive the reuse.** A US B2B company of 50 to 300 people has one to three warehouse connections, so search over 3.1 is dead weight, and a field that returns everything it is given teaches that search in this product is pointless. **This is agreement with node 0.1 rather than a deviation:** search was always a persistent affordance over the registry, and sources were never in its scope.
+**The search field does not survive the reuse.** A US B2B company of 50 to 300 people has one to three warehouse connections `[?]`, our assumption with no source, so search over 3.1 is dead weight, and a field that returns everything it is given teaches that search in this product is pointless. **This is agreement with node 0.1 rather than a deviation:** search was always a persistent affordance over the registry, and sources were never in its scope.
 
 **The three columns written above for 3.1 collapse into two.** "Reachability" and "last successful run" are the same fact in both directions once node 0.4 is applied: a connection with nothing wrong carries the time of the latest successful run among its metrics, not a badge, and a connection that is down reads "Source is down. Last successful run: 7:40 AM", which already carries a time. The line above was written by analogy with 4.1 and is corrected here.
 
@@ -314,7 +314,7 @@ Node 0.4 handed forward "what does expected hourly say when no cadence is known"
 
 **Cube Cloud, in order:** a language selector, "Welcome back!", a sign-up link, email, password, "Forgot password?", "Sign in", then "Sign In with GitHub", "Sign In with Google", and last a "single sign-on" link that reveals a field and a "Log in via SSO" button.
 
-**The comparison, stated plainly.** Both of these sell into US B2B, where `research.md` records that SSO is asked about on the first call. **In one the SSO route is fifth, and in the other it is not on the page.** Ours is the only route, and the page has no password field to fail on.
+**The comparison, stated plainly.** Both of these sell into US B2B, where SSO is asked about on the first call `[?]`: that comes from our own brief, not from an observation. **In one the SSO route is fifth, and in the other it is not on the page.** Ours is the only route, and the page has no password field to fail on.
 
 ### Blocks
 

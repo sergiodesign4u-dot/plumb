@@ -69,11 +69,11 @@ Five in MVP and two in ПОТІМ, and every one of them is a node in the map. T
 
 | Node | State | The value | What else changes | Route out |
 | --- | --- | --- | --- | --- |
-| 2.2 | **Loading** | Not yet | **Blocks 1, 4, 5 and 6 are already there.** Only the value is waiting, because only the value is queried at read time | 2.3, 2.4 or 2.6 |
+| 2.2 | **Loading** | Not yet | **Blocks 1, 4, 5 and 6 are already there.** Only the value is waiting, because only the value is queried at read time. **After 30 seconds with no answer the card says "Source is down"**, an assumption `[?]`, 2026-12-29 | 2.3, 2.4 or 2.6 |
 | 2.3 | **As of**, the ordinary condition | Shown | The time of the data, relative age, expected cadence. If the query returned no time, only "Queried at 2:25 PM" | Stays |
 | 2.3 | **As of, later than expected** | Shown | The words "Later than expected" beside the age, and since when the data has not been updated. Variant of 2.3, added 2026-12-24, rule in node 0.4 | Stays |
 | 2.4 | **Source is down** | **None at all** | Definition, owner, contact and last successful run stay. We hold no copy, so there is no stale value to fall back on | 2.7. Stays, with somebody to ask |
-| 2.5 | **Definition changed after this was saved** | Current value shown | The change, the previous definition, who changed it and when. **When a value is shown, the band adds "The number above uses the new definition."** | 2.7 |
+| 2.5 | **Definition changed after this link was made** | Current value shown | The change, the previous definition, who saved the change and when. That name comes from E2 and may not be the owner, owner of the product, 2026-12-29. **When a value is shown, the band adds "The number above uses the new definition."** | 2.7 |
 | 2.6 | **Empty**, the query ran and returned nothing | **Never a zero** | The time it ran, and the reason in words | 2.7 |
 | 2.9 | **Not readable without an account** | None | What is missing and why. **No login wall theatre** | 2.10, or a dead end |
 | 2.10 | **The owner is named, the number is not shown** | None | The reason, name and date. **ПОТІМ since 2026-12-24.** The reason comes from the policy behind 2.9 | End, a partial close |
@@ -90,7 +90,7 @@ Five in MVP and two in ПОТІМ, and every one of them is a node in the map. T
 
 **2.5 on a link older than the previous definition, decided 2026-12-26.** Only the previous definition is kept, so the card cannot show what this link was made with. It says "The definition changed more than once since this link was made", names who changed it last and when, and shows the current definition. It never says "The text is the same" and never shows the previous text as the one the link was made with. **No screen yet**, stage 12.
 
-**Combination rules, from node 0.4.** Source down and definition changed: both shown, source down first. Empty and definition changed: both, empty first. Source down and empty: impossible.
+**Combination rules, from node 0.4.** Source down and definition changed: both shown, source down first. Empty and definition changed: both, empty first. Later than expected and definition changed: both, the lateness first. Source down and empty: impossible.
 
 **The two actions keep the state.** Opening the source section or the send dialog from a card in any state shows that same card, and closing returns to it. Rule set at nodes 2.7 and 2.8 on 2026-12-24. **The loading card is the one named exception**, with its reason in both nodes.
 
