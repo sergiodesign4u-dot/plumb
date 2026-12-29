@@ -58,7 +58,7 @@ What that means here:
 | Success | Confirmation, optional undo | `role="status"`, polite |
 | Failure of an action | What failed and one route to retry | `role="alert"`, assertive |
 | Offline or degraded | That the action could not reach us, and that it was not lost if it was not | `role="alert"` |
-| Several at once | Never. A new toast takes the place of the old one, by rule of use 9: one message at a time. Assumption of the sixth audit, 2026-12-29 | Each is announced when it comes |
+| Several at once | Never. A new toast takes the place of the old one, by rule of use 9: one message at a time. Accepted by the owner, 2026-12-29 | Each is announced when it comes |
 
 **Assertive is reserved for failures.** A confirmation announced assertively interrupts a screen reader user mid-sentence to tell them something worked, which is the accessibility equivalent of a toast covering the number.
 

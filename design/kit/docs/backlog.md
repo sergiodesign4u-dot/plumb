@@ -75,4 +75,5 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | Under the button of Pricing only the link to the Privacy policy stays. Owner, 2026-12-29 | 6.3 | Stage 12 |
 | Heading of a public page with no breadcrumb. `page-heading--band` has no air above, so the heading touches the bar. A named variant with the air of the hero, and room between its paragraphs. Found by building Pricing on a copy | 6.2, 6.3 | Stage 12, before Pricing is coloured |
 | The answer after "Request the document": we write to the address. The words are in `microcopy.md`. Owner, 2026-12-29 | 6.2 | Stage 12 |
+| A jump to the very end right after the page loads stops 7 to 12px short in Safari, sometimes. Nothing stays hidden after a scroll. It was so before the sixth audit too | 6.1 | Look again when the show is next changed |
 | The answer after "Update seats". It waits for the price of a seat, question 9 in `research/docs/research.md`. Owner, 2026-12-29 | 5.2 | Stage 12, or later with the price |

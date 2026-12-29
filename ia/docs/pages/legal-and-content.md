@@ -75,7 +75,7 @@ The live privacy notice writes its sections as questions: "What personal data do
 
 **It carries no rail and no prose.** It holds a route to a person: an address, what to expect, and the security-report route that node 6.2 also names.
 
-**It holds the only form of the public pages that asks for a workspace.** "Ask for a workspace" on Pricing, node 6.3, leads here, because in the MVP Plumb creates the first workspace on request. Somebody who comes by that button finds the same form with a heading that says so, and it asks three things: work email, company, what they need. Somebody who comes for help is asked for an email and the message, as before. Owner, 2026-12-28 for the route; the three fields are an assumption of the sixth audit, 2026-12-29. The words wait in `voice/docs/microcopy.md`, "States with no screen yet"; the form is drawn at stage 12.
+**It holds the only form of the public pages that asks for a workspace.** "Ask for a workspace" on Pricing, node 6.3, leads here, because in the MVP Plumb creates the first workspace on request. Somebody who comes by that button finds the same form with a heading that says so, and it asks three things: work email, company, what they need. Somebody who comes for help is asked for an email and the message, as before. Owner, 2026-12-28 for the route; the three fields 2026-12-29. The words wait in `voice/docs/microcopy.md`, "States with no screen yet"; the form is drawn at stage 12.
 
 **It is the route out that node 1.3 does not yet have.** The sign-in failure "this domain is not set up with Plumb" currently carries an instruction and no link, because this page is ПОТІМ. **When 6.7 exists, 1.3 links to it**, and that dependency is recorded here so it is not forgotten in the direction that matters.
 

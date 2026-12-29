@@ -504,4 +504,5 @@ The report, in Russian: `docs/audit-2026-12-29.html`, 31 findings. The owner too
 - **The guards got their two holes about less motion closed and stopped refusing correct code.** Rare ways around them stay open. *Why:* one person edits the system, and the project has no such mistake.
 - **Stage 12 colours all eleven grey screens,** Cookie notice and Maintenance included, and closes or moves the rows of the backlog marked "Stage 12". Confirmed by the owner the same day.
 - **The words of the request for a workspace and the answers after the two forms are accepted** as they stand in `voice/docs/microcopy.md`. They get their screens at stage 12.
+- **A new toast takes the place of the old one.** *Why:* rule of use 9, one message at a time.
 - **A number on a slip has the width of its slip as a ceiling,** as the number on the card has had since the second audit.
