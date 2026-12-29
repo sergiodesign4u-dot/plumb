@@ -55,6 +55,7 @@ TIME = r'(?<![\w.#-])(?:\d+\.?\d*|\.\d+)m?s\b'
 MOVES = [x for x in P if x.startswith(('dur-', 'ease-', 'move-'))]
 less = re.findall(r'@media ?\(prefers-reduced-motion:reduce\)\{:root\{([^}]*)\}\}', low(open(T).read()))
 assert len(less) == 1, 'tokens.css: the block for less motion is gone. Without it nothing obeys, motion.md'
+_t = low(open(T).read()); _at = re.search(r'@media ?\(prefers-reduced-motion:reduce\)', _t).start(); assert not re.search(r'--(?:dur|move)-[\w-]+:', re.sub(r'^@media ?\(prefers-reduced-motion:reduce\)\{:root\{[^}]*\}\}', '', _t[_at:])), 'tokens.css: the block for less motion stands before the ordinary values, so they win over it. It stands after them'
 less = dict(x.split(':') for x in less[0].strip(';').split(';'))
 want = {f'--{n}': '0s' if n == 'dur-wait' else '1ms' if n.startswith('dur-') else '0px' for n in MOVES if not n.startswith('ease-')}
 assert less == want, f'tokens.css, less motion: {set(want.items()) ^ set(less.items())}. Every duration and distance has its value there: 1ms, a repeat 0s, a distance 0px'
@@ -63,9 +64,10 @@ for f, raw in CSS.items():
     assert own or not re.search(r'(?<![\w-])--(?:dur|ease|move)-[\w-]+:', t), f'{f}: gives a token of movement another value. Only tokens.css does'
     assert own or 'prefers-reduced-motion' not in t, f'{f}: asks about less motion itself. The tokens answer it for everybody, motion.md'
     if not own:
-        odd = re.findall(TIME, re.sub(r'url\([^)]*\)|"[^"]*"', '', t)) + re.findall(r'cubic-bezier|steps\(|calc\([^;}]*--dur-', t) + [x for x in re.findall(r'(?:transition|animation)[\w-]*:([^;}]+)', t) if re.search(r'(?<![\w-])(?:ease|ease-in|ease-out|ease-in-out|linear|all)(?![\w-])', x)]
+        odd = [x for x in re.findall(TIME, re.sub(r'url\([^)]*\)|"[^"]*"|\'[^\']*\'', '', t)) if float(x.rstrip('ms'))] + re.findall(r'cubic-bezier|steps\(|calc\([^;}]*--dur-', t) + [x for x in re.findall(r'(?:transition|animation)[\w-]*:([^;}]+)', t) if re.search(r'(?<![\w-])(?:ease|ease-in|ease-out|ease-in-out|linear|all)(?![\w-])', x)]
         assert not odd, f'{f}: a movement past the tokens {odd}. Durations and curves come from tokens.css, properties are named one by one'
-        far = [x for x in re.findall(r'--from:([^;}]+)', t) if x != '0px' and not re.fullmatch(r'(?:calc\(-1\*)?var\(--move-\w+\)\)?', x)]; assert not far, f'{f}: --from {far}. A distance is --move-sm or --move-md'
+        far = [x for x in re.findall(r'--from:([^;}]+)', t) if x not in ('0', '0px') and not re.fullmatch(r'var\(--move-\w+\)|calc\(-1 ?\* ?var\(--move-\w+\)\)', x.strip())]; assert not far, f'{f}: --from {far}. A distance is --move-sm or --move-md'
+    ends = [x for v in re.findall(r'(?<![\w-])animation:([^;}]+)', t) for x in re.split(r',(?![^(]*\))', v) if 'infinite' in x and 'var(--dur-wait)' not in x] + re.findall(r'animation-iteration-count:[^;}]*infinite', t); assert not ends, f'{f}: a repeat without an end {ends}. It takes --dur-wait, written in the same animation, because only that one is 0s for less motion'
     odd = re.findall(r'will-change|scroll-behavior|@view-transition|view-transition-name', t); assert not odd, f'{f}: {odd}. motion.md says why it is not used'
     assert f.endswith('/index.css') or '@import' not in t, f'{f}: an @import. Only index.css has them'
     dear = {x.strip().split()[0] for d in re.findall(r'(?<![\w-])transition(?:-property)?:([^;}]+)', t) for x in re.sub(r'\([^)]*\)', '', d).split(',')} | {x for k in re.findall(r'@keyframes (?:"[^"]*"|[\w-]+) ?\{((?:[^{}]*\{[^{}]*\})*)\}', t) for x in re.findall(r'(?:^|[{;])([\w-]+):', re.sub(r'[^{}]*\{', '{', k))}
@@ -83,9 +85,9 @@ for n in MOVES: assert any(f'var(--{n})' in t for t in CSS.values()), f'--{n}: n
 RESP = open('design/kit/docs/responsive.md').read(); resp = dict(re.findall(r'^## (.+?)\n(.*?)(?=^## |\Z)', RESP, re.M | re.S))
 BP = {v for n, v in P.items() if n.startswith('bp-')}; assert len(BP) <= 2, 'a third point is a decision of the owner'
 asked = lambda kind, t: {x for q in re.findall(rf'@{kind}([^{{]*)\{{', t) if 'reduced-motion' not in q for x in re.findall(r'[\d.]+(?:rem|px|em)|var\([^)]*\)', q)}
-MEDIA = r'\((?:min-width:|max-width:|width[<>]=?)[\d.]+rem\)|\([\d.]+rem<=?width<=?[\d.]+rem\)|\(prefers-reduced-motion:reduce\)|\(forced-colors:active\)'   # the only questions to the window
+MEDIA = r'\((?:min-width:|max-width:|width[<>]=?)[\d.]+rem\)|\([\d.]+rem<=?width<=?[\d.]+rem\)|\(prefers-reduced-motion:reduce\)|\(forced-colors:active\)|print'   # the only questions to the window
 for f, t in CSS.items():
-    odd = [q for q in re.findall(r'@media([^{]*)\{', t) if not re.fullmatch(MEDIA, re.sub(r'\s', '', q))]; assert not odd, f'{f}: @media asks {odd}. Only the two points, less motion and high contrast'
+    odd = [q for q in re.findall(r'@media([^{]*)\{', t) if not re.fullmatch(MEDIA, re.sub(r'\s', '', q))]; assert not odd, f'{f}: @media asks {odd}. Only the two points, less motion, high contrast and print'
 for f, t in CSS.items(): odd = asked('media', t) - BP; assert not odd, f'{f}: @media with {odd}. Only the points of tokens.css, written out'
 assert set().union(*(asked('media', t) for t in CSS.values())) == BP, 'a point in tokens.css that no @media uses'
 js = re.sub(r'/\*.*?\*/', '', open('design/_ctx.js').read(), flags=re.S)

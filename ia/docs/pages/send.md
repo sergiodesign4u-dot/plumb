@@ -86,7 +86,7 @@ The alternative is to propagate the original stamp down the chain, and it fails 
 
 | Component | Variant | Note |
 | --- | --- | --- |
-| **Dialog** | **This node defines it.** Canonical | First dialog in the product. Focus is trapped, Escape closes, focus returns to the trigger, targets are 44 by 44. Nodes that need a dialog later reference this rather than restating it |
+| **Dialog** | **This node defines it.** Canonical | First dialog in the product. Focus is trapped, Escape closes, focus returns to the trigger, targets are 44 by 44. Nodes that need a dialog later reference this rather than restating it. **Copies:** 4.4 deleting a metric, drawn; 5.1 removing a person and 3.2 deleting a source, stage 12. A change here walks this list |
 | Link display | Selectable text, wrapping, monospace-ish | Must wrap rather than truncate: a truncated URL cannot be checked by eye, which defeats block 2 |
 | Toast (node 0.3) | Success, "Link copied". It only confirms, so it may auto-dismiss | **The reader's only toast in the entire product** |
 | Button | Primary, one: copy |  |

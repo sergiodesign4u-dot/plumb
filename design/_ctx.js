@@ -86,7 +86,11 @@ document.addEventListener('click', function (e) {
   if (/\/(source-layer|send)/.test(document.referrer)) try { opener = sessionStorage.getItem('plumb.opener') || ''; } catch (e) {}   /* only when this dialog came from there */
   if (opener && /\/send/.test(location.pathname)) close.href = opener;
   window.addEventListener('hashchange', function () { links[0].focus({ preventScroll: true }); });   /* "Link copied" appears, the focus stays on Copy link */
-  d.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) setTimeout(function () { links[0].focus({ preventScroll: true }); }, 0); });   /* pressed again: the address is the same and hashchange says nothing */
+  d.addEventListener('click', function (e) {   /* pressed again: the address is the same and hashchange says nothing. Firefox would still walk to the message and drop the focus, so it does not go */
+    var a = e.target.closest('a[href^="#"]'); if (!a) return;
+    if (a.hash === location.hash) e.preventDefault();
+    setTimeout(function () { links[0].focus({ preventScroll: true }); }, 0);
+  });
   document.querySelectorAll('.behind, .crumb, .skip, .header, .footer').forEach(function (e) { e.inert = true; });
   /* a deletion starts on Cancel */
   (d.querySelector('.btn--danger-main') ? close : links[0]).focus({ preventScroll: true });

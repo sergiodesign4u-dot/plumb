@@ -58,7 +58,7 @@ Seat-based, paid analysts, no cap on metric count. **Readers never pay**, and th
 
 Reason: the value of Plumb grows the more people see a number with its provenance. Charging per reader kills the product's own growth mechanism, and charging per connected metric penalises filling the registry, which activation depends on.
 
-What analysts pay is a hypothesis, open until question 2 in `research/docs/research.md` is answered. The market has no reader-pricing norm to inherit.
+What analysts pay is a hypothesis, open until question 9 in `research/docs/research.md` is answered. The market has no reader-pricing norm to inherit.
 
 ## Geo and compliance
 

@@ -151,7 +151,7 @@ Jobless by construction, and that is recorded rather than repaired.
 
 | # | Name | Type | Group | Includes | Transitions | Serves | Scope |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 6.1 | Product page | page | pages | The real card component rendered live | 6.3, 1.1 | Acquisition | **MVP, changed at step 8** |
+| 6.1 | Product page | page | pages | The real card component rendered live | 2.1, the main one, then 6.3, 1.1 | Acquisition | **MVP, changed at step 8** |
 | 6.2 | Trust and security | page | pages | SOC 2 position, SSO, metadata only | 6.1 | The buyer, who has no product surface | ПОТІМ |
 | 6.3 | Pricing | page | pages | Seats, free readers | 1.1, 6.7 | Acquisition | ПОТІМ |
 | 6.4 | Documentation | page | pages | How a definition is written and read | 6.1 | Both | ПОТІМ |
@@ -301,7 +301,7 @@ Rows are the **functional** jobs from `jtbd.md`. Emotional and social jobs are n
 
 ### The build order
 
-**A narrower subset of the MVP, carried from the CJM backlog.** The first test of the riskiest assumption needs six capabilities: the card at a permanent URL, the value with its age and expected cadence, the named states, the visible definition with name and date, the source on request, and the link that sends it. No source connection, registry, search or snapshot. They touch **three screens: A1, A2 and B1**. The analyst's three MVP screens are what make those work with real data, not what the test needs. Recorded because it is the only place where the order of building is visible.
+**A narrower subset of the MVP, carried from the CJM backlog.** The first test of the riskiest assumption needs six capabilities, listed in `research/docs/cjm-to-be.md`. No source connection, registry, search or snapshot. They touch **three screens: A1, A2 and B1**. The analyst's three MVP screens are what make those work with real data, not what the test needs. Recorded because it is the only place where the order of building is visible.
 
 ### Emotional and social jobs, and what actually supports them
 

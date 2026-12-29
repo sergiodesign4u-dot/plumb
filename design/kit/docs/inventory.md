@@ -184,7 +184,7 @@ Stage 08, step 2, 2026-12-24. **Accepted by the owner, 2026-12-24.** No code was
 | molecules | **Panel** | **emphasis:** quiet, paper, gone (dashed). **size:** ordinary, large | `panel--sheet` is a container: what stands in it answers to its width. The other panels are not | None: it holds other parts, and they answer |
 | molecules | **Seats used** | one form. New: it stands on two screens | Does not adapt: one line and a sentence | None: it has no state, nobody points at it |
 | molecules | **Side list** | a column, a line that scrolls on a phone | A column where the page has 56.25rem, one line that scrolls where it has less (`side-list--line`). With text of 200% that is almost always the line | None: an underline is there at once, nothing in between to show |
-| molecules | **Slips** | one form | Side by side from 56.25rem. The number grows from 96 to 187px with its place | The show of a public page only, `motion.md` |
+| molecules | **Slips** | one form | Side by side from 56.25rem. The number grows from 96 to 187px with its place and is never wider than its slip, so larger text in the browser does not cut it | The show of a public page only, `motion.md` |
 | molecules | **Source line** | one form | Does not adapt: its button takes the whole line at every width, so both actions of the card are equal | None: it holds other parts, and they answer |
 | molecules | **State line** | **state:** as of, later, down, empty, loading, changed | The first line grows from 17 to 19px | None: it has no state, nobody points at it |
 | molecules | **Tiles** | **emphasis:** yellow, quiet, ink | In rows of 7 and 5 parts from 56.25rem, one under another below that | The show of a public page only, `motion.md` |

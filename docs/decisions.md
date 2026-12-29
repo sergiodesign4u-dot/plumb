@@ -1,6 +1,6 @@
 # Decision log
 
-What was done, why it was done this way, what was rejected and on what grounds. One entry per decision, dated, newest on top.
+What was done, why it was done this way, what was rejected and on what grounds. One entry per decision, dated, newest at the end.
 
 This file is never loaded into a session automatically and it is not meant to be. It is opened on demand, when the grounds for an earlier decision need to be recalled. That is exactly why it exists separately: `CLAUDE.md` holds rules that must hold next time, this file holds the history that would otherwise creep into it and eat its budget.
 
@@ -490,3 +490,18 @@ The report, in Russian: `docs/audit-2026-12-28-second.html`, 24 findings. The ow
 - **The show of the product page keeps its entrance.** Its price for LCP is written in node 6.1.
 - **The script guards less motion for real.** Before this audit it was silent when the whole block was deleted, while two documents said that it would stop.
 - **Postponed:** the description of the stack in `CLAUDE.md` moves into the handoff, stage 13.
+
+### Sixth full audit, stages 01 to 11, 2026-12-29
+
+The report, in Russian: `docs/audit-2026-12-29.html`, 31 findings. The owner took every recommendation.
+
+- **The interview asks for two permissions: to record, the screen included, and to publish short quotes without a name or a company.** *Why:* this repository is public, and the person heard only "I will delete the recording". After a "no" there are notes by hand, or only counts.
+- **Repeating the title does not count as understanding what is counted.** The answer has to name users or people who came in. *Why:* the title is on the page, so reading it aloud proves nothing.
+- **"Checked" is an action with the last real number:** opened the source, compared, asked. *Rejected:* any story from any time, which almost everybody has.
+- **The cards are frozen by a rule and not by a copy.** Nothing in `design/system/` and `design/_ctx.js` is pushed from the first talk to the fifth. *Rejected:* copying the styles into the kit, a second system to keep, while stage 12 waits for the interviews anyway.
+- **Under "Ask for a workspace" only the link to the Privacy policy stays.** *Why:* nobody signs in there, so there is nothing to agree to.
+- **"Request the document" answers that we will write; "Update seats" waits for the price.** Both are rows of the backlog for stage 12.
+- **The guards got their two holes about less motion closed and stopped refusing correct code.** Rare ways around them stay open. *Why:* one person edits the system, and the project has no such mistake.
+- **Stage 12 colours all eleven grey screens,** Cookie notice and Maintenance included, and closes or moves the rows of the backlog marked "Stage 12". Confirmed by the owner the same day.
+- **The words of the request for a workspace and the answers after the two forms are accepted** as they stand in `voice/docs/microcopy.md`. They get their screens at stage 12.
+- **A number on a slip has the width of its slip as a ceiling,** as the number on the card has had since the second audit.

@@ -75,6 +75,8 @@ The live privacy notice writes its sections as questions: "What personal data do
 
 **It carries no rail and no prose.** It holds a route to a person: an address, what to expect, and the security-report route that node 6.2 also names.
 
+**It holds the only form of the public pages that asks for a workspace.** "Ask for a workspace" on Pricing, node 6.3, leads here, because in the MVP Plumb creates the first workspace on request. Somebody who comes by that button finds the same form with a heading that says so, and it asks three things: work email, company, what they need. Somebody who comes for help is asked for an email and the message, as before. Owner, 2026-12-28 for the route; the three fields are an assumption of the sixth audit, 2026-12-29. The words wait in `voice/docs/microcopy.md`, "States with no screen yet"; the form is drawn at stage 12.
+
 **It is the route out that node 1.3 does not yet have.** The sign-in failure "this domain is not set up with Plumb" currently carries an instruction and no link, because this page is ПОТІМ. **When 6.7 exists, 1.3 links to it**, and that dependency is recorded here so it is not forgotten in the direction that matters.
 
 ## Components and variants
@@ -84,7 +86,7 @@ The live privacy notice writes its sections as questions: "What personal data do
 | **Document shell** | Title, date, rail, column | **Canonical, defined here**, used by 6.4, 6.5, 6.6 |
 | Rail | Sibling documents | Not navigation: it is the set of documents, five of them and one route out |
 | Prose column | Capped | |
-| Contact block | 6.7 only | |
+| Contact block | 6.7 only. Two forms of one block: a message, a request for a workspace | Email and message; work email, company and message |
 | Footer | Node 0.2 | |
 
 **Refused: a call to action inside a legal document.** One craft source puts "Get started" on its terms page. **A legal document with a conversion button reads as an ad on the one page where a person is looking for the absence of tricks.**
@@ -94,7 +96,8 @@ The live privacy notice writes its sections as questions: "What personal data do
 | State | What happens |
 | --- | --- |
 | Default | The only state on 6.4, 6.5, 6.6 |
-| 6.7, message sent | Confirmation in place. Node 0.3: an action that is over, so a toast is allowed here |
+| 6.7, a workspace is asked for | The same form with the heading "Ask for a workspace" and the field "Company" |
+| 6.7, message or request sent | Confirmation in place. Node 0.3: an action that is over, so a toast is allowed here |
 
 ## Filters and facets
 
@@ -131,7 +134,7 @@ None.
 
 ### A note on the rest of the pattern
 
-Per page, and only the pattern is fixed here: **title is the document name plus the product name**, description is one sentence saying what the document governs. **`index, follow` on all four.** They answer real queries, and a legal page that cannot be found before a call is a legal page that generates one.
+Per page, and only the pattern is fixed here: **title is the document name plus the product name**, description is one sentence saying what the document governs.
 
 ### B. Heading structure
 

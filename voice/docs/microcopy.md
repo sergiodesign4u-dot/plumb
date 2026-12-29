@@ -617,9 +617,9 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | What counts as a seat? | unchanged | plain | `pricing` |
 | A person who connects a source, writes a definition or puts their name on one. Opening a card, reading its definition, checking where the figure came from and passing it on is not a seat and never becomes one. | A person who connects a source, defines a metric or owns one. Opening a card, reading its definition, seeing where the number came from and sending it on never takes a seat. | D2, D3, D15 | `pricing` |
 | Sign in to start a workspace | unchanged until stage 12, then "Ask for a workspace" | verb and object. In the MVP Plumb creates the first workspace on request, so the button leads to Support and contact, 6.7. Owner, 2026-12-28 | `pricing` |
-| Sign-in is through your identity provider. By signing in you agree to the  | You sign in through your identity provider. By signing in you agree to the  | person as the actor | `pricing` |
+| Sign-in is through your identity provider. By signing in you agree to the  | You sign in through your identity provider. By signing in you agree to the  | person as the actor. Goes at stage 12, when the button becomes "Ask for a workspace": the agreement lives on sign-in. Owner, 2026-12-29 | `pricing` |
 | Terms of service | unchanged | sentence case | `pricing` |
-| , and what we store is set out in the  | . What we keep is in the  | D16 | `pricing` |
+| , and what we store is set out in the  | . What we keep is in the  | D16. From stage 12 the line under the button is only "What we keep is in the Privacy policy." Owner, 2026-12-29 | `pricing` |
 | Privacy policy | unchanged | sentence case | `pricing` |
 
 ### Documentation
@@ -734,6 +734,7 @@ Strings added when the owner opened the wireframes for one round after the audit
 | (nothing) | The query returned nothing right now. The card shows its state at the moment it is opened. | what the recipient will meet | `send-empty`, `send-empty-and-changed` |
 | (nothing) | The query returned 18,432. | the number before a name goes on it | `define-metric-ran` |
 | (nothing) | Queried at 2:25 PM. Check the number, then save the metric. | principle 1 in a preview, then the next step | `define-metric-ran` |
+| (nothing) | Queried 2:25 PM | the drawing over the form, beside the number: a time without a word reads as the age of the number | `define-metric-ran`, in colour |
 | (nothing) | Define a metric, the query returned a value - Plumb | title | `define-metric-ran` |
 | (nothing) | Delete Weekly active accounts? | dangerous action: the question names the object | `define-metric-delete` |
 | (nothing) | Every link to this metric will stop working. Readers will see its name, its owner, your name and the date you deleted it. This cannot be undone. | the consequence, in the words of the 404. Written at step 8, drawn 2026-12-24. Changed by the owner on 2026-12-24 after the full audit; the frozen wireframe keeps the old words | `define-metric-delete` |
@@ -801,4 +802,7 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 | (nothing), the query returned no time of its data, nodes 2.3, 2.7 and 4.1 | Queried at 2:25 PM | the only time we know. No age, no expected cadence, no "Later than expected"; in the source section no rows "Data as of" and "Expected update". Owner, 2026-12-26 and 2026-12-28 | not drawn, stage 12 |
 | (nothing), a row of a metric whose query returned nothing, node 4.1 | The query ran and returned nothing. Queried at 2:25 PM | an empty metric must not look healthy. Owner, 2026-12-27 | not drawn, stage 12 |
 | (nothing), an overdue row, node 4.1 | As of 9:05 AM, 5 hours ago. Later than expected. Queried at 2:25 PM | late at the last query, not at the moment of reading. Owner, 2026-12-27 | not drawn, stage 12 |
+| (nothing), the form when somebody comes from "Ask for a workspace", node 6.7 | Ask for a workspace. Work email. Company. What you need. Send request | the words of the button they pressed; the fields as on Trust and security. Accepted by the owner, 2026-12-29 | not drawn, stage 12 |
+| (nothing), after it is sent, node 6.7 | Your request was sent. A person replies to the address you gave, and the reply carries their name. | as after a message, with no promise of a time | not drawn, stage 12 |
+| (nothing), after "Request the document", node 6.2 | Your request was sent. A person writes to the address you gave about the NDA and the document. | the fact, then what comes next. Owner, 2026-12-29 | not drawn, stage 12 |
 | (nothing), the card of a signed-in analyst for 30 days after a change, nodes 2.1 and 0.4 | Definition changed August 3 | the words of the registry, beside the definition. Owner, 2026-12-27 | not drawn, stage 12 |

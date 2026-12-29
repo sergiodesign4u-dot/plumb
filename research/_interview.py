@@ -16,9 +16,13 @@ OLD = 'Distinct users with at least one session in the last 7 days.'
 LINK = 'plumb.app/m/8f2c41?v=6&amp;t=2026-07-30T14:24'
 STORY = {'-overdue': [(NEW, OLD), ('Defined on August 3.', 'Defined on June 9.'), (r'\?v=\d+&amp;t=[\d:T-]+', '?v=6&amp;t=2026-07-30T14:25')],
          '-definition-changed': [('18,432', '12,906'), ('2:05', '10:05'), ('2:25', '10:25'), (r'(10:\d5) PM', r'\1 AM'), (r'\?v=\d+&amp;t=[\d:T-]+', '?v=7&amp;t=2026-08-06T10:25')]}
-# what the script waits for in the answers, docs/interview.md
-SAYS = {'number-card-1.html': ['Weekly active customers', '18,432', OLD, 'Data as of 9:05 AM, 5 hours ago', 'Later than expected', 'Owner: Dana Reyes', 'Defined on June 9.'],
-        'number-card-2.html': ['12,906', 'Data as of 10:05 AM', 'The definition changed after this link was made', 'Dana Reyes changed it on August 3', 'counted on the account, not the user']}
+# what the script waits for in the answers, docs/interview.md: words, then drawings and controls that have no words of their own
+SAYS = {'number-card-1.html': ['Weekly active customers', '18,432', OLD, 'Data as of 9:05 AM, 5 hours ago', 'Later than expected', 'Owner: Dana Reyes', 'Defined on June 9.', 'analytics@northwind.com'],
+        'number-card-2.html': ['12,906', 'Data as of 10:05 AM', 'The definition changed after this link was made', 'Dana Reyes changed it on August 3', 'counted on the account, not the user', 'Definition before August 3', OLD, 'analytics@northwind.com'],
+        'send-1.html': ['Copy link', 'Link copied'], 'send-2.html': ['Copy link', 'Link copied']}
+SHOWS = {'number-card-1.html': ['<span class="tape" data-state="late" data-run="9:05" data-now="2:25"', 'data-kind="late"', 'href="send-1.html"', 'href="source-layer-1.html"'],
+         'number-card-2.html': ['<span class="tape" data-run="10:05" data-now="10:25"', 'data-kind="changed"', '<mark class="mark">accounts</mark>', '<mark class="mark">users</mark>', 'href="send-2.html"', 'href="source-layer-2.html"'],
+         'send-1.html': ['id="copied"', 'href="#copied">Copy link'], 'send-2.html': ['id="copied"', 'href="#copied">Copy link']}
 
 # 1. the cards, with every page of the card family they lead to
 todo, done = list(START), set()
@@ -46,6 +50,7 @@ while todo:
     cut('Weekly active accounts', 'Weekly active customers')   # the real name says "accounts" and would answer for the definition
     plain = re.sub(r'<[^>]+>', '', t)
     for x in SAYS.get(name(f), []): assert x in plain, f'{f}: the script waits for "{x}" and the card does not say it. Repair docs/interview.md and SAYS together'
+    for x in SHOWS.get(name(f), []): assert x in t, f'{f}: the script waits for {x} and the card does not have it. Repair docs/interview.md and SHOWS together'
     open(OUT + name(f), 'w').write(t)
 
 open(OUT + 'message.html', 'w').write('''<!doctype html>
@@ -77,6 +82,7 @@ open(OUT + 'message.html', 'w').write('''<!doctype html>
 </body>
 </html>
 '''.replace('LINK', LINK))
+lost = (set(SAYS) | set(SHOWS)) - {name(f) for f in done}; assert not lost, f'{lost}: the script waits for a page that is not built'
 left = {f.split('/')[-1] for f in glob.glob(OUT + '*.html')} - {name(f) for f in done} - {'message.html'}
 assert not left, f'{OUT}: {left} are not built any more. Delete them'
 
@@ -89,6 +95,7 @@ def line(s):
 src = open('research/docs/interview.md').read()
 title, body = re.match(r'# (.+?)\n+(.*)', src, re.S).groups()
 lead, *parts = re.split(r'(?m)^## ', body)
+lead, status = re.fullmatch(r'(.+?)\n\nStatus: (.+?)\.\s*', lead, re.S).groups()   # who has been interviewed is written in the md, not here
 
 def blocks(text):
     out = []
@@ -131,7 +138,7 @@ open('research/interview.html', 'w').write(f'''<!doctype html>
     <p class="kicker">Plumb &middot; User Research</p>
     <h1>{title}</h1>
     <p class="standfirst lede">{line(lead.strip())}</p>
-    <div class="dateline"><span>Nobody has been interviewed yet</span><span>Source: <code>research/docs/interview.md</code></span></div>
+    <div class="dateline"><span>{line(status[0].upper() + status[1:])}</span><span>Source: <code>research/docs/interview.md</code></span></div>
   </header>
 {secs}  </main>
 </div>

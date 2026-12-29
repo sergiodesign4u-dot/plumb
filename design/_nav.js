@@ -468,14 +468,17 @@ window.DESIGN_NAV = [
   if (window.top !== window) return;
   var root = document.documentElement, base = window.DESIGN_BASE || '', here = location.pathname.split('/').pop();
   var wide = window.matchMedia('(min-width:1000px)'), now = 'Kit of components', grey = 'overview.html';
-  /* A run or a test that a person has started goes on to its good answer by itself, as in the product. Opened from this list it stands still. */
+  /* A run or a test that a person has started goes on to its good answer by itself, as in the product. Opened from this list it stands still.
+     The note is taken off at once and lives on in the history entry of the page, so a reload goes on and a later visit does not. */
   var NEXT = { 'connect-source-testing.html': 'connect-source-connected.html', 'define-metric-running.html': 'define-metric-ran.html' };
   function starts(to) { to = to && to.split(/[?#]/)[0].split('/').pop(); if (NEXT[to]) try { sessionStorage.setItem('plumb.started', to); } catch (e) {} }
-  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('main a[href]'); if (a) starts(a.getAttribute('href')); });
+  document.addEventListener('click', function (e) { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; var a = e.target.closest && e.target.closest('main a[href]'); if (a) starts(a.getAttribute('href')); });
   document.addEventListener('submit', function (e) { if (!e.defaultPrevented) starts(e.target.getAttribute('action')); });
   if (NEXT[here]) {
     var started = ''; try { started = sessionStorage.getItem('plumb.started'); sessionStorage.removeItem('plumb.started'); } catch (e) {}
-    if (started === here) setTimeout(function () { location.replace(NEXT[here] + location.search); }, 2000);
+    var on = started === here || (history.state && history.state.plumbStarted === here);
+    if (on) history.replaceState({ plumbStarted: here }, '');
+    if (on) setTimeout(function () { location.replace(NEXT[here] + location.search); }, 2000);
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function add(parent, child) { parent.appendChild(child); return child; }

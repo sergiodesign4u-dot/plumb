@@ -87,6 +87,7 @@ Linear's security page leads with a claim and puts certifications underneath. Mu
 | --- | --- |
 | Default | The only state |
 | A document is requested | A form, and it is the only form on the page |
+| The request is sent | An answer in the place of the form: we write to the address that was given. Owner, 2026-12-29; drawn at stage 12 |
 
 ## Filters and facets
 

@@ -103,7 +103,7 @@ A definition in words does not compute anything. Something has to make the metri
 | The query ran and returned more than one value, the time of its data aside | That a metric is one value, and what came back instead | Yes |
 | **The query ran and returned nothing** | That it returned nothing, as a warning rather than an error | **No.** A metric can legitimately be empty right now, and blocking would stop somebody defining a metric before the data exists |
 
-**That third row is a decision, not an oversight.** It is also the same distinction node 0.4 draws for the reader: empty is a state, not an error, and it is never a zero.
+**That third row is a decision, not an oversight.** It is also the same distinction node 0.4 draws for the reader: empty is an answer of the query with words of its own, not an error and never a zero.
 
 ### 4.7, and the consequence we state without a number
 

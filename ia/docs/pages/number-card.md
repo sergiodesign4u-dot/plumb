@@ -123,7 +123,7 @@ Three of the four mechanisms in the emotional and social table of `ia/docs/sitem
 - **P2, social.** Be the person whose numbers are trusted → **attribution on the claim, permanently and visibly** → block 5.
 - **P1, social** is thin and is named as thin in the table. Its only mechanism is that the provenance travels with the number, which is node 2.8 rather than this page.
 
-**One risk carried from the base layer rather than rediscovered later.** The mechanism that builds an analyst's reputation is the same one that exposes it: their name sits on every number, including the ones that break. Nothing in the research says analysts want that.
+**One risk is carried from the base layer:** the name that builds a reputation also exposes it, `ia/docs/sitemap.md`, "Emotional and social jobs".
 
 **Microcopy is a marker, not text.** Stage 05 writes the words for the state line, the empty case and the two dead-end states. What this node fixes is that the place exists and **what information has to be in it**.
 

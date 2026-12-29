@@ -84,7 +84,7 @@ DECOR = {
 for look in ('none', 'try', 'on', 'off'):   # the line from the source to Plumb: not tested, being tested, answers, does not answer
     for source in ('Snowflake', 'BigQuery'): DECOR[f'line {look} {source}'] = art('connection', f'<b>{source}</b><i></i><b>Plumb</b>', 'div').replace(' aria', f' data-line="{look}" aria')
 
-    DECOR[f'query {look}'] = art('connection', '<b>Snowflake</b><i></i><b class="connection__value">' + ('<span class="value--came">18,432</span><span>2:25 PM</span>' if look == 'on' else '<span class="skeleton"></span>') + '</b>', 'div').replace(' aria', f' data-line="{look}" aria', 1)
+    DECOR[f'query {look}'] = art('connection', '<b>Snowflake</b><i></i><b class="connection__value">' + ('<span class="value--came">18,432</span><span>Queried 2:25&nbsp;PM</span>' if look == 'on' else '<span class="skeleton"></span>') + '</b>', 'div').replace(' aria', f' data-line="{look}" aria', 1)
 # after the critique of 2026-12-24: the message names the metric and leads to its card, where Send is
 SAVED = ('<p class="toast" role="status">Metric saved</p>', '<p class="toast toast--strip" role="status">Weekly active accounts is saved. <a href="number-card-analyst.html">Open the card</a></p>')
 DECOR['lost'] = art('connection connection--plain connection--lost', '<b>plumb.app/m/8f2c41</b><i></i><b></b>', 'div').replace(' aria', ' data-line="off" aria')
@@ -376,9 +376,10 @@ for f in files:   # compared with the wireframe under the old names, then writte
     PAGES[f] = shell(PAGES[f]); assert '<div id="wf-' not in PAGES[f], (f, 'an empty place for a header or a footer: build() has no branch for this screen')
     for c in {c for m in re.findall(r'class="([^"]*)"', PAGES[f]) for c in m.split()} - RULES - {'rows'}: lost.setdefault(c, []).append(f)
     open(f'{D}/{f}', 'w').write(PAGES[f])
-for f in files:   # every label has its look, a deletion is not a step of a form, a disabled Save says why
+for f in files:   # every label and every question has its look, a deletion is not a step of a form, a disabled Save says why
     t = open(f'{D}/{f}').read()
     bare = re.findall(r'<label(?![^>]*\bclass=)[^>]*>', t); assert not bare, f'{f}: a label without a class {bare[:2]}. Give it class="label" in the branch of this screen'
+    bare = re.findall(r'<details(?![^>]*\bclass=)[^>]*>', t); assert not bare, f'{f}: a question without a class. Give it class="disclosure" in the branch of this screen, as product() does'
     assert not any('btn--danger' in x for x in re.findall(r'<form.*?</form>', t, re.S)), f'{f}: a deletion inside a form. It stands under the sheet, rule of use 11'
     for s in re.findall(r'<button[^>]*type="submit"[^>]*disabled>Save', t): assert 'aria-describedby="save-note"' in s and t.count('id="save-note"') == 1, f
 open(f'{D}/index.html', 'w').write('''<!doctype html>

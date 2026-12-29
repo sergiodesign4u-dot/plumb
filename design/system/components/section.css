@@ -1,7 +1,7 @@
 /* Page section. Organism. Page: design/kit/section.html.
    Reads: bg-surface, bg-page, bg-accent, bg-inverse, text-on-inverse, text-label-on-inverse, line-focus-on-inverse. */
 .band{padding:var(--space-band) var(--space-gutter);background:var(--bg-surface)}
-.band h2{margin-bottom:var(--space-16);font:900 var(--size-absent)/1 var(--font-display);text-wrap:balance}
+.band h2{margin-bottom:var(--space-16);font:900 min(var(--size-absent),22cqi)/1 var(--font-display);text-wrap:balance}   /* 22cqi: at text of 200% the longest word still fits a phone */
 .band>p{max-width:var(--container-text)}.band>p+p{margin-top:var(--space-16)}
 .band>:is(.slips,.tiles,.transfer,.compare){margin-top:var(--space-40)}
 

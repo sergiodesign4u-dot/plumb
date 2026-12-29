@@ -16,9 +16,10 @@
 
     /* a heading comes line by line from under its own edge, then the page gets its plain text back */
     function lines(h) {
+      h.style.minHeight = h.offsetHeight + 'px';   /* while the words are taken out and put back the page keeps its height: Safari stopped a line short of the end */
       var plain = breaks(h), s = Split.create(h, { type: 'lines', mask: 'lines' });
       s.masks.forEach(function (m) { m.style.overflow = 'visible'; m.style.clipPath = 'inset(-.14em -.1em)'; });   /* the edge of the mask stands a little outside the line, so it cuts no comma and no tail and takes no room */
-      var back = function () { if (!s) return; s.revert(); s = null; plain(); };
+      var back = function () { if (!s) return; s.revert(); s = null; plain(); h.style.minHeight = ''; };
       off.push(back);
       return g.from(s.lines, { yPercent: 130, duration: T.text, stagger: T.step, ease: EASE, onComplete: back });
     }

@@ -48,7 +48,7 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | --- | --- | --- |
 | A person who widens the space between letters by a browser extension loses a part of the last digit: 25px at 360, 52px at 1280. The size cannot know about it | Value | Stage 13, a line of the handoff: css cannot read this setting, the product measures the number with a script. Looked at by stage 10 |
 | The short number field of the seats and its button stand 570px apart in a form of one line | 5.2 | Stage 12 |
-| The path over an edited metric leads to the ordinary card, not to the card of the analyst | 4.7 | Stage 12 |
+| The path over an edited metric always leads to the card with a number. Somebody who came from the card of a source that is down lands on another state than the one they left | 4.7 | Stage 12 |
 | A row of a source says "Last successful run", the words are in `microcopy.md` | 3.1 | Stage 12 |
 | States with no screen yet. The full list is two lists together: the table in `wireframes/docs/screens.md` says what each shows, "States with no screen yet" in `microcopy.md` holds the words. Neither is complete alone | All nodes | Stage 12 |
 | The source section when the query returned no time: both rows, "Data as of" and "Expected update", are taken out and "Queried at" stays. Owner, 2026-12-28 | 2.7 | Stage 12 |
@@ -65,3 +65,14 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | Run and Test do not carry what was typed to the next page and start with empty fields. The product has to keep the text and ask for the fields | 3.2, 4.4 | Stage 13, a line of the handoff |
 | Header of the table on Sources: "Name" with the arrow, as in the registry, and the order in words for assistive technology. The grey page still says "Name, sorted A to Z" | 3.1 | Stage 12 |
 | A form inside a text. `.form` is a white sheet, and on Support it lands on the white sheet of the text. It needs a variant with no sheet of its own | 6.7 | Stage 12, before Support is coloured |
+
+**Found by the sixth full audit, 2026-12-29.** The report, in Russian: `docs/audit-2026-12-29.html`. What had an answer was repaired the same day.
+
+| What is missing | Where it shows | Who closes it |
+| --- | --- | --- |
+| The search of the registry is grey, `wireframes/metric-registry-search.html`, and the search of three coloured pages leads there | 4.3 | Stage 12 |
+| "Ask for a workspace" on the form of Support: its heading and the field "Company". The words are in `microcopy.md` | 6.7 | Stage 12, together with Pricing |
+| Under the button of Pricing only the link to the Privacy policy stays. Owner, 2026-12-29 | 6.3 | Stage 12 |
+| Heading of a public page with no breadcrumb. `page-heading--band` has no air above, so the heading touches the bar. A named variant with the air of the hero, and room between its paragraphs. Found by building Pricing on a copy | 6.2, 6.3 | Stage 12, before Pricing is coloured |
+| The answer after "Request the document": we write to the address. The words are in `microcopy.md`. Owner, 2026-12-29 | 6.2 | Stage 12 |
+| The answer after "Update seats". It waits for the price of a seat, question 9 in `research/docs/research.md`. Owner, 2026-12-29 | 5.2 | Stage 12, or later with the price |

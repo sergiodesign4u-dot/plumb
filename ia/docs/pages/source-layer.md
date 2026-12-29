@@ -89,7 +89,7 @@ Each refusal has a source, because each one is something a competitor does.
 | **Open with restricted visibility** | The table or view row is withheld with a stated reason, not silently dropped. Everything else stays |
 | Loading | Not a state. The rows are metadata we already hold, so they render with the card. **Only the value is ever queried at read time** |
 
-**The permission note, and it is the same open question as node 2.10.** Secoda restricts what a viewer sees inside lineage by their access, and that is recorded in `competitors.md` as a live constraint. **Our default is to show the table or view name**, because a reader who cannot name it cannot ask a specific question, and asking a specific person a specific question is job R1 in full. A workspace that restricts it gets the fourth state above. **Whether that default survives contact with a real data lead is open research**, exactly as at 2.10.
+**The permission note, and it is the same open question as node 2.10.** Secoda restricts what a viewer sees inside lineage by their access, and that is recorded in `competitors.md` as a live constraint. **Our default is to show the table or view name**, because a reader who cannot name it cannot ask a specific question, and asking a specific person a specific question is job R1 in full. A workspace that restricts it gets the state "Open with restricted visibility" in the table above. **Whether that default survives contact with a real data lead is open research**, exactly as at 2.10.
 
 ## Filters and facets
 
@@ -105,7 +105,7 @@ None. The action here is closing and going back to the number, which is where th
 
 ## Responsive
 
-**360:** the trigger line is one line and must stay one line; the six rows stack to a single column with the label above the value. **The section does not push the value off screen**, which means the card scrolls up rather than the section overlaying it.
+**360:** the trigger line is one line and must stay one line; the rows stack to a single column with the label above the value. **The section does not push the value off screen**, which means the card scrolls up rather than the section overlaying it.
 
 **Wide:** rows become two columns. The section still stands below the card.
 

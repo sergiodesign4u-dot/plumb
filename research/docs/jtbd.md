@@ -152,7 +152,7 @@ Emotional and social jobs are not scored here. Their importance would be a guess
 3. **The provenance split was corrected against design principle 3.** The definition is **visible on the card**; what opens on request is the source and its last run. The first CJM draft had the definition behind an action, which the principle names as forbidden.
 4. **The MVP label was split, because one rule was being applied and then broken.** **MVP-path** means the reader's To-Be path breaks without it. **MVP-core** means it is inherited here and survives, while the path would still run without it. Attribution, relative age with expectation, the definition snapshot, mobile legibility and search are core rather than path.
 
-**A build-order fact, not a scope change.** The first test in `lean-ux-canvas.md` block 8 needs only six of the eleven capabilities: the card at a permanent URL, the value with its age and expected cadence, the named states, the visible definition with name and date, the source on request, and the link that sends it. Corrected 2026-12-24 from four. Hand-made static pages have no live source and no second definition. **Six capabilities carry the entire risk**, and 03a should know that before it orders screens.
+**A build-order fact, not a scope change.** The first test in `lean-ux-canvas.md` block 8 needs only six of the eleven capabilities, listed in `cjm-to-be.md`. Corrected 2026-12-24 from four. Hand-made static pages have no live source and no second definition. **Six capabilities carry the entire risk**, and 03a should know that before it orders screens.
 
 **Why the rest are outside the core.**
 

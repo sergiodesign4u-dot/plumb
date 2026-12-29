@@ -919,9 +919,9 @@
 <tr><td class=neg>What counts as a seat?</td><td class=pos>unchanged</td><td>plain</td><td><code>pricing</code></td></tr>
 <tr><td class=neg>A person who connects a source, writes a definition or puts their name on one. Opening a card, reading its definition, checking where the figure came from and passing it on is not a seat and never becomes one.</td><td class=pos>A person who connects a source, defines a metric or owns one. Opening a card, reading its definition, seeing where the number came from and sending it on never takes a seat.</td><td>D2, D3, D15</td><td><code>pricing</code></td></tr>
 <tr><td class=neg>Sign in to start a workspace</td><td class=pos>unchanged until stage 12, then "Ask for a workspace"</td><td>verb and object. In the MVP Plumb creates the first workspace on request, so the button leads to Support and contact, 6.7. Owner, 2026-12-28</td><td><code>pricing</code></td></tr>
-<tr><td class=neg>Sign-in is through your identity provider. By signing in you agree to the</td><td class=pos>You sign in through your identity provider. By signing in you agree to the</td><td>person as the actor</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Sign-in is through your identity provider. By signing in you agree to the</td><td class=pos>You sign in through your identity provider. By signing in you agree to the</td><td>person as the actor. Goes at stage 12, when the button becomes "Ask for a workspace": the agreement lives on sign-in. Owner, 2026-12-29</td><td><code>pricing</code></td></tr>
 <tr><td class=neg>Terms of service</td><td class=pos>unchanged</td><td>sentence case</td><td><code>pricing</code></td></tr>
-<tr><td class=neg>, and what we store is set out in the</td><td class=pos>. What we keep is in the</td><td>D16</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>, and what we store is set out in the</td><td class=pos>. What we keep is in the</td><td>D16. From stage 12 the line under the button is only "What we keep is in the Privacy policy." Owner, 2026-12-29</td><td><code>pricing</code></td></tr>
 <tr><td class=neg>Privacy policy</td><td class=pos>unchanged</td><td>sentence case</td><td><code>pricing</code></td></tr>
 </tbody></table></div>
 </details>
@@ -1013,7 +1013,7 @@
 <tr><td class=neg>Cookie notice</td><td class=pos>unchanged</td><td>aria-label names the region</td><td><code>cookie-notice</code></td></tr>
 </tbody></table></div>
 </details>
-<details class="inv"><summary>Repair round, 2026-12-24<span>43</span></summary>
+<details class="inv"><summary>Repair round, 2026-12-24<span>44</span></summary>
 <div class="tw" role="region" aria-label="Table" tabindex="0"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
 <tr><td class=neg>(nothing)</td><td class=pos>Data as of 9:05 AM, 5 hours ago</td><td>the age of an overdue number</td><td><code>number-card-overdue</code></td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>Later than expected</td><td>owner's decision of 2026-12-24: about the data against its own cadence, never a verdict</td><td><code>number-card-overdue</code>, <code>metric-registry</code>, <code>documentation</code></td></tr>
@@ -1027,6 +1027,7 @@
 <tr><td class=neg>(nothing)</td><td class=pos>The query returned nothing right now. The card shows its state at the moment it is opened.</td><td>what the recipient will meet</td><td><code>send-empty</code>, <code>send-empty-and-changed</code></td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>The query returned 18,432.</td><td>the number before a name goes on it</td><td><code>define-metric-ran</code></td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>Queried at 2:25 PM. Check the number, then save the metric.</td><td>principle 1 in a preview, then the next step</td><td><code>define-metric-ran</code></td></tr>
+<tr><td class=neg>(nothing)</td><td class=pos>Queried 2:25 PM</td><td>the drawing over the form, beside the number: a time without a word reads as the age of the number</td><td><code>define-metric-ran</code>, in colour</td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>Define a metric, the query returned a value - Plumb</td><td>title</td><td><code>define-metric-ran</code></td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>Delete Weekly active accounts?</td><td>dangerous action: the question names the object</td><td><code>define-metric-delete</code></td></tr>
 <tr><td class=neg>(nothing)</td><td class=pos>Every link to this metric will stop working. Readers will see its name, its owner, your name and the date you deleted it. This cannot be undone.</td><td>the consequence, in the words of the 404. Written at step 8, drawn 2026-12-24. Changed by the owner on 2026-12-24 after the full audit; the frozen wireframe keeps the old words</td><td><code>define-metric-delete</code></td></tr>
@@ -1072,7 +1073,7 @@
 <tr><td class=neg>(nothing)</td><td class=pos>Skip to content</td><td>first stop of the keyboard on a page with a header, seen only then</td><td>every page in <code>design/</code> with a header or the public bar</td></tr>
 </tbody></table></div>
 </details>
-<details class="inv"><summary>States with no screen yet<span>14</span></summary>
+<details class="inv"><summary>States with no screen yet<span>17</span></summary>
 <div class="tw" role="region" aria-label="Table" tabindex="0"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
 <tr><td class=neg>Toast after sign-out, node 0.3</td><td class=pos>You are signed out</td><td>success is the fact</td><td>not drawn</td></tr>
 <tr><td class=neg>The host could not be reached, node 3.4</td><td class=pos>Plumb could not reach Snowflake. Ask your network admin to allow 52.9.0.0/24, then test again.</td><td>what happened, then the fix</td><td>not drawn</td></tr>
@@ -1087,6 +1088,9 @@
 <tr><td class=neg>(nothing), the query returned no time of its data, nodes 2.3, 2.7 and 4.1</td><td class=pos>Queried at 2:25 PM</td><td>the only time we know. No age, no expected cadence, no "Later than expected"; in the source section no rows "Data as of" and "Expected update". Owner, 2026-12-26 and 2026-12-28</td><td>not drawn, stage 12</td></tr>
 <tr><td class=neg>(nothing), a row of a metric whose query returned nothing, node 4.1</td><td class=pos>The query ran and returned nothing. Queried at 2:25 PM</td><td>an empty metric must not look healthy. Owner, 2026-12-27</td><td>not drawn, stage 12</td></tr>
 <tr><td class=neg>(nothing), an overdue row, node 4.1</td><td class=pos>As of 9:05 AM, 5 hours ago. Later than expected. Queried at 2:25 PM</td><td>late at the last query, not at the moment of reading. Owner, 2026-12-27</td><td>not drawn, stage 12</td></tr>
+<tr><td class=neg>(nothing), the form when somebody comes from "Ask for a workspace", node 6.7</td><td class=pos>Ask for a workspace. Work email. Company. What you need. Send request</td><td>the words of the button they pressed; the fields as on Trust and security. Accepted by the owner, 2026-12-29</td><td>not drawn, stage 12</td></tr>
+<tr><td class=neg>(nothing), after it is sent, node 6.7</td><td class=pos>Your request was sent. A person replies to the address you gave, and the reply carries their name.</td><td>as after a message, with no promise of a time</td><td>not drawn, stage 12</td></tr>
+<tr><td class=neg>(nothing), after "Request the document", node 6.2</td><td class=pos>Your request was sent. A person writes to the address you gave about the NDA and the document.</td><td>the fact, then what comes next. Owner, 2026-12-29</td><td>not drawn, stage 12</td></tr>
 <tr><td class=neg>(nothing), the card of a signed-in analyst for 30 days after a change, nodes 2.1 and 0.4</td><td class=pos>Definition changed August 3</td><td>the words of the registry, beside the definition. Owner, 2026-12-27</td><td>not drawn, stage 12</td></tr>
 </tbody></table></div>
 </details>
