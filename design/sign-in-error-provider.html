@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in failed - Plumb</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="system/index.css">
+<link rel="stylesheet" href="_nav.css">
+<script src="_panel.js"></script>
+</head>
+<body data-state="plain">
+<div class="page page--bands page--gate">
+      <main id="main" tabindex="-1">
+
+      <svg class="bob bob--gate" viewBox="0 0 90 470" aria-hidden="true"><path class="bob__string" d="M45-900V300"/><path class="bob__body" d="M36 296h18v16h14v50l18 0-41 104L4 362l18-30v-20h14z"/><path class="bob__light" d="M30 336h9l-8 26 12 82L14 362z"/><path class="bob__ring" d="M4 362h82"/></svg><div class="gate">
+        <p class="wordmark">Plumb</p>
+        <h1>Sign in to your workspace</h1>
+        <div class="banner" role="alert">
+          <b>Okta did not answer.</b>
+          <p>Your email address is not the cause. Try again in a few minutes.</p>
+        </div>
+
+        <form action="sign-in-loading.html" method="get">
+          <label class="label" for="wf-email">Work email</label>
+          <input class="field" id="wf-email" name="email" type="email" required
+                 autocomplete="email" value="dana@northwind.com">
+          <button class="btn btn--main btn--large btn--wide" type="submit">Continue with SSO</button>
+        </form>
+        <p class="gate__legal">By signing in you agree to the <a href="terms.html">Terms of service</a>, unless a prior agreement is in effect.</p>
+      </div>
+      </main>
+      <footer class="footer footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span><span class="footer__links"><a href="product-page.html">What Plumb is</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></footer>
+</div>
+<script src="_people.js"></script>
+<script src="_ctx.js"></script>
+<script src="_nav.js"></script>
+</body>
+</html>

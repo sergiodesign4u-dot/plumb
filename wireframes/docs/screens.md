@@ -115,7 +115,7 @@ Step 1 filled this file for the main flow only, and from here it is read as the 
 
 | Screen | Node | Job | Scope | States, one page each | Pages |
 | --- | --- | --- | --- | --- | --- |
-| **Sign in through SSO** | 1.1 | Precondition of R5 and R2 | MVP | 1.2 the provider is answering, **with no cancel by decision**; 1.3 authentication failed, which names three different failures with the fix in a different place each time | 3 |
+| **Sign in through SSO** | 1.1 | Precondition of R5 and R2 | MVP | 1.2 the provider is answering, **with no cancel by decision**; 1.3 authentication failed, which names three different failures with the fix in a different place each time. Since stage 12: no workspace for this address; the provider did not answer; signed out | 6 |
 | **Sources** | 3.1 | The main job as a precondition | MVP | 3.5 no sources connected, **a recovery state and not an onboarding one**; **a source was deleted**, since stage 12 | 3 |
 | **Connect a source** | 3.2 | R5, and the precondition | MVP | 3.3 testing, naming which half is being tried; 3.4 failed, where the node found three failures where the map said two; **the test passed; a source that exists; a source that exists and is down**. Since stage 12: the other two failures of 3.4; the test was stopped; the form, the test, its good answer, its refusal and its stop for BigQuery; the form of Postgres, whose test follows Snowflake; a source that no metric reads from, and its deletion | 17 |
 | **Metric registry** | 4.1 | R2 and R5 | MVP | 4.2 no metrics yet, which is the first screen of every workspace; 4.3 search results; the no-match case that carries the query into the primary action, a page of its own since stage 12; **a metric was just saved**. Since stage 12: the first metric was saved; a metric was deleted; every state of a row; the metrics did not load | 9 |
@@ -128,10 +128,10 @@ Step 1 filled this file for the main flow only, and from here it is read as the 
 | **Product page** | 6.1 | Acquisition. The first of seven indexed pages | MVP | Signed in as an analyst; signed in to a new workspace; **the live card cannot load and renders its own source-is-down state in public** | 4 |
 | **Privacy policy** | 6.5 | Legal, and an argument for a metadata-only product | MVP | None. Default is the only state | 1 |
 | **Terms of service** | 6.6 | Legal | MVP | None | 1 |
-| Trust and security | 6.2 | The buyer, who has no product surface | ПОТІМ | A document is requested | 2 |
+| Trust and security | 6.2 | The buyer, who has no product surface | ПОТІМ | A document is requested; since stage 12, the request was sent | 3 |
 | Pricing | 6.3 | Acquisition | ПОТІМ | None. No data behind the page | 1 |
 | Documentation | 6.4 | Both | ПОТІМ | None | 1 |
-| Support and contact | 6.7 | Both | ПОТІМ | Message sent | 2 |
+| Support and contact | 6.7 | Both | ПОТІМ | Message sent; since stage 12, ask for a workspace and its answer | 4 |
 
 ### System and workspace
 
@@ -141,7 +141,7 @@ Step 1 filled this file for the main flow only, and from here it is read as the 
 | **500** | 7.2 | Both | MVP | None | 1 |
 | Maintenance | 7.3 | Both | ПОТІМ | None | 1 |
 | Cookie notice | 7.4 | Legal | ПОТІМ | None | 1 |
-| Workspace and people | 5.1 | **No job.** Tenancy | ПОТІМ | The last administrator, blocked inline; invitation pending; no seats left | 4 |
+| Workspace and people | 5.1 | **No job.** Tenancy | ПОТІМ | The last administrator, blocked inline; invitation pending; no seats left. Since stage 12: an address that cannot be invited; removing a person; removing an owner of metrics; a person was removed; a role was changed | 9 |
 | Plan and seats | 5.2 | **No job.** Business model | ПОТІМ | None | 1 |
 
 **One global component is not a screen:** node 0.1, the analyst's header with Metrics, Sources, persistent search and the account corner. It is a render function in `wireframes/_nav.js`, as the footer is, and stands on every analyst page. **The reader never sees it**, and that is the largest single decision in this IA.
@@ -181,4 +181,4 @@ Added 2026-12-24. **The card, its source section and its send dialog are one fil
 
 **Total after the repair round of 2026-12-24: 21 screens, 69 pages.** One page left, seventeen arrived.
 
-**Since stage 12, 2026-12-29: 21 screens, 91 pages.** One came with batch 1, "Search found nothing", twelve with batch 5, the states of connecting a source, four with batch 6, the states of the registry, and five with batch 7, the states of defining a metric.
+**Since stage 12, 2026-12-29: 21 screens, 102 pages.** One came with batch 1, "Search found nothing", twelve with batch 5, the states of connecting a source, four with batch 6, the states of the registry, five with batch 7, the states of defining a metric, and eleven with batch 8, signing in, people and requests.

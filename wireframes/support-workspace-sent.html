@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SEO block A, node 6.7. Same meta as the default state, verbatim from the template
+     map, because this is confirmation IN PLACE: one URL, two states, not a second page.
+     The prototype needs a second file, the product does not. -->
+<title>Support and contact at Plumb</title>
+<meta name="description" content="How to reach a person at Plumb, what to expect, and where to report a security issue.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://plumb.app/support">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Support and contact at Plumb">
+<meta property="og:description" content="How to reach a person at Plumb, what to expect, and where to report a security issue.">
+<link rel="stylesheet" href="_wf.css"></head>
+<body>
+<div class="wf-shell">
+
+  <details class="wf-nav" id="wf-navshell" open>
+    <summary>Screens</summary>
+    <div id="wf-sidebar"></div>
+  </details>
+
+  <div class="wf-main">
+    <main class="wf-screen">
+
+      <!-- The public bar, node 6.1, shared by every page of the public surface -->
+      <div id="wf-publicbar"></div>
+
+      <div class="wf-doc">
+        <div class="wf-doc__body">
+          <header class="wf-doc__head">
+            <h1>Support and contact</h1>
+          </header>
+
+          <section class="wf-prose">
+            <h2>How do you reach a person?</h2>
+            <p>Write to <b>support@plumb.app</b>. Messages from the form on this page arrive in the same place.</p>
+
+            <h2>What happens after you write?</h2>
+            <p>A person replies on working days. The reply carries their name and the date it was written.</p>
+
+            <!-- Node 0.3: the action is over, so a message is allowed here. It replaces
+                 the form in place rather than sending the person to another page, and it
+                 says what was done and where the answer will arrive -->
+            <div class="wf-contact">
+              <h2>Ask for a workspace</h2>
+              <p class="wf-toast">Your request was sent. A person replies to the address you gave, and the reply carries their name.</p>
+              <p class="wf-muted">If it is urgent, writing again to support@plumb.app adds to the same thread.</p>
+            </div>
+
+            <h2>Where do you report a security issue?</h2>
+            <p>Write to <b>security@plumb.app</b>. That address is always open and is separate from the form.</p>
+          </section>
+        </div>
+      </div>
+
+      <!-- Footer, node 0.2, rendered by the global component -->
+      <div id="wf-footer" data-variant="full"></div>
+    </main>
+
+    <p class="wf-note">Node 6.7 after the request for a workspace. No promise of a time.</p>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('wf-navshell');
+    var sync = function(){ el.open = mq.matches; };
+    sync();
+    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  })();
+</script>
+<script src="_nav.js"></script>
+</body>
+</html>

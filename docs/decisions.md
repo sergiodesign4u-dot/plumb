@@ -558,3 +558,10 @@ The plan, in Russian: `docs/plan-stage-12.html`. 17 grey pages, about 38 new one
 - **The banner of an edited metric names what changed while the person types.** Only the query, only the source, or "this definition" when the text or more than one of the three changed. *Why:* a changed query or source is a changed definition, so the last sentence is true of any mix and needs no new words. Accepted by the owner.
 - **When the source answered and there is no value, the slot of the drawing is a dashed outline with the time of the query.** *Why:* the line is whole, because the source is not down. The same look for nothing and for more than one value; the words tell them apart. Accepted by the owner.
 - **Both sources of the workspace stand in the field Source,** so the choice can be tried in the prototype.
+- **Batch 8 has eleven pages:** three of signing in, five of people, two of support, one of trust and security. Accepted by the owner.
+- **The four errors of an invitation stand on one page.** One place under the field, and the words follow what was typed. *Rejected:* four pages that differ in one line. Accepted by the owner.
+- **A role changes at once, with no question,** and the answer stands over the table. *Why:* it can be changed back in the same place; a removal cannot, so it asks. Accepted by the owner.
+- **"An invitation holds a seat" and the count stand under "Send invitation"** and left the block Seats. *Why:* node 5.1 wants the count at the moment of adding, and the sentence would stand twice. Accepted by the owner.
+- **A person who removes themselves is signed out.** Accepted by the owner.
+- **The people of the prototype travel in the address,** `design/_people.js`. It replaces the context `freed`. An address of a domain other than northwind.com leads to "no workspace for this address".
+- **The messages "an action failed" and "you are offline" move to batch 9,** because the second one also concerns a reader with a card open.

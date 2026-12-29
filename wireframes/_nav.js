@@ -27,7 +27,10 @@ window.WF_NAV = [
 
   { cluster:'1. Sign in', label:'Sign in through SSO', node:'1.1', scope:'MVP', file:'sign-in.html', spec:'sign-in.html', status:'built', states:[
     { label:'Loading: the provider answers', node:'1.2', file:'sign-in-loading.html' },
-    { label:'Error: authentication failed', node:'1.3', file:'sign-in-error.html' }
+    { label:'Error: authentication failed', node:'1.3', file:'sign-in-error.html' },
+    { label:'Error: no workspace for this address', node:'1.3', file:'sign-in-error-domain.html' },
+    { label:'Error: the provider did not answer', node:'1.3', file:'sign-in-error-provider.html' },
+    { label:'Signed out', node:'0.3', file:'sign-in-signed-out.html' }
   ] },
 
   { cluster:'2. The number card', label:'The number card', node:'2.1', scope:'MVP', file:'number-card.html', spec:'number-card.html', status:'built', flow:1, states:[
@@ -112,7 +115,12 @@ window.WF_NAV = [
   { cluster:'5. Workspace', label:'Workspace and people', node:'5.1', scope:'ПОТІМ', file:'workspace.html', spec:'workspace.html', status:'built', states:[
     { label:'The last administrator', node:'5.1', file:'workspace-last-admin.html' },
     { label:'Invitation pending', node:'5.1', file:'workspace-invitation-pending.html' },
-    { label:'No seats left', node:'5.1', file:'workspace-no-seats.html' }
+    { label:'No seats left', node:'5.1', file:'workspace-no-seats.html' },
+    { label:'Error: the address cannot be invited', node:'5.1', file:'workspace-invite-error.html' },
+    { label:'Removing a person', node:'5.1', file:'workspace-remove.html' },
+    { label:'Removing an owner of metrics', node:'5.1', file:'workspace-remove-owner.html' },
+    { label:'A person was removed', node:'0.3', file:'workspace-removed.html' },
+    { label:'A role was changed', node:'0.3', file:'workspace-role-changed.html' }
   ] },
   { cluster:'5. Workspace', label:'Plan and seats', node:'5.2', scope:'ПОТІМ', file:'plan-and-seats.html', spec:'workspace.html', status:'built', states:[] },
 
@@ -124,12 +132,15 @@ window.WF_NAV = [
   { cluster:'6. Public surface', label:'Privacy policy', node:'6.5', scope:'MVP', file:'privacy.html', spec:'legal-and-content.html', status:'built', states:[] },
   { cluster:'6. Public surface', label:'Terms of service', node:'6.6', scope:'MVP', file:'terms.html', spec:'legal-and-content.html', status:'built', states:[] },
   { cluster:'6. Public surface', label:'Trust and security', node:'6.2', scope:'ПОТІМ', file:'trust-security.html', spec:'trust-security.html', status:'built', states:[
-    { label:'A document is requested', node:'6.2', file:'trust-security-document.html' }
+    { label:'A document is requested', node:'6.2', file:'trust-security-document.html' },
+    { label:'Request sent', node:'0.3', file:'trust-security-sent.html' }
   ] },
   { cluster:'6. Public surface', label:'Pricing', node:'6.3', scope:'ПОТІМ', file:'pricing.html', spec:'pricing.html', status:'built', states:[] },
   { cluster:'6. Public surface', label:'Documentation', node:'6.4', scope:'ПОТІМ', file:'documentation.html', spec:'legal-and-content.html', status:'built', states:[] },
   { cluster:'6. Public surface', label:'Support and contact', node:'6.7', scope:'ПОТІМ', file:'support.html', spec:'legal-and-content.html', status:'built', states:[
-    { label:'Message sent', node:'0.3', file:'support-sent.html' }
+    { label:'Message sent', node:'0.3', file:'support-sent.html' },
+    { label:'Ask for a workspace', node:'6.7', file:'support-workspace.html' },
+    { label:'Request for a workspace sent', node:'0.3', file:'support-workspace-sent.html' }
   ] },
 
   { cluster:'7. System nodes', label:'404', node:'7.1', scope:'MVP', file:'error-404.html', spec:'system-pages.html', status:'built', states:[

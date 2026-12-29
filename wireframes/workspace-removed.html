@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People - Plumb</title>
+<!-- SEO layer 2, validation only. From the SEO block of the node: noindex, no schema,
+     no SEO text. This is a PRIVATE zone behind sign-in and it names the customer's
+     employees, so nofollow goes with it and the page carries no unfurl tags at all:
+     an unfurl of a settings page would put those names into a chat window. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="_wf.css"></head>
+<body>
+<div class="wf-shell">
+
+  <details class="wf-nav" id="wf-navshell" open>
+    <summary>Screens</summary>
+    <div id="wf-sidebar"></div>
+  </details>
+
+  <div class="wf-main">
+    <main class="wf-screen">
+
+      <!-- Node 0.1, the analyst's header, rendered by the global component. Note what it
+           does NOT carry: in the MVP the account corner offers sign out only, so this
+           screen has no route pointing at it. That is the IA rule about a navigational
+           element rendering only the targets that exist in the current scope, and it is
+           correct rather than a gap to be patched here. -->
+      <div id="wf-header"></div>
+
+      <!-- Feedback, node 0.3 -->
+      <p class="wf-toast" role="status">Marcus Hale is removed. 1 more seat is free.</p>
+
+      <nav class="wf-crumb" aria-label="Breadcrumb">Settings <span aria-hidden="true">&rsaquo;</span> <b>People</b></nav>
+
+      <div class="wf-settings">
+        <!-- The settings shell, defined once at node 5.1 and identical on 5.2. Exactly
+             two items: a third would be invented from other people's menus. -->
+        <nav class="wf-settings__rail" aria-label="Settings sections">
+          <a class="wf-settings__item" aria-current="page" href="workspace.html">People</a>
+          <a class="wf-settings__item" href="plan-and-seats.html">Plan and seats</a>
+        </nav>
+
+        <section class="wf-settings__panel">
+          <h1>People</h1>
+
+          <!-- Block 1. Invite row: email plus role, one action. Inline, not a dialog -->
+          <section class="wf-set-block">
+            <h2 class="wf-caps">Invite someone</h2>
+            <form class="wf-invite" action="workspace-invitation-pending.html" method="get">
+              <label>
+                <span class="wf-caps">Work email</span>
+                <input class="wf-field" type="email" name="email" placeholder="name@company.com" autocomplete="off">
+              </label>
+              <label>
+                <span class="wf-caps">Role</span>
+                <select class="wf-field" name="role">
+                  <option>Analyst</option>
+                  <option>Admin</option>
+                </select>
+              </label>
+              <button class="wf-btn" type="submit">Send invitation</button>
+            </form>
+          </section>
+
+          <!-- Block 2. Members table: person, role, status. One table and one table only:
+               an invitation is a row with a status, never a second list underneath. -->
+          <section class="wf-set-block">
+            <h2 class="wf-caps">Members</h2>
+            <table class="wf-members">
+              <thead>
+                <tr>
+                  <th class="wf-caps" scope="col">Person</th>
+                  <th class="wf-caps" scope="col">Role</th>
+                  <th class="wf-caps" scope="col">Status</th>
+                  <th class="wf-caps" scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <td class="wf-members__person">Dana Reyes</td>
+                <td class="wf-members__role"><select class="wf-field" aria-label="Role"><option selected>Admin</option><option>Analyst</option></select></td>
+                <td class="wf-members__status">Active</td>
+                <td class="wf-members__act"><button class="wf-btn wf-btn--quiet" type="button">Remove</button></td>
+              </tr>
+              <tr>
+                <td class="wf-members__person">Priya Raman</td>
+                <td class="wf-members__role"><select class="wf-field" aria-label="Role"><option selected>Admin</option><option>Analyst</option></select></td>
+                <td class="wf-members__status">Active</td>
+                <td class="wf-members__act"><button class="wf-btn wf-btn--quiet" type="button">Remove</button></td>
+              </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Block 3. Seats used and available. The join to 5.2, and the same component -->
+          <section class="wf-set-block">
+            <h2 class="wf-caps">Seats</h2>
+            <div class="wf-seats">
+              <p class="wf-seats__count">2 of 5 seats used</p>
+              <p class="wf-muted">Readers do not need an account or a seat.</p>
+              <p><a href="plan-and-seats.html">Plan and seats</a></p>
+            </div>
+          </section>
+        </section>
+      </div>
+
+      <!-- Footer, node 0.2, rendered by the global component -->
+      <div id="wf-footer" data-variant="app"></div>
+    </main>
+
+    <p class="wf-note">Node 5.1 after a person is removed.</p>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('wf-navshell');
+    var sync = function(){ el.open = mq.matches; };
+    sync();
+    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  })();
+</script>
+<script src="_nav.js"></script>
+</body>
+</html>

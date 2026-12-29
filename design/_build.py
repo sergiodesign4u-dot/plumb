@@ -7,7 +7,7 @@ from _names import to_system
 
 W, D = 'wireframes', 'design'
 files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send', 'product-page', 'connect-source', 'define-metric') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html', 'metric-registry-empty.html', 'metric-registry-saved.html', 'metric-registry-first.html', 'metric-registry-deleted.html', 'metric-registry-states.html', 'metric-registry-unreachable.html', 'metric-registry-search.html', 'metric-registry-search-none.html', 'sources.html', 'sources-empty.html', 'sources-deleted.html', 'privacy.html', 'terms.html', 'documentation.html', 'support.html', 'support-sent.html', 'pricing.html', 'plan-and-seats.html', 'cookie-notice.html', 'trust-security.html', 'trust-security-document.html', 'maintenance.html', 'sign-in.html', 'sign-in-loading.html', 'sign-in-error.html', 'error-500.html', 'error-404.html', 'error-404-signed-in.html',
-    'workspace.html', 'workspace-invitation-pending.html', 'workspace-last-admin.html', 'workspace-no-seats.html']
+    'workspace.html', 'workspace-invitation-pending.html', 'workspace-last-admin.html', 'workspace-no-seats.html', 'sign-in-error-domain.html', 'sign-in-error-provider.html', 'sign-in-signed-out.html', 'support-workspace.html', 'support-workspace-sent.html', 'trust-security-sent.html', 'workspace-remove.html', 'workspace-remove-owner.html', 'workspace-removed.html', 'workspace-role-changed.html', 'workspace-invite-error.html']
 STATE = [('down', 'Source is down'), ('empty', 'The query ran and returned nothing'), ('loading', 'wf-skeleton'), ('overdue', '<b>Later than expected</b>')]
 FOOT = ('<footer class="wf-footer wf-footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span>'
         '<span class="wf-footer__links"><a href="product-page.html">What Plumb is</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></footer>')
@@ -22,7 +22,7 @@ def head(on, v='page'):   # a page inside a section marks the section, not itsel
     return ('<header class="wf-header"><a href="metric-registry.html" class="wf-header__mark"' + (m('Metrics') if v == 'page' else '') + '>Plumb</a>'
         '<nav class="wf-header__nav" aria-label="Main"><a href="metric-registry.html"' + m('Metrics') + '>Metrics</a><a href="sources.html"' + m('Sources') + '>Sources</a></nav>'
         '<a href="metric-registry.html" class="wf-header__search-route"' + (m('Metrics') if v == 'page' else '') + '>Search</a>'
-        '<details class="wf-header__account"><summary>Dana R.</summary><div class="wf-header__menu"><a href="sign-in.html">Sign out</a></div></details></header>')
+        '<details class="wf-header__account"><summary>Dana R.</summary><div class="wf-header__menu"><a href="sign-in-signed-out.html">Sign out</a></div></details></header>')
 
 # wireframe class -> kit class. Longer names first where one starts another.
 KIT = {'sys__banner': 'notice', 'wf-contact': 'form form--quiet', 'wf-formrow': 'field-row', 'tp-plans': 'plans', 'tp-plan': 'panel panel--paper panel--large panel--plan', 'tp-price': 'plan__price', 'tp-faq': 'faq', 'sys__lead': 'lede', 'sys__said': 'banner', 'sys__tomb': 'panel panel--gone', 'sys': 'system', 'wf-ghost': 'list__ghost',
@@ -111,18 +111,12 @@ EDIT = ' data-wf-when="edit" hidden'
 SOURCE_USED = '<p class="wf-banner wf-banner--info"' + EDIT + '>\n        <b>8 metrics read from this source.</b> They keep using the current details until you save new ones.\n      </p>\n\n      '
 SOURCE_KEPT = ('\n      <div class="wf-blocked" id="source-in-use"' + EDIT + '>\n        <p><b>This source cannot be deleted.</b></p>\n        <p>8 metrics read from it. Delete them or move them to another source first.</p>\n      </div>'
                '\n      <p class="wf-actions"' + EDIT + '><button class="wf-btn wf-btn--quiet wf-btn--danger" type="button" disabled aria-describedby="source-in-use">Delete source</button></p>')
-ANA = '''<tr data-wf-when="freed" hidden>
-                <td class="wf-members__person">Ana Ferreira</td>
-                <td class="wf-members__role"><select class="wf-field" aria-label="Role"><option>Admin</option><option selected>Analyst</option></select></td>
-                <td class="wf-members__status">Active</td>
-                <td class="wf-members__act"><button class="wf-btn wf-btn--quiet" type="button">Remove</button></td>
-              </tr>
-              </tbody>'''
 slug = lambda n: n.lower().replace(' ', '-')
 METRICS = {}   # the other eleven metrics, from the table in microcopy.md. Written into _metrics.js for the pages that take the metric from their address
 for n, number, text, owner, source, table in re.findall(r'(?m)^\| ([^|]+) \| ([^|]+) \| ([^|]+) \| (Dana Reyes|Priya Raman) \| (Snowflake|BigQuery) \| (\w+) \|$', open('voice/docs/microcopy.md').read()):
     METRICS[n] = dict(name=n, number='' if 'not shown' in number else number, definition=text, owner=owner, source=source, table=table, link=hashlib.sha1(n.encode()).hexdigest()[:6])
 assert len(METRICS) == 11, len(METRICS)
+OWNS = {n: sum(m['owner'] == n for m in METRICS.values()) + (n == 'Dana Reyes') for n in ('Dana Reyes', 'Priya Raman')}; assert OWNS['Priya Raman'] == 7   # the twelfth metric is Dana's
 def edits(name, t):
     has = lambda a: a in t
     def sub(a, b, n=1):
@@ -187,11 +181,22 @@ def edits(name, t):
     if name.startswith('source-layer'):
         t = re.sub(r'(<dt>Queried at</dt>\s*<dd>2:25 PM),', r'\1 ET,', t)
         if not re.search('No value can be shown|returned nothing', t): t = t.replace('<dt>Last successful run</dt>', '<dt>Data as of</dt>')   # voice.md, D6: "Last successful run" only when there is no number now
-    if name == 'workspace.html':   # an invitation cancelled on the page with no free seat: Sam goes, Ana stays
-        sub('</tbody>', ANA)
-        sub('action="workspace-invitation-pending.html"', 'data-wf-freed-action="workspace-no-seats.html" action="workspace-invitation-pending.html"')   # four are in, so the invitation takes the last seat
-        sub('<p class="wf-seats__count">3 of 5 seats used</p>', '<p class="wf-seats__count" data-wf-when="new">3 of 5 seats used</p><p class="wf-seats__count" data-wf-when="freed" hidden>4 of 5 seats used</p>')
-    if name == 'workspace-no-seats.html': sub('href="workspace.html">Cancel', 'href="workspace.html?ctx=freed">Cancel')
+    if name.startswith('workspace'):   # stage 12: the controls of a row name their person, and "Remove" asks first
+        def person(x):
+            who, q = x[1], slug(x[1]); page = 'workspace-remove-owner.html' if who in OWNS else 'workspace-remove.html'
+            b = x[0].replace('aria-label="Role"', f'aria-label="Role of {who}"')
+            b = b.replace('<button class="wf-btn wf-btn--quiet" type="button">Remove</button>', f'<a class="wf-btn wf-btn--quiet" href="{page}?person={q}" aria-label="Remove {who}">Remove</a>')
+            b = re.sub(r'(<button[^>]*)>Remove<', rf'\1 aria-label="Remove {who}">Remove<', b)
+            return re.sub(r'(<a[^>]*)>Cancel<', rf'\1 aria-label="Cancel the invitation for {who}">Cancel<', b)
+        t = re.sub(r'<td class="wf-members__person">([^<]+)</td>.*?</tr>', person, t, flags=re.S)
+        t, k = re.subn(r'(<form class="wf-invite")', r'\1 novalidate', t); assert k == 1   # the words of the error are ours, _people.js
+        t, k = re.subn(r'(type="email" name="email")', r'\1 aria-label="Work email"', t); assert k == 1   # the reason of an error stands in the label too and is not a part of the name
+        if 'dialog' in t: sub('href="workspace.html">Cancel</a>\n        </p>', 'href="workspace.html" data-wf-back>Cancel</a>\n        </p>')
+        if name != 'workspace-no-seats.html':   # an invitation takes a seat: said before the action, node 5.1
+            n = re.search(r'(\d of 5 seats used)</p>', t)[1]
+            sub('</form>', f'</form>\n            <p class="wf-hint">An invitation holds a seat until it is accepted. <span>{n}.</span></p>')
+            t = re.sub(r'\s*<p class="wf-muted">An invitation holds a seat until it is accepted.</p>', '', t)
+        if name == 'workspace-invitation-pending.html': sub('      <nav class="wf-crumb"', '      <p class="wf-toast" role="status">Invitation sent to sam@northwind.com.</p>\n\n      <nav class="wf-crumb"')
     if name in ('product-page-analyst.html', 'product-page-no-workspace.html'): sub('href="product-page.html">Plumb', f'href="{name}">Plumb')   # still signed in
     if name.startswith(('connect-source', 'define-metric')) and 'id="save-note"' in t:   # the reason stands in the row of the button, rule of use 7
         note = re.search(r'\s*<(p|span)[^>]*id="save-note"[^>]*>(.*?)</\1>', t, re.S)
@@ -227,13 +232,15 @@ def edits(name, t):
         sub('and the time of the last successful run</td>', 'and the times of the last successful run and of its data</td>')
         sub('who sign in, and how often a metric is opened, without who opened it</td>', 'who sign in. How often a metric is opened, the state it showed and how often its source was opened, without who opened it</td>')
         sub('We keep only the time of the last successful run for each metric, and the next one replaces it', 'We keep only two times for each metric, the last successful run and the time of its data, and the next ones replace them')
-        if 'document' in name: t, k = re.subn(r'(<input class="wf-field" type="(?:text|email)")', r'\1 required', t); assert k == 3
+        if 'document' in name:
+            sub('action="#documents"', 'action="trust-security-sent.html#documents"')
+            t, k = re.subn(r'(<input class="wf-field" type="(?:text|email)")', r'\1 required', t); assert k == 3
     if name == 'pricing.html':   # microcopy.md, the owner, 2026-12-28 and 2026-12-29: in the MVP the first workspace is made on request, and people agree to the terms on sign-in
-        sub('href="sign-in.html">Sign in to start a workspace', 'href="support.html">Ask for a workspace')
+        sub('href="sign-in.html">Sign in to start a workspace', 'href="support-workspace.html#ask">Ask for a workspace')
         t, k = re.subn(r'You sign in through your identity provider\..*?What we keep is in the (<a[^>]*>Privacy policy</a>)', r'What we keep is in the \1', t, flags=re.S); assert k == 1
     if name.startswith('support'):
         t = re.sub(r'<b>((?:support|security)@plumb\.app)</b>', r'<b><a href="mailto:\1">\1</a></b>', t)
-        if name == 'support.html': t, k = re.subn(r'(<(?:input|textarea) class="wf-field")', r'\1 required', t); assert k == 2
+        if name in ('support.html', 'support-workspace.html'): t, k = re.subn(r'(<(?:input|textarea) class="wf-field")', r'\1 required', t); assert k == 2 + ('workspace' in name)
     if name == 'maintenance.html': sub('3:00 AM UTC</h1>', '3:00&nbsp;AM&nbsp;UTC</h1>')
     if name == 'documentation.html':   # microcopy.md, the owner, 2026-12-27
         sub('When the definition changes, a link made before the change shows what the definition said before.', 'When the definition changes, the card says so to anyone with an earlier link.')
@@ -274,7 +281,7 @@ def connect(name, m):
         m = one(m, 'type="button">Replace', 'type="button" aria-describedby="key-msg">Replace')
     return sheet(m).replace('<legend class="caption">', '<legend class="label">').replace('<li class="is-now">', '<li aria-current="step">')
 
-DOCS = ('privacy.html', 'terms.html', 'documentation.html', 'support.html', 'support-sent.html')
+DOCS = ('privacy.html', 'terms.html', 'documentation.html', 'support.html', 'support-sent.html', 'support-workspace.html', 'support-workspace-sent.html')
 def trust(m):   # each ground changes with the thought, as on the product page
     m = one(m, '<main class="page">', '<main class="page page--bands">')
     m = re.sub(r'<header>(\s*<h1>)', r'<header class="page-heading page-heading--band page-heading--open">\1', m)
@@ -316,6 +323,7 @@ def settings(m):   # the sheets have headings of their own; a label holds its fi
 SHOW = ''.join(f'\n<script src="system/{x}.js"></script>' for x in ('vendor/gsap/gsap.min', 'vendor/gsap/ScrollTrigger.min', 'vendor/gsap/SplitText.min', 'scripts/public-motion'))   # the show of a public page, motion.md
 FIRST = '\n<script src="system/scripts/public-motion-first.js"></script>'
 METRIC = '\n<script src="_metrics.js"></script>'
+PEOPLE = '<script src="_people.js"></script>\n'   # before _ctx.js, which gives the focus back to a row this script draws
 PRODUCT = ('product-page', 'cookie-notice')   # 7.4 is a part of the product page, not a page
 def product(m):
     m = re.sub(r'<h3 class="card__name">(.*?)</h3>', r'<h2 class="card__name">\1</h2>', m)   # no level is skipped after the h1
@@ -418,7 +426,7 @@ def build(name):
     if name.startswith('define-metric'): m = define(name, m)
     if name.startswith(('error-', 'maintenance')): m = re.sub(r'class="(banner|panel)(?= |")', r'class="\1 \1--large', m)
     if name in ('metric-registry-saved.html', 'metric-registry-first.html'): m = one(m, SAVED[0], SAVED[1])
-    if name in ('metric-registry-deleted.html', 'sources-deleted.html'): m = one(m, 'class="toast"', 'class="toast toast--strip"')
+    if name in ('metric-registry-deleted.html', 'sources-deleted.html', 'workspace-removed.html', 'workspace-invitation-pending.html'): m = one(m, 'class="toast"', 'class="toast toast--strip"')
     m = re.sub(r'(class="attribution attribution--contact">(?:(?!</p>).)*</p>\s*<div class="definition)"', r'\1 definition--before"', m, flags=re.S)
     if state == 'loading': m = one(m, '<p class="state" data-kind="time"', '<p class="state" role="status" data-kind="time"')
     if name == 'metric-registry-unreachable.html': m = one(one(m, 'class="banner"', 'class="banner banner--large banner--list"'), 'class="btn" href="metric-registry.html"', 'class="btn btn--inverse" href="metric-registry.html"')
@@ -438,7 +446,7 @@ def build(name):
 </head>
 {body}
 {m}
-<script src="_ctx.js"></script>{METRIC if name.startswith(("number-card", "source-layer", "send", "define-metric", "metric-registry")) else ''}{SHOW if name.startswith(PRODUCT) else ''}
+{PEOPLE if name.startswith(("workspace", "sign-in")) else ''}<script src="_ctx.js"></script>{METRIC if name.startswith(("number-card", "source-layer", "send", "define-metric", "metric-registry")) else ''}{SHOW if name.startswith(PRODUCT) else ''}
 <script src="_nav.js"></script>
 </body>
 </html>

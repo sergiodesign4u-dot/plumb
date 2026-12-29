@@ -1,10 +1,10 @@
 /* Who opened the page. Same rule as wireframes/_nav.js: the card family is shared by the reader and the signed-in analyst,
    the running and error states by a new record and a saved one. The context travels in ?ctx=. */
 (function () {
-  var FAMILY = { analyst: /^(number-card|source-layer|send)(-|\.)/, edit: /^(define-metric-(running|stopped|ran|error|delete|editing)[a-z-]*|connect-source-(testing|connected|error|stopped)[a-z-]*)\./, freed: /^workspace\./ };
+  var FAMILY = { analyst: /^(number-card|source-layer|send)(-|\.)/, edit: /^(define-metric-(running|stopped|ran|error|delete|editing)[a-z-]*|connect-source-(testing|connected|error|stopped)[a-z-]*)\./ };
   var ctx = document.body.getAttribute('data-wf-ctx') || new URLSearchParams(location.search).get('ctx') || '';
   if (!FAMILY.hasOwnProperty(ctx)) ctx = '';
-  document.querySelectorAll('[data-wf-when]').forEach(function (e) { var w = e.getAttribute('data-wf-when'); e.hidden = w === 'new' ? ctx === 'edit' || ctx === 'freed' : w !== ctx; });
+  document.querySelectorAll('[data-wf-when]').forEach(function (e) { var w = e.getAttribute('data-wf-when'); e.hidden = w === 'new' ? ctx === 'edit' : w !== ctx; });
   if (!ctx) return;
   if (ctx === 'edit') document.querySelectorAll('[data-wf-edit-value]').forEach(function (e) { e.value = e.getAttribute('data-wf-edit-value'); });
   document.querySelectorAll('.page a[href]').forEach(function (a) {
@@ -12,7 +12,6 @@
     if (FAMILY[ctx].test(h) && h.indexOf('?') === -1) a.setAttribute('href', h + '?ctx=' + ctx);
   });
   document.querySelectorAll('main form[action]').forEach(function (f) {
-    if (f.hasAttribute('data-wf-' + ctx + '-action')) f.setAttribute('action', f.getAttribute('data-wf-' + ctx + '-action'));
     if (!FAMILY[ctx].test(f.getAttribute('action'))) return;
     var i = document.createElement('input'); i.type = 'hidden'; i.name = 'ctx'; i.value = ctx; f.appendChild(i);
   });
@@ -41,7 +40,7 @@ document.addEventListener('submit', function (e) { if (e.target.querySelector('[
 
 /* The page before this one, for the return of focus. A browser may refuse storage: then the referrer has to do. */
 var back = {
-  keep: function () { try { sessionStorage.setItem('plumb.back', location.pathname); } catch (e) {} },
+  keep: function () { try { sessionStorage.setItem('plumb.back', location.pathname + location.search); } catch (e) {} },
   /* a page the browser kept in memory gets its focus back by itself, and this script does not run on it again: the note must not wait for the next page */
   take: function () { var p = ''; try { p = sessionStorage.getItem('plumb.back') || ''; sessionStorage.removeItem('plumb.back'); } catch (e) {} return p; }
 };
@@ -78,6 +77,7 @@ document.addEventListener('click', function (e) {
     if (/\/send[^/]*$/.test(from)) b = document.querySelector('.card > .actions a');
     if (/\/source-layer[^/]*$/.test(from)) b = document.querySelector('.card .source-line a');
     if (/\/(define-metric|connect-source)-delete[^/]*$/.test(from)) b = document.querySelector('.btn--danger');
+    if (/\/workspace-remove[^/]*$/.test(from)) { var gone = /person=([\w-]+)/.exec(from); b = [].filter.call(document.querySelectorAll('.members__act a'), function (a) { return gone && a.href.indexOf('person=' + gone[1] + '&') > 0; })[0]; }
     if (b) { b.focus({ preventScroll: true }); setTimeout(function () { var q = b.getBoundingClientRect(); if (q.top < 8 || q.bottom > innerHeight - 8) b.scrollIntoView({ block: 'center' }); }, 60); }   /* after the browser has put the page back */
     return;
   }

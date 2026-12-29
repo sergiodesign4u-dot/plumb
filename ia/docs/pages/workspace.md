@@ -101,6 +101,9 @@ Butter shows an error toast: you cannot remove the last admin. **We take the rul
 | Default | Members listed |
 | **The last administrator** | Removal **and a change of their own role** are blocked inline, with the reason, before the action. The second half was added 2026-12-24: both end in a workspace nobody can run |
 | **Removing a person who owns metrics** | Allowed. The question says how many metrics they own. Cards keep their name until an Admin chooses another owner. Owner, 2026-12-29 |
+| **Removing a person** | "Remove" asks first, in the dialog of node 2.8, by name |
+| **A role is changed** | At once, in the row. The answer stands over the table |
+| **An address that cannot be invited** | One line under the field: empty, not complete, already invited, or already a member |
 | Invitation pending | The row exists with its status, and it is not a second list |
 | No seats left | Stated at the invite row, not at submission |
 

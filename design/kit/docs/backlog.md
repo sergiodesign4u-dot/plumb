@@ -14,7 +14,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | Question before a person is removed | The node asks for a dialog. The words are accepted, there is no grey page. "Remove" stays ordinary on the page, the button of the question is red: the owner, 2026-12-26 | State and words | 1 |
 | Answer after an invitation is sent or a role is changed | The toast exists, its words are accepted | State | 2 |
 | Error of the email: empty, wrong, already invited | An empty invitation is sent. The look of an error exists, the words are accepted | State | 2 |
-| Seats in sight while inviting | The node wants the number at that moment. On a phone it stands below all the members | Order of blocks in the node 5.1 | 2 |
 | Mark of a person who has not come yet | The email starts to the left of the names above it | Variant of Owner's mark | 3 |
 
 **Found by the full audit of stages 01 to 09, 2026-12-26.** The report, in Russian: `docs/audit-2026-12-26-full.html`. What harmed a person was repaired the same day. The rows below were postponed by the owner.
@@ -24,7 +23,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | The card of a changed definition as a signed-in analyst sees it, with the date of the change. The words are in `microcopy.md` | 2.5 | Stage 12 |
 | Headings inside white sheets have different sizes | Forms, People, source section | Stage 12 |
 | The source section repeats what the card above it says | 2.7 | Stage 12 |
-| One sentence that says an invitation takes a seat | 5.1 | Stage 12 |
 | Whether "The query ran and returned nothing" is read as zero, and whether "Send this number" makes sense on a card with no number | 2.4, 2.6 | The test with people |
 
 **Found by the second full audit, 2026-12-26.** The report, in Russian: `docs/audit-2026-12-26-second.html`. What had an answer was repaired the same day.
@@ -46,8 +44,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
-| "Ask for a workspace" on the form of Support: its heading and the field "Company". The words are in `microcopy.md` | 6.7 | Stage 12, batch 8. Until then the button of Pricing opens the ordinary form |
-| The answer after "Request the document": we write to the address. The words are in `microcopy.md`. Owner, 2026-12-29 | 6.2 | Stage 12 |
 | A jump to the very end right after the page loads stops 7 to 12px short in Safari, sometimes. Nothing stays hidden after a scroll. It was so before the sixth audit too | 6.1 | Look again when the show is next changed |
 | The answer after "Update seats". A rough analysis: `docs/analysis-update-seats.html`. It waits for the price of a seat, question 9 in `research/docs/research.md`. Owner, 2026-12-29 | 5.2 | With the price, not at stage 12 |
 
@@ -56,7 +52,7 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
 | On "Every state of a row" the metric with no time of its data opens a card that still says an age. The card of that state comes with batch 9 | 4.1, 2.3 | Stage 12, batch 9 |
-| Two messages: an action failed, and no connection, for the analyst and for a reader with a card open. Neither has a screen or a state in the list. The words are accepted, in `microcopy.md` | Node 0.3, 2.1 | Stage 12 |
+| Two messages: an action failed, and no connection, for the analyst and for a reader with a card open. Neither has a screen or a state in the list. The words are accepted, in `microcopy.md` | Node 0.3, 2.1 | Stage 12, batch 9 |
 | "Later than expected" and "Definition changed" together. The rule is in node 0.4 | 2.3 with 2.5 | Stage 12 |
 | The card under the open send dialog loses its two buttons and becomes 128px shorter. The grey page is built so | 2.8 | Stage 13, a line of the handoff |
 | A printed card has no date of printing | 2.1 | Stage 13, a line of the handoff |

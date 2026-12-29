@@ -790,11 +790,11 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 
 | Was | Became | Rule | Pages |
 | --- | --- | --- | --- |
-| Toast after sign-out, node 0.3 | You are signed out | success is the fact | not drawn |
+| Toast after sign-out, node 0.3 | You are signed out | success is the fact | `sign-in-signed-out` |
 | The host could not be reached, node 3.4 | Plumb could not reach Snowflake. Ask your network admin to allow 52.9.0.0/24, then test again. | what happened, then the fix | `connect-source-error-host` |
 | Signed in, but the database is not visible, node 3.4 | Plumb signed in to Snowflake but cannot see ANALYTICS. Give plumb_reader read access to it, then test again. | what happened, then the fix | `connect-source-error-database` |
-| The address belongs to no workspace, node 1.3 | northwind.com is not set up with Plumb yet. To add it, write to support@plumb.app. | what happened, then the fix. In the MVP we add the domain ourselves. Owner, 2026-12-26 | not drawn |
-| The identity provider did not answer, node 1.3 | Okta did not answer. Your email address is not the cause. Try again in a few minutes. | what happened, then the fix | not drawn |
+| The address belongs to no workspace, node 1.3 | northwind.com is not set up with Plumb yet. To add it, write to support@plumb.app. | what happened, then the fix. In the MVP we add the domain ourselves. Owner, 2026-12-26 | `sign-in-error-domain` |
+| The identity provider did not answer, node 1.3 | Okta did not answer. Your email address is not the cause. Try again in a few minutes. | what happened, then the fix | `sign-in-error-provider` |
 | The query returned more than one value, node 4.6 | The query returned more than one value. Change it to return one. | what happened, then the fix | `define-metric-error-values` |
 | The query returned nothing in the form, node 4.6 | The query ran and returned nothing. Check it before you save. | a warning, saving stays possible | `define-metric-ran-empty` |
 | (nothing), a changed query with the same text, node 2.5 | Dana Reyes changed the query on August 3. The text is the same. | the second line of the changed state; no previous text is shown | not drawn |
@@ -803,9 +803,9 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 | (nothing), the query returned no time of its data, nodes 2.3, 2.7 and 4.1 | Queried at 2:25 PM | the only time we know. No age, no expected cadence, no "Later than expected"; in the source section no rows "Data as of" and "Expected update". Owner, 2026-12-26 and 2026-12-28 | the row: `metric-registry-states`; the card and its source section: not drawn, stage 12 |
 | (nothing), a row of a metric whose query returned nothing, node 4.1 | The query ran and returned nothing. Queried at 2:25 PM | an empty metric must not look healthy. Owner, 2026-12-27 | `metric-registry-states` |
 | (nothing), an overdue row, node 4.1 | As of 9:05 AM, 5 hours ago. Later than expected. Queried at 2:25 PM | late at the last query, not at the moment of reading. Owner, 2026-12-27 | every page of the registry with this row |
-| (nothing), the form when somebody comes from "Ask for a workspace", node 6.7 | Ask for a workspace. Work email. Company. What you need. Send request | the words of the button they pressed; the fields as on Trust and security. Accepted by the owner, 2026-12-29 | not drawn, stage 12 |
-| (nothing), after it is sent, node 6.7 | Your request was sent. A person replies to the address you gave, and the reply carries their name. | as after a message, with no promise of a time | not drawn, stage 12 |
-| (nothing), after "Request the document", node 6.2 | Your request was sent. A person writes to the address you gave about the NDA and the document. | the fact, then what comes next. Owner, 2026-12-29 | not drawn, stage 12 |
+| (nothing), the form when somebody comes from "Ask for a workspace", node 6.7 | Ask for a workspace. Work email. Company. What you need. Send request | the words of the button they pressed; the fields as on Trust and security. Accepted by the owner, 2026-12-29 | `support-workspace` |
+| (nothing), after it is sent, node 6.7 | Your request was sent. A person replies to the address you gave, and the reply carries their name. | as after a message, with no promise of a time | `support-workspace-sent` |
+| (nothing), after "Request the document", node 6.2 | Your request was sent. A person writes to the address you gave about the NDA and the document. | the fact, then what comes next. Owner, 2026-12-29 | `trust-security-sent` |
 | (nothing), the card of a signed-in analyst for 30 days after a change, nodes 2.1 and 0.4 | Definition changed August 3 | the words of the registry, beside the definition. Owner, 2026-12-27 | not drawn, stage 12 |
 
 **Accepted by the owner, 2026-12-29, not drawn yet.** Written for the five states and two messages that had no words. They get their screens at stage 12.
@@ -829,17 +829,17 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 | --- | --- | --- | --- |
 | (nothing), only the source changed, editing a metric, node 4.7 | If you save, cards already sent will show that the source changed. Your name and the date will appear on them. | R3: the consequence, as for a changed query | `define-metric-editing-source` |
 | (nothing), only the source changed, on the card, node 2.5 | The definition changed after this link was made. Dana Reyes changed the source on August 3. The text is the same. Now: Snowflake, ANALYTICS.PROD. Before: BigQuery, finance-prod | who, what and when; both sources by name, because the reader cannot see them otherwise | none yet, stage 12 |
-| (nothing), names of the controls in a row of a person, node 5.1 | Role of Marcus Hale. Remove Marcus Hale. Cancel the invitation for sam@northwind.com | for assistive technology only; on the screen the words stay "Role", "Remove" and "Cancel" | none yet, stage 12 |
-| (nothing), question before a person is removed, node 5.1 | Remove Marcus Hale? They will not be able to sign in to this workspace. Their seat becomes free. Remove Marcus Hale. Cancel | the question names the person, then the consequence. The red button repeats the name | none yet, stage 12 |
-| (nothing), the same question for an owner of metrics, node 5.1 | Remove Priya Raman? They will not be able to sign in to this workspace. Their seat becomes free. They own 7 metrics. Cards keep their name until you choose another owner. Remove Priya Raman. Cancel | the number of their metrics, then what happens to the cards. Owner, 2026-12-29, node 5.1 | none yet, stage 12 |
-| (nothing), after a person is removed, node 5.1 | Marcus Hale is removed. 1 more seat is free. | toast: the fact | none yet, stage 12 |
-| (nothing), after an invitation is sent, node 5.1 | Invitation sent to sam@northwind.com. | toast: the fact | none yet, stage 12 |
-| (nothing), after a role is changed, node 5.1 | Marcus Hale is now an Admin. | toast: the fact | none yet, stage 12 |
-| (nothing), the email field is empty, node 5.1 | Enter the email address of the person you invite. | what to do, beside the field | none yet, stage 12 |
-| (nothing), the email is not an address, node 5.1 | This address is not complete. Write it like sam@northwind.com. | what is wrong, then the fix | none yet, stage 12 |
-| (nothing), the email is already invited, node 5.1 | sam@northwind.com was invited on August 12. The invitation is still waiting. | the fact with its date | none yet, stage 12 |
-| (nothing), the email belongs to a member, node 5.1 | ana@northwind.com belongs to Ana Ferreira, who is already in this workspace. | the fact, with a name | none yet, stage 12 |
-| (nothing), an invitation takes a seat, under Send invitation, node 5.1 | An invitation holds a seat until it is accepted. 3 of 5 seats used. | the first sentence stands on two pages already; here it comes before the action | none yet, stage 12 |
+| (nothing), names of the controls in a row of a person, node 5.1 | Role of Marcus Hale. Remove Marcus Hale. Cancel the invitation for sam@northwind.com | for assistive technology only; on the screen the words stay "Role", "Remove" and "Cancel" | every page of 5.1 |
+| (nothing), question before a person is removed, node 5.1 | Remove Marcus Hale? They will not be able to sign in to this workspace. Their seat becomes free. Remove Marcus Hale. Cancel | the question names the person, then the consequence. The red button repeats the name | `workspace-remove` |
+| (nothing), the same question for an owner of metrics, node 5.1 | Remove Priya Raman? They will not be able to sign in to this workspace. Their seat becomes free. They own 7 metrics. Cards keep their name until you choose another owner. Remove Priya Raman. Cancel | the number of their metrics, then what happens to the cards. Owner, 2026-12-29, node 5.1 | `workspace-remove-owner` |
+| (nothing), after a person is removed, node 5.1 | Marcus Hale is removed. 1 more seat is free. | toast: the fact | `workspace-removed` |
+| (nothing), after an invitation is sent, node 5.1 | Invitation sent to sam@northwind.com. | toast: the fact | `workspace-invitation-pending` |
+| (nothing), after a role is changed, node 5.1 | Marcus Hale is now an Admin. | toast: the fact | `workspace-role-changed` |
+| (nothing), the email field is empty, node 5.1 | Enter the email address of the person you invite. | what to do, beside the field | `workspace-invite-error`, live |
+| (nothing), the email is not an address, node 5.1 | This address is not complete. Write it like sam@northwind.com. | what is wrong, then the fix | `workspace-invite-error`, live |
+| (nothing), the email is already invited, node 5.1 | sam@northwind.com was invited on August 12. The invitation is still waiting. | the fact with its date | `workspace-invite-error` |
+| (nothing), the email belongs to a member, node 5.1 | ana@northwind.com belongs to Ana Ferreira, who is already in this workspace. | the fact, with a name | `workspace-invite-error`, live |
+| (nothing), an invitation takes a seat, under Send invitation, node 5.1 | An invitation holds a seat until it is accepted. 3 of 5 seats used. | the first sentence stands on two pages already; here it comes before the action | every page of 5.1 but "No seats left", where the refusal says it |
 | (nothing), stop a running test, node 3.3 | Stop the test. Then: You stopped the test. The source is not saved. | verb and object, then the fact | `connect-source-testing`, `connect-source-stopped` |
 | (nothing), stop a running query, node 4.5 | Stop the query. Then: You stopped the query. The metric is not saved. | the same | `define-metric-running`, `define-metric-stopped` |
 | (nothing), the same two for an object already saved, nodes 3.3 and 4.5 | You stopped the test. Your changes are not saved. You stopped the query. Your changes are not saved. | "not saved" alone would be false for a saved source or metric | `connect-source-stopped`; `define-metric-stopped` |

@@ -11,6 +11,9 @@
 .members__person .owner-mark{margin-right:var(--space-12)}
 .members__role{width:11rem}   /* the longest role is read whole */
 
+/* the answer to a new role stands over the table */
+.toast+.members{margin-top:var(--space-16)}
+
 /* a refusal stands in the row under its person, with no line between them */
 .member-row--refused td{border-bottom:0}
 .member-row--why td{padding-top:0}

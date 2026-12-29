@@ -25,6 +25,21 @@ window.DESIGN_NAV = [
       "label": "Error: authentication failed",
       "file": "sign-in-error.html",
       "done": true
+     },
+     {
+      "label": "Error: no workspace for this address",
+      "file": "sign-in-error-domain.html",
+      "done": true
+     },
+     {
+      "label": "Error: the provider did not answer",
+      "file": "sign-in-error-provider.html",
+      "done": true
+     },
+     {
+      "label": "Signed out",
+      "file": "sign-in-signed-out.html",
+      "done": true
      }
     ]
    }
@@ -427,6 +442,31 @@ window.DESIGN_NAV = [
       "label": "No seats left",
       "file": "workspace-no-seats.html",
       "done": true
+     },
+     {
+      "label": "Error: the address cannot be invited",
+      "file": "workspace-invite-error.html",
+      "done": true
+     },
+     {
+      "label": "Removing a person",
+      "file": "workspace-remove.html",
+      "done": true
+     },
+     {
+      "label": "Removing an owner of metrics",
+      "file": "workspace-remove-owner.html",
+      "done": true
+     },
+     {
+      "label": "A person was removed",
+      "file": "workspace-removed.html",
+      "done": true
+     },
+     {
+      "label": "A role was changed",
+      "file": "workspace-role-changed.html",
+      "done": true
      }
     ]
    },
@@ -494,6 +534,11 @@ window.DESIGN_NAV = [
       "label": "A document is requested",
       "file": "trust-security-document.html",
       "done": true
+     },
+     {
+      "label": "Request sent",
+      "file": "trust-security-sent.html",
+      "done": true
      }
     ]
    },
@@ -523,6 +568,16 @@ window.DESIGN_NAV = [
      {
       "label": "Message sent",
       "file": "support-sent.html",
+      "done": true
+     },
+     {
+      "label": "Ask for a workspace",
+      "file": "support-workspace.html",
+      "done": true
+     },
+     {
+      "label": "Request for a workspace sent",
+      "file": "support-workspace-sent.html",
       "done": true
      }
     ]

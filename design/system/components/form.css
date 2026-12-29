@@ -20,10 +20,15 @@
 }
 
 /* one line: one or two fields and a button. No sheet of its own */
-.form--line{display:grid;gap:var(--space-16);align-items:end;padding:0;background:none;box-shadow:none}
+.form--line{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-16);align-items:end;padding:0;background:none;box-shadow:none}
 .form--line>.field-row{margin:0}
 .form--line+.banner{margin-top:var(--space-16)}   /* a refusal under the line does not touch it */
-@container(width>=40rem){.form--line{display:flex}.form--line>.field-row{flex:1}}
+.form--line .hint{display:block}
+@container(width>=40rem){
+  .form--line{display:flex}.form--line>.field-row{flex:1}
+  .form--line:has(.hint--error){display:grid;grid-template:auto auto auto/1fr 1fr auto;row-gap:0;align-items:start}   /* the reason hangs under its field, and the fields and the button keep one line */
+  .form--line:has(.hint--error)>.field-row{display:grid;grid-row:1/-1;grid-template-rows:subgrid}.form--line:has(.hint--error)>.btn{grid-row:2}
+}
 
 /* a short number and its button, side by side */
 .form--short{display:flex;flex-wrap:wrap;margin-top:var(--space-20)}.form--short>*{max-width:100%}.form--short>.field-row{flex:0 1 auto;min-width:0}

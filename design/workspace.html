@@ -12,7 +12,7 @@
 <body data-state="plain">
 <div class="page page--wide">
       <a class="skip" href="#main">Skip to content</a>
-      <header class="header"><a href="metric-registry.html" class="wordmark">Plumb</a><nav class="header__nav" aria-label="Main"><a href="metric-registry.html">Metrics</a><a href="sources.html">Sources</a></nav><a href="metric-registry.html" class="header__route">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="sign-in.html">Sign out</a></div></details></header>
+      <header class="header"><a href="metric-registry.html" class="wordmark">Plumb</a><nav class="header__nav" aria-label="Main"><a href="metric-registry.html">Metrics</a><a href="sources.html">Sources</a></nav><a href="metric-registry.html" class="header__route">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="sign-in-signed-out.html">Sign out</a></div></details></header>
       <main id="main" tabindex="-1">
 
       <div class="settings">
@@ -24,10 +24,10 @@
         <section class="settings__body side-page__main">
           <section class="panel panel--paper panel--large panel--sheet">
             <h2>Invite someone</h2>
-            <form class="form form--line" data-wf-freed-action="workspace-no-seats.html" action="workspace-invitation-pending.html" method="get">
+            <form class="form form--line" novalidate action="workspace-invitation-pending.html" method="get">
               <label class="field-row">
                 <span class="label">Work email</span>
-                <input class="field" type="email" name="email" placeholder="name@company.com" autocomplete="off">
+                <input class="field" type="email" name="email" aria-label="Work email" placeholder="name@company.com" autocomplete="off">
               </label>
               <label class="field-row">
                 <span class="label">Role</span>
@@ -38,6 +38,7 @@
               </label>
               <button class="btn btn--main btn--large" type="submit">Send invitation</button>
             </form>
+            <p class="hint">An invitation holds a seat until it is accepted. <span>3 of 5 seats used.</span></p>
           </section>
           <section class="panel panel--paper panel--large panel--sheet">
             <h2>Members</h2>
@@ -53,27 +54,21 @@
               <tbody role="rowgroup">
               <tr role="row" class="member-row">
                 <td role="cell" class="members__person"><span class="owner-mark owner-mark--small" aria-hidden="true">DR</span>Dana Reyes</td>
-                <td role="cell" class="members__role"><select class="field field--small select" aria-label="Role"><option selected>Admin</option><option>Analyst</option></select></td>
+                <td role="cell" class="members__role"><select class="field field--small select" aria-label="Role of Dana Reyes"><option selected>Admin</option><option>Analyst</option></select></td>
                 <td role="cell" class="members__status">Active</td>
-                <td role="cell" class="members__act"><button class="btn btn--small" type="button">Remove</button></td>
+                <td role="cell" class="members__act"><a class="btn btn--small" href="workspace-remove-owner.html?person=dana-reyes" aria-label="Remove Dana Reyes">Remove</a></td>
               </tr>
               <tr role="row" class="member-row">
                 <td role="cell" class="members__person"><span class="owner-mark owner-mark--small" aria-hidden="true">PR</span>Priya Raman</td>
-                <td role="cell" class="members__role"><select class="field field--small select" aria-label="Role"><option selected>Admin</option><option>Analyst</option></select></td>
+                <td role="cell" class="members__role"><select class="field field--small select" aria-label="Role of Priya Raman"><option selected>Admin</option><option>Analyst</option></select></td>
                 <td role="cell" class="members__status">Active</td>
-                <td role="cell" class="members__act"><button class="btn btn--small" type="button">Remove</button></td>
+                <td role="cell" class="members__act"><a class="btn btn--small" href="workspace-remove-owner.html?person=priya-raman" aria-label="Remove Priya Raman">Remove</a></td>
               </tr>
               <tr role="row" class="member-row">
                 <td role="cell" class="members__person"><span class="owner-mark owner-mark--small" aria-hidden="true">MH</span>Marcus Hale</td>
-                <td role="cell" class="members__role"><select class="field field--small select" aria-label="Role"><option>Admin</option><option selected>Analyst</option></select></td>
+                <td role="cell" class="members__role"><select class="field field--small select" aria-label="Role of Marcus Hale"><option>Admin</option><option selected>Analyst</option></select></td>
                 <td role="cell" class="members__status">Active</td>
-                <td role="cell" class="members__act"><button class="btn btn--small" type="button">Remove</button></td>
-              </tr>
-              <tr role="row" class="member-row" data-wf-when="freed" hidden>
-                <td role="cell" class="members__person"><span class="owner-mark owner-mark--small" aria-hidden="true">AF</span>Ana Ferreira</td>
-                <td role="cell" class="members__role"><select class="field field--small select" aria-label="Role"><option>Admin</option><option selected>Analyst</option></select></td>
-                <td role="cell" class="members__status">Active</td>
-                <td role="cell" class="members__act"><button class="btn btn--small" type="button">Remove</button></td>
+                <td role="cell" class="members__act"><a class="btn btn--small" href="workspace-remove.html?person=marcus-hale" aria-label="Remove Marcus Hale">Remove</a></td>
               </tr>
               </tbody>
             </table>
@@ -81,7 +76,7 @@
           <section class="panel panel--paper panel--large panel--sheet">
             <h2>Seats</h2>
             <div class="seats">
-              <p class="seats__count" data-wf-when="new">3 of 5 seats used</p><p class="seats__count" data-wf-when="freed" hidden>4 of 5 seats used</p>
+              <p class="seats__count">3 of 5 seats used</p>
               <p class="muted">Readers do not need an account or a seat.</p>
               <p><a class="link" href="plan-and-seats.html">Plan and seats</a></p>
             </div>
@@ -91,6 +86,7 @@
       </main>
       <footer class="footer footer--app"><span>Plumb</span><span>2026</span></footer>
 </div>
+<script src="_people.js"></script>
 <script src="_ctx.js"></script>
 <script src="_nav.js"></script>
 </body>
