@@ -131,15 +131,15 @@ What moves on each of the 21 screens, for whoever builds the next one. The compo
 | 5.1 | Workspace and people | 3, 5, 12, and 1 for the question before a person is removed, 6 after an invitation: neither is drawn yet | Colour |
 | 5.2 | Plan and seats | 3, 12 | Grey |
 | 6.1 | Product page | 4, 12 and the show, "Public pages" | Colour |
-| 6.2 | Trust and security | 4, 12, and 5 in the request for a document | Grey |
+| 6.2 | Trust and security | 4, 12, and 5 in the request for a document | Colour |
 | 6.3 | Pricing | 4, 12 | Grey |
-| 6.4 | Documentation | 4, 12 | Grey |
+| 6.4 | Documentation | 4, 12 | Colour |
 | 6.5 | Privacy policy | 4, 12 | Colour |
 | 6.6 | Terms of service | 4, 12 | Colour |
 | 6.7 | Support and contact | 4, 6 after it is sent, 12 | Grey |
 | 7.1 | 404 | 3 and 12 when signed in. Without an account nothing: it has links only | Colour |
 | 7.2 | 500 | 12 | Colour |
-| 7.3 | Maintenance | 12 | Grey |
+| 7.3 | Maintenance | 12 | Colour |
 | 7.4 | Cookie notice | 4, 12. The notice itself is there when the page opens | Grey |
 
 **Moment 4 on a public page** is a question or a column of the full footer that a person opens on a phone. From `--bp-shell-wide` the script opens the columns, so there they are simply there. **The show does not spread by itself:** another public page gets it only when the owner says so.

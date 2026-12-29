@@ -10,3 +10,4 @@
 /* a black sheet of its own, on a page that is not black */
 .transfer--sheet{padding:var(--space-inset);border-radius:var(--radius-card);background:var(--bg-inverse)}.transfer--sheet .transfer__words{font-size:var(--size-tight)}
 @container(width<32rem){.transfer--sheet{grid-template-columns:1fr 28px 1.5fr;padding:var(--space-16)}.transfer--sheet .transfer__words{padding:var(--space-16) var(--space-12)}}
+@container(width<14rem){.transfer,.transfer--sheet{grid-template-columns:minmax(0,1fr);gap:var(--space-16)}.transfer__way{display:none}}   /* text of 200% on a phone: one under another */

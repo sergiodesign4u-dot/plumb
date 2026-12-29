@@ -6,7 +6,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | --- | --- | --- | --- |
 | Bar of the cookie notice | 7.4, 1 grey page | After the MVP. The two buttons exist | Stage 12 |
 | Two plans side by side | 6.3, 1 grey page | One place. The paper panel is the nearest relative | Stage 12 |
-| Two short statements, such as "SOC 2 Type II: not held yet" | 6.2, 2 grey pages | One place | Stage 12 |
 | Look of a value that is not set yet, such as "Price not set yet" | 5.2, 1 grey page | Found by the dry run of step 9. One screen, and it goes when the price is set | Stage 12 |
 | One stylesheet instead of 57 requests for a page | Every page | The parts are separate on purpose while the system is built; the product joins them in its build | Stage 13, a line of the handoff |
 
@@ -31,7 +30,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | Fields of BigQuery on a new source and in the test, and fields of Postgres anywhere. BigQuery is drawn for a saved source only | 3.2 to 3.4 | Stage 12 |
 | The card of a changed definition as a signed-in analyst sees it, with the date of the change. The words are in `microcopy.md` | 2.5 | Stage 12 |
 | A way to stop a test or a query that is running. Decided: a button that returns to the form with what was typed. The words are accepted, in `microcopy.md` | 3.3, 4.6 | Stage 12 |
-| New words on the grey page: "its name, its owner, who deleted it and the date", `microcopy.md` | 6.2 | Stage 12 |
 | The registry after the first metric is saved: it shows 12 rows, and the new metric says "Definition changed August 3" | 4.1 | Stage 12 |
 | Headings inside white sheets have different sizes | Forms, People, source section | Stage 12 |
 | The source section repeats what the card above it says | 2.7 | Stage 12 |
@@ -67,7 +65,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | --- | --- | --- |
 | "Ask for a workspace" on the form of Support: its heading and the field "Company". The words are in `microcopy.md` | 6.7 | Stage 12, together with Pricing |
 | Under the button of Pricing only the link to the Privacy policy stays. Owner, 2026-12-29 | 6.3 | Stage 12 |
-| Heading of a public page with no breadcrumb. `page-heading--band` has no air above, so the heading touches the bar. A named variant with the air of the hero, and room between its paragraphs. Found by building Pricing on a copy | 6.2, 6.3 | Stage 12, before Pricing is coloured |
 | The answer after "Request the document": we write to the address. The words are in `microcopy.md`. Owner, 2026-12-29 | 6.2 | Stage 12 |
 | A jump to the very end right after the page loads stops 7 to 12px short in Safari, sometimes. Nothing stays hidden after a scroll. It was so before the sixth audit too | 6.1 | Look again when the show is next changed |
 | The answer after "Update seats". A rough analysis: `docs/analysis-update-seats.html`. It waits for the price of a seat, question 9 in `research/docs/research.md`. Owner, 2026-12-29 | 5.2 | With the price, not at stage 12 |
@@ -78,7 +75,6 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | --- | --- | --- |
 | Two messages: an action failed, and no connection, for the analyst and for a reader with a card open. Neither has a screen or a state in the list. The words are accepted, in `microcopy.md` | Node 0.3, 2.1 | Stage 12 |
 | "Later than expected" and "Definition changed" together. The rule is in node 0.4 | 2.3 with 2.5 | Stage 12 |
-| The words "who saved it" on the grey page, as on Privacy | 6.2 | Stage 12 |
 | The card under the open send dialog loses its two buttons and becomes 128px shorter. The grey page is built so | 2.8 | Stage 13, a line of the handoff |
 | A printed card has no date of printing | 2.1 | Stage 13, a line of the handoff |
 | Pages of the project, not of the product, move sideways on a phone with text of 200%: up to 237px at 360px, `kit/connection.html` the most | `ia/`, `voice/`, `design/kit/`, `research/` | No date. Rare |

@@ -382,13 +382,13 @@ window.DESIGN_NAV = [
     "label": "Trust and security",
     "node": "6.2",
     "file": "trust-security.html",
-    "done": false,
+    "done": true,
     "later": true,
     "states": [
      {
       "label": "A document is requested",
       "file": "trust-security-document.html",
-      "done": false
+      "done": true
      }
     ]
    },
@@ -404,7 +404,7 @@ window.DESIGN_NAV = [
     "label": "Documentation",
     "node": "6.4",
     "file": "documentation.html",
-    "done": false,
+    "done": true,
     "later": true,
     "states": []
    },
@@ -453,7 +453,7 @@ window.DESIGN_NAV = [
     "label": "Maintenance",
     "node": "7.3",
     "file": "maintenance.html",
-    "done": false,
+    "done": true,
     "later": true,
     "states": []
    },

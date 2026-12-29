@@ -1,6 +1,7 @@
 /* Form. Organism. Page: design/kit/form.html.
    Reads: bg-surface, lift-page. */
 .form{container-type:inline-size;padding:var(--space-card);border-radius:var(--radius-card);background:var(--bg-surface);box-shadow:var(--lift-page)}
+.form>h3{margin-bottom:var(--space-8);font-size:var(--size-lede);font-weight:600;line-height:1.25}.form>h3+p{margin-bottom:var(--space-20)}
 .form>.hint{margin-bottom:var(--space-16)}
 .form>.field-row:not(:has(.field--definition)){max-width:42.5rem}   /* the definition is the widest field, because it is the main one */
 

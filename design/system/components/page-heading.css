@@ -4,3 +4,6 @@
 .page-heading>.lede,.page-heading>.page-heading__date{margin-top:var(--space-16)}
 .page-heading__date{font-size:var(--size-small)}
 .page-heading--band{padding:0 var(--space-gutter) var(--space-24);background:var(--bg-band)}
+.page-heading--long h1{font-size:min(var(--size-head),14vw)}   /* one long word, as Documentation: whole on a phone of 320 */
+.page-heading--open{padding-top:var(--space-24);padding-bottom:var(--space-40)}   /* a public page with no breadcrumb: the air of the hero */
+.page-heading--open p+p{margin-top:var(--space-16)}

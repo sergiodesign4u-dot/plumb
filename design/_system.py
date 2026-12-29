@@ -316,7 +316,7 @@ def radios():
     return boxes([(n, '', [r('live', l, ch)] + [r(f'{s}{n[:3]}', l, ch, f' data-show="{"hover active" if s == "active" else s}"' if s != 'focus' else '', SHOW(s) if s == 'focus' else ' tabindex="-1"') for s in ('hover', 'active', 'focus')]) for n, l, ch in (('Chosen', 'Snowflake', ' checked'), ('Not chosen', 'BigQuery', ''))], ('', 'Live', 'Pointed at', 'Pressed', 'Keyboard focus'))
 # a component whose class is not the name of its file, and the two that stand on no coloured page yet
 CLS = {'button': 'btn', 'select': r'<select', 'mark': r'<mark', 'wordmark': r'class="(?:wordmark|header__mark)"', 'link': r'<p[^>]*>[^<]*<a ', 'breadcrumb': 'crumb', 'listing': 'list', 'section': 'band', 'source-section': 'source-section'}
-NOT_YET = {'compare'}
+NOT_YET = set()
 REG = re.findall(r"group: '(\w+)', pages: \[(.*?)\n  \]", open('design/kit/_nav.js').read(), re.S)
 MADE = {f[:-5]: l.replace('&rsquo;', "'") for g, b in REG if g in ('Atoms', 'Molecules', 'Organisms') for f, l in re.findall(r"file: '(.*?)', label: '(.*?)'", b)}
 def cases(m):

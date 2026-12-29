@@ -82,9 +82,9 @@ A pattern is a composition that already stands on three screens or more. Its fil
 
 | Pattern | File | Classes | Built from | Screens | In colour |
 | --- | --- | --- | --- | --- | --- |
-| Frame of a page | `page-frame.css` | `.page`, `.page--wide`, `.page--bands` | Analyst header or Public bar, Footer | All but 7.3 | 14 |
+| Frame of a page | `page-frame.css` | `.page`, `.page--wide`, `.page--bands` | Analyst header or Public bar, Footer | All but 7.3 | 16 |
 | Heading with a way back | `way-back.css` | `.crumb--flush` in a `.page-heading` | Breadcrumb, Page heading | 3.2, 4.4, 5.1, 5.2, 6.5, 6.6 | 5 |
-| Page with a side list | `side-page.css` | `.side-page`, `.side-page--end`, `.side-page__main` | Page heading, Side list, Document shell or Settings shell | 5.1, 5.2, 6.4, 6.5, 6.6 | 3 |
+| Page with a side list | `side-page.css` | `.side-page`, `.side-page--end`, `.side-page__main` | Page heading, Side list, Document shell or Settings shell | 5.1, 5.2, 6.4, 6.5, 6.6 | 4 |
 
 In colour the page with a side list has both forms since step 5: the list before the content on 5.1, after it on 6.5.
 

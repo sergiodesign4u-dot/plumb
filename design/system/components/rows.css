@@ -3,4 +3,5 @@
 .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-4) var(--space-20);padding:var(--space-12) 0;border-top:var(--border-hair) solid var(--line-hair)}
 .row dt{flex:0 1 12rem;font-size:var(--size-small);color:var(--text-secondary)}.row dd{flex:1 1 20rem;min-width:0;overflow-wrap:anywhere}
 .rows--ink .row{border-top-color:var(--line-hair-on-inverse)}.rows--ink dt{color:var(--text-label-on-inverse)}
+.row:has(dt>.tape){align-items:flex-start}dt>.tape{max-width:9rem;margin-bottom:var(--space-8)}   /* a state explained: its tape over its name */
 /* the value stands beside its label while 20rem are left for it, and goes under it by itself */

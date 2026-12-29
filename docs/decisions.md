@@ -541,3 +541,4 @@ The plan, in Russian: `docs/plan-stage-12.html`. 17 grey pages, about 38 new one
 - **The case "nothing found" is a page of its own,** `metric-registry-search-none.html`, grey and in colour. *Why:* the frozen page held two renderings with two live main buttons, against rule of use 1, and in colour every state is a page.
 - **Signing in is a yellow page with a plumb bob,** variant C of three. *Rejected:* a band with a white sheet, quiet as the forms inside; the yellow page alone, a colour without an idea. *Price:* on a phone the heading takes three lines. The string is ink, because orange marks a changed definition only.
 - **"Terms of service" on sign-in is a link.** *Why:* a person agrees to them there.
+- **"Request a document" on Trust and security is an ordinary button,** not a filled one as on the grey page. *Why:* node 6.2 says that the page has no primary action, the act is reading. Accepted by the owner, 2026-12-29.

@@ -12,7 +12,7 @@ A gate of the owner stands after each batch.
 | --- | --- | --- | --- | --- |
 | 1 | Sources and search | 3.1 with 3.5, 4.3 with its no-match case | 4, planned 3 | Accepted by the owner, 2026-12-29 |
 | 2 | Signing in, failure, terms | 1.1, 7.2, 6.6 | 5 | Accepted by the owner, 2026-12-29. Look of 1.1: variant C |
-| 3 | Trust, documentation, maintenance | 6.2, 6.4, 7.3 | 4 | |
+| 3 | Trust, documentation, maintenance | 6.2, 6.4, 7.3 | 4 | Accepted by the owner, 2026-12-29 |
 | 4 | Support, pricing, plan, cookies | 6.7, 6.3, 5.2, 7.4 | 5 | |
 | 5 | Connecting a source, new states | 3.2 to 3.5 | about 9 | |
 | 6 | Registry, new states | 4.1 | about 5 | |
@@ -42,6 +42,12 @@ A batch is ready when:
 | 1 | The field of the List head keeps at least 14rem, a long button wraps | 4.3, the button repeats the query | The button was measured with "Define a metric" only. At 768px a longer one left 140px for the search |
 | 2 | A banner of a system page with no panel stands across, capped at the width of a form | 7.2, 7.3 | The page was drawn from 7.1, which has a panel |
 | 2 | Sign-in gate, an organism, with its plumb bob | 1.1 | It saw the screen and called it one-off, a composition with no look |
+| 3 | `page-heading--open`, the air over a heading with no breadcrumb | 6.2, 6.3 | Its only sample stood under a breadcrumb |
+| 3 | `page-heading--long`, one long word whole on a phone | 6.4 | Checks looked for overflow, and a word broken in two does not overflow |
+| 3 | `band__body`, `band__list`, `band__links`: text, a list and links beside the heading of a section | 6.2 | The product page has a drawing in that place |
+| 3 | `standing`, a short statement: held, or not held yet | 6.2 | It called the badges one-off |
+| 3 | A tape over the name of a state in Key and value rows | 6.4 | It read the page as text |
+| 3 | Transfer stands one under another at text of 200% on a phone | 6.1, 6.2, 6.5 | A drawing is hidden from assistive technology, so nobody measured it |
 
 ## Questions of the helpers
 

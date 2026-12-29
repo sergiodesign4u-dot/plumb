@@ -82,10 +82,10 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Design System | Done. The system has a guide, `design/kit/why.html`, three patterns with their pages, eleven rules of use and one rule for additions. The People screen was built from the system alone and showed 12 gaps: six are closed, the rest are in `design/kit/docs/backlog.md`. Audit in three instruments with a second pass: `design/kit/pixel-proof.html`. Not tested on a real iPhone or with a screen reader |
 | Responsive | Done. One layout with two points of the window, 360 and 700px in `rem`, and seven thresholds of containers, in place of ten widths. A decision on all 21 screens, behaviour at width for all 52 components, text sizes that grow with the text of the browser, a header that stays. Read at 55 widths from 320 to 1600px and at browser text of 200%: `design/kit/pixel-proof.html`, "Stage 10". Codex could not take part, its limit was used up; another independent reviewer stood in. Not tested on a real iPhone or with a screen reader |
 | Animation | Done. Three speeds, three curves and two distances with names, 13 moments with one of three jobs each, a verdict on movement for all 52 components, and less motion by the tokens alone: `design/kit/motion.html`. The product page has a show of its own with GSAP |
-| Rollout | In progress. Batches 1 and 2 of 9 are accepted: sources and search, then signing in, our failure and the terms. Fourteen screens of 21 are in colour |
+| Rollout | In progress. Batches 1 to 3 of 9 are accepted: sources and search; signing in, our failure and the terms; trust and security, documentation, maintenance. Seventeen screens of 21 are in colour |
 | Handoff | Not started |
 
-**Where we are, 2026-12-29.** Eleven stages of thirteen are closed, 01 to 11. **Stage 12, Rollout, is open.** Fourteen screens of 21 are in colour, 61 pages with their states. Batch 3 is next: trust, documentation, maintenance.
+**Where we are, 2026-12-29.** Eleven stages of thirteen are closed, 01 to 11. **Stage 12, Rollout, is open.** Seventeen screens of 21 are in colour, 65 pages with their states. Batch 4 is next: support, pricing, plan and seats, cookies.
 
 - **The interviews were not held.** The owner cannot hold them and opened stage 12 without them, 2026-12-29. So nobody outside the project has read the card, and the riskiest assumption is untested. The script and the cards stay ready in `research/interview.html`; before a first talk its section "Before the first talk" applies.
 - **For stage 12:** batches, contract and additions are in `design/kit/docs/rollout.md`; what is missing is in `design/kit/docs/backlog.md`, what moves on each screen in `design/kit/docs/motion.md`, "Screens". `wireframes/` is open for new grey pages of the undrawn states only. The accepted plan: [docs/plan-stage-12.html](docs/plan-stage-12.html), in Russian.
@@ -101,7 +101,7 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 The visual language. **Open [Concept](https://sergiodesign4u-dot.github.io/plumb/design/concept/concept.html).**
 
 - `design/system/` is the only place where visual values and component classes live: `tokens.css`, `base.css`, a file for each component and, in `patterns/`, for each pattern. `design/kit/overview.html` shows them all and is built by `python3 design/_system.py`. `DESIGN.md` records their roles and origins.
-- `design/*.html` are colour copies of fourteen screens with their states, listed in `design/overview.html`. `python3 design/_build.py` builds them from `wireframes/`; do not edit them by hand.
+- `design/*.html` are colour copies of seventeen screens with their states, listed in `design/overview.html`. `python3 design/_build.py` builds them from `wireframes/`; do not edit them by hand.
 - `design/concept/docs/` holds the attributes, the references and the critique. `python3 design/_stand.py` builds the Concept page.
 
 ## Licence

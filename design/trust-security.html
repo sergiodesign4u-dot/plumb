@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust and security at Plumb: we never copy your data rows</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="system/index.css">
+<link rel="stylesheet" href="_nav.css">
+<script src="_panel.js"></script>
+</head>
+<body data-state="plain">
+<div class="page page--bands">
+      <a class="skip" href="#main">Skip to content</a>
+      <header class="bar"><a class="wordmark" href="product-page.html">Plumb</a><a class="btn btn--small" href="sign-in.html">Sign in</a></header>
+      <main id="main" tabindex="-1">
+      <header class="page-heading page-heading--band page-heading--open">
+        <h1>What Plumb keeps, and what it does not</h1>
+        <p class="lede">Plumb keeps no copy of your data rows. A number is queried from your source, such as Snowflake, BigQuery or Postgres, when somebody opens the card.</p>
+      </header>
+
+      <section class="band band--split band--ink" id="claim">
+        <h2>No copy of your data rows</h2>
+        <p>Plumb keeps the definition of a metric, the name of its owner, the date it was defined and the settings needed to reach your source. It does not keep your data rows. When somebody opens a number card, the value is queried from your source at that moment and shown with the time it was queried.</p>
+        <p><a href="product-page.html">What Plumb is</a>, if you are reading this before you have seen the product.</p><div class="transfer" aria-hidden="true"><div class="transfer__rows"><b>Your source</b></div><div class="transfer__way"></div><div class="transfer__words"><b>Plumb</b>Definitions<br>Owners<br>Connection settings</div></div>
+      </section>
+      <section class="band" id="hold">
+        <h2>What we keep and what we do not</h2>
+        <table role="table" class="compare">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">We keep</th><th role="columnheader" scope="col">We do not keep</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <td role="cell"><span class="caption">We keep</span>Metric names and definitions, including the previous one, and the query behind each</td>
+              <td role="cell"><span class="caption">We do not keep</span><strong>Any copy of your data rows</strong></td>
+            </tr>
+            <tr role="row">
+              <td role="cell"><span class="caption">We keep</span>The owner and date of each definition, who saved it, and a contact for questions if the owner gave one. For a deleted metric: its name, its owner, who deleted it and the date</td>
+              <td role="cell"><span class="caption">We do not keep</span>Past values. We keep only two times for each metric, the last successful run and the time of its data, and the next ones replace them</td>
+            </tr>
+            <tr role="row">
+              <td role="cell"><span class="caption">We keep</span>Connection settings, with secrets nobody can read back, and the times of the last successful run and of its data</td>
+              <td role="cell"><span class="caption">We do not keep</span>Any credential in readable form, including on our own screens</td>
+            </tr>
+            <tr role="row">
+              <td role="cell"><span class="caption">We keep</span>The name and work email of people who sign in. How often a metric is opened, the state it showed and how often its source was opened, without who opened it</td>
+              <td role="cell"><span class="caption">We do not keep</span><strong>Anything that identifies who opened a card.</strong> No cookie, no device identifier, no per-reader log. One anonymous counter per metric names nobody and is never shown in the product</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="band band--split band--concrete" id="identity">
+        <h2>How people sign in</h2><div class="band__body">
+        <p>You sign in through your identity provider over OIDC or SAML. Plumb keeps no passwords. Nobody can read back the credentials for your source, including us on our own screens.</p>
+      </div></section>
+      <section class="band band--split" id="certifications">
+        <h2>Certifications</h2><div class="band__body">
+        <div class="standing">
+          <span class="standing__item">Sign-in: SSO over OIDC and SAML</span>
+          <span class="standing__item standing__item--not">SOC 2 Type II: not held yet</span>
+        </div>
+        <p>We do not have SOC 2 Type II yet. It is a goal. What is true today is described above.</p>
+        <p class="muted">When we hold a certification, it is named here with the date it was issued.</p>
+      </div></section>
+      <section class="band band--concrete" id="subprocessors">
+        <h2>Subprocessors</h2>
+        <table role="table" class="compare">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">What it does</th><th role="columnheader" scope="col">Who, and what it can reach</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <td role="cell"><span class="caption">What it does</span>Identity, sign-in for analysts</td>
+              <td role="cell"><span class="caption">Who</span>An SSO provider, WorkOS or Auth0, not yet chosen. Sees an email address and a workspace, never a definition and never a number</td>
+            </tr>
+            <tr role="row">
+              <td role="cell"><span class="caption">What it does</span>Application hosting</td>
+              <td role="cell"><span class="caption">Who</span>Not yet chosen. It will keep what is listed under "We keep" above, and no copy of your data rows</td>
+            </tr>
+            <tr role="row">
+              <td role="cell"><span class="caption">What it does</span>Your source</td>
+              <td role="cell"><span class="caption">Who</span>Yours, not ours. Snowflake, BigQuery or Postgres, queried when a card is opened, with the credentials you gave us</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted">Where a supplier is not chosen yet, this list says so.</p>
+      </section>
+      <section class="band band--split" id="policies">
+        <h2>Policies</h2><div class="band__body">
+        <p class="band__links">
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms of service</a>
+          <a href="#subprocessors">Subprocessors</a>
+        </p>
+      </div></section>
+      <section class="band band--split band--tape" id="vulnerability">
+        <h2>Reporting a vulnerability</h2><div class="band__body">
+        <p>Write to <strong>security@plumb.app</strong>. A person answers every report.</p>
+      </div></section>
+      <section class="band band--split band--concrete" id="documents">
+        <h2>Documents for your review</h2><div class="band__body">
+        <p>This page lists what we have for a security review. We ask who you are only for documents that need an NDA.</p>
+        <ul class="band__list">
+          <li><strong>How Plumb reaches your source.</strong> Not published yet. To ask about it, write to support@plumb.app.</li>
+          <li><strong>The subprocessor list above, as a document.</strong> Not published yet. To ask about it, write to support@plumb.app.</li>
+          <li><strong>Security questionnaire.</strong> Needs an NDA, so it asks for your details.</li>
+        </ul>
+        <div class="panel panel--paper">
+          <p>The security questionnaire and the data processing agreement need an NDA, so we ask for your details.</p>
+          <p class="actions"><a class="btn btn--row" href="trust-security-document.html">Request a document</a></p>
+        </div>
+      </div></section>
+      </main>
+      <footer class="footer footer--full"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span><div class="footer__columns">
+<details class="disclosure disclosure--column" open><summary>Product</summary><a href="product-page.html">What Plumb is</a><a href="../wireframes/pricing.html">Pricing</a><a href="documentation.html">Documentation</a></details><details class="disclosure disclosure--column" open><summary>Trust and legal</summary><a href="trust-security.html">Trust and security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></details><details class="disclosure disclosure--column" open><summary>Support</summary><a href="../wireframes/support.html">Support and contact</a></details></div><span>Plumb, 2026</span></footer>
+</div>
+<script src="_ctx.js"></script>
+<script src="_nav.js"></script>
+</body>
+</html>

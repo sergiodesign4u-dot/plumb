@@ -1,7 +1,7 @@
 /* System page. Organism. Page: design/kit/system.html.
    Reads: nothing itself, it stands on the ground of the page. */
 .system{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-16);padding:var(--space-40) var(--space-gutter)}
-.system h1{max-width:12ch;font:900 min(var(--size-head),20vw)/.9 var(--font-display);text-wrap:balance}
+.system h1{max-width:12ch;font:900 min(var(--size-head),16vw)/.9 var(--font-display);text-wrap:balance}
 .system>.connection{margin-block:var(--space-16)}
 @container(width>=40rem){.system{grid-template-columns:1fr 1fr}.system>*{grid-column:1/-1}.system>.banner{grid-column:1}.system>.panel{grid-column:2}
   .system>.banner:not(:has(~.panel)){grid-column:1/-1;max-width:var(--container-form)}}   /* nothing stands beside it: 7.2 and 7.3 */

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Plumb definitions are written and read</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="system/index.css">
+<link rel="stylesheet" href="_nav.css">
+<script src="_panel.js"></script>
+</head>
+<body data-state="plain">
+<div class="page page--bands">
+      <a class="skip" href="#main">Skip to content</a>
+      <header class="bar"><a class="wordmark" href="product-page.html">Plumb</a><a class="btn btn--small" href="sign-in.html">Sign in</a></header>
+      <main id="main" tabindex="-1">
+
+      <div class="document">
+        
+
+        <div class="side-page side-page--end"><nav class="side-list side-list--line" aria-label="Documents">
+          <p class="caption">Legal and content</p>
+          <a href="documentation.html" aria-current="page">Documentation</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms of service</a>
+          <a href="../wireframes/support.html">Support and contact</a>
+          <a href="../wireframes/cookie-notice.html">Cookie notice</a>
+          <a class="side-list__out" href="product-page.html">What Plumb is</a>
+        </nav>
+          <header class="page-heading page-heading--band page-heading--long">
+            <h1>Documentation</h1>
+            <p class="page-heading__date">Last updated August 12, 2026</p>
+          </header>
+          <section class="prose side-page__main">
+            <h2>How is a definition written?</h2>
+            <p>A definition in Plumb is a sentence, not a formula. It says what the metric counts, on what, and over what period, in words somebody outside the data team can check.</p>
+            <p>The query behind the definition is what produces the number. Readers never see it. When the definition changes, the card says so to anyone with an earlier link.</p>
+            <p class="muted">Weekly active accounts, as it stands today: distinct accounts with at least one session in the last 7 days, counted on the account, not the user. Owner: Dana Reyes, Analytics. Defined on August 3.</p>
+
+            <h2>What do the states beside a number mean?</h2>
+            <p>A number with nothing wrong shows its age. When something is different, the card says what.</p>
+            <dl class="rows">
+              <div class="row">
+                <dt><span class="tape tape--small" aria-hidden="true"></span>Data as of</dt>
+                <dd>The query ran and returned a value. The card says how old the number is when the query returns the time of its data: Data as of 2:05 PM, 20 minutes ago. Expected hourly.</dd>
+              </div>
+              <div class="row">
+                <dt><span class="tape tape--small" data-state="late" aria-hidden="true"></span>Later than expected</dt>
+                <dd>The source answered, but its data is older than it should be by now. You still see the number, its age and when it was queried.</dd>
+              </div>
+              <div class="row">
+                <dt><span class="tape tape--small" data-state="down" aria-hidden="true"></span>Source is down</dt>
+                <dd>The source could not be reached when you opened the card. You still see the definition, the owner and the last successful run. No value can be shown, because we keep no copy of your data rows.</dd>
+              </div>
+              <div class="row">
+                <dt><span class="tape tape--small" data-state="changed" aria-hidden="true"></span>Definition changed</dt>
+                <dd>The definition changed after your link was made. You see the current value and the current definition. If your link was made with the previous definition, you see that one too.</dd>
+              </div>
+              <div class="row">
+                <dt><span class="tape tape--small" data-state="empty" aria-hidden="true"></span>The query ran and returned nothing</dt>
+                <dd>No rows came back. You see the definition, the owner and when the source was queried. It is never shown as zero.</dd>
+              </div>
+            </dl>
+            <p>Two states can be true at once, and the card shows both. When the source is down and the definition changed, the source comes first. When the query returned nothing and the definition changed, the empty result comes first.</p>
+            <p>A state ends when the fact behind it ends. Plumb does not turn states into a score.</p>
+          </section>
+        </div>
+      </div>
+      </main>
+      <footer class="footer footer--full"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span><div class="footer__columns">
+<details class="disclosure disclosure--column" open><summary>Product</summary><a href="product-page.html">What Plumb is</a><a href="../wireframes/pricing.html">Pricing</a><a href="documentation.html">Documentation</a></details><details class="disclosure disclosure--column" open><summary>Trust and legal</summary><a href="trust-security.html">Trust and security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></details><details class="disclosure disclosure--column" open><summary>Support</summary><a href="../wireframes/support.html">Support and contact</a></details></div><span>Plumb, 2026</span></footer>
+</div>
+<script src="_ctx.js"></script>
+<script src="_nav.js"></script>
+</body>
+</html>

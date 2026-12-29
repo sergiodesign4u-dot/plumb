@@ -117,9 +117,9 @@ The critique found rules that changed a component because of where it stood. Eac
 
 Not components: they have no level and are not counted among the 43 of 2026-12-24, nor among the 52 of today. Where one is already coloured, its classes stand in the system, because a coloured page has no styles of its own. One that is still grey gets its class at stage 12 in the file of the component it stands in.
 
-Cookie notice with two equal actions (7.4), certification badges (6.2), the permanent link box in the send dialog (2.8), seat price rows (5.2), plan price line (6.3), the steps of a connection test (3.3, inside Banner). The Members table and Kept and not kept left this list when they got files of their own, and so did the Sign-in gate at stage 12.
+Cookie notice with two equal actions (7.4), the permanent link box in the send dialog (2.8), seat price rows (5.2), plan price line (6.3), the steps of a connection test (3.3, inside Banner). The Members table and Kept and not kept left this list when they got files of their own, and so did the Sign-in gate at stage 12. The certification badges are `standing` in the file of the Page section.
 
-**Two drawings are not one-off:** Connection stands on three screens (3.2, 4.4, 7.1) and Transfer on two (6.1, 6.5). The wireframes hold no drawings, so on 2026-12-24 they were counted apart from the 43, and stage 08 gives each a file of its own.
+**Two drawings are not one-off:** Connection stands on three screens (3.2, 4.4, 7.1) and Transfer on three (6.1, 6.2, 6.5). The wireframes hold no drawings, so on 2026-12-24 they were counted apart from the 43, and stage 08 gives each a file of its own.
 
 **Screens of eight components that came after the tables above.** Read by stage 10: these are the pages to look at when one of them changes its width.
 
@@ -129,7 +129,7 @@ Cookie notice with two equal actions (7.4), certification badges (6.2), the perm
 | Kept and not kept | 6.5 | 6.2 |
 | Seats used | 5.1 | 5.2 |
 | Slips, Tiles, Hero | 6.1 | none |
-| Transfer | 6.1, 6.5 | none |
+| Transfer | 6.1, 6.2, 6.5 | none |
 | Source section | 2.7 | none |
 
 **What each screen does at each width is already decided** in the section "Responsive" of 14 node pages in `ia/docs/pages/`: `connect-source`, `define-metric`, `legal-and-content`, `metric-registry`, `number-card`, `pricing`, `product-page`, `send`, `sign-in`, `source-layer`, `sources`, `system-pages`, `trust-security`, `workspace`.
@@ -180,7 +180,7 @@ Stage 08, step 2, 2026-12-24. **Accepted by the owner, 2026-12-24.** No code was
 | molecules | **Key and value rows** | on paper, on ink | The value stands beside its label while 20rem are left for it, then goes under it by itself | None: it has no state, nobody points at it |
 | molecules | **List head** | with a search, without | Heading, search and button in one line where they have 47.5rem, one under another where they have less | None: it holds other parts, and they answer |
 | molecules | **List row** | metric, source | A row of a table from 47.5rem, a block of three lines below that | None: an underline is there at once, nothing in between to show |
-| molecules | **Page heading** | with a lede, with a date | The heading grows from 56 to 96px, the sentence is capped by `--container-lede` | None: it holds other parts, and they answer |
+| molecules | **Page heading** | with a lede, with a date, on a band, with no breadcrumb over it, one long word | The heading grows from 56 to 96px, the sentence is capped by `--container-lede` | None: it holds other parts, and they answer |
 | molecules | **Panel** | **emphasis:** quiet, paper, gone (dashed). **size:** ordinary, large | `panel--sheet` is a container: what stands in it answers to its width. The other panels are not | None: it holds other parts, and they answer |
 | molecules | **Seats used** | one form. New: it stands on two screens | Does not adapt: one line and a sentence | None: it has no state, nobody points at it |
 | molecules | **Side list** | a column, a line that scrolls on a phone | A column where the page has 56.25rem, one line that scrolls where it has less (`side-list--line`). With text of 200% that is almost always the line | None: an underline is there at once, nothing in between to show |
@@ -189,7 +189,7 @@ Stage 08, step 2, 2026-12-24. **Accepted by the owner, 2026-12-24.** No code was
 | molecules | **State line** | **state:** as of, later, down, empty, loading, changed | The first line grows from 17 to 19px | None: it has no state, nobody points at it |
 | molecules | **Tiles** | **emphasis:** yellow, quiet, ink | In rows of 7 and 5 parts from 56.25rem, one under another below that | The show of a public page only, `motion.md` |
 | molecules | **Toast** | in a dialog, a strip under the header | Does not adapt: a line of text | Link: comes in `--dur-base`, over `--move-sm`. In a dialog from below, the strip from the header |
-| molecules | **Transfer** | on a band, on a sheet | In a place narrower than 32rem it closes its gaps. The words grow by themselves from 14 to 17px | The show of a public page only, `motion.md` |
+| molecules | **Transfer** | on a band, on a sheet | In a place narrower than 32rem it closes its gaps. The words grow by themselves from 14 to 17px. Narrower than 14rem its halves stand one under another | The show of a public page only, `motion.md` |
 | organisms | **Dialog** | send, confirm deletion | In a window narrower than `--bp-shell-wide` a sheet from the bottom, wider a box of 32.5rem in the middle | Link: rises in `--dur-slow`, over `--move-md`, together with the veil |
 | organisms | **Listing** | metrics, sources | A table from 47.5rem, blocks below that. Never scrolls sideways | None: a frame that moves takes the text away from the eye |
 | organisms | **Members table** | a table, two lines a person on a narrow sheet. Added at stage 09, step 5 | A table where its sheet has 40rem, two lines a person below that, everything in one column below 14rem | None: a frame that moves takes the text away from the eye |
