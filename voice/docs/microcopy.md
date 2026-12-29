@@ -791,8 +791,8 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 | Was | Became | Rule | Pages |
 | --- | --- | --- | --- |
 | Toast after sign-out, node 0.3 | You are signed out | success is the fact | not drawn |
-| The host could not be reached, node 3.4 | Plumb could not reach Snowflake. Ask your network admin to allow 52.9.0.0/24, then test again. | what happened, then the fix | not drawn |
-| Signed in, but the database is not visible, node 3.4 | Plumb signed in to Snowflake but cannot see ANALYTICS. Give plumb_reader read access to it, then test again. | what happened, then the fix | not drawn |
+| The host could not be reached, node 3.4 | Plumb could not reach Snowflake. Ask your network admin to allow 52.9.0.0/24, then test again. | what happened, then the fix | `connect-source-error-host` |
+| Signed in, but the database is not visible, node 3.4 | Plumb signed in to Snowflake but cannot see ANALYTICS. Give plumb_reader read access to it, then test again. | what happened, then the fix | `connect-source-error-database` |
 | The address belongs to no workspace, node 1.3 | northwind.com is not set up with Plumb yet. To add it, write to support@plumb.app. | what happened, then the fix. In the MVP we add the domain ourselves. Owner, 2026-12-26 | not drawn |
 | The identity provider did not answer, node 1.3 | Okta did not answer. Your email address is not the cause. Try again in a few minutes. | what happened, then the fix | not drawn |
 | The query returned more than one value, node 4.6 | The query returned more than one value. Change it to return one. | what happened, then the fix | not drawn |
@@ -814,10 +814,10 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 | --- | --- | --- | --- |
 | (nothing), the registry cannot be reached, node 4.1 | Plumb could not load your metrics. Try again. Search does not work until they load. | what happened, then the step. Never an empty result | none yet, stage 12 |
 | (nothing), the registry after a metric was deleted, node 4.1 | Weekly active accounts is deleted. Its links now say who deleted it and when. | toast: the fact, then what a reader will see | none yet, stage 12 |
-| (nothing), confirming the deletion of a source with no metrics, node 3.2 | Delete Snowflake, ANALYTICS.PROD? No metric reads from this source. Plumb will delete its connection settings and its key. This cannot be undone. Delete source. Cancel | the question names the object, then the consequence | none yet, stage 12 |
-| (nothing), after it, node 3.1 | Snowflake, ANALYTICS.PROD is deleted. | toast: the fact | none yet, stage 12 |
-| (nothing), testing BigQuery, node 3.3 | Reaching BigQuery. Signing in as plumb-reader. Looking for finance-prod | the three steps of Snowflake in BigQuery's own names | none yet, stage 12 |
-| (nothing), BigQuery refused, node 3.4 | BigQuery refused the sign-in. Plumb reached BigQuery, so your network is not the cause. Check the service account and its key, then test the connection again. | what happened, then the fix | none yet, stage 12 |
+| (nothing), confirming the deletion of a source with no metrics, node 3.2 | Delete Snowflake, ANALYTICS.PROD? No metric reads from this source. Plumb will delete its connection settings and its key. This cannot be undone. Delete source. Cancel | the question names the object, then the consequence | `connect-source-delete` |
+| (nothing), after it, node 3.1 | Snowflake, ANALYTICS.PROD is deleted. | toast: the fact | `sources-deleted` |
+| (nothing), testing BigQuery, node 3.3 | Reaching BigQuery. Signing in as plumb-reader. Looking for finance-prod | the three steps of Snowflake in BigQuery's own names | `connect-source-testing-bigquery` |
+| (nothing), BigQuery refused, node 3.4 | BigQuery refused the sign-in. Plumb reached BigQuery, so your network is not the cause. Check the service account and its key, then test the connection again. | what happened, then the fix | `connect-source-error-bigquery` |
 | (nothing), from a card whose source is down, for a signed-in analyst, node 2.4 | Check the source | the step, beside "Source is down". The card of a reader does not change | none yet, stage 12 |
 | (nothing), an action failed, node 0.3 | Weekly active accounts was not deleted. Try again. | toast: what did not happen, by name, then one step | none yet, stage 12 |
 | (nothing), no connection while signed in, node 0.3 | You are offline. The metric is not saved. Save it again when you are back online. | toast: the cause, what did not happen, then the step | none yet, stage 12 |
@@ -840,12 +840,14 @@ Written at step 8 for states the IA names and stage 04 did not draw. No page car
 | (nothing), the email is already invited, node 5.1 | sam@northwind.com was invited on August 12. The invitation is still waiting. | the fact with its date | none yet, stage 12 |
 | (nothing), the email belongs to a member, node 5.1 | ana@northwind.com belongs to Ana Ferreira, who is already in this workspace. | the fact, with a name | none yet, stage 12 |
 | (nothing), an invitation takes a seat, under Send invitation, node 5.1 | An invitation holds a seat until it is accepted. 3 of 5 seats used. | the first sentence stands on two pages already; here it comes before the action | none yet, stage 12 |
-| (nothing), stop a running test, node 3.3 | Stop the test. Then: You stopped the test. The source is not saved. | verb and object, then the fact | none yet, stage 12 |
+| (nothing), stop a running test, node 3.3 | Stop the test. Then: You stopped the test. The source is not saved. | verb and object, then the fact | `connect-source-testing`, `connect-source-stopped` |
 | (nothing), stop a running query, node 4.5 | Stop the query. Then: You stopped the query. The metric is not saved. | the same | none yet, stage 12 |
-| (nothing), the same two for an object already saved, nodes 3.3 and 4.5 | You stopped the test. Your changes are not saved. You stopped the query. Your changes are not saved. | "not saved" alone would be false for a saved source or metric | none yet, stage 12 |
+| (nothing), the same two for an object already saved, nodes 3.3 and 4.5 | You stopped the test. Your changes are not saved. You stopped the query. Your changes are not saved. | "not saved" alone would be false for a saved source or metric | `connect-source-stopped`; the query: none yet, stage 12 |
 | (nothing), the time of the data, a hint under Query, node 4.4 | To show how old the number is, return the time of its data as a second column. Without it, cards say only when the number was queried. | what to do, then what happens without it | none yet, stage 12 |
-| (nothing), Postgres on a new source, what you will need, node 3.2 | A host, a database, a user with read access, and a password. | as for Snowflake | none yet, stage 12 |
-| (nothing), fields of Postgres, node 3.2 | Host. Port. Database. User name. Password | the names Postgres uses | none yet, stage 12 |
+| (nothing), Postgres on a new source, what you will need, node 3.2 | A host, a database, a user with read access, and a password. | as for Snowflake | `connect-source-postgres` |
+| (nothing), fields of Postgres, node 3.2 | Host. Port. Database. User name. Password | the names Postgres uses | `connect-source-postgres` |
+| (nothing), under the password of Postgres, node 3.2 | Nobody can read this password back. Plumb never shows it again. | the sentence of the private key with the word of this source. Accepted by the owner, 2026-12-29 | `connect-source-postgres` |
+| (nothing), the test of BigQuery passed, node 3.3 | BigQuery is connected. Plumb reached BigQuery, signed in as plumb-reader and found finance-prod. You can save this source. | the sentence of Snowflake in BigQuery's names. Accepted by the owner, 2026-12-29 | `connect-source-connected-bigquery` |
 
 **The cards of the other eleven metrics, accepted by the owner, 2026-12-29.** One page of the card takes the metric from its address. Names, owners and states are those of the registry. The numbers and the definitions are illustrative.
 

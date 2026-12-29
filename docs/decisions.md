@@ -545,3 +545,7 @@ The plan, in Russian: `docs/plan-stage-12.html`. 17 grey pages, about 38 new one
 - **Pricing carries a drawing of seats and readers:** a few filled circles and many outlined ones. *Why:* the page stood on type alone, and the model is easier to see than to read. The circles are not a count. Accepted by the owner, 2026-12-29.
 - **The addresses on Support are links that open an email.** *Why:* the page exists to reach a person. The email and the message are required. Accepted by the owner, 2026-12-29.
 - **"Ask for a workspace" opens the ordinary form of Support until batch 8** draws the form with the field "Company".
+- **Batch 5 has twelve pages, not nine.** Postgres has its form only, as decided above. *Why more:* BigQuery needs its own stop and its own good answer, and a deletion needs a source that no metric reads from. Accepted by the owner, 2026-12-29.
+- **"Stop the test" takes the place of "Test the connection" while the test runs.** *Rejected:* a third button in the row, which on a phone holds two. Accepted by the owner, 2026-12-29.
+- **No field is marked when the host was not reached or the database is not visible.** *Why:* the fix is in their network or in a grant, node 3.4, and a mark would send somebody to retype a correct key. Accepted by the owner, 2026-12-29.
+- **The choice of a source changes its fields in place** and keeps the name and the cadence. **Tab reaches a blocked "Save"** on both forms, so its reason is heard.

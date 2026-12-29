@@ -6,7 +6,7 @@ import collections, glob, html, os, re
 from _names import to_system
 
 W, D = 'wireframes', 'design'
-files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send', 'product-page', 'connect-source', 'define-metric') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html', 'metric-registry-empty.html', 'metric-registry-saved.html', 'metric-registry-search.html', 'metric-registry-search-none.html', 'sources.html', 'sources-empty.html', 'privacy.html', 'terms.html', 'documentation.html', 'support.html', 'support-sent.html', 'pricing.html', 'plan-and-seats.html', 'cookie-notice.html', 'trust-security.html', 'trust-security-document.html', 'maintenance.html', 'sign-in.html', 'sign-in-loading.html', 'sign-in-error.html', 'error-500.html', 'error-404.html', 'error-404-signed-in.html',
+files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send', 'product-page', 'connect-source', 'define-metric') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html', 'metric-registry-empty.html', 'metric-registry-saved.html', 'metric-registry-search.html', 'metric-registry-search-none.html', 'sources.html', 'sources-empty.html', 'sources-deleted.html', 'privacy.html', 'terms.html', 'documentation.html', 'support.html', 'support-sent.html', 'pricing.html', 'plan-and-seats.html', 'cookie-notice.html', 'trust-security.html', 'trust-security-document.html', 'maintenance.html', 'sign-in.html', 'sign-in-loading.html', 'sign-in-error.html', 'error-500.html', 'error-404.html', 'error-404-signed-in.html',
     'workspace.html', 'workspace-invitation-pending.html', 'workspace-last-admin.html', 'workspace-no-seats.html']
 STATE = [('down', 'Source is down'), ('empty', 'The query ran and returned nothing'), ('loading', 'wf-skeleton'), ('overdue', '<b>Later than expected</b>')]
 FOOT = ('<footer class="wf-footer wf-footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span>'
@@ -88,7 +88,7 @@ DECOR = {
  'reply': art('connection', '<b>You</b><i></i><b>A person</b>', 'div').replace(' aria', ' data-line="on" aria'),
  'transfer': art('transfer', '<div class="transfer__rows"><b>Your source</b></div><div class="transfer__way"></div><div class="transfer__words"><b>Plumb</b>Definitions<br>Owners<br>Connection settings</div>', 'div')}
 for look in ('none', 'try', 'on', 'off'):   # the line from the source to Plumb: not tested, being tested, answers, does not answer
-    for source in ('Snowflake', 'BigQuery'): DECOR[f'line {look} {source}'] = art('connection', f'<b>{source}</b><i></i><b>Plumb</b>', 'div').replace(' aria', f' data-line="{look}" aria')
+    for source in ('Snowflake', 'BigQuery', 'Postgres'): DECOR[f'line {look} {source}'] = art('connection', f'<b>{source}</b><i></i><b>Plumb</b>', 'div').replace(' aria', f' data-line="{look}" aria')
 
     DECOR[f'query {look}'] = art('connection', '<b>Snowflake</b><i></i><b class="connection__value">' + ('<span class="value--came">18,432</span><span>Queried 2:25&nbsp;PM</span>' if look == 'on' else '<span class="skeleton"></span>') + '</b>', 'div').replace(' aria', f' data-line="{look}" aria', 1)
 # after the critique of 2026-12-24: the message names the metric and leads to its card, where Send is
@@ -138,10 +138,12 @@ def edits(name, t):
         sub(CADENCE, CADENCE + ' Cards say "Later than expected" when data is more than twice this old.')
         sub('Choose a name your team will recognize.', 'Readers see this name in the source section. Choose one your team will recognize.')
         sub('id="user" name="user"', 'id="user" name="user" autocomplete="off"')
-        if 'existing' in name:
+        if name == 'connect-source-testing.html': sub('<button class="wf-btn wf-btn--quiet" type="button" disabled>Test the connection</button>', '<a class="wf-btn wf-btn--quiet" href="connect-source-stopped.html">Stop the test</a>')   # stage 12: a test that runs can be stopped
+        if name == 'connect-source-existing-down.html': t = t.replace('connect-source-testing.html', 'connect-source-testing-bigquery.html')
+        if name.endswith(('existing.html', 'existing-down.html', 'unused.html', 'delete.html')):
             if has('If you change these details'): sub('If you change these details, they show no value until the connection test passes.', 'They keep using the current details until you save new ones.')
             t = re.sub(r'(\n\s*<p class="wf-(?:form__)?actions[^"]*">\s*<a[^>]*>Test the connection)', r'\n      <p class="wf-hint" id="save-note">Test the connection once to save this source.</p>\1', t, count=1)
-        t, k = re.subn(r'(<(?:input|select)[^>]*id="(?:user|key|account|database|name|cadence)")(?![^>]*required)', r'\1 required', t); assert k >= 5, (name, k)   # node 3.2: a reader sees the name
+        t, k = re.subn(r'(<(?:input|select)[^>]*id="(?:user|key|account|host|port|database|name|cadence)")(?![^>]*required)', r'\1 required', t); assert k >= 5, (name, k)   # node 3.2: a reader sees the name
         t = t.replace('<p class="wf-hint">Test the connection once', '<p class="wf-hint" id="save-note">Test the connection once').replace('<p class="wf-muted">You can save the source after', '<p class="wf-muted" id="save-note">You can save the source after')
         t = t.replace(' You can save the source after the test passes.</p>', ' <span id="save-note">You can save the source after the test passes.</span></p>') if 'id="save-note"' not in t else t
     if name.startswith('define-metric'):
@@ -167,9 +169,10 @@ def edits(name, t):
             hint = '<p class="wf-hint">This is what the reader sees. Write it for somebody who did not build it.</p>'
             t, k = re.subn(r'\n\s*' + re.escape(hint), '', t); assert k == 1, name
             t, k = re.subn(r'(<div class="wf-versions">)(\s*)(<textarea.*?</textarea>)', lambda x: x[1] + x[2] + '<div>' + x[3] + hint + '</div>', t, flags=re.S); assert k == 1, name
-    if name in ('connect-source-testing.html', 'connect-source-connected.html', 'connect-source-error.html'):   # an edit keeps the facts of the source, node 3.4
-        t = t.replace('<form class="wf-form"', SOURCE_USED + '<form class="wf-form"', 1).replace('</form>', '</form>' + SOURCE_KEPT, 1)
-        t, k = re.subn(r'(id="name"(?: required)? name="name" type="text" value="")', r'\1 data-wf-edit-value="Snowflake, ANALYTICS.PROD"', t); assert k or 'value="Snowflake, ANALYTICS.PROD"' in t, name
+    if name.startswith(('connect-source-testing', 'connect-source-connected', 'connect-source-error', 'connect-source-stopped')):   # an edit keeps the facts of the source, node 3.4
+        count, saved = ('4 metrics', 'BigQuery, finance-prod') if 'bigquery' in name else ('8 metrics', 'Snowflake, ANALYTICS.PROD')
+        t = t.replace('<form class="wf-form"', SOURCE_USED.replace('8 metrics', count) + '<form class="wf-form"', 1).replace('</form>', '</form>' + SOURCE_KEPT.replace('8 metrics', count), 1)
+        t, k = re.subn(r'(id="name"(?: required)? name="name" type="text" value="")', rf'\1 data-wf-edit-value="{saved}"', t); assert k or f'value="{saved}"' in t, name
     if name.startswith('source-layer'):
         t = re.sub(r'(<dt>Queried at</dt>\s*<dd>2:25 PM),', r'\1 ET,', t)
         if not re.search('No value can be shown|returned nothing', t): t = t.replace('<dt>Last successful run</dt>', '<dt>Data as of</dt>')   # voice.md, D6: "Last successful run" only when there is no number now
@@ -185,7 +188,7 @@ def edits(name, t):
         t, k = re.subn(r'(<(?:p|div) class="wf-(?:actions wf-form__actions|formacts)">)', lambda x: x[1] + '\n          <span class="wf-hint actions__why" id="save-note">' + note[2] + '</span>', t, count=1); assert k == 1, name
     if name.startswith(('connect-source', 'define-metric')) and 'id="save-note"' in t:
         t = re.sub(r'type="submit" disabled>Save', 'type="submit" aria-describedby="save-note" disabled>Save', t)
-    if name in ('define-metric-editing.html', 'define-metric-delete.html', 'define-metric-ran.html', 'connect-source-connected.html'):   # Save is open and closes when what was tried changes, _ctx.js. The words are those of the closed one
+    if name in ('define-metric-editing.html', 'define-metric-delete.html', 'define-metric-ran.html') or name.startswith('connect-source-connected'):   # Save is open and closes when what was tried changes, _ctx.js. The words are those of the closed one
         why = 'Test the connection once to save this source.' if name[0] == 'c' else 'Run the query once to save this metric.'
         t, k = re.subn(r'(<(?:p|div) class="wf-(?:actions wf-form__actions|formacts)">)', lambda x: x[1] + '\n          <span class="wf-hint actions__why" id="save-note" hidden>' + why + '</span>', t, count=1); assert k == 1 and t.count('id="save-note"') == 1, name
     if name.startswith('sign-in'):   # the owner, 2026-12-29: a person who agrees to the terms can open them
@@ -247,8 +250,9 @@ def define(name, m):   # the slot at the end of the line waits for the number th
     return sheet(one(m, '<main class="page">', '<main class="page page--wide page--form page--column">').replace('<label for=', '<label class="label" for='))
 
 def connect(name, m):
-    look = {'connect-source': 'none', 'connect-source-testing': 'try', 'connect-source-connected': 'on', 'connect-source-existing': 'on'}.get(name[:-5], 'off')
-    m = one(m, '</h1>', '</h1>' + DECOR[f"line {look} {'BigQuery' if 'finance-prod' in m else 'Snowflake'}"])
+    kind = re.sub(r'-(bigquery|postgres)$', '', name[:-5])[15:]
+    look = {'': 'none', 'stopped': 'none', 'testing': 'try', 'connected': 'on', 'existing': 'on', 'unused': 'on', 'delete': 'on'}.get(kind, 'off')
+    m = one(m, '</h1>', '</h1>' + DECOR[f"line {look} {'BigQuery' if 'finance-prod' in m else 'Postgres' if 'db.northwind.com' in m else 'Snowflake'}"])
     m = one(m, '<main class="page page--wide">', '<main class="page page--wide page--form">')
     if 'id="key-msg"' in m:   # the error belongs to the control, not to its frame
         m = one(m, '<div class="secret field--error" aria-describedby="key-msg">', '<div class="secret field--error">')
@@ -398,6 +402,7 @@ def build(name):
     if name.startswith('define-metric'): m = define(name, m)
     if name.startswith(('error-', 'maintenance')): m = re.sub(r'class="(banner|panel)(?= |")', r'class="\1 \1--large', m)
     if name == 'metric-registry-saved.html': m = one(m, SAVED[0], SAVED[1])
+    if name == 'sources-deleted.html': m = one(m, 'class="toast"', 'class="toast toast--strip"')
     m = re.sub(r'(class="attribution attribution--contact">(?:(?!</p>).)*</p>\s*<div class="definition)"', r'\1 definition--before"', m, flags=re.S)
     if state == 'loading': m = one(m, '<p class="state" data-kind="time"', '<p class="state" role="status" data-kind="time"')
     title = re.search(r'<title>.*?</title>', src)[0]
@@ -463,7 +468,7 @@ for f in files:   # every label and every question has its look, a deletion is n
     bare = re.findall(r'<label(?![^>]*\bclass=)[^>]*>', t); assert not bare, f'{f}: a label without a class {bare[:2]}. Give it class="label" in the branch of this screen'
     bare = re.findall(r'<details(?![^>]*\bclass=)[^>]*>', t); assert not bare, f'{f}: a question without a class. Give it class="disclosure" in the branch of this screen, as product() does'
     assert not any('btn--danger' in x for x in re.findall(r'<form.*?</form>', t, re.S)), f'{f}: a deletion inside a form. It stands under the sheet, rule of use 11'
-    for s in re.findall(r'<button[^>]*type="submit"[^>]*disabled>Save', t): assert 'aria-describedby="save-note"' in s and t.count('id="save-note"') == 1, f
+    for s in re.findall(r'<button[^>]*type="submit"[^>]*disabled(?:="true")?>Save', t): assert 'aria-describedby="save-note"' in s and t.count('id="save-note"') == 1, f
 def whole(t, start, tag):   # the text of every element that opens with start, nesting counted
     out = []
     for m in re.finditer(start, t):

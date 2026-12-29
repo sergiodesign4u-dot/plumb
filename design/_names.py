@@ -73,6 +73,7 @@ def to_system(t):
 
     # forms
     if 'page--form' in t:
+        t = t.replace('aria-describedby="save-note" disabled>Save', 'aria-describedby="save-note" aria-disabled="true">Save')   # Tab reaches Save, so its reason is heard; design/_ctx.js holds it still
         t = inside(t, r'<form class="form"', 'form', lambda b: re.sub(r'class="actions"', 'class="actions actions--sticky"', b))
         t = re.sub(r'((?:<(p|nav) class="crumb".*?</\2>\s*)+)(<h1>.*?</h1>)', lambda x: '<header class="page-heading page-heading--band">' + x[1].replace('class="crumb"', 'class="crumb crumb--flush"') + x[3] + '</header>', t, count=1, flags=re.S)
         t = t.replace('class="connection"', 'class="connection connection--band"')

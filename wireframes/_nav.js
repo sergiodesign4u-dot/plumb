@@ -64,14 +64,26 @@ window.WF_NAV = [
   ] },
 
   { cluster:'3. Sources', label:'Sources', node:'3.1', scope:'MVP', file:'sources.html', spec:'sources.html', status:'built', states:[
-    { label:'Empty: no sources connected', node:'3.5', file:'sources-empty.html' }
+    { label:'Empty: no sources connected', node:'3.5', file:'sources-empty.html' },
+    { label:'A source was deleted', node:'3.1', file:'sources-deleted.html' }
   ] },
   { cluster:'3. Sources', label:'Connect a source', node:'3.2', scope:'MVP', file:'connect-source.html', spec:'connect-source.html', status:'built', states:[
     { label:'Loading: testing the connection', node:'3.3', file:'connect-source-testing.html' },
     { label:'Connected: the test passed', node:'3.3', file:'connect-source-connected.html' },
     { label:'Error: connection failed', node:'3.4', file:'connect-source-error.html' },
     { label:'A source that exists', node:'3.2', file:'connect-source-existing.html' },
-    { label:'A source that exists and is down', node:'3.2', file:'connect-source-existing-down.html' }
+    { label:'A source that exists and is down', node:'3.2', file:'connect-source-existing-down.html' },
+    { label:'BigQuery: a new source', node:'3.2', file:'connect-source-bigquery.html' },
+    { label:'BigQuery: testing', node:'3.3', file:'connect-source-testing-bigquery.html' },
+    { label:'BigQuery: the test passed', node:'3.3', file:'connect-source-connected-bigquery.html' },
+    { label:'BigQuery: sign-in refused', node:'3.4', file:'connect-source-error-bigquery.html' },
+    { label:'BigQuery: the test was stopped', node:'3.3', file:'connect-source-stopped-bigquery.html' },
+    { label:'Postgres: a new source', node:'3.2', file:'connect-source-postgres.html' },
+    { label:'Error: the host was not reached', node:'3.4', file:'connect-source-error-host.html' },
+    { label:'Error: the database is not visible', node:'3.4', file:'connect-source-error-database.html' },
+    { label:'The test was stopped', node:'3.3', file:'connect-source-stopped.html' },
+    { label:'A source that no metric reads from', node:'3.2', file:'connect-source-unused.html' },
+    { label:'Deleting a source', node:'3.2', file:'connect-source-delete.html' }
   ] },
 
   { cluster:'4. Registry and definition', label:'Metric registry', node:'4.1', scope:'MVP', file:'metric-registry.html', spec:'metric-registry.html', status:'built', states:[
@@ -307,7 +319,7 @@ window.WF_GLOBALS = {
      one. The context comes from the body of the page that starts it, travels in ?ctx=, and
      switches the elements that carry data-wf-when. */
   var FAMILY = { analyst:/^(number-card|source-layer|send)(-|\.)/,
-                 edit:/^(define-metric-(running|ran|error|delete|editing)|connect-source-(testing|connected|error))\./ };
+                 edit:/^(define-metric-(running|ran|error|delete|editing)|connect-source-(testing|connected|error|stopped)[a-z-]*)\./ };
   var ctx = document.body.getAttribute('data-wf-ctx') ||
             new URLSearchParams(location.search).get('ctx') || '';
   if (!FAMILY.hasOwnProperty(ctx)) ctx = '';

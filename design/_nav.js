@@ -191,6 +191,11 @@ window.DESIGN_NAV = [
       "label": "Empty: no sources connected",
       "file": "sources-empty.html",
       "done": true
+     },
+     {
+      "label": "A source was deleted",
+      "file": "sources-deleted.html",
+      "done": true
      }
     ]
    },
@@ -224,6 +229,61 @@ window.DESIGN_NAV = [
      {
       "label": "A source that exists and is down",
       "file": "connect-source-existing-down.html",
+      "done": true
+     },
+     {
+      "label": "BigQuery: a new source",
+      "file": "connect-source-bigquery.html",
+      "done": true
+     },
+     {
+      "label": "BigQuery: testing",
+      "file": "connect-source-testing-bigquery.html",
+      "done": true
+     },
+     {
+      "label": "BigQuery: the test passed",
+      "file": "connect-source-connected-bigquery.html",
+      "done": true
+     },
+     {
+      "label": "BigQuery: sign-in refused",
+      "file": "connect-source-error-bigquery.html",
+      "done": true
+     },
+     {
+      "label": "BigQuery: the test was stopped",
+      "file": "connect-source-stopped-bigquery.html",
+      "done": true
+     },
+     {
+      "label": "Postgres: a new source",
+      "file": "connect-source-postgres.html",
+      "done": true
+     },
+     {
+      "label": "Error: the host was not reached",
+      "file": "connect-source-error-host.html",
+      "done": true
+     },
+     {
+      "label": "Error: the database is not visible",
+      "file": "connect-source-error-database.html",
+      "done": true
+     },
+     {
+      "label": "The test was stopped",
+      "file": "connect-source-stopped.html",
+      "done": true
+     },
+     {
+      "label": "A source that no metric reads from",
+      "file": "connect-source-unused.html",
+      "done": true
+     },
+     {
+      "label": "Deleting a source",
+      "file": "connect-source-delete.html",
       "done": true
      }
     ]
@@ -475,7 +535,7 @@ window.DESIGN_NAV = [
   var wide = window.matchMedia('(min-width:1000px)'), now = 'Kit of components', grey = 'overview.html';
   /* A run or a test that a person has started goes on to its good answer by itself, as in the product. Opened from this list it stands still.
      The note is taken off at once and lives on in the history entry of the page, so a reload goes on and a later visit does not. */
-  var NEXT = { 'sign-in-loading.html': 'metric-registry.html', 'connect-source-testing.html': 'connect-source-connected.html', 'define-metric-running.html': 'define-metric-ran.html' };
+  var NEXT = { 'sign-in-loading.html': 'metric-registry.html', 'connect-source-testing.html': 'connect-source-connected.html', 'connect-source-testing-bigquery.html': 'connect-source-connected-bigquery.html', 'define-metric-running.html': 'define-metric-ran.html' };
   function starts(to) { to = to && to.split(/[?#]/)[0].split('/').pop(); if (NEXT[to]) try { sessionStorage.setItem('plumb.started', to); } catch (e) {} }
   document.addEventListener('click', function (e) { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; var a = e.target.closest && e.target.closest('main a[href]'); if (a) starts(a.getAttribute('href')); });
   document.addEventListener('submit', function (e) { if (!e.defaultPrevented) starts(e.target.getAttribute('action')); });
@@ -483,7 +543,11 @@ window.DESIGN_NAV = [
     var started = ''; try { started = sessionStorage.getItem('plumb.started'); sessionStorage.removeItem('plumb.started'); } catch (e) {}
     var on = started === here || (history.state && history.state.plumbStarted === here);
     if (on) history.replaceState({ plumbStarted: here }, '');
-    if (on) setTimeout(function () { location.replace(NEXT[here] + location.search); }, 2000);
+    var next = here === 'connect-source-testing-bigquery.html' && /connect-source-existing-down/.test(document.referrer) ? 'connect-source-error-bigquery.html' : NEXT[here];   /* the source that is down fails its first test */
+    if (on) {
+      var wait = setTimeout(function () { location.replace(next + location.search); }, 2000);
+      document.addEventListener('click', function (e) { if (e.target.closest('main a[href]')) clearTimeout(wait); });   /* "Stop the test" wins over the answer */
+    }
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function add(parent, child) { parent.appendChild(child); return child; }

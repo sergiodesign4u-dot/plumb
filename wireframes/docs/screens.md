@@ -106,8 +106,6 @@ Listed 2026-12-24 after the full audit. The product needs them and no page carri
 | **A link older than the previous definition** | 2.5 | "The definition changed more than once since this link was made", who changed it last and when, and the current definition only |
 | **The registry cannot be reached** | 4.1, from 0.1 | The page renders and search says it cannot reach the registry, never an empty result |
 | **The registry after a metric was deleted** | 4.1, after 4.4 | The list without the metric, and a message that it was deleted |
-| **Confirming the deletion of a source with no metrics** | 3.2, then 3.5 or 3.1 | The confirmation dialog. A source with metrics has no dialog: Delete is disabled with the reason beside it |
-| **Testing a BigQuery source** | 3.3 and 3.4 | The same steps and failures in BigQuery's own field names. The drawn pages are Snowflake only |
 | **From a card whose source is down to that source** | 2.4, then 3.2 | A route for a signed-in analyst only. The reader's card does not change |
 
 ---
@@ -121,8 +119,8 @@ Step 1 filled this file for the main flow only, and from here it is read as the 
 | Screen | Node | Job | Scope | States, one page each | Pages |
 | --- | --- | --- | --- | --- | --- |
 | **Sign in through SSO** | 1.1 | Precondition of R5 and R2 | MVP | 1.2 the provider is answering, **with no cancel by decision**; 1.3 authentication failed, which names three different failures with the fix in a different place each time | 3 |
-| **Sources** | 3.1 | The main job as a precondition | MVP | 3.5 no sources connected, **a recovery state and not an onboarding one** | 2 |
-| **Connect a source** | 3.2 | R5, and the precondition | MVP | 3.3 testing, naming which half is being tried; 3.4 failed, where the node found three failures where the map said two; **the test passed; a source that exists; a source that exists and is down** | 6 |
+| **Sources** | 3.1 | The main job as a precondition | MVP | 3.5 no sources connected, **a recovery state and not an onboarding one**; **a source was deleted**, since stage 12 | 3 |
+| **Connect a source** | 3.2 | R5, and the precondition | MVP | 3.3 testing, naming which half is being tried; 3.4 failed, where the node found three failures where the map said two; **the test passed; a source that exists; a source that exists and is down**. Since stage 12: the other two failures of 3.4; the test was stopped; the form, the test, its good answer, its refusal and its stop for BigQuery; the form of Postgres, whose test follows Snowflake; a source that no metric reads from, and its deletion | 17 |
 | **Metric registry** | 4.1 | R2 and R5 | MVP | 4.2 no metrics yet, which is the first screen of every workspace; 4.3 search results; the no-match case that carries the query into the primary action, a page of its own since stage 12; **a metric was just saved** | 5 |
 | **Define a metric** | 4.4 | R5 and R3 | MVP | 4.5 running against the source; 4.6 does not run, three named failure modes of which one does not block; 4.7 editing with the previous version and the consequence banner; **the query returned a value; the delete confirmation** | 6 |
 
@@ -185,3 +183,5 @@ Added 2026-12-24. **The card, its source section and its send dialog are one fil
 **Not wired, and each page says so in its note:** Replace on a stored key, Remove and the role field on People, Update seats, Request the document.
 
 **Total after the repair round of 2026-12-24: 21 screens, 69 pages.** One page left, seventeen arrived.
+
+**Since stage 12, 2026-12-29: 21 screens, 82 pages.** One came with batch 1, "Search found nothing", and twelve with batch 5, the states of connecting a source.

@@ -14,7 +14,7 @@ A gate of the owner stands after each batch.
 | 2 | Signing in, failure, terms | 1.1, 7.2, 6.6 | 5 | Accepted by the owner, 2026-12-29. Look of 1.1: variant C |
 | 3 | Trust, documentation, maintenance | 6.2, 6.4, 7.3 | 4 | Accepted by the owner, 2026-12-29 |
 | 4 | Support, pricing, plan, cookies | 6.7, 6.3, 5.2, 7.4 | 5 | Accepted by the owner, 2026-12-29 |
-| 5 | Connecting a source, new states | 3.2 to 3.5 | about 9 | |
+| 5 | Connecting a source, new states | 3.2 to 3.5 | 12, planned about 9 | Accepted by the owner, 2026-12-29 |
 | 6 | Registry, new states | 4.1 | about 5 | |
 | 7 | Defining a metric, new states | 4.4 to 4.7 | about 5 | |
 | 8 | Signing in, people, requests, new states | 1.1, 5.1, 6.2, 6.7 | about 10 | |
@@ -53,6 +53,8 @@ A batch is ready when:
 | 4 | `plans` and `panel--plan` in the Panel | 6.3 | It saw a panel and not the row of two |
 | 4 | `form--short`: a short number beside its button | 5.2 | It put the field into the form of one line, which stretches |
 | 4 | `form--quiet`: a form inside a text | 6.7 | It read the block as a panel |
+| 5 | The buttons of a dialog stand one under another when large text needs the width, `actions--dialog` | 2.8, 3.2, 4.4, 7.4 | Nobody measured a dialog at text of 200% on a phone |
+| 5 | "Save" that waits is reached by Tab, `aria-disabled` | 3.2, 4.4 | It saw a disabled button and not the reason beside it |
 
 ## Questions of the helpers
 

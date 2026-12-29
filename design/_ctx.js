@@ -1,7 +1,7 @@
 /* Who opened the page. Same rule as wireframes/_nav.js: the card family is shared by the reader and the signed-in analyst,
    the running and error states by a new record and a saved one. The context travels in ?ctx=. */
 (function () {
-  var FAMILY = { analyst: /^(number-card|source-layer|send)(-|\.)/, edit: /^(define-metric-(running|ran|error|delete|editing)|connect-source-(testing|connected|error))\./, freed: /^workspace\./ };
+  var FAMILY = { analyst: /^(number-card|source-layer|send)(-|\.)/, edit: /^(define-metric-(running|ran|error|delete|editing)|connect-source-(testing|connected|error|stopped)[a-z-]*)\./, freed: /^workspace\./ };
   var ctx = document.body.getAttribute('data-wf-ctx') || new URLSearchParams(location.search).get('ctx') || '';
   if (!FAMILY.hasOwnProperty(ctx)) ctx = '';
   document.querySelectorAll('[data-wf-when]').forEach(function (e) { var w = e.getAttribute('data-wf-when'); e.hidden = w === 'new' ? ctx === 'edit' || ctx === 'freed' : w !== ctx; });
@@ -77,7 +77,7 @@ document.addEventListener('click', function (e) {
     var from = back.take() || document.referrer, b;   /* after history.back() the referrer is an older page */
     if (/\/send[^/]*$/.test(from)) b = document.querySelector('.card > .actions a');
     if (/\/source-layer[^/]*$/.test(from)) b = document.querySelector('.card .source-line a');
-    if (/\/define-metric-delete[^/]*$/.test(from)) b = document.querySelector('.btn--danger');
+    if (/\/(define-metric|connect-source)-delete[^/]*$/.test(from)) b = document.querySelector('.btn--danger');
     if (b) { b.focus({ preventScroll: true }); setTimeout(function () { var q = b.getBoundingClientRect(); if (q.top < 8 || q.bottom > innerHeight - 8) b.scrollIntoView({ block: 'center' }); }, 60); }   /* after the browser has put the page back */
     return;
   }
@@ -136,7 +136,7 @@ document.addEventListener('click', function (e) {
   var line = document.querySelector('.connection[data-line=on]');
   if (!f || !save && !line) return;
   var run = save && [].filter.call(why.parentNode.querySelectorAll('a.btn'), function (b) { return !b.classList.contains('btn--danger'); })[0];
-  var tried = [].filter.call(f.elements, function (i) { return /^(query|source|warehouse|user|account|database|key)$/.test(i.name); });
+  var tried = [].filter.call(f.elements, function (i) { return /^(query|source|warehouse|user|account|host|port|database|key)$/.test(i.name); });
   var same = function (i) {
     if (i.type === 'radio') return i.checked === i.defaultChecked;
     if (i.options) return [].every.call(i.options, function (o) { return o.selected === o.defaultSelected; }) || !i.querySelector('[selected]') && i.selectedIndex === 0;
@@ -159,9 +159,36 @@ document.addEventListener('click', function (e) {
 })();
 
 /* A field of spaces is an empty field: the browser then asks for it by itself. */
-document.querySelectorAll('main [required]').forEach(function (i) {
-  i.addEventListener('change', function () { if (!i.value.trim()) i.value = ''; });
-});
+document.addEventListener('change', function (e) { if (e.target.matches('main [required]') && !e.target.value.trim()) e.target.value = ''; });
+
+/* Another source in the form, node 3.2: its fields come in place of the old ones. The name and the cadence are ours, so they stay as typed. */
+(function () {
+  var f = document.querySelector('main form'), r = f && f.querySelector('[name=warehouse]:checked');
+  if (!r || /-(testing|delete)/.test(location.pathname)) return;
+  var shown = f.querySelector('[name=warehouse][checked]').value;
+  function swap() {
+    var pick = f.querySelector('[name=warehouse]:checked');
+    if (pick.value === shown) return;
+    shown = pick.value;
+    var page = 'connect-source' + (shown === 'snowflake' ? '' : '-' + shown) + '.html';
+    fetch(page).then(function (x) { return x.text(); }).then(function (html) {
+      if (shown !== pick.value) return;   /* chosen again while this one was on its way */
+      var from = new DOMParser().parseFromString(html, 'text/html'), y = pick.getBoundingClientRect().top;
+      var rows = function (d) { return [].filter.call(d.querySelectorAll('.form__body > .field-row'), function (q) { return !q.querySelector('#name, #cadence'); }); };
+      var name = f.querySelector('#name').closest('.field-row');
+      rows(f).forEach(function (q) { q.remove(); });
+      rows(from).forEach(function (q) { name.parentNode.insertBefore(document.importNode(q, true), name); });
+      f.querySelector('.panel').innerHTML = from.querySelector('.panel').innerHTML;
+      document.querySelectorAll('main .banner[role]').forEach(function (b) { b.hidden = true; });   /* the answer belonged to the other source */
+      var line = document.querySelector('.connection'), test = f.querySelector('.actions a.btn');
+      if (line) line.setAttribute('data-line', 'none');
+      if (test) test.setAttribute('href', from.querySelector('form .actions a.btn').getAttribute('href') + (test.getAttribute('href').split('?')[1] ? '?' + test.getAttribute('href').split('?')[1] : ''));
+      window.scrollBy(0, pick.getBoundingClientRect().top - y);
+    }).catch(function () { location.href = page; });   /* opened as a file: the page of that source */
+  }
+  f.addEventListener('change', function (e) { if (e.target.name === 'warehouse') swap(); });
+  window.addEventListener('pageshow', swap);   /* the browser puts the choice back without a word */
+})();
 
 /* Search in the header leads to the field of the registry and puts the cursor in it. */
 document.querySelectorAll('.header__route').forEach(function (a) {

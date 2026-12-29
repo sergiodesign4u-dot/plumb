@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit source - Plumb</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="system/index.css">
+<link rel="stylesheet" href="_nav.css">
+<script src="_panel.js"></script>
+</head>
+<body data-state="plain" data-wf-ctx="edit">
+<div class="page page--wide page--form">
+      <a class="skip" href="#main">Skip to content</a>
+      <header class="header"><a href="metric-registry.html" class="wordmark">Plumb</a><nav class="header__nav" aria-label="Main"><a href="metric-registry.html">Metrics</a><a href="sources.html" aria-current="true">Sources</a></nav><a href="metric-registry.html" class="header__route">Search</a><details class="header__account"><summary>Dana R.</summary><div class="header__menu"><a href="sign-in.html">Sign out</a></div></details></header>
+      <main id="main" tabindex="-1">
+      <header class="page-heading page-heading--band"><p class="crumb crumb--flush"><a href="sources.html">Sources</a> › Snowflake, ANALYTICS.PROD</p>
+      <h1>Edit source</h1></header><div class="connection connection--band" data-line="on" aria-hidden="true"><b>Snowflake</b><i></i><b>Plumb</b></div>
+
+      <form class="form" action="sources.html" method="get">
+        <div class="form__grid">
+        <div class="form__top">
+          <fieldset class="field-row">
+            <legend class="label">Source</legend>
+            <div class="choice">
+              <label class="radio"><input type="radio" name="warehouse" value="snowflake" checked> Snowflake</label>
+              <label class="radio"><input type="radio" name="warehouse" value="bigquery"> BigQuery</label>
+              <label class="radio"><input type="radio" name="warehouse" value="postgres"> Postgres</label>
+            </div>
+          </fieldset>
+        </div>
+        <aside class="panel">
+          <h2>What you will need</h2>
+          <p>An account identifier, a user with read access, and a key or password.</p>
+          <p>Your network may need to allow <code>52.9.0.0/24</code> before Plumb can connect.</p>
+        </aside>
+
+        <div class="form__body">
+          <div class="field-row">
+            <label class="label" for="user">User name</label>
+            <input class="field" id="user" required name="user" autocomplete="off" type="text" value="plumb_reader">
+          </div>
+
+          <div class="field-row">
+            <span class="label">Private key</span>
+            <div class="secret">
+              <span>Set, not shown</span>
+              <button class="btn btn--small" type="button">Replace</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label class="label" for="account">Account identifier</label>
+            <input class="field" id="account" required name="account" type="text" value="xy12345.us-east-1">
+          </div>
+
+          <div class="field-row">
+            <label class="label" for="database">Database</label>
+            <input class="field" id="database" required name="database" type="text" value="ANALYTICS">
+          </div>
+
+          <div class="field-row">
+            <label class="label" for="name">Name</label>
+            <input aria-describedby="name-hint" class="field" id="name" required name="name" type="text" value="Snowflake, ANALYTICS.PROD">
+            <p class="hint" id="name-hint">Readers see this name in the source section. Choose one your team will recognize.</p>
+          </div>
+          <div class="field-row">
+            <label class="label" for="cadence">Expected update</label>
+            <select aria-describedby="cadence-hint" class="field select" id="cadence" required name="cadence">
+              <option selected>Hourly</option>
+              <option>Every 15 minutes</option>
+              <option>Daily</option>
+              <option>Weekly</option>
+            </select>
+            <p class="hint" id="cadence-hint">Readers see this beside the number. Choose how often this source actually updates. Cards say "Later than expected" when data is more than twice this old.</p>
+          </div>
+        </div>
+
+        </div>
+      <p class="actions actions--sticky">
+          <span class="hint actions__why" id="save-note">Test the connection once to save this source.</span>
+        <a class="btn btn--main btn--row" href="connect-source-testing.html">Test the connection</a>
+        <button class="btn btn--main btn--row" type="submit" aria-describedby="save-note" aria-disabled="true">Save source</button>
+      </p>
+      </form>
+      <p class="actions"><a class="btn btn--danger" href="connect-source-delete.html">Delete source</a></p>
+      </main>
+      <footer class="footer footer--app"><span>Plumb</span><span>2026</span></footer>
+</div>
+<script src="_ctx.js"></script>
+<script src="_nav.js"></script>
+</body>
+</html>

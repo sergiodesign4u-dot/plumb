@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources - Plumb</title>
+<!-- SEO layer 2, validation only. Decided at node 3.1: noindex, and nofollow with it, because this page is
+     behind sign-in and names the customer's warehouses. No schema, no SEO text. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="_wf.css"></head>
+<body>
+<div class="wf-shell">
+
+  <details class="wf-nav" id="wf-navshell" open>
+    <summary>Screens</summary>
+    <div id="wf-sidebar"></div>
+  </details>
+
+  <div class="wf-main">
+    <main class="wf-screen wf-screen--wide">
+
+      <!-- The analyst's header, node 0.1, rendered by the global component -->
+      <div id="wf-header"></div>
+
+      <!-- 1. Title with a count, and 3. the primary action. Block 2 of the canonical
+           listing, the search field, is dropped by decision at node 3.1: a US B2B
+           company of this size has one to three connections -->
+      <!-- Feedback, node 0.3 -->
+      <p class="wf-toast" role="status">Snowflake, ANALYTICS.PROD is deleted.</p>
+
+      <div class="wf-listing__bar">
+        <h1>Sources <span class="wf-listing__count">1</span></h1>
+        <a class="wf-btn" href="connect-source.html">Connect a source</a>
+      </div>
+
+      <!-- 4. The list. Three columns, sorted by name, and no loading state: this
+           renders from our own store and never asks a warehouse -->
+      <table class="wf-list">
+        <thead class="wf-list__head">
+          <tr>
+            <th scope="col" aria-sort="ascending">Name <span aria-hidden="true">&darr;</span></th>
+            <th scope="col">Last known state</th>
+            <th scope="col">Metrics on it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- The row opens the connection, which is node 3.2 with its fields filled
+               in. No overflow menu: testing lives on 3.2 where 3.3 and 3.4 already are -->
+          <tr>
+            <td class="wf-list__name"><a href="connect-source-existing-down.html">BigQuery, finance-prod</a></td>
+            <!-- The reader's exact words, from node 0.4. Never unhealthy, degraded or error -->
+            <td class="wf-list__state">Source is down. Last successful run: 7:40 AM</td>
+            <td class="wf-list__count">4<span class="wf-narrow-only"> metrics on it</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 5. Result count line -->
+      <p class="wf-list__total wf-muted">1 of 1</p>
+
+
+      <!-- Footer, node 0.2, rendered by the global component -->
+      <div id="wf-footer" data-variant="app"></div>
+    </main>
+
+    <p class="wf-note">Node 3.1 after a source was deleted. The list without it, and one message that says so. If it was the last one, the page is node 3.5.</p>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var mq = window.matchMedia('(min-width:900px)'), el = document.getElementById('wf-navshell');
+    var sync = function(){ el.open = mq.matches; };
+    sync();
+    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  })();
+</script>
+<script src="_nav.js"></script>
+</body>
+</html>

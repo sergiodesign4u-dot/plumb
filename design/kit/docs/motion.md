@@ -125,7 +125,7 @@ What moves on each of the 21 screens, for whoever builds the next one. The compo
 | 2.7 | Where this number came from | 2, 12 | Colour |
 | 2.8 | Send this number | 1, 6 after Copy link, 12 | Colour |
 | 3.1 | Sources | 3, 12 | Colour |
-| 3.2 | Connect a source | 3, 5, 7, 10, 12, 13, and 1 for a deletion, not drawn yet | Colour |
+| 3.2 | Connect a source | 3, 5, 7, 10, 12, 13, and 1 for a deletion | Colour |
 | 4.1 | Metric registry | 3, 6 after a save, 12 | Colour |
 | 4.4 | Define a metric | 3, 5, 7, 8, 10, 11, 12, and 1 for a deletion | Colour |
 | 5.1 | Workspace and people | 3, 5, 12, and 1 for the question before a person is removed, 6 after an invitation: neither is drawn yet | Colour |
