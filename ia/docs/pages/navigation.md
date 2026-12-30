@@ -49,7 +49,7 @@ Rows are the zones of the component. Columns are who is looking and on what.
 | --- | --- | --- |
 | Account menu open | Workspace name, 5.1, 5.2, sign out | The bar as it was |
 | Scrolled | The bar stays. It does not hide on scroll: two destinations do not justify the cost of a thing that disappears and has to be hunted | n/a |
-| Offline or degraded | The bar renders, and search reports that it cannot reach the registry rather than returning an empty result | 0.3 |
+| Offline or degraded | The bar renders and its links work. When the metrics did not load, the registry says so and blocks its search | 4.1 |
 
 ---
 

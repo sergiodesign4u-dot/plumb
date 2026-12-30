@@ -82,7 +82,8 @@ The card queries the source at read time. **The registry does not, and must not.
 | Where is it | Persistent affordance in the global bar, node 0.1, reachable by typing `/` from any analyst screen. **It is not a navigation item and has no page of its own** |
 | What does Enter do | Jumps to the card when there is exactly one match, otherwise renders 4.3 |
 | What is the pre-query state | **The list itself.** Secoda opens search on popular resources and personal recent searches; a registry small enough to read is better than a ranked selection of it, and the analyst usually knows the name they want |
-| Offline | Search reports that it cannot reach the registry rather than returning an empty result. From node 0.1 |
+| What counts as a match | The words as typed, standing together. Capital letters do not matter, and neither do spaces at the ends or doubled spaces. Decided 2026-12-30 |
+| The metrics did not load | Search is blocked, with the reason beside it, rather than returning an empty result |
 
 ### The row variant this node adds, named out loud
 
@@ -117,7 +118,8 @@ The card queries the source at read time. **The registry does not, and must not.
 | **4.1** | The list | Rows sorted by name. **No loading state for the table**, for the reason above. Arriving here from 4.5, a definition that has just run, is a navigation into a rendered list and not a state of this node |
 | **4.2** | **No metrics yet** | The count at zero, the structure of the list retained, one sentence, one route |
 | **4.3** | **Search results** | The query still in the field, the matches, the count line. And the no-match case below |
-| | Offline or degraded | The page renders and search says it cannot reach the registry. Node 0.1 |
+| | **Unreachable** | The metrics did not load: "Plumb could not load your metrics." There is no list and no count, search is blocked with the reason beside it, and one route: "Try again". Owner, 2026-12-29 |
+| | A metric was deleted | The list without it, and a toast: "Weekly active accounts is deleted. Its links now say who deleted it and when." |
 
 ### 4.2 is not an edge case, it is the first screen of every workspace
 

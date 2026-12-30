@@ -282,6 +282,11 @@ window.DESIGN_NAV = [
       "done": true
      },
      {
+      "label": "Replacing the saved key",
+      "file": "connect-source-replacing-key.html",
+      "done": true
+     },
+     {
       "label": "A source that exists",
       "file": "connect-source-existing.html",
       "done": true
@@ -427,6 +432,11 @@ window.DESIGN_NAV = [
      {
       "label": "Error: the definition does not run",
       "file": "define-metric-error.html",
+      "done": true
+     },
+     {
+      "label": "Error: the source did not answer",
+      "file": "define-metric-error-source.html",
       "done": true
      },
      {
@@ -698,7 +708,7 @@ window.DESIGN_NAV = [
     var started = ''; try { started = sessionStorage.getItem('plumb.started'); sessionStorage.removeItem('plumb.started'); } catch (e) {}
     var on = started === here || (history.state && history.state.plumbStarted === here);
     if (on) history.replaceState({ plumbStarted: here }, '');
-    var next = here === 'connect-source-testing-bigquery.html' && /connect-source-existing-down/.test(document.referrer) ? 'connect-source-error-bigquery.html' : here === 'define-metric-running.html' && /[?&]metric=/.test(location.search) && !/changed=source/.test(location.search) && !(METRICS[new URLSearchParams(location.search).get('metric')] || { number: 1 }).number ? 'define-metric-error.html' : NEXT[here];   /* the source that is down fails its first test */
+    var next = here === 'connect-source-testing-bigquery.html' && /connect-source-existing-down/.test(document.referrer) ? 'connect-source-error-bigquery.html' : here === 'define-metric-running.html' && /[?&]metric=/.test(location.search) && !/changed=source/.test(location.search) && (METRICS[new URLSearchParams(location.search).get('metric')] || {}).down ? 'define-metric-error-source.html' : NEXT[here];   /* the source that is down fails its first test */
     if (on) {
       var wait = setTimeout(function () { location.replace(next + location.search); }, 2000);
       document.addEventListener('click', function (e) { if (e.target.closest('main a[href]')) clearTimeout(wait); });   /* "Stop the test" wins over the answer */

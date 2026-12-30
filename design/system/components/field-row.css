@@ -8,4 +8,5 @@
 
 /* a key that is saved and never shown */
 .secret{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 var(--space-8);min-height:var(--control-large);padding:var(--space-4) var(--space-8) var(--space-4) var(--space-16);border-radius:var(--radius-card);background:var(--bg-quiet)}
+.secret--open{flex-wrap:nowrap;padding:0;background:none}.secret--open .field{flex:1;min-width:0}   /* a new key is typed, Cancel keeps the saved one */
 .secret--error{background:var(--bg-field);box-shadow:inset 0 0 0 var(--border-control) var(--line-control),inset 0 -6px var(--line-control)}

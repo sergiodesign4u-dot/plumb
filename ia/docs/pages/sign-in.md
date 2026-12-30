@@ -81,6 +81,7 @@ Both dbt Cloud and Cube Cloud sell into US B2B. That SSO is asked about on the f
 | **1.2** | **The identity provider is answering** | Progress in place, **naming whose answer is being waited for**. See the rule below |
 | **1.3** | **Authentication failed** | The reason named, the specific case named separately, one route back |
 | | Signed in | **First run of a workspace: to 3.2.** Returning: to 4.1 |
+| | Signed out | The gate, with a toast: "You are signed out". Node 0.3 |
 
 ### 1.2 has no cancel, and that is a decision rather than an omission
 
@@ -98,7 +99,7 @@ Both dbt Cloud and Cube Cloud sell into US B2B. That SSO is asked about on the f
 
 **The first row is the real failure of an SSO gate**, and naming it is what stops 1.3 being a generic "something went wrong". A wrong password is not available to fail on here; an address that belongs to nobody is.
 
-**The route out is back to the gate, and the gap is named.** In MVP there is nowhere else to send somebody: support and contact is node 6.7 and it is ПОТІМ. **So the message has to carry the instruction rather than a link**, and it names our address as text, support@plumb.app, because in the MVP Plumb adds the domain.
+**The route out is back to the gate, and the gap is named.** In MVP there is nowhere else to send somebody: support and contact is node 6.7 and it is ПОТІМ. **So the message has to carry the instruction**, and it names our address, support@plumb.app, as a link that opens an email, because in the MVP Plumb adds the domain.
 
 ### The reader never arrives here, and node 2.9 does not send them
 

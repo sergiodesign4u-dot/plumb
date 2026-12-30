@@ -110,7 +110,7 @@ Taken from all 69 grey pages, `ia/docs/flows.md` and the states of all 54 compon
 | 12 | A control is pointed at | Answer | Button, Field, Select, Radio | atom | fast | states | Yes |
 | 13 | A radio is chosen | Answer | Radio | atom | fast | states | Yes |
 
-**No toast goes away by itself in the MVP.** The owner, 2026-12-29. Every toast stays until the next page, on every screen.
+**No toast goes away by itself in the MVP.** The owner, 2026-12-29. Every toast stays until the next page, on every screen, with one exception: "You are offline" over a card goes when the connection is back.
 
 **Moment 6, from where:** a plain `.toast` comes from below, in a dialog and in the place of a form that was sent. `toast--strip` under the header and `toast--card` over a card come from above.
 
@@ -124,14 +124,14 @@ What moves on each of the 21 screens, for whoever builds the next one. The compo
 | 2.1 | The number card | 6 when the connection goes, 12. While the number loads 8 and 9, then 11 | Colour |
 | 2.7 | Where this number came from | 2, 12 | Colour |
 | 2.8 | Send this number | 1, 6 after Copy link, 12 | Colour |
-| 3.1 | Sources | 3, 12 | Colour |
+| 3.1 | Sources | 3, 6 after a deletion, 12 | Colour |
 | 3.2 | Connect a source | 3, 5, 7, 10, 12, 13, and 1 for a deletion | Colour |
-| 4.1 | Metric registry | 3, 6 after a save, 12 | Colour |
+| 4.1 | Metric registry | 3, 6 after a save or a deletion, 12 | Colour |
 | 4.4 | Define a metric | 3, 5, 6 when a save or a deletion did not happen, 7, 8, 10, 11, 12, and 1 for a deletion | Colour |
 | 5.1 | Workspace and people | 3, 5, 12, and 1 for the question before a person is removed, 6 after an invitation, a removal or a new role | Colour |
 | 5.2 | Plan and seats | 3, 12 | Colour |
 | 6.1 | Product page | 4, 12 and the show, "Public pages" | Colour |
-| 6.2 | Trust and security | 4, 12, and 5 in the request for a document | Colour |
+| 6.2 | Trust and security | 4, 12, 5 in the request for a document and 6 after it is sent | Colour |
 | 6.3 | Pricing | 4, 12 | Colour |
 | 6.4 | Documentation | 4, 12 | Colour |
 | 6.5 | Privacy policy | 4, 12 | Colour |

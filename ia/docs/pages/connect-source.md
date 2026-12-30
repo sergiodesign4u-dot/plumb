@@ -79,7 +79,7 @@ The bank took a constraint from PowerMetrics: **first day of week and time zone 
 | **Secret field** | **Write only.** See the states section | Defined here, and nothing else in the product has one |
 | Select | Expected cadence | |
 | **Side panel** | Prerequisites. Beside the form at width, **above the fields it explains at 360** | From R7. Above, never below: information that unblocks a field is useless after it |
-| Inline help link | Beside labels that need it | "Where do I find this?" Content, not structure |
+| Inline help link | Beside labels that need it | "Where do I find this?" Not on the screens until the documentation page, 6.4, answers it: stage 13. Owner, 2026-12-30 |
 | Banner | **Error** at the top of the form, and **info** stating a consequence | Both from R8. Never a toast, per node 0.3 |
 | Button | Primary: save. Secondary: test. Destructive: delete, under the form, outside its sheet | |
 
@@ -92,6 +92,7 @@ The bank took a constraint from PowerMetrics: **first day of week and time zone 
 | **3.2** | New, or an existing connection | The same form. **Until a test passes, Test carries the weight and Save is disabled.** An existing connection adds the consequence banner, its state in the words of 0.4 when it is down, and Delete, disabled with the reason beside it while metrics read from it |
 | **3.3** | **Testing** | **Progress in place, naming which half is being tried.** Not a modal and not a success window: the success of a connection is worth saying once, in place. **Passed:** what was reached, which user signed in and which database was found, and Save becomes available |
 | | **Stopped** | "Stop the test" stands where Test was. It leads back to the form with what was typed, and an info message says that the source, or the change, is not saved. Owner, 2026-12-29 |
+| | **Replacing the key** | "Replace" opens an empty field for the new key with **Cancel** beside it. Cancel brings back "Set, not shown", and the old key stays. A new key waits for a test like any changed field. Decided 2026-12-30 |
 | **3.4** | **Failed** | Banner at the top, inline message on the field that caused it, **and the form still filled in** |
 | | Saved | **First connection in a workspace: to 4.2**, the empty registry. Returning: to 3.1 |
 

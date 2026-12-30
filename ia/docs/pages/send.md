@@ -86,9 +86,9 @@ The alternative is to propagate the original stamp down the chain, and it fails 
 
 | Component | Variant | Note |
 | --- | --- | --- |
-| **Dialog** | **This node defines it.** Canonical | First dialog in the product. Focus is trapped, Escape closes, focus returns to the trigger, targets are 44 by 44. Nodes that need a dialog later reference this rather than restating it. **Copies:** 4.4 deleting a metric, drawn; 5.1 removing a person and 3.2 deleting a source, stage 12. A change here walks this list |
+| **Dialog** | **This node defines it.** Canonical | First dialog in the product. Focus is trapped, Escape closes, focus returns to the trigger, targets are 44 by 44. Nodes that need a dialog later reference this rather than restating it. **Copies:** 4.4 deleting a metric, 5.1 removing a person, 3.2 deleting a source, all drawn. A change here walks this list |
 | Link display | Selectable text, wrapping, monospace-ish | Must wrap rather than truncate: a truncated URL cannot be checked by eye, which defeats block 2 |
-| Toast (node 0.3) | Success, "Link copied". It stays until the next page, node 0.3 | **The reader's only toast in the entire product** |
+| Toast (node 0.3) | Success, "Link copied". It stays until the next page, node 0.3 | The reader's only answer to an action. "You are offline" is not one, node 0.3 |
 | Button | Primary, one: copy |  |
 
 ## States
@@ -102,7 +102,7 @@ The alternative is to propagate the original stamp down the chain, and it fails 
 
 ### An open question from node 0.3, now closed
 
-Node 0.3 asked whether a reader ever needs a failure toast at all. **The answer is no.** The reader's only action is copying a link, and when that fails the link is on the screen and can be selected. **So the reader's half of the feedback component is a single success message, and the assertive announcement path is analyst-only.** Node 0.3 is amended to record that this is settled here.
+Node 0.3 asked whether a reader ever needs a failure toast at all. **The answer is no.** The reader's only action is copying a link, and when that fails the link is on the screen and can be selected. **So the reader is never told that an action failed, and the assertive announcement path is analyst-only.** Node 0.3 is amended to record that this is settled here.
 
 ## Filters and facets
 

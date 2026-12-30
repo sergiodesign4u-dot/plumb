@@ -242,6 +242,7 @@ Something moves only when it does one of three jobs: a **link** shows where a th
 - **As of:** 70 minutes across. The black part is the age, with both times printed.
 - **Later than expected:** 7 hours across, and the black part runs into a black explanation.
 - **Source is down:** ink hatching, no scale, the last successful run on a plate.
+- **No time of the data:** yellow tape without marks, with the time of the query only.
 - **Empty:** unprinted white tape with the time of the query.
 - **Loading:** grey and empty, a thin mark goes along the scale. Under less motion there is no mark.
 - **In a registry row:** 16px high, 8 hours across, now at the right edge.
@@ -254,7 +255,7 @@ Paper on the ground, bands edge to edge. The previous definition sits in a concr
 
 ### Source section
 
-An ink block inside the card. Labels are yellow, values white, one hairline per row. Two columns from 620px.
+An ink block inside the card. Labels are yellow, values white, one hairline per row. The value stands beside its label while there is room for it, and goes under it by itself.
 
 ### Owner's mark
 

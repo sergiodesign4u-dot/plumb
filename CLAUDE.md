@@ -123,7 +123,7 @@ Rules from stage 03a, not a retelling of the map. The map itself is `ia/docs/sit
 
 **A repair is finished when the render agrees with its source, not when the source is right.** Every artefact in this repository is an md source plus an html render. *Forbids:* closing a stage by reading the sources. The closing check reads what a person opens.
 
-**Nothing that identifies a reader is stored,** and the one anonymous counter is never rendered. The card is readable at a permanent URL with no account.
+**Nothing that identifies a reader is stored,** and the three anonymous counts of a metric are never rendered. The card is readable at a permanent URL with no account.
 
 ## Wireframes
 

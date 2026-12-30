@@ -539,7 +539,7 @@ The plan, in Russian: `docs/plan-stage-12.html`. 17 grey pages, about 38 new one
 
 - **The five interviews are not held and stage 12 begins now.** The owner cannot do research of this kind. This replaces "The stage begins after the fifth interview" above. *Price:* the look and the words of the card go on unread by anybody outside the project, and a later talk may ask for repairs on more pages. *Kept:* the interview kit, and the card as the last batch.
 - **The case "nothing found" is a page of its own,** `metric-registry-search-none.html`, grey and in colour. *Why:* the frozen page held two renderings with two live main buttons, against rule of use 1, and in colour every state is a page.
-- **Signing in is a yellow page with a plumb bob,** variant C of three. *Rejected:* a band with a white sheet, quiet as the forms inside; the yellow page alone, a colour without an idea. *Price:* on a phone the heading takes three lines. The string is ink, because orange marks a changed definition only.
+- **Signing in is a yellow page with a plumb bob,** variant C of three. The three are kept in `docs/sign-in-2026-12-29.html`. *Rejected:* a band with a white sheet, quiet as the forms inside; the yellow page alone, a colour without an idea. *Price:* on a phone the heading takes three lines. The string is ink, because orange marks a changed definition only.
 - **"Terms of service" on sign-in is a link.** *Why:* a person agrees to them there.
 - **"Request a document" on Trust and security is an ordinary button,** not a filled one as on the grey page. *Why:* node 6.2 says that the page has no primary action, the act is reading. Accepted by the owner, 2026-12-29.
 - **Pricing carries a drawing of seats and readers:** a few filled circles and many outlined ones. *Why:* the page stood on type alone, and the model is easier to see than to read. The circles are not a count. Accepted by the owner, 2026-12-29.
@@ -583,3 +583,17 @@ The owner chose from a table before any repair: `docs/audit-stage-12.html`, in R
 - **`.bullets` is taken off.** Nobody wore it.
 - **One session built the stage, not a helper for each screen.** *Why:* `design/_build.py` writes every coloured page, so twenty helpers would edit one file. A helper tested the guide after batch 1.
 - **The grey folder is frozen again.** It got 44 new pages at this stage, and no old page was changed.
+
+## Eighth full audit, before stage 13, 2026-12-30
+
+The report, in Russian: `docs/audit-2026-12-30.html`, 43 findings. The owner accepted every recommendation before any repair.
+
+- **A seat is taken by a person who has access or an invitation.** A name on a metric takes none. *Why:* the pricing page counted an owner of a metric, and the People page freed the seat of a removed owner. *Rejected:* a seat for a name, because somebody who has left would go on being paid for.
+- **Two roles, two sets of rights.** An Analyst defines, edits and deletes metrics and chooses another owner. An Admin does all of that and also manages people and seats. The table is in node 5.1. **An Analyst manages sources too.** *Why:* nodes 3.1 and 3.2 and the pricing page already give it to the analyst. *Rejected:* the Admin only, accepted first and taken back the same day: an Analyst would need a page of Sources without the right to edit, which nobody has drawn.
+- **Two more states get a page, and the grey folder was opened for them:** the source did not answer a run (4.4), and the field for a new key after "Replace" (3.2). It is frozen again.
+- **"The number above uses the new definition." is left out where the card also says "Later than expected", and where it names both sources.** *Why:* the owner has to stand on the first screen. The second case is an addition: "Now" says the same there.
+- **Exceptions to the owner on the first screen, measured in Chrome and WebKit.** At 360x740, 390x844 and 1280x800 every card fits. In a low window two cards on a phone of 390x664 (overdue and changed by 27px, source changed by 2px) and two at 1366x650 (overdue and changed by 35px, the analyst's changed card by 9px) need a short scroll. *Rejected:* a smaller number or a shorter tape for these cases only.
+- **The trust page says "The counts name nobody and are never shown in the product."** *Why:* it promised one counter and there are three.
+- **An invitation is always answered,** the fifth one too, and a canceled one says so.
+- **"Where do I find this?" returns at stage 13,** after the answer is written on the documentation page.
+- **The interviews come before the release,** not before stage 12. The thresholds stay.

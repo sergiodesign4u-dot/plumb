@@ -168,8 +168,9 @@
           <tr><td>2.3</td><td><strong>As of</strong>, the ordinary condition</td><td>Shown</td><td>The time of the data, relative age, expected cadence. If the query returned no time, only "Queried at 2:25 PM"</td><td>Stays</td></tr>
           <tr><td>2.3</td><td><strong>As of, later than expected</strong></td><td>Shown</td><td>The words "Later than expected" beside the age, and since when the data has not been updated. A variant of 2.3, not a node of its own</td><td>Stays</td></tr>
           <tr><td>2.4</td><td><strong>Source is down</strong></td><td><strong>None at all</strong></td><td>Definition, owner, contact and last successful run stay. We hold no copy, so there is no stale value to fall back on</td><td>2.7. Stays, with somebody to ask</td></tr>
-          <tr><td>2.5</td><td><strong>Definition changed</strong></td><td>Current value shown</td><td>The change, the previous definition, who saved the change and when; that person may not be the owner. <strong>When a value is shown, the band adds "The number above uses the new definition."</strong></td><td>2.7</td></tr>
+          <tr><td>2.5</td><td><strong>Definition changed</strong></td><td>Current value shown</td><td>The change, the previous definition, who saved the change and when; that person may not be the owner. <strong>When a value is shown, the band adds "The number above uses the new definition."</strong> <strong>When another state stands on the card too, that sentence is left out</strong>, so the owner stays on the first screen. Owner, 2026-12-30</td><td>2.7</td></tr>
           <tr><td>2.6</td><td><strong>Empty</strong></td><td><strong>Never a zero</strong></td><td>The time it ran, and the reason in words</td><td>2.7</td></tr>
+          <tr><td></td><td><strong>Offline</strong>, a card that is already open</td><td>Stays</td><td>The number stays, because it stays true. A message over the card says "You are offline. This number was queried at 2:25 PM." It goes when the connection is back</td><td>Stays</td></tr>
           <tr><td>2.9</td><td><strong>Not readable without an account</strong></td><td>None</td><td>What is missing and why. <strong>No login wall theatre</strong></td><td>2.10, or a dead end</td></tr>
           <tr><td>2.10</td><td><strong>The owner is named, the number is not</strong></td><td>None</td><td>The reason, name and date. <strong>ПОТІМ since 2026-12-24.</strong> The reason comes from the policy behind 2.9</td><td>End, a partial close</td></tr>
         </tbody>
@@ -250,6 +251,8 @@
     </div>
 
     <p><strong>2.5 also fires when only the query changed, decided 2026-12-24.</strong> A changed query makes a new definition version even when the text is the same. The second line then reads "Dana Reyes changed the query on August 3. The text is the same." and no previous text is shown, because it would repeat the current one.</p>
+
+    <p><strong>2.5 also fires when only the source changed.</strong> The second line reads "Dana Reyes changed the source on August 3. The text is the same.", and two more lines name both sources: "Now: Snowflake, ANALYTICS.PROD" and "Before: BigQuery, finance-prod". Owner, 2026-12-29.</p>
 
     <p><strong>2.5 on a link older than the previous definition, decided 2026-12-26.</strong> Only the previous definition is kept, so the card cannot show what this link was made with. It says "The definition changed more than once since this link was made", names who changed it last and when, and shows the current definition. It never says "The text is the same" and never shows the previous text as the one the link was made with.</p>
 

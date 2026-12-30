@@ -6,6 +6,7 @@ var METRICS = {
  "activation-rate": {
   "name": "Activation rate",
   "number": "41.6%",
+  "down": false,
   "definition": "Share of new accounts that connected a source within 7 days of signing up.",
   "owner": "Dana Reyes",
   "source": "Snowflake",
@@ -14,7 +15,8 @@ var METRICS = {
  },
  "average-contract-value": {
   "name": "Average contract value",
-  "number": "",
+  "number": "$48,200",
+  "down": true,
   "definition": "Yearly value of all signed contracts, divided by the number of contracts.",
   "owner": "Priya Raman",
   "source": "BigQuery",
@@ -23,7 +25,8 @@ var METRICS = {
  },
  "churned-accounts": {
   "name": "Churned accounts",
-  "number": "",
+  "number": "37",
+  "down": true,
   "definition": "Accounts whose paid plan ended this month and was not renewed.",
   "owner": "Priya Raman",
   "source": "BigQuery",
@@ -32,7 +35,8 @@ var METRICS = {
  },
  "expansion-revenue": {
   "name": "Expansion revenue",
-  "number": "",
+  "number": "$61,300",
+  "down": true,
   "definition": "Extra monthly revenue this month from accounts that already paid last month.",
   "owner": "Priya Raman",
   "source": "BigQuery",
@@ -41,7 +45,8 @@ var METRICS = {
  },
  "gross-margin": {
   "name": "Gross margin",
-  "number": "",
+  "number": "78.4%",
+  "down": true,
   "definition": "Revenue less the direct cost of the service, as a share of revenue, last full month.",
   "owner": "Priya Raman",
   "source": "BigQuery",
@@ -51,6 +56,7 @@ var METRICS = {
  "monthly-active-accounts": {
   "name": "Monthly active accounts",
   "number": "24,910",
+  "down": false,
   "definition": "Distinct accounts with at least one session in the last 30 days, counted on the account, not the user.",
   "owner": "Dana Reyes",
   "source": "Snowflake",
@@ -60,6 +66,7 @@ var METRICS = {
  "net-revenue-retention": {
   "name": "Net revenue retention",
   "number": "108%",
+  "down": false,
   "definition": "Monthly revenue today from accounts that paid 12 months ago, divided by their revenue then.",
   "owner": "Dana Reyes",
   "source": "Snowflake",
@@ -69,6 +76,7 @@ var METRICS = {
  "new-accounts": {
   "name": "New accounts",
   "number": "312",
+  "down": false,
   "definition": "Accounts created in the last 7 days, without test accounts.",
   "owner": "Dana Reyes",
   "source": "Snowflake",
@@ -78,6 +86,7 @@ var METRICS = {
  "paid-seats": {
   "name": "Paid seats",
   "number": "96,240",
+  "down": false,
   "definition": "Seats on paid plans today, used or not.",
   "owner": "Priya Raman",
   "source": "Snowflake",
@@ -87,6 +96,7 @@ var METRICS = {
  "qualified-leads": {
   "name": "Qualified leads",
   "number": "1,274",
+  "down": false,
   "definition": "Leads that sales accepted in the last 30 days, each person counted once.",
   "owner": "Priya Raman",
   "source": "Snowflake",
@@ -96,6 +106,7 @@ var METRICS = {
  "seven-day-retention": {
   "name": "Seven day retention",
   "number": "63.2%",
+  "down": false,
   "definition": "Share of new accounts with a session on the seventh day after signing up.",
   "owner": "Priya Raman",
   "source": "Snowflake",
@@ -107,6 +118,8 @@ var METRICS = {
 (function () {
   var q = new URLSearchParams(location.search), here = location.pathname.split('/').pop(), main = document.querySelector('main');
   var id = q.get('metric'), m = METRICS.hasOwnProperty(id) ? METRICS[id] : null;
+  var moved = q.get('now') || (/^metric-registry-saved/.test(here) ? (q.get('source') || '').split(',')[0] : '');   /* a metric saved on another source keeps it on the way */
+  if (m && /^(Snowflake|BigQuery)$/.test(moved) && moved !== m.source) m = Object.assign({}, m, { source: moved }); else moved = '';
   var keep = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch (e) {} };
 
   /* the words of the drawn metric, changed for those of this one */
@@ -132,7 +145,7 @@ var METRICS = {
   }
   if (m) {   /* the metric travels with the person */
     var goes = /^(number-card|source-layer|send|define-metric-|metric-registry-(saved|deleted))/;
-    main.querySelectorAll('a[href]').forEach(function (a) { var h = a.getAttribute('href'); if (goes.test(h) && !/[?&]metric=/.test(h)) a.setAttribute('href', h.replace(/(#.*)?$/, (h.indexOf('?') < 0 ? '?' : '&') + 'metric=' + id + '$1')); });
+    main.querySelectorAll('a[href]').forEach(function (a) { var h = a.getAttribute('href'); if (goes.test(h) && !/[?&]metric=/.test(h)) a.setAttribute('href', h.replace(/(#.*)?$/, (h.indexOf('?') < 0 ? '?' : '&') + 'metric=' + id + (moved ? '&now=' + moved : '') + '$1')); });
     main.querySelectorAll('form[action]').forEach(function (f) { if (goes.test(f.getAttribute('action'))) { var i = document.createElement('input'); i.type = 'hidden'; i.name = 'metric'; i.value = id; f.appendChild(i); } });
   }
 
@@ -140,8 +153,9 @@ var METRICS = {
      they take the card from its own page, ?card=. Opened as a file the page stays as it is drawn. */
   var card = q.get('card');
   if (/^number-card(-[a-z]+)*$/.test(card || '') && /^(source-layer|send)/.test(here)) {
+    main.querySelectorAll('.dialog a[href^=send-]').forEach(function (a) { var u = new URL(a.getAttribute('href'), location.href); u.searchParams.set('card', card); a.setAttribute('href', u.pathname.split('/').pop() + u.search); });   /* the answer stands over the same card */
     var who = document.body.getAttribute('data-wf-ctx') || q.get('ctx') || '';
-    var carry = function (h) { return h + (who && !/[?&]ctx=/.test(h) ? (h.indexOf('?') < 0 ? '?' : '&') + 'ctx=' + who : '') + (m ? (h.indexOf('?') < 0 && !who ? '?' : '&') + 'metric=' + id : ''); };
+    var carry = function (h) { return h + (who && !/[?&]ctx=/.test(h) ? (h.indexOf('?') < 0 ? '?' : '&') + 'ctx=' + who : '') + (m ? (h.indexOf('?') < 0 && !who ? '?' : '&') + 'metric=' + id + (moved ? '&now=' + moved : '') : ''); };
     main.querySelectorAll('.source-section a[href^=number-card], .dialog a[href^=number-card]').forEach(function (a) { a.setAttribute('href', carry(card + '.html')); });
     fetch(card + '.html').then(function (x) { return x.text(); }).then(function (html) {
       var from = new DOMParser().parseFromString(html, 'text/html').querySelector('.card'), line = main.querySelector('.card .source-line'), box = document.createElement('div');
@@ -150,7 +164,7 @@ var METRICS = {
       for (var k = from.firstElementChild; k && !k.matches('.source-line'); k = from.firstElementChild) box.appendChild(document.adoptNode(k));
       box.querySelectorAll('[data-wf-when]').forEach(function (e) { e.hidden = e.getAttribute('data-wf-when') !== who; });
       if (/^send/.test(here)) box.querySelectorAll('.definition > .actions, .state a').forEach(function (e) { e.remove(); });
-      box.querySelectorAll('a[href^=define-metric]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href') + (m ? '?metric=' + id : '')); });
+      box.querySelectorAll('a[href^=define-metric]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href') + (m ? '?metric=' + id + (moved ? '&now=' + moved : '') : '')); });
       if (m) become(box);
       var at = main.querySelector('.source-section'), y = at && at.getBoundingClientRect().top;
       while (line.previousElementSibling) line.previousElementSibling.remove();
@@ -172,7 +186,13 @@ var METRICS = {
   if (!/^metric-registry-(saved|deleted|search)/.test(here)) return;
   var toast = main.querySelector('.toast');
   if (m && toast) become(toast);
-  var asked = (q.get('q') || '').trim(), body = main.querySelector('.list tbody');
+  if (m && moved) main.querySelectorAll('.list-row').forEach(function (r) {   /* its row answers from the new source */
+    var a = r.querySelector('.list__name a'); if (a.textContent !== m.name) return;
+    var c = r.querySelector('.list__state'), t = c.querySelector('.tape'); t.removeAttribute('data-state'); c.replaceChildren('As of 2:05 PM, 20 minutes ago', t);
+    a.setAttribute('href', 'number-card-analyst.html?metric=' + id + '&now=' + moved);
+  });
+  var asked = (q.get('q') || '').trim().replace(/\s+/g, ' '),   /* node 4.3: neither the case nor a doubled space matters */
+     body = main.querySelector('.list tbody');
   if (here === 'metric-registry-search.html' && q.has('q') && !asked) { location.replace('metric-registry.html'); return; }
   if (/search-none/.test(here) && asked) {
     var walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), n;
@@ -181,7 +201,7 @@ var METRICS = {
   }
   if (/search-none/.test(here)) { main.querySelector('.btn--main').href = 'define-metric.html?name=' + encodeURIComponent(asked || 'pipeline coverage'); return; }
   var deleted = /deleted/.test(here) && m;
-  if (!deleted && !(asked && asked !== 'seven day')) return;   /* the page as it is drawn */
+  if (!deleted && !asked) return;   /* the page as it is drawn */
   fetch('metric-registry.html').then(function (x) { return x.text(); }).then(function (html) {
     var all = [].slice.call(new DOMParser().parseFromString(html, 'text/html').querySelectorAll('.list-row')), low = asked.toLowerCase();
     var rows = all.filter(function (r) {

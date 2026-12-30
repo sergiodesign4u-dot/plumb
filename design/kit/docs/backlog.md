@@ -2,19 +2,28 @@
 
 What the reconciliation of step 6 decided not to add, with the reason and the stage that closes it. Accepted by the owner, 2026-12-25. A stage that closes a row deletes it here.
 
-| What is missing | Where it shows | Why it waits | Who closes it |
-| --- | --- | --- | --- |
-| One stylesheet instead of 57 requests for a page | Every page | The parts are separate on purpose while the system is built; the product joins them in its build | Stage 13, a line of the handoff |
+## Stage 13
 
-**Found by the People screen, step 5 of stage 09, 2026-12-26.** The four pages of 5.1 were built from the system alone. Nothing was drawn on the screen by hand. Six of its twelve gaps were closed in the system the same day: the Members table with its refusal, the room under a form in one line, the heading of a sheet, a table that keeps to its sheet, a blocked field that the keyboard reaches. The rows below wait for stage 12. Priority 1 harms a person, 2 slows them down, 3 is a detail.
+The rows of the handoff, gathered here from every audit, 2026-12-30.
 
-| What is missing | What it was needed for | What closes it | Priority |
-| --- | --- | --- | --- |
-| Names of the controls in a row | Every field is called "Role" and every button "Remove". By ear nobody knows whom they remove | The words are accepted, in `microcopy.md`. The screen | 1 |
-| Question before a person is removed | The node asks for a dialog. The words are accepted, there is no grey page. "Remove" stays ordinary on the page, the button of the question is red: the owner, 2026-12-26 | State and words | 1 |
-| Answer after an invitation is sent or a role is changed | The toast exists, its words are accepted | State | 2 |
-| Error of the email: empty, wrong, already invited | An empty invitation is sent. The look of an error exists, the words are accepted | State | 2 |
-| Mark of a person who has not come yet | The email starts to the left of the names above it | Variant of Owner's mark | 3 |
+| What is missing | Where it shows | Who closes it |
+| --- | --- | --- |
+| One stylesheet instead of 61 requests for a page. The parts are separate on purpose while the system is built; the product joins them in its build | Every page | Stage 13, a line of the handoff |
+| A person who widens the space between letters by a browser extension loses a part of the last digit: 25px at 360, 52px at 1280. Css cannot read this setting, so the product measures the number with a script. Looked at by stage 10 | Value | Stage 13, a line of the handoff |
+| Run and Test do not carry what was typed to the next page and start with empty fields. The product has to keep the text and ask for the fields | 3.2, 4.4 | Stage 13, a line of the handoff |
+| The card under the open send dialog loses its two buttons and becomes 128px shorter. The grey page is built so | 2.8 | Stage 13, a line of the handoff |
+| A printed card has no date of printing | 2.1 | Stage 13, a line of the handoff |
+| The description of the stack in `CLAUDE.md` moves into the handoff. Owner, `docs/decisions.md` | `CLAUDE.md`, "Tech stack hypothesis" | Stage 13, a line of the handoff |
+| "Where do I find this?" First the answer on the documentation page, for each field of each source, then the link beside the field. Owner, 2026-12-30 | 3.2, 6.4 | Stage 13, a line of the handoff |
+| Titles, descriptions, canonical addresses, Open Graph and structured data. The coloured pages have none and all are noindex on purpose. The source is the SEO block of each node, `ia/docs/pages/`, and nothing tells a developer so | Every public page | Stage 13, a line of the handoff |
+| Behaviour that lives only in the scripts of the prototype: focus and scroll to an error, Save that waits again after a change, the fields that change with the source, the checks of an email address, the last admin, the rule of the search | `design/_ctx.js`, `design/_people.js`, `design/_metrics.js` | Stage 13, a line of the handoff |
+| A schema of the data and an API. What an owner is: the card says "Dana Reyes, Analytics", the form asks for a name only, and the map says name and role | E1 to E4, 2.1, 4.4 | Stage 13, a line of the handoff |
+| The scale of the tape from real times. In the css it is 70 minutes or 7 hours, and there is no rule for a source updated daily or weekly | Tape | Stage 13, a line of the handoff |
+| The link `?v=&t=`: its time names no time zone, and there is no rule for a wrong or missing value | 2.1, 2.8, `wireframes/docs/conventions.md` | Stage 13, a line of the handoff |
+| The contract of a query: types, units, a time limit, read-only access | 4.4 to 4.6 | Stage 13, a line of the handoff |
+| The time limit of a connection test, where a secret is kept, a cadence that nobody checks against the source | 3.2 to 3.4 | Stage 13, a line of the handoff |
+| When an invitation expires and how it is sent again | 5.1 | Stage 13, a line of the handoff |
+| How to serve and build the repository, and `design/kit/docs/` in the list "Where things live" | `README.md` | Stage 13, a line of the handoff |
 
 **Found by the full audit of stages 01 to 09, 2026-12-26.** The report, in Russian: `docs/audit-2026-12-26-full.html`. What harmed a person was repaired the same day. The rows below were postponed by the owner.
 
@@ -22,29 +31,15 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 | --- | --- | --- |
 | Whether "The query ran and returned nothing" is read as zero, and whether "Send this number" makes sense on a card with no number | 2.4, 2.6 | The test with people |
 
-**Found by the second full audit, 2026-12-26.** The report, in Russian: `docs/audit-2026-12-26-second.html`. What had an answer was repaired the same day.
-
-| What is missing | Where it shows | Who closes it |
-| --- | --- | --- |
-| A person who widens the space between letters by a browser extension loses a part of the last digit: 25px at 360, 52px at 1280. The size cannot know about it | Value | Stage 13, a line of the handoff: css cannot read this setting, the product measures the number with a script. Looked at by stage 10 |
-
-**Found by the third full audit, 2026-12-27.** The report, in Russian: `docs/audit-2026-12-27.html`. What had an answer was repaired the same day.
-
-| What is missing | Where it shows | Who closes it |
-| --- | --- | --- |
-| Run and Test do not carry what was typed to the next page and start with empty fields. The product has to keep the text and ask for the fields | 3.2, 4.4 | Stage 13, a line of the handoff |
-
 **Found by the sixth full audit, 2026-12-29.** The report, in Russian: `docs/audit-2026-12-29.html`. What had an answer was repaired the same day.
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
 | A jump to the very end right after the page loads stops 7 to 12px short in Safari, sometimes. Nothing stays hidden after a scroll. It was so before the sixth audit too | 6.1 | Look again when the show is next changed |
-| The answer after "Update seats". A rough analysis: `docs/analysis-update-seats.html`. It waits for the price of a seat, question 9 in `research/docs/research.md`. Owner, 2026-12-29 | 5.2 | With the price, not at stage 12 |
+| The answer after "Update seats". A rough analysis: `docs/analysis-update-seats.html`. It waits for the price of a seat, question 9 in `research/docs/research.md`. Owner, 2026-12-29 | 5.2 | With the price |
 
 **Found by the seventh full audit, 2026-12-29.** The report, in Russian: `docs/audit-2026-12-29-second.html`. What had an answer was repaired the same day.
 
 | What is missing | Where it shows | Who closes it |
 | --- | --- | --- |
-| The card under the open send dialog loses its two buttons and becomes 128px shorter. The grey page is built so | 2.8 | Stage 13, a line of the handoff |
-| A printed card has no date of printing | 2.1 | Stage 13, a line of the handoff |
 | Pages of the project, not of the product, move sideways on a phone with text of 200%: up to 237px at 360px, `kit/connection.html` the most | `ia/`, `voice/`, `design/kit/`, `research/` | No date. Rare |

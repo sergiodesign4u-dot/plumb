@@ -152,7 +152,7 @@
 
   <!-- States ............................................................ -->
   <section id="states">
-    <div class="sec-head"><span class="sec-num">02</span><h2>Three states, and the failure modes are named</h2></div>
+    <div class="sec-head"><span class="sec-num">02</span><h2>The states, and the failure modes are named</h2></div>
 
     <div class="tw">
       <table>
@@ -163,6 +163,8 @@
           <tr><td><strong>4.7</strong></td><td>Editing, previous version retained</td><td>The same form, plus the previous version visible, plus the consequence banner. <strong>The banner stays through running, ran and error. When the query or the source changed, Save waits for a run</strong>. When only one of them changed, the banner names it</td></tr>
           <tr><td></td><td>Stopped</td><td>"Stop the query" stands where Run was. It leads back to the form with what was typed, and an info message says that the metric, or the change, is not saved. Owner, 2026-12-29</td></tr>
           <tr><td></td><td>Saved</td><td>Returns to node 4.1 with a toast. The analyst's toast, not the reader's</td></tr>
+          <tr><td></td><td>Offline</td><td>Saving needs a connection. A message says that the metric is not saved and to save it again when the connection is back. The form stays filled in. Words in <code>microcopy.md</code>, node 0.3</td></tr>
+          <tr><td></td><td>A deletion failed</td><td>Back on the form, and a message says by name that the metric was not deleted, with "Try again"</td></tr>
         </tbody>
       </table>
     </div>
@@ -174,12 +176,13 @@
         <tbody>
           <tr><td>The query did not run at all: syntax, permissions, a missing column</td><td>Which one, in the warehouse's own words, on the query field</td><td>Yes</td></tr>
           <tr><td>The query ran and returned more than one value, the time of its data aside</td><td>That a metric is one value, and what came back instead</td><td>Yes</td></tr>
+          <tr><td><strong>The source did not answer</strong></td><td>That the source could not be reached, by name, and nothing about the query: no field is marked, because the query may be right. Decided 2026-12-30</td><td>Yes</td></tr>
           <tr><td><strong>The query ran and returned nothing</strong></td><td>That it returned nothing, as a warning</td><td><strong>No</strong></td></tr>
         </tbody>
       </table>
     </div>
 
-    <p><strong>That third row is a decision, not an oversight.</strong> A metric can legitimately be empty right now, and blocking would stop somebody defining one before the data exists. It is also the same distinction node 0.4 draws for the reader: <strong>empty is an answer of the query with words of its own, not an error and never a zero.</strong></p>
+    <p><strong>That last row is a decision, not an oversight.</strong> A metric can legitimately be empty right now, and blocking would stop somebody defining one before the data exists. It is also the same distinction node 0.4 draws for the reader: <strong>empty is an answer of the query with words of its own, not an error and never a zero.</strong></p>
   </section>
 
   <!-- Edit .............................................................. -->
@@ -232,7 +235,7 @@
 
     <div class="flag warn">
       <b>The open question this node owns</b>
-      <p><strong>An owner who has left the company.</strong> The flows critique established that a definition cannot be saved without an owner, and that the case nothing prevents is an owner who is gone. This is where it would be handled, and nothing here handles it yet. Named rather than quietly solved, because the answer is a workspace policy question and cluster 5 is entirely ПОТІМ.</p>
+      <p><strong>An owner who has left the company.</strong> A definition cannot be saved without an owner, and nothing stops an owner from leaving. <strong>Decided 2026-12-30:</strong> their name stays on the cards, and any Analyst or Admin chooses another owner on "Edit metric".</p>
       <p style="margin-top:8px"><strong>What is decided:</strong> the owner may be somebody other than the person writing, because the person who knows the definition and the person who is answerable for it are not always the same.</p>
     </div>
 

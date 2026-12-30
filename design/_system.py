@@ -78,7 +78,7 @@ for f in glob.glob('design/*.html'):
     t = open(f).read(); assert not re.search(r'@keyframes|\b(?:transition|animation)(?:-\w+)*\s*:', t, re.I), f'{f}: movement in the file of a screen. It lives in the component, architecture.md'
     if f in ('design/overview.html', 'design/index.html'): continue   # the hub and its redirect
     got = set(re.findall(r'<script[^>]*\bsrc="([^"]+)"', t)); may = LOADS | ({'system/scripts/value-length.js'} if re.match('design/(number-card|source-layer|send|product-page|cookie-notice)', f) else set()) | ({'_people.js'} if re.match('design/(workspace|sign-in)', f) else set()) | ({'_metrics.js'} if re.match('design/(number-card|source-layer|send|define-metric|metric-registry)', f) else set()) | (SHOWS if f.startswith(('design/product-page', 'design/cookie-notice')) else set()); assert got == may, f'{f}: {got ^ may}. The show belongs to the product page only, motion.md'
-t = open('design/_ctx.js').read(); assert not re.search(r'\bgsap\b|\.animate\(|\.style\.(?:transition|animation)|behavior:\s*.smooth', t, re.I), 'design/_ctx.js: moves something. A movement lives in the component, motion.md'
+for f in ('design/_ctx.js', 'design/_people.js', 'design/_metrics.js'): assert not re.search(r'\bgsap\b|\.animate\(|\.style\.(?:transition|animation)|behavior:\s*.smooth', open(f).read(), re.I), f'{f}: moves something. A movement lives in the component, motion.md'
 for f, x in (('public-motion.js', "matchMedia().add('(prefers-reduced-motion: no-preference)'"), ('public-motion-first.js', "matchMedia('(prefers-reduced-motion: reduce)').matches) return")): assert x in open('design/system/scripts/' + f).read(), f'{f}: does not ask about less motion any more'
 for n in MOVES: assert any(f'var(--{n})' in t for t in CSS.values()), f'--{n}: no component reads it'
 # a look belongs to the file of its component: another file may place it and nothing more, architecture.md, "What a component reads"
@@ -124,6 +124,10 @@ for f, t in CSS.items():
 # red deletes and does nothing else
 for f, t in CSS.items(): assert f.endswith(('/tokens.css', '/button.css')) or not re.search(r'--(?:bg|text|line)-delete\b|--color-(?:danger|rose)\b', t), f'{f}: red. It deletes and does nothing else, CLAUDE.md'
 for s, d in flat(CSS['design/system/components/button.css']): assert '-delete' not in d or all('.btn--danger' in x for x in commas(s)), f'button.css: "{s}" is red. Only a button that deletes is'
+# orange says that a definition changed and does nothing else
+ORANGE = {'mark.css', 'state.css', 'tape.css', 'slips.css', 'hero.css'}; met = {f.split('/')[-1] for f, t in CSS.items() if re.search(r'--(?:[a-z]+-)*changed\b|--color-string\b', t) and not f.endswith('/tokens.css')}
+assert met == ORANGE, f'orange in {sorted(met - ORANGE)}: it marks a changed definition only, CLAUDE.md' if met - ORANGE else f'ORANGE names a file that has none: {sorted(ORANGE - met)}'
+for f in glob.glob('design/*.html') + glob.glob('design/kit/src/*.html') + glob.glob('design/kit/docs/*.md') + glob.glob('ia/**/*.md', recursive=True) + ['README.md', 'CLAUDE.md', 'DESIGN.md']: assert '\u2014' not in open(f).read(), f'{f}: a long dash. A comma, a full stop or a short dash with spaces'
 # nothing here is for a search engine: these are drawings of the product
 for f in glob.glob('design/*.html') + glob.glob('design/kit/*.html') + glob.glob('research/interview/*.html'): assert '<meta name="robots" content="noindex">' in open(f).read(), f'{f}: lost its noindex'
 # width: two points, named in tokens.css; thresholds of containers, listed in responsive.md; nothing in the file of a screen
@@ -409,7 +413,7 @@ for f, label in PMADE.items():
     if label in PAT:
         r = PAT[label]; ns, c = screens(r); css = open(f'design/system/patterns/{f}.css').read()
         assert not re.search(r'--(?:bg|text|line|fill|color)-|#[0-9a-f]{3}', re.sub(r'/\*.*?\*/', '', css, flags=re.S)), f'{f}: a pattern has no colour'
-        s = s.replace('{{where}}', f'<p>{len(ns)} screens of the grey product. In colour already: {len(c)}. The rest wait for stage 12.</p>' + table(['Screen', 'In colour'], [(node(n), f'<a href="../{WF[n][1][0]}">Open</a>' if n in c else 'Not yet') for n in ns]))
+        s = s.replace('{{where}}', f'<p>{len(ns)} screens of the grey product. In colour: {len(c)}.</p>' + table(['Screen', 'In colour'], [(node(n), f'<a href="../{WF[n][1][0]}">Open</a>' if n in c else 'Not yet') for n in ns]))
         s = s.replace('{{tech}}', f'<h3>File</h3><p><code>design/system/patterns/{f}.css</code></p><p><small>It reads no colour. Read directly: ' + ', '.join(f'<code>--{x}</code>' for x in dict.fromkeys(re.findall(r'var\(--([\w-]+)\)', css))) + '.</small></p>')
     s = s.replace('{{patterns}}', pattern_cards())
     s = re.sub(r'\{\{node ([\d.]+)\}\}', lambda m: node(m[1]), s); s = re.sub(r'\{\{screen (.*?)\}\}', screen, s); s = re.sub(r'\{\{from (.*?)\}\}', borrowed, s); s = re.sub(r'\{\{frame (.*?)\}\}', frame, s, flags=re.S)

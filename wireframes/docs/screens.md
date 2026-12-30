@@ -101,12 +101,6 @@ Base file is the ordinary condition; every other state is its own page so the pr
 | `number-card-owner-only.html` | 2.10 | ПОТІМ since 2026-12-24, by the owner's decision. It was drawn, and it told the event of 2.4 with less. The page is removed and git keeps it |
 | `source-layer-restricted.html` | 2.7, fourth state | **A scope discrepancy, named rather than fixed quietly.** The state is listed in the specification of 2.7 with no scope label of its own, and its trigger is the same workspace policy that sent 2.9 to ПОТІМ. It cannot fire in MVP for the same reason. **The IA is where this is repaired**, and it is a label, not a structure, so it does not block this stage |
 
-## States without a screen yet
-
-None since 2026-12-29. The states listed here after the full audit of 2026-12-24 were drawn at stage 12.
-
----
-
 ## The rest of the product, added at step 8
 
 Step 1 filled this file for the main flow only, and from here it is read as the complete list of the product: stage 05 step 4 takes the tone of every state from it, stage 07 step 2 reads the component inventory out of it, and stage 12 takes the structure of everything still to be built. **Eighteen screen rows were added below**, with their states taken from the States section of each node and their scope labels carried over from `ia/docs/sitemap.md` rather than re-derived.
@@ -177,8 +171,10 @@ The candidates, the arguments, the six collisions and the proof that the fold ch
 
 Added 2026-12-24. **The card, its source section and its send dialog are one file for the reader and the analyst.** Opened from the registry they carry `?ctx=analyst`, which shows the way back to Metrics and Edit metric. The running, returned and error pages of the metric form, and the testing, connected and error pages of the source form, serve a new object and a saved one the same way with `?ctx=edit`. An element says who it is for in `data-wf-when`, and `_nav.js` does the rest. This is prototype plumbing, not a product decision, and stage 06 does not copy it.
 
-**Not wired, and each page says so in its note:** Replace on a stored key, Remove and the role field on People, Update seats, Request the document.
+**Not wired, and each page says so in its note:** Update seats.
 
 **Total after the repair round of 2026-12-24: 21 screens, 69 pages.** One page left, seventeen arrived.
 
 **Since stage 12, 2026-12-29: 21 screens, 113 pages.** One came with batch 1, "Search found nothing", twelve with batch 5, the states of connecting a source, four with batch 6, the states of the registry, five with batch 7, the states of defining a metric, eleven with batch 8, signing in, people and requests, and eleven with batch 9, the number card and two messages.
+
+**Since the eighth audit, 2026-12-30: 21 screens, 115 pages.** `connect-source-replacing-key.html`, node 3.2, the field after Replace, and `define-metric-error-source.html`, node 4.6, the source did not answer a run. The folder was opened for these two and is frozen again.

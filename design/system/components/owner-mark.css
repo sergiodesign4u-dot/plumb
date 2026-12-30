@@ -1,5 +1,7 @@
 /* Owner's mark. Atom. Page: design/kit/owner-mark.html. One look for every person: a colour each would read as a state.
-   Reads: bg-initials, text-initials; on black fill-drawing-on-inverse, text-on-tape. The name stands beside it, so it is aria-hidden. */
+   Reads: bg-initials, text-initials; line-disabled of somebody who has not come yet; on black fill-drawing-on-inverse, text-on-tape. The name stands beside it, so it is aria-hidden. */
 .owner-mark{display:inline-grid;flex:none;place-items:center;width:var(--mark);height:var(--mark);border-radius:var(--radius-round);background:var(--bg-initials);color:var(--text-initials);font:800 var(--size-initials)/1 var(--font-display)}
 .owner-mark--small{width:var(--mark-small);height:var(--mark-small);font-size:var(--size-initials-small)}
 .owner-mark--large{width:var(--mark-large);height:var(--mark-large);background:var(--fill-drawing-on-inverse);color:var(--text-on-tape);font-size:var(--size-initials-large)}   /* on a black tile */
+.owner-mark--waits{border:var(--border-control) dashed var(--line-disabled);background:none}   /* invited, not here yet */
+.owner-mark--waits::before{content:"\200b"}   /* an empty circle has no line of letters, and the email beside it would sink */

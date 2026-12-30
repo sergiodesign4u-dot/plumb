@@ -24,7 +24,7 @@
 
   function row(n, r) {
     var mail = n.indexOf('@') > 0, e = escape(n), t = document.createElement('tbody');
-    var mark = mail ? '' : '<span class="owner-mark owner-mark--small" aria-hidden="true">' + n.replace(/(\w)\w* (\w)\w*/, '$1$2') + '</span>';
+    var mark = mail ? '<span class="owner-mark owner-mark--small owner-mark--waits" aria-hidden="true"></span>' : '<span class="owner-mark owner-mark--small" aria-hidden="true">' + n.replace(/(\w)\w* (\w)\w*/, '$1$2') + '</span>';
     t.innerHTML = '<tr role="row" class="member-row' + (mail ? ' member-row--invited' : '') + '"><td role="cell" class="members__person">' + mark + e + '</td><td role="cell" class="members__role"><select class="field field--small select" aria-label="Role of ' + e + '"><option>Admin</option><option>Analyst</option></select></td><td role="cell" class="members__status">' + (mail ? 'Invited August 12' : 'Active') + '</td><td role="cell" class="members__act"><a class="btn btn--small" href="#" aria-label="' + (mail ? 'Cancel the invitation for ' : 'Remove ') + e + '">' + (mail ? 'Cancel' : 'Remove') + '</a></td></tr>';
     t.querySelector('select').selectedIndex = r === 'Admin' ? 0 : 1;
     return t.firstChild;
@@ -45,7 +45,7 @@
         w.innerHTML = '<tr role="row" class="member-row member-row--why"><td role="cell" colspan="4"><div class="banner banner--blocked" id="last-admin"><p><b>' + escape(n) + ' has to stay an admin.</b></p><p>A workspace needs at least one admin, and ' + escape(n) + ' is the only one. Make another person an admin first.</p></div></td></tr>';
         r.after(w.firstChild);
       }
-      if (a.tagName === 'A') a.href = n.indexOf('@') > 0 ? url('workspace.html', { in: list(n) }) : url(OWNS[n] ? 'workspace-remove-owner.html' : 'workspace-remove.html', { person: id(n), in: list() });
+      if (a.tagName === 'A') a.href = n.indexOf('@') > 0 ? url('workspace.html', { canceled: n, in: list(n) }) : url(OWNS[n] ? 'workspace-remove-owner.html' : 'workspace-remove.html', { person: id(n), in: list() });
     });
   }
 
@@ -67,7 +67,12 @@
   var toast = main.querySelector('.toast');
   if (/-removed/.test(here) && q.get('gone')) toast.textContent = q.get('gone') + ' is removed. 1 more seat is free.';
   if (/-pending/.test(here) && q.get('email')) toast.textContent = 'Invitation sent to ' + q.get('email') + '.';
-  agree();
+  var news = here === 'workspace-no-seats.html' && q.get('email') ? 'Invitation sent to ' + q.get('email') + '.' : here === 'workspace.html' && q.get('canceled') ? 'Invitation to ' + q.get('canceled') + ' is canceled.' : '';
+  if (news && !toast) {   /* an invitation is always answered, the last seat or not */
+    toast = document.createElement('p'); toast.className = 'toast toast--strip'; toast.setAttribute('role', 'status'); toast.textContent = news; toast.tabIndex = -1; main.prepend(toast);
+    if (q.get('canceled')) toast.focus({ preventScroll: true });   /* the button that was pressed is gone with its row */
+  }
+  agree(); window.addEventListener('pageshow', agree);   /* the browser puts the chosen roles back after this script */
 
   /* a role changes in its row, and the answer stands over the table */
   body.addEventListener('change', function (e) {
@@ -100,5 +105,9 @@
     if (!msg) { msg = document.createElement('span'); msg.id = 'invite-msg'; msg.className = 'hint hint--error'; mail.after(msg); }
     msg.textContent = why; mail.classList.add('field--error'); mail.setAttribute('aria-invalid', 'true'); mail.setAttribute('aria-describedby', 'invite-msg'); mail.focus();
   });
+  /* what was typed survives the question about another person */
+  var hold = 'plumb.invite';
+  if (!d) window.addEventListener('pageshow', function () { try { if (!mail.value) mail.value = sessionStorage.getItem(hold) || ''; sessionStorage.removeItem(hold); } catch (e) {} });
+  body.addEventListener('click', function (e) { if (e.target.closest('.members__act a')) try { sessionStorage.setItem(hold, mail.value); } catch (x) {} });
   mail.addEventListener('input', function () { if (!msg) return; msg.remove(); msg = null; mail.classList.remove('field--error'); mail.removeAttribute('aria-invalid'); mail.removeAttribute('aria-describedby'); });
 })();

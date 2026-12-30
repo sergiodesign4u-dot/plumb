@@ -83,6 +83,8 @@
     </div>
 
     <p><strong>The dividing line, in one sentence:</strong> if it belongs to a thing on the screen, it is inline and it stays; if it belongs to an action that is over, it is a toast and it goes.</p>
+
+    <p><strong>One message is not about an action: "You are offline".</strong> It is about the connection, and over an open card it says that the number stays, with the time it was queried. Owner, 2026-12-29.</p>
   </section>
 
   <!-- Mockups ........................................................... -->
@@ -93,7 +95,7 @@
 
     <div class="mocks">
       <div class="frame">
-        <div class="frame-cap">Phone, 360, the reader's only toast</div>
+        <div class="frame-cap">Phone, 360, the reader's answer to Copy link</div>
         <div class="bw">
           <div class="num">18,432</div>
           <div class="sub">Weekly active accounts<br>Data as of 2:05 PM, 20 minutes ago, expected hourly</div>
@@ -146,7 +148,7 @@
 
     <ul>
       <li><strong>A toast that carries an action does not auto-dismiss.</strong> Removing an "Undo" on a timer removes the only route to it.</li>
-      <li><strong>In the MVP no toast goes away by itself</strong>, owner, 2026-12-29. Later a toast that only confirms may auto-dismiss, and the same information stays available: the link is in the clipboard, the saved definition is on the screen behind it. A toast in the flow of the page has no dismiss control: it covers nothing and goes with the next page. One that lies over the page and stays needs it.</li>
+      <li><strong>In the MVP no toast goes away by itself</strong>, owner, 2026-12-29. One exception: "You are offline" over a card goes when the connection is back, because it is no longer true. Later a toast that only confirms may auto-dismiss, and the same information stays available: the link is in the clipboard, the saved definition is on the screen behind it. A toast in the flow of the page has no dismiss control: it covers nothing and goes with the next page. One that lies over the page and stays needs it.</li>
       <li><strong>No toast is the only copy of anything.</strong> That is the criterion turned into a design constraint.</li>
     </ul>
 
@@ -157,7 +159,7 @@
         <tbody>
           <tr><td>Success</td><td>Confirmation, optional undo</td><td><code>role="status"</code>, polite</td></tr>
           <tr><td>Failure of an action</td><td>What failed and one route to retry</td><td><code>role="alert"</code>, assertive</td></tr>
-          <tr><td>Offline or degraded</td><td>That the action could not reach us, and whether it was lost</td><td><code>role="alert"</code></td></tr>
+          <tr><td>Offline or degraded</td><td>That the action could not reach us, and whether it was lost. Over an open card: that the number stays, with its time</td><td><code>role="alert"</code> for an action that failed, <code>role="status"</code> over a card</td></tr>
           <tr><td>Several at once</td><td>Never. A new toast takes the place of the old one: one message at a time</td><td>Each is announced when it comes</td></tr>
         </tbody>
       </table>
@@ -165,21 +167,21 @@
 
     <p><strong>Assertive is reserved for failures.</strong> A confirmation announced assertively interrupts a screen reader user mid-sentence to say that something worked, which is the accessibility equivalent of a toast covering the number.</p>
 
-    <p>The live region container exists in the DOM from page load rather than being created when a message arrives, so announcements are reliable. Targets are 44 by 44 CSS pixels. It appears by a fade and a short offset and respects <code>prefers-reduced-motion</code>.</p>
+    <p>The live region container exists in the DOM from page load rather than being created when a message arrives, so announcements are reliable. Targets are 44 by 44 CSS pixels. It appears by a fade and a short offset and respects <code>prefers-reduced-motion</code>. "You are offline" over a card is the only one that leaves by itself.</p>
   </section>
 
   <!-- Who ............................................................... -->
   <section id="who">
     <div class="sec-head"><span class="sec-num">04</span><h2>Who sees this</h2></div>
 
-    <p><strong>Both personas, and this is the only global element the reader shares with the analyst.</strong> The reader meets exactly one toast in the whole product: the link was copied. Everything else here belongs to the analyst.</p>
+    <p><strong>Both personas, and this is the only global element the reader shares with the analyst.</strong> The reader meets two messages in the whole product: the link was copied, and the connection is gone. Everything else here belongs to the analyst.</p>
 
-    <p>That asymmetry sets a tone worth stating: <strong>for the reader, feedback in this product is one quiet confirmation</strong>, and every other thing they need to know is a state on the number rather than a message about it.</p>
+    <p>That asymmetry sets a tone worth stating: <strong>for the reader, feedback in this product is quiet</strong>, and every other thing they need to know is a state on the number rather than a message about it.</p>
 
     <div class="flag">
       <b>The question this node handed forward, and its answer</b>
       <p><strong>Asked here:</strong> whether a reader ever needs a failure toast at all. Their only action is copying a link, and if that fails there is a fallback, since the URL is on screen and can be selected.</p>
-      <p style="margin-top:8px"><strong>Answered at node 2.8, and the answer is no.</strong> The send dialog puts the link on screen, visible and selectable, before anything is copied, so a clipboard failure has its fallback already in view. The reader's half of this component is a single success message, and the assertive announcement path is analyst-only.</p>
+      <p style="margin-top:8px"><strong>Answered at node 2.8, and the answer is no.</strong> The send dialog puts the link on screen, visible and selectable, before anything is copied, so a clipboard failure has its fallback already in view. The reader is never told that an action failed, and the assertive announcement path is analyst-only.</p>
     </div>
   </section>
 

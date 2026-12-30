@@ -1,7 +1,7 @@
 /* Who opened the page. Same rule as wireframes/_nav.js: the card family is shared by the reader and the signed-in analyst,
    the running and error states by a new record and a saved one. The context travels in ?ctx=. */
 (function () {
-  var FAMILY = { analyst: /^(number-card|source-layer|send)(-|\.)/, edit: /^(define-metric-(running|stopped|ran|error|delete|editing|offline)[a-z-]*|connect-source-(testing|connected|error|stopped)[a-z-]*)\./ };
+  var FAMILY = { analyst: /^(number-card|source-layer|send)(-|\.)/, edit: /^(define-metric-(running|stopped|ran|error|delete|editing|offline)[a-z-]*|connect-source-(testing|connected|error|stopped|replacing)[a-z-]*)\./ };
   var ctx = document.body.getAttribute('data-wf-ctx') || new URLSearchParams(location.search).get('ctx') || '';
   if (!FAMILY.hasOwnProperty(ctx)) ctx = '';
   document.querySelectorAll('[data-wf-when]').forEach(function (e) { var w = e.getAttribute('data-wf-when'); e.hidden = w === 'new' ? ctx === 'edit' : w !== ctx; });
@@ -12,6 +12,7 @@
     if (FAMILY[ctx].test(h) && !/[?&]ctx=/.test(h)) a.setAttribute('href', h + (h.indexOf('?') < 0 ? '?' : '&') + 'ctx=' + ctx);
   });
   document.querySelectorAll('main form[action]').forEach(function (f) {
+    if (ctx === 'edit' && f.hasAttribute('data-wf-edit-action')) f.setAttribute('action', f.getAttribute('data-wf-edit-action'));   /* a saved source goes back to the list of sources, node 3.2 */
     if (!FAMILY[ctx].test(f.getAttribute('action'))) return;
     var i = document.createElement('input'); i.type = 'hidden'; i.name = 'ctx'; i.value = ctx; f.appendChild(i);
   });
@@ -154,8 +155,25 @@ document.addEventListener('click', function (e) {
     document.querySelectorAll('main .banner[role=status]').forEach(function (b) { b.hidden = true; });   /* the answer belonged to the old query */
     hold();
   };
-  f.addEventListener('input', function (e) { if (tried.indexOf(e.target) >= 0) stale(); });
+  f.addEventListener('input', function (e) { if (tried.indexOf(e.target) >= 0 || e.target.name === 'key') stale(); });   /* the field of a new key arrives later */
   window.addEventListener('pageshow', function () { if (!tried.every(same)) stale(); });   /* the browser puts the typed text back, and nobody ran it */
+})();
+
+/* Replace opens the field for a new key in place of "Set, not shown", and Cancel puts the saved key back, node 3.2. */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('.secret:not(.secret--open) button') : null;
+  if (!b) return;
+  var row = b.closest('.field-row'), saved = [].slice.call(row.childNodes), name = row.querySelector('.label').textContent;
+  var word = /password/i.test(name) ? 'password' : 'key';
+  row.innerHTML = '<label class="label" for="key"></label><div class="secret secret--open"><input class="field" id="key" name="key" type="password" autocomplete="off" required aria-describedby="key-hint"><button class="btn btn--small" type="button">Cancel</button></div><p class="hint" id="key-hint">Nobody can read this ' + word + ' back. Plumb never shows it again.</p>';
+  row.firstChild.textContent = name; row.querySelector('input').focus();
+  row.querySelector('button').addEventListener('click', function () { row.replaceChildren.apply(row, saved); b.focus(); });
+});
+
+/* On a phone the line of documents scrolls sideways: the one that is open is seen whole. */
+(function () {
+  var a = document.querySelector('.side-list--line [aria-current]'), l = a && a.parentNode;
+  if (l && l.scrollWidth > l.clientWidth) l.scrollLeft = a.offsetLeft - l.offsetLeft - 20;
 })();
 
 /* A field of spaces is an empty field: the browser then asks for it by itself. */

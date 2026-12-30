@@ -86,7 +86,7 @@ Taken from the registry in `wireframes/_nav.js`, not from the folder, so a missi
 | Maintenance | 7.3 | 1 | step 7 |
 | Cookie notice | 7.4 | 1 | step 7 |
 
-**21 screens, 53 pages.** After the repair round of 2026-12-24 there are 69: one left, seventeen arrived. The table above is the census as it was taken.
+**21 screens, 53 pages.** After the repair round of 2026-12-24 there are 69: one left, seventeen arrived. After stage 12 and the eighth audit there are 115. The table above is the census as it was taken.
 
 ## Global
 
@@ -169,7 +169,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 
 | Was | Became | Rule | Pages |
 | --- | --- | --- | --- |
-| On 3 August by Dana Reyes | Dana Reyes changed it on August 3 | Principle 2: the person acts | `number-card-definition-changed`, `number-card-down-and-changed`, `number-card-empty-and-changed` |
+| On 3 August by Dana Reyes | Dana Reyes changed it on August 3. | Principle 2: the person acts | `number-card-definition-changed`, `number-card-down-and-changed`, `number-card-empty-and-changed` |
 | Previously | Definition before August 3 | D14: what was different is shown | `number-card-definition-changed`, `number-card-down-and-changed`, `number-card-empty-and-changed` |
 | Not a zero | Queried at 2:25 PM | D10, D6. The old time contradicted the source section, which says 14:25 | `number-card-empty-and-changed`, `number-card-empty` |
 | Ran at 14:05. A zero would be a different fact | Expected hourly | D10: no argument with a mistake nobody made. When to look again is the useful fact | `number-card-empty-and-changed`, `number-card-empty` |
@@ -353,7 +353,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Run the definition once before saving it. | Run the query once to save this metric. | Disabled button: reason beside it | `define-metric` |
 | Run it | Run | fixed wording, secondary | `define-metric`, `define-metric-editing` |
 | Run it again | Run again | D11 | `define-metric-error` |
-| Running | unchanged | loading button | `define-metric-running` |
+| Running | Stop the query | a query that runs can be stopped | `define-metric-running` |
 | Save | Save metric | main action keeps verb plus object | `define-metric`, `define-metric-running`, `define-metric-error`, `define-metric-editing` |
 | Delete metric | unchanged | D13 | `define-metric-editing` |
 | Asking Snowflake, ANALYTICS.PROD, now. | Querying Snowflake, ANALYTICS.PROD | Loading names what is asked | `define-metric-running` |
@@ -424,8 +424,8 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Never charged for, and never counted as seats. A reader opens a card at its link and has no account. | Never charged for, and never counted as seats. Anyone with the link can open the card. They do not need an account. | fixed wording for readers | `plan-and-seats` |
 | Metrics | unchanged | D17 row label | `plan-and-seats` |
 | Not capped. Filling the registry is not billed for. | No limit on the number of metrics, and no charge per metric. | D17: no "registry"; principle 3 | `plan-and-seats` |
-| Price and invoicing | unchanged | heading | `plan-and-seats` |
-| Neither is decided yet. The seat model is an open question in the research, and nothing is shown here until it is answered. | Seat pricing and invoicing are not set yet. | X1: our process off the screen | `plan-and-seats` |
+| Price and invoicing | (removed) | said in the sheet above. Owner, 2026-12-30 | `plan-and-seats` |
+| Neither is decided yet. The seat model is an open question in the research, and nothing is shown here until it is answered. | (removed) | the same sheet. Owner, 2026-12-30 | `plan-and-seats` |
 
 ### Product page
 
@@ -517,7 +517,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Any copy of a customer's data rows | Any copy of your data rows | reader is "you" | `trust-security`, `trust-security-document` |
 | Values as history. There is one last-run timestamp per metric, overwritten | Past values. We keep only two times for each metric, the last successful run and the time of its data, and the next ones replace them | D6. Changed by the owner on 2026-12-26 after the second audit; the frozen wireframe keeps the old words | `trust-security`, `trust-security-document` |
 | Any credential in readable form, including on our own screens | unchanged | already follows voice.md | `trust-security`, `trust-security-document` |
-| Anything that identifies who opened it. No cookie, no device identifier, no per-reader log. One anonymous counter on the metric, naming nobody, and it is never shown in the product | Anything that identifies who opened a card. No cookie, no device identifier, no per-reader log. One anonymous counter per metric names nobody and is never shown in the product | "it" lost its referent with the new list | `trust-security`, `trust-security-document` |
+| Anything that identifies who opened it. No cookie, no device identifier, no per-reader log. One anonymous counter on the metric, naming nobody, and it is never shown in the product | Anything that identifies who opened a card. No cookie, no device identifier, no per-reader log. The counts name nobody and are never shown in the product | "it" lost its referent with the new list | `trust-security`, `trust-security-document` |
 | How people sign in | unchanged | already follows voice.md | `trust-security`, `trust-security-document` |
 | Certifications, including the one we do not have yet | Certifications | principle 4, or a claim with no source; step 8 | `trust-security`, `trust-security-document` |
 | SSO over OIDC and SAML: in the product today | Sign-in: SSO over OIDC and SAML | principle 4, or a claim with no source; step 8 | `trust-security`, `trust-security-document` |
@@ -573,7 +573,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Seats for the people who write metric definitions. Reading a number with its source, its age and its owner is free, and the metric count is not capped. | unchanged | vocabulary fits, 149 chars | `pricing` |
 | What Plumb costs, and what it never charges for | unchanged | SEO H1 from the node | `pricing` |
 | Seats for the people who write definitions. Everyone who reads a number is free. | You pay for each person who writes definitions. Reading a number is free. | person as the actor | `pricing` |
-| Plumb charges for the people who define metrics, and for nobody else. An analyst who connects a source, writes what a metric means and puts their name on it holds a seat. Everyone who opens a number card, reads its definition, checks where the figure came from and passes it on does so without an account and without a licence. | A seat is for somebody who connects a source, defines a metric or owns one. Anyone with the link can open the card, read the definition, see where the number came from and send it on. They do not need an account or a license. | D2, D3, D15, D18 | `pricing` |
+| Plumb charges for the people who define metrics, and for nobody else. An analyst who connects a source, writes what a metric means and puts their name on it holds a seat. Everyone who opens a number card, reads its definition, checks where the figure came from and passes it on does so without an account and without a licence. | A seat is for a person who can sign in to your workspace, or who is invited to it. A name on a metric does not take a seat. Anyone with the link can open the card, read the definition, see where the number came from and send it on. They do not need an account or a license. | D2, D3, D15, D18 | `pricing` |
 | What Plumb is | unchanged | D: link says where it goes | `pricing` |
 | , if you have not seen the product yet. | unchanged | plain | `pricing` |
 | The plans | unchanged | plain | `pricing` |
@@ -590,7 +590,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | not held yet | not certified yet | person as the actor | `pricing` |
 | A named contact for support | unchanged | states the fact | `pricing` |
 | What is never charged for | What we never charge for | active voice | `pricing` |
-| Never charged for | unchanged | label | `pricing` |
+| Never charged for | (removed) | the heading above says the same. Owner, 2026-12-30 | `pricing` |
 | Readers. | unchanged | speaking to the buyer | `pricing` |
 | Any number of them, on any plan. | unchanged | plain | `pricing` |
 | The number of metrics. | unchanged | plain | `pricing` |
@@ -609,14 +609,14 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Put your name on a definition as its owner | Own a metric | D2 | `pricing` |
 | Send the number on as a link | Send the number to somebody as a link | D15 | `pricing` |
 | Invite another analyst into the workspace | Invite another analyst to the workspace | plain | `pricing` |
-| One axis, and it is the only one that matters here: what a person can do without paying. That list is the whole free tier, and it is also the product's argument. | Everything in the first column is free. | X1: our reasoning cut | `pricing` |
+| One axis, and it is the only one that matters here: what a person can do without paying. That list is the whole free tier, and it is also the product's argument. | (removed) | the label of each pair says it already, and a phone has no columns. Owner, 2026-12-30 | `pricing` |
 | Questions about billing and about what we store | Questions about billing and what we keep | D16: keeps | `pricing` |
 | Does Plumb store my data? | Does Plumb keep my data? | D16: keeps | `pricing` |
 | No. Plumb keeps definitions, owners and connection settings. The value is queried from your source at the moment somebody reads it and no copy of your rows is kept. | No. Plumb keeps definitions, owners and connection settings. We keep no copy of your data rows. A number is queried from your source when somebody opens the card. | fixed data promise | `pricing` |
 | The detail is on  | More on  | plain | `pricing` |
 | trust and security | unchanged | says where it goes | `pricing` |
 | What counts as a seat? | unchanged | plain | `pricing` |
-| A person who connects a source, writes a definition or puts their name on one. Opening a card, reading its definition, checking where the figure came from and passing it on is not a seat and never becomes one. | A person who connects a source, defines a metric or owns one. Opening a card, reading its definition, seeing where the number came from and sending it on never takes a seat. | D2, D3, D15 | `pricing` |
+| A person who connects a source, writes a definition or puts their name on one. Opening a card, reading its definition, checking where the figure came from and passing it on is not a seat and never becomes one. | A person who can sign in to your workspace, or who is invited to it. A name on a metric does not take a seat. Opening a card, reading its definition, seeing where the number came from and sending it on never takes a seat. | D2, D3, D15 | `pricing` |
 | Sign in to start a workspace | Ask for a workspace | verb and object. In the MVP Plumb creates the first workspace on request, so the button leads to Support and contact, 6.7. Owner, 2026-12-28 | `pricing` |
 | Sign-in is through your identity provider. By signing in you agree to the  | (nothing) | person as the actor. The button is "Ask for a workspace" now, and the agreement lives on sign-in. Owner, 2026-12-29 | `pricing` |
 | Terms of service | (nothing) | goes with the sentence above it | `pricing` |
@@ -849,15 +849,27 @@ Written at step 8 for states the IA names and stage 04 did not draw. They got th
 | (nothing), under the password of Postgres, node 3.2 | Nobody can read this password back. Plumb never shows it again. | the sentence of the private key with the word of this source. Accepted by the owner, 2026-12-29 | `connect-source-postgres` |
 | (nothing), the test of BigQuery passed, node 3.3 | BigQuery is connected. Plumb reached BigQuery, signed in as plumb-reader and found finance-prod. You can save this source. | the sentence of Snowflake in BigQuery's names. Accepted by the owner, 2026-12-29 | `connect-source-connected-bigquery` |
 
+**Accepted by the owner, 2026-12-30, after the eighth audit.** The first four are new, the last three change what was here.
+
+| Was | Became | Rule | Pages |
+| --- | --- | --- | --- |
+| (nothing), the source did not answer a run, node 4.6 | Snowflake did not answer. The query did not run and nothing was saved. Check the source, then run the query again. | what happened, then the step. The query is not blamed: nobody has checked it | `define-metric-error-source`. "Check the source" is a link |
+| (nothing), the button beside a new key, node 3.2 | Cancel | the saved key stays | `connect-source-replacing-key`, live on every form with a saved key |
+| (nothing), an invitation is canceled, node 5.1 | Invitation to sam@northwind.com is canceled. | toast: the fact | `workspace`, live |
+| (nothing), the invitation that takes the last seat, node 5.1 | Invitation sent to sam@northwind.com. | the answer comes even when the page then says that no seats are left | `workspace-no-seats`, live |
+| The number above uses the new definition. | Left out where the card also says "Later than expected", and where it names both sources | the owner has to stand on the first screen; "Now" says the same | `number-card-overdue-and-changed`, `number-card-source-changed` |
+| Own a metric, in the list of what needs a seat | Choose who owns a metric | a name takes no seat, the choice is made by somebody who has one | `pricing` |
+| Seven day, the example of a search | last 7 days | the search finds the words as they are typed, and "seven day" is not in "7 days" | `metric-registry-search` |
+
 **The cards of the other eleven metrics, accepted by the owner, 2026-12-29.** One page of the card takes the metric from its address. Names, owners and states are those of the registry. The numbers and the definitions are illustrative, and so are the names of the tables, added by batch 6. `design/_build.py` reads this table and writes it into `design/_metrics.js`.
 
 | Metric | Number | Definition | Owner | Source | Table or view |
 | --- | --- | --- | --- | --- | --- |
 | Activation rate | 41.6% | Share of new accounts that connected a source within 7 days of signing up. | Dana Reyes | Snowflake | FACT_ACCOUNTS |
-| Average contract value | not shown, the source is down | Yearly value of all signed contracts, divided by the number of contracts. | Priya Raman | BigQuery | CONTRACTS |
-| Churned accounts | not shown, the source is down | Accounts whose paid plan ended this month and was not renewed. | Priya Raman | BigQuery | SUBSCRIPTIONS |
-| Expansion revenue | not shown, the source is down | Extra monthly revenue this month from accounts that already paid last month. | Priya Raman | BigQuery | SUBSCRIPTIONS |
-| Gross margin | not shown, the source is down | Revenue less the direct cost of the service, as a share of revenue, last full month. | Priya Raman | BigQuery | LEDGER |
+| Average contract value | $48,200, not shown while the source is down | Yearly value of all signed contracts, divided by the number of contracts. | Priya Raman | BigQuery | CONTRACTS |
+| Churned accounts | 37, not shown while the source is down | Accounts whose paid plan ended this month and was not renewed. | Priya Raman | BigQuery | SUBSCRIPTIONS |
+| Expansion revenue | $61,300, not shown while the source is down | Extra monthly revenue this month from accounts that already paid last month. | Priya Raman | BigQuery | SUBSCRIPTIONS |
+| Gross margin | 78.4%, not shown while the source is down | Revenue less the direct cost of the service, as a share of revenue, last full month. | Priya Raman | BigQuery | LEDGER |
 | Monthly active accounts | 24,910 | Distinct accounts with at least one session in the last 30 days, counted on the account, not the user. | Dana Reyes | Snowflake | FACT_SESSIONS |
 | Net revenue retention | 108% | Monthly revenue today from accounts that paid 12 months ago, divided by their revenue then. | Dana Reyes | Snowflake | FACT_SUBSCRIPTIONS |
 | New accounts | 312 | Accounts created in the last 7 days, without test accounts. | Dana Reyes | Snowflake | FACT_ACCOUNTS |

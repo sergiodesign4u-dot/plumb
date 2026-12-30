@@ -176,5 +176,6 @@ page=f'''<!doctype html>
 </body>
 </html>
 '''
-assert '—' not in page and '**' not in re.sub(r'<script.*?</script>','',page,flags=re.S) and '](' not in page
+assert '—' not in page, 'voice: a long dash. A comma, a full stop or a short dash with spaces'
+assert '**' not in re.sub(r'<script.*?</script>','',page,flags=re.S) and '](' not in page
 open('voice/voice.html','w',encoding='utf8').write(page); print(len(page),len(scr))

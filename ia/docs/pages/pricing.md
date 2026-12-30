@@ -76,7 +76,7 @@ None.
 
 ## Primary call to action
 
-**One**: "Ask for a workspace", and it goes to Support and contact, node 6.7, where a form reaches a person. In the MVP Plumb creates the first workspace on request, so sign-in would be a closed door for somebody new. The grey page still says "Sign in to start a workspace" and leads to sign-in; stage 12 changes both, and 6.7 is built with it. Owner, 2026-12-28.
+**One**: "Ask for a workspace", and it goes to Support and contact, node 6.7, where a form reaches a person. In the MVP Plumb creates the first workspace on request, so sign-in would be a closed door for somebody new. Owner, 2026-12-28.
 
 ## Emotional support
 
@@ -107,7 +107,7 @@ H2, in block order: *The plans* · *What we never charge for* · *What you can d
 
 ### C. Finished SEO text
 
-> A seat is for somebody who connects a source, defines a metric or owns one. Anyone with the link can open the card, read the definition, see where the number came from and send it on. They do not need an account or a license.
+> A seat is for a person who can sign in to your workspace, or who is invited to it. A name on a metric does not take a seat. Anyone with the link can open the card, read the definition, see where the number came from and send it on. They do not need an account or a license.
 >
 > More people reading a number does not change what you pay. Neither does defining more metrics.
 

@@ -72,6 +72,21 @@ Secoda's pricing page lists viewers, editors and admins, with viewers unlimited 
 
 **Ours is narrower: there is no reader role at all.** A reader has no account, so they cannot be a member of anything. **The roles in this workspace are the ones that write**, and that is a direct consequence of the card being readable at a permanent URL with no account.
 
+**What each role may do, decided 2026-12-30.**
+
+| Right | Analyst | Admin |
+| --- | --- | --- |
+| Define, edit and delete a metric | Yes | Yes |
+| Choose another owner of a metric | Yes | Yes |
+| See the sources and their state | Yes | Yes |
+| Connect, change and delete a source | Yes | Yes |
+| Invite and remove people, change roles | No | Yes |
+| Change the number of seats | No | Yes |
+
+**An Analyst manages sources too**, as nodes 3.1 and 3.2 say. The owner, 2026-12-30.
+
+**The owner of a metric is changed on its form**, node 4.7, by any Analyst or Admin. So a metric whose owner has left does not wait for an Admin.
+
 ### The rule taken from a craft source, and it is a rule rather than a message
 
 Butter shows an error toast: you cannot remove the last admin. **We take the rule and refuse the toast.** A workspace with no administrator is unrecoverable, so this is **inline and blocking** at the point of the action, per node 0.3: what belongs to the thing on screen stays on screen.
@@ -100,11 +115,12 @@ Butter shows an error toast: you cannot remove the last admin. **We take the rul
 | --- | --- |
 | Default | Members listed |
 | **The last administrator** | Removal **and a change of their own role** are blocked inline, with the reason, before the action. The second half was added 2026-12-24: both end in a workspace nobody can run |
-| **Removing a person who owns metrics** | Allowed. The question says how many metrics they own. Cards keep their name until an Admin chooses another owner. Owner, 2026-12-29 |
+| **Removing a person who owns metrics** | Allowed. The question says how many metrics they own. Cards keep their name until an Analyst or an Admin chooses another owner. Owner, 2026-12-30 |
 | **Removing a person** | "Remove" asks first, in the dialog of node 2.8, by name |
 | **A role is changed** | At once, in the row. The answer stands over the table |
 | **An address that cannot be invited** | One line under the field: empty, not complete, already invited, or already a member |
-| Invitation pending | The row exists with its status, and it is not a second list |
+| Invitation pending | The row exists with its status, and it is not a second list. "Invitation sent to sam@northwind.com." answers every invitation, the one that takes the last seat too |
+| **An invitation is canceled** | The row goes, the seat is free, and the answer stands over the table: "Invitation to sam@northwind.com is canceled." Owner, 2026-12-30 |
 | No seats left | Stated at the invite row, not at submission |
 
 ## Filters and facets

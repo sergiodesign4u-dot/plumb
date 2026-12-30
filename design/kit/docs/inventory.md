@@ -98,7 +98,7 @@ Rank is read from the markup and position. Emphasis (filled, outline, on ink) is
 | Destructive, confirms | 1 | dialog |
 
 - **Content:** a label, always. No icon in front, no arrow behind, no icon alone.
-- **Size:** set by the container. Small (44px) in a row, in the public bar, beside a secret, in the definition block and in the source section; medium (52px) in a card, a form and a dialog; large (56px) in a list head, a hero, on a system page, on sign-in and beside a field in a one-line form. Taken from the coloured screens on 2026-12-24; sign-in and the one-line form are not coloured yet.
+- **Size:** set by the container. Small (44px) in a row, in the public bar, beside a secret, in the definition block and in the source section; medium (52px) in a card, a form and a dialog; large (56px) in a list head, a hero, on a system page, on sign-in and beside a field in a one-line form. Taken from the coloured screens on 2026-12-24; sign-in and the one-line form followed at stages 9 and 12.
 - **Folded together:** links and `button` elements that look alike, and full width against own width, which is layout.
 
 ### Controls without a family
@@ -256,7 +256,7 @@ Step 6 carries it out in the generator, stage 12 reads the last column. Pages ar
 | Was | Becomes | Coloured pages | Nodes in the grey product |
 | --- | --- | --- | --- |
 | `.header__mark` | `.wordmark` | 16: registry, both forms, 404 | analyst header |
-| `.attribution::before`, `.list__owner::before`, `.tile__owner::before` | `.owner-mark` with `--small`, `--large` | 32: card family, registry, product page | 2.1, 2.7, 2.8, 4.1, 6.1, 7.4 |
+| `.attribution::before`, `.list__owner::before`, `.tile__owner::before` | `.owner-mark` with `--small`, `--large`, and since 2026-12-30 `--waits` for a person who is invited | 32: card family, registry, product page | 2.1, 2.7, 2.8, 4.1, 6.1, 7.4 |
 | `.state[data-kind=time]::before/::after` | `.tape` | 30: card family, product page | 2.1, 2.7, 2.8, 6.1, 7.4 |
 | `.list__state::after`, `.tile__state::before` | `.tape--small` | 7: registry, product page | 3.1, 4.1, 6.1 |
 | `.empty::before`, `.list__empty td::before` | `.tape--blank` | 1: empty registry | 3.1, 4.1 |
@@ -284,16 +284,3 @@ Step 6 carries it out in the generator, stage 12 reads the last column. Pages ar
 | `.list__empty`, `tr.list__ghost` | `tr.list__blank` with `.list__ghost` and `.empty` inside | empty registry | 3.1, 4.1 |
 
 Added at step 6, 2026-12-25: `.definition p` to `.definition__text`; `.tile mark` to `.mark--plain`; rows of a list to `.list-row`; `.secret.field--error` to `.secret--error`; the date of a document to `.page-heading__date`; `.crumb` inside a page heading to `.crumb--flush`; `.attribution--contact` joins `.attribution`; `.source-line--last` and `.connection--plain` go; the grey `tp-ul` becomes `.bullets`. All of them are carried out by `design/_names.py`.
-
-### Classes nobody wears
-
-| Class | Coloured pages | Grey product | Decision |
-| --- | --- | --- | --- |
-| `list__frag` | 1, search, since stage 12 | 1 page, search | Keep |
-| `link` | 0 | 30 links in text | Keep |
-| `field--number` | 0 | 1 page | Keep |
-| `form--line` | 0 | 2 screens | Keep |
-| `panel--paper` | 0 | 1 screen | Keep |
-| `compare` | 0 | 2 screens | Keep |
-| `empty` | 0 | 1 page | Keep, takes in `list__empty` |
-| `settings` | 0 | 2 screens | Keep |

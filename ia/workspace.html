@@ -124,6 +124,25 @@
       <p>Secoda's pricing page lists viewers, editors and admins, with viewers unlimited on every tier. <strong>Ours is narrower: a reader has no account, so they cannot be a member of anything.</strong> The roles in this workspace are the ones that write, and that is a direct consequence of the card being readable at a permanent URL with no account.</p>
     </div>
 
+    <div class="tw">
+      <table>
+        <caption>What each role may do, decided 2026-12-30</caption>
+        <thead><tr><th>Right</th><th>Analyst</th><th>Admin</th></tr></thead>
+        <tbody>
+          <tr><td>Define, edit and delete a metric</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Choose another owner of a metric</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>See the sources and their state</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Connect, change and delete a source</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Invite and remove people, change roles</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Change the number of seats</td><td>No</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>An Analyst manages sources too</strong>, as nodes 3.1 and 3.2 say. The owner, 2026-12-30.</p>
+
+    <p><strong>The owner of a metric is changed on its form</strong>, node 4.7, by any Analyst or Admin. So a metric whose owner has left does not wait for an Admin.</p>
+
     <div class="flag warn">
       <b>Two controls were promised by a refusal and existed nowhere, found at stage 04</b>
       <p><strong>A blocking message has to name an action that exists.</strong> The wireframes rendered both refusals and both pointed at nothing: "make somebody else an administrator first" when no screen could change a role, and "change the number of seats on plan and seats" when node 5.2 had no seat control. <strong>Repaired here rather than in the wireframe</strong>, because drawing the missing control on a screen would have hidden the hole in this node. The role becomes a control in the member row, the seat count becomes a control on 5.2 beside the counter it already carries, and neither is new surface.</p>
@@ -151,11 +170,12 @@
         <tbody>
           <tr><td>Default</td><td>Members listed</td></tr>
           <tr><td><strong>The last administrator</strong></td><td>Removal <strong>and a change of their own role</strong> are blocked inline, with the reason, before the action. The second half was added 2026-12-24: both end in a workspace nobody can run</td></tr>
-          <tr><td><strong>Removing a person who owns metrics</strong></td><td>Allowed. The question says how many metrics they own. Cards keep their name until an Admin chooses another owner. Owner, 2026-12-29</td></tr>
+          <tr><td><strong>Removing a person who owns metrics</strong></td><td>Allowed. The question says how many metrics they own. Cards keep their name until an Analyst or an Admin chooses another owner. Owner, 2026-12-30</td></tr>
           <tr><td><strong>Removing a person</strong></td><td>"Remove" asks first, in the dialog of node 2.8, by name</td></tr>
           <tr><td><strong>A role is changed</strong></td><td>At once, in the row. The answer stands over the table</td></tr>
           <tr><td><strong>An address that cannot be invited</strong></td><td>One line under the field: empty, not complete, already invited, or already a member</td></tr>
-          <tr><td>Invitation pending</td><td>The row exists with its status, and it is not a second list</td></tr>
+          <tr><td>Invitation pending</td><td>The row exists with its status, and it is not a second list. "Invitation sent to sam@northwind.com." answers every invitation, the one that takes the last seat too</td></tr>
+          <tr><td><strong>An invitation is canceled</strong></td><td>The row goes, the seat is free, and the answer stands over the table: "Invitation to sam@northwind.com is canceled." Owner, 2026-12-30</td></tr>
           <tr><td>No seats left</td><td>Stated at the invite row, not at submission</td></tr>
         </tbody>
       </table>

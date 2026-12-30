@@ -19,7 +19,7 @@
         <div class="list-head">
           <h1>Metrics <span>12</span></h1>
           <form role="search" action="metric-registry-search.html" method="get">
-            <input class="field" type="search" name="q" value="seven day"
+            <input class="field" type="search" name="q" value="last 7 days"
                    placeholder="Search names and definition text"
                    aria-label="Search names and definition text">
           </form>
@@ -37,14 +37,17 @@
           </thead>
           <tbody role="rowgroup">
             <tr role="row" class="list-row">
-              <td role="cell" class="list__name"><a href="number-card-analyst.html?metric=seven-day-retention">Seven day retention</a></td>
-              <td role="cell" class="list__state">As of 2:05 PM, 20 minutes ago<span class="tape tape--small" aria-hidden="true"></span></td>
-              <td role="cell" class="list__owner"><span class="owner-mark owner-mark--small" aria-hidden="true">PR</span>Priya Raman</td>
+              <td role="cell" class="list__name">
+                <a href="number-card-overdue.html?ctx=analyst">New accounts</a>
+                <span class="list__frag">Accounts created in the <mark class="mark mark--found">last 7 days</mark>, without test accounts.</span>
+              </td>
+              <td role="cell" class="list__state">As of 9:05 AM, 5 hours ago. <mark class="mark mark--late">Later than expected</mark><span class="tape tape--small" data-state="late" aria-hidden="true"></span></td>
+              <td role="cell" class="list__owner"><span class="owner-mark owner-mark--small" aria-hidden="true">DR</span>Dana Reyes</td>
             </tr>
             <tr role="row" class="list-row">
               <td role="cell" class="list__name">
                 <a href="number-card-analyst-changed.html">Weekly active accounts</a>
-                <span class="list__frag">Distinct accounts with at least one session in the last <mark class="mark mark--found">7 days</mark>, counted on the account, not the user.</span>
+                <span class="list__frag">Distinct accounts with at least one session in the <mark class="mark mark--found">last 7 days</mark>, counted on the account, not the user.</span>
               </td>
               <td role="cell" class="list__state">As of 2:05 PM, 20 minutes ago. <mark class="mark">Definition changed August 3</mark><span class="tape tape--small" aria-hidden="true"></span></td>
               <td role="cell" class="list__owner"><span class="owner-mark owner-mark--small" aria-hidden="true">DR</span>Dana Reyes</td>

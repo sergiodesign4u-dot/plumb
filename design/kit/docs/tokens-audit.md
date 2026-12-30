@@ -4,30 +4,6 @@ Stage 08, step 1, 2026-12-24. Facts, not decisions: nothing was renamed or repai
 
 Two instruments counted the uses separately: a parser of the stylesheet, and Codex, read-only. **They disagreed once:** ink, 70 against 88. Both are right: 70 declarations hold 88 `var()` calls, because gradients name ink several times. Counted the same way, all 33 variables agree. The table counts declarations.
 
-## Candidates for roles
-
-| Role | Seen in |
-| --- | --- |
-| Ground of the page: value present | `body`, `:48` |
-| Ground of the page: no value, or not a card | `body[data-state]`, `.document`, `.band--concrete` |
-| Ground of the brand band | `.header`, `.list-head`, `.bar`, `.page--form>h1`, `.connection`, `.document .page-heading` |
-| Ground of a sheet | `.card`, `.form`, `.dialog`, `.prose`, `.list`, `.header__menu` |
-| Ground of a quiet area | `.panel`, `.definition--before`, `.secret`, `.banner--blocked` |
-| Ground of an ink area | `.source-section`, `.toast--strip`, `.banner`, `.footer--full`, `.band--ink`, `.transfer--sheet` |
-| Main text, secondary text, text on ink, secondary text on ink, accent text on ink | `body`; `.caption`, `.hint`, `.muted`; ink areas; `:98`; `.row dt`, `.disclosure--column` |
-| Main action, its text, its hover | `.btn--main` |
-| Edge of a control | `.btn`, `.field`, `.choice__item` |
-| Hairline on paper, on ink, on yellow | `.list td`, `.row`, `.document>.side-list a` |
-| Focus ring, on light and on ink | `:52`, `:137` |
-| Definition changed | `mark`, `.state[data-kind=changed]` |
-| Deleting: text and edge, ground | `.btn--danger`, `.btn--danger-main` |
-| The tape: strip, age, marks | `:82`, `:174`, `:386` |
-| Chosen | `.choice__item:has(:checked)` |
-
-**One place only, so not a role yet:** `--color-on-ink` (second line of the overdue state), `--color-veil` (behind the dialog), `--shadow-card` (card on yellow).
-
-**There is no role for trust.** The stage asks for one by default. In Plumb it is forbidden: no verdict on a number.
-
 ## What step 3 made of it
 
 `design/system/tokens.css` and `base.css`, 2026-12-24. Connected to nothing yet. All 33 old values are in it unchanged; four names changed: `--space-1` to `--space-4` became `--space-8`, `--space-16`, `--space-24`, `--space-40`, because the number is now the size in pixels.

@@ -35,12 +35,14 @@ Three states, and **there is no fourth**. "Healthy" is not a state in this produ
 | **As of**, no time from the query | "Queried at 2:25 PM" | The query returned a value and no time of its data | The value and when it was queried. No age, no expected cadence, no "Later than expected" | 2.3 |
 | **As of**, overdue | The same line, plus "Later than expected. The source answered, but its data has not been updated since 9:05 AM" | The query returned a value whose age is more than twice the expected interval | Everything, the value included | 2.3 |
 | **Source is down** | "Source is down. Last successful run: 2:05 PM yesterday" | The source could not be reached at read time | Definition, owner, last successful run. **No value at all**, because we store no copy | 2.4 |
-| **Definition changed** | "The definition changed after this link was made, Dana Reyes changed it on August 3" | The current definition, its text or its query, differs from the one carried in the link | The current value, the current definition, and the previous definition. With a value the band adds "The number above uses the new definition." | 2.5 |
+| **Definition changed** | "The definition changed after this link was made, Dana Reyes changed it on August 3" | The current definition, its text, its query or its source, differs from the one carried in the link | The current value, the current definition, and the previous definition. With a value the band adds "The number above uses the new definition.", unless another state stands on the card too, 2026-12-30 | 2.5 |
 | **Empty** | "The query ran and returned nothing" | The query succeeded with no rows | Definition, owner, the time it ran. **Never a zero** | 2.6 |
 
 **Six rows and three states, and the difference is deliberate.** The overdue row is "as of" with one more true sentence, so it gets no node, no list and no name in the registry beyond those three words. "As of" is the ordinary condition. "Source is down" and "definition changed" can be true on top of it, and both at once. "Empty" is not a fourth state: it is an answer of the query, with words of its own.
 
 **When only the query changed, decided 2026-12-24.** A changed query makes a new version even when the text is the same, so "Definition changed" applies. Its second line reads "Dana Reyes changed the query on August 3. The text is the same." and no previous text is shown. It is a variant of the same state and not a new one.
+
+**When only the source changed.** The second line reads "Dana Reyes changed the source on August 3. The text is the same.", and two more lines name both sources: "Now: Snowflake, ANALYTICS.PROD" and "Before: BigQuery, finance-prod". Owner, 2026-12-29. A variant of the same state too.
 
 **When the link is older than the previous definition, decided 2026-12-26.** The link carries a version, and only the previous definition is kept. So the card says "The definition changed more than once since this link was made", names who changed it last and when, and shows the current definition. It never says "The text is the same", and never shows the previous text as the one the link was made with. It is a variant of the same state.
 

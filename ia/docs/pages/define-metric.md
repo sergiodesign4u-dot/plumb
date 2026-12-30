@@ -94,6 +94,8 @@ A definition in words does not compute anything. Something has to make the metri
 | **4.6** | **The definition does not run** | Banner at the top saying the attempt failed, **inline message on the field that caused it**, and **the form still filled in**. Both, and they are not alternatives |
 | **4.7** | **Editing, previous version retained** | The same form, plus the previous version visible, plus the consequence banner. **The banner stays through running, ran and error. When the query or the source changed, Save waits for a run.** See below |
 | | Saved | Returns to node 4.1 with a toast. The analyst's toast, not the reader's |
+| | Offline | Saving needs a connection. A message says that the metric is not saved and to save it again when the connection is back. The form stays filled in. Words in `microcopy.md`, node 0.3 |
+| | A deletion failed | Back on the form, and a message says by name that the metric was not deleted, with "Try again" |
 
 ### 4.6, and the failure modes are named rather than left generic
 
@@ -101,9 +103,10 @@ A definition in words does not compute anything. Something has to make the metri
 | --- | --- | --- |
 | The query did not run at all: syntax, permissions, a missing column | Which one, from the warehouse's own message, on the query field | Yes |
 | The query ran and returned more than one value, the time of its data aside | That a metric is one value, and what came back instead | Yes |
+| **The source did not answer** | That the source could not be reached, by name, and nothing about the query: no field is marked, because the query may be right. Decided 2026-12-30 | Yes |
 | **The query ran and returned nothing** | That it returned nothing, as a warning rather than an error | **No.** A metric can legitimately be empty right now, and blocking would stop somebody defining a metric before the data exists |
 
-**That third row is a decision, not an oversight.** It is also the same distinction node 0.4 draws for the reader: empty is an answer of the query with words of its own, not an error and never a zero.
+**That last row is a decision, not an oversight.** It is also the same distinction node 0.4 draws for the reader: empty is an answer of the query with words of its own, not an error and never a zero.
 
 ### 4.7, and the consequence we state without a number
 
@@ -121,9 +124,9 @@ A changed source under the same query is treated the same way: a new version, an
 
 **One previous version, and only one.** Version history deeper than the previous definition is out of scope by the brief. 4.7 shows the current text and the one before it, side by side at width and stacked at 360.
 
-### The open question this node owns
+### An owner who has left
 
-**An owner who has left the company.** The flows critique established that a definition cannot be saved without an owner, and that **the case nothing prevents is an owner who is gone**. This node is where that would be handled, and nothing here handles it yet. It is named rather than quietly solved, because the answer is a policy question about workspaces and cluster 5 is entirely ПОТІМ.
+A definition cannot be saved without an owner, and nothing stops an owner from leaving. **Decided 2026-12-30:** their name stays on the cards, and any Analyst or Admin chooses another owner on "Edit metric".
 
 **What is decided:** the owner may be somebody other than the person writing, because the person who knows the definition and the person who is answerable for it are not always the same.
 

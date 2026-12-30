@@ -8,6 +8,7 @@ OLD = ('header__mark', 'header__search-route', 'choice__item', 'connection--plai
 def tape(c='tape', **data):
     return f'<span class="{c}"' + ''.join(f' data-{k}="{v}"' for k, v in data.items() if v is not None) + ' aria-hidden="true"></span>'
 
+WAITS = '<span class="owner-mark owner-mark--small owner-mark--waits" aria-hidden="true"></span>'   # invited and not here yet: a circle without a name
 def mark(who, size=''): return f'<span class="owner-mark{size}" aria-hidden="true">{who}</span>'
 
 def cls(t, old, new):   # one class for another, inside class="..."
@@ -83,7 +84,7 @@ def to_system(t):
         t = re.sub(r'(<td role="cell" class="members__person") data-initials="(\w+)">', lambda x: x[1] + '>' + mark(x[2], ' owner-mark--small'), t)
         t = inside(t, r'<table role="table" class="members"', 'table', lambda b: re.sub(r'list-row(">\s*<td role="cell" colspan)', r'member-row member-row--why\1', b).replace('"list-row"', '"member-row"').replace('class="field select"', 'class="field field--small select"'))
         t = re.sub(r'"member-row"(>(?:(?!</tr>).)*</tr>\s*<tr role="row" class="member-row member-row--why")', r'"member-row member-row--refused"\1', t, flags=re.S)
-        t = re.sub(r'"member-row"(>\s*<td role="cell" class="members__person">[^<@]*@)', r'"member-row member-row--invited"\1', t)
+        t = re.sub(r'"member-row"(>\s*<td role="cell" class="members__person">)([^<@]*@)', lambda x: '"member-row member-row--invited"' + x[1] + WAITS + x[2], t)
         t = re.sub(r' disabled (?=aria-describedby="(?:last-admin|no-seats)")', ' aria-disabled="true" ', t)   # the keyboard reaches it, so the reason is heard; design/_ctx.js holds it still
         t = re.sub(r'<p class="actions">(\s*)<label class="(?:caption|label)" for="seats">(.*?)</label>(\s*)<input class="field[^"]*"(.*?)<button class="btn"(.*?)</p>', r'<div class="form form--line form--short">\1<div class="field-row"><label class="label" for="seats">\2</label>\3<input class="field field--number"\4</div><button class="btn btn--large"\5</div>', t, flags=re.S)   # a short number and its button stand side by side
         crumb = re.search(r'<nav class="crumb".*?</nav>\s*', t, re.S)[0]; h1 = re.search(r'<h1>.*?</h1>\s*', t)[0]

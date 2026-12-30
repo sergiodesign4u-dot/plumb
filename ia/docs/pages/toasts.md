@@ -10,6 +10,8 @@ The third and last global element of the frame. It is small, and it is the place
 
 **A toast reports what the person just did. It never reports what is true about a number.**
 
+**One message is not about an action: "You are offline".** It is about the connection, and over an open card it says that the number stays, with the time it was queried. Owner, 2026-12-29.
+
 Design principle 2 in `CLAUDE.md` says doubt is a state and not an incident, and forbids an incident workflow around a number. A toast saying "source is down" would break that rule in the quietest possible way: it turns a property of the number into an event with a timestamp, which is one short step from a feed of such events, which is the incident tool we refused to build.
 
 | Kind of thing | Where it goes | Why |
@@ -46,7 +48,7 @@ WCAG 2.2 SC 2.2.1 Timing Adjustable is **Level A**, and it requires that for eac
 What that means here:
 
 - **A toast that carries an action does not auto-dismiss.** If there is an "Undo", removing it on a timer removes the only route to it.
-- **In the MVP no toast goes away by itself**, owner, 2026-12-29. Later a toast that only confirms may auto-dismiss, and the same information stays available: the copied link is in the clipboard, the saved definition is on the screen behind it. Nothing is lost when the toast goes, which is what makes the timer defensible.
+- **In the MVP no toast goes away by itself**, owner, 2026-12-29. One exception: "You are offline" over a card goes when the connection is back, because it is no longer true. Later a toast that only confirms may auto-dismiss, and the same information stays available: the copied link is in the clipboard, the saved definition is on the screen behind it. Nothing is lost when the toast goes, which is what makes the timer defensible.
 - **No toast is the only copy of anything.** That is the rule the criterion turns into a design constraint.
 
 ---
@@ -57,7 +59,7 @@ What that means here:
 | --- | --- | --- |
 | Success | Confirmation, optional undo | `role="status"`, polite |
 | Failure of an action | What failed and one route to retry | `role="alert"`, assertive |
-| Offline or degraded | That the action could not reach us, and that it was not lost if it was not | `role="alert"` |
+| Offline or degraded | That the action could not reach us, and whether it was lost. Over an open card: that the number stays, with its time | `role="alert"` for an action that failed, `role="status"` over a card |
 | Several at once | Never. A new toast takes the place of the old one, by rule of use 9: one message at a time. Accepted by the owner, 2026-12-29 | Each is announced when it comes |
 
 **Assertive is reserved for failures.** A confirmation announced assertively interrupts a screen reader user mid-sentence to tell them something worked, which is the accessibility equivalent of a toast covering the number.
@@ -66,9 +68,9 @@ What that means here:
 
 ## Who sees this
 
-**Both personas, and this is the only global element the reader shares with the analyst.** The reader meets exactly one toast in the whole product: the link was copied. Everything else here belongs to the analyst.
+**Both personas, and this is the only global element the reader shares with the analyst.** The reader meets two messages in the whole product: the link was copied, and the connection is gone. Everything else here belongs to the analyst.
 
-That asymmetry is worth stating, because it sets the tone: for the reader, feedback in this product is one quiet confirmation, and every other thing they need to know is a state on the number rather than a message about it.
+That asymmetry is worth stating, because it sets the tone: for the reader, feedback in this product is quiet, and every other thing they need to know is a state on the number rather than a message about it.
 
 ---
 
@@ -77,7 +79,7 @@ That asymmetry is worth stating, because it sets the tone: for the reader, feedb
 - **No H1**, no schema, no indexing consequences. Toasts are not content.
 - **Live regions** as in the table above; the container exists in the DOM from page load rather than being created when a message arrives, so that announcements are reliable.
 - **Targets** 44 by 44 CSS pixels, matching the navigation and footer.
-- **Motion.** It appears by a fade and a short offset, moment 6 of `design/kit/docs/motion.md`, and respects `prefers-reduced-motion`. Leaving by itself is allowed and not drawn yet, stage 12.
+- **Motion.** It appears by a fade and a short offset, moment 6 of `design/kit/docs/motion.md`, and respects `prefers-reduced-motion`. "You are offline" over a card is the only one that leaves by itself.
 
 ---
 
@@ -85,4 +87,4 @@ That asymmetry is worth stating, because it sets the tone: for the reader, feedb
 
 **Asked here:** whether a reader ever needs a failure toast at all. The only action they take is copying a link, and if that fails there is a fallback: the URL is on screen and can be selected.
 
-**Answered at node 2.8, and the answer is no.** The send dialog puts the link on screen, visible and selectable, before anything is copied, so a clipboard failure has its fallback already in view. **The reader's half of this component is therefore a single success message, and the assertive announcement path is analyst-only.** Recorded here rather than left open, so no later stage designs a failure toast for a persona that has no use for one.
+**Answered at node 2.8, and the answer is no.** The send dialog puts the link on screen, visible and selectable, before anything is copied, so a clipboard failure has its fallback already in view. **The reader is never told that an action failed, and the assertive announcement path is analyst-only.** Recorded here rather than left open, so no later stage designs a failure toast for a persona that has no use for one.

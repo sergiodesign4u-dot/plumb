@@ -65,17 +65,3 @@ A batch is ready when:
 | 6 | Tape in a row: nothing returned, and no time of the data, `data-state="untimed"` | 4.1 | The grey rows held four states |
 | 6 | `banner--list`: trouble in place of a list | 4.1 | The state had no words and no page |
 | 5 | "Save" that waits is reached by Tab, `aria-disabled` | 3.2, 4.4 | It saw a disabled button and not the reason beside it |
-
-## Questions of the helpers
-
-For stage 13.
-
-**After batch 1** a helper with no context coloured 7.2 on a copy by the guide alone. The three scripts passed.
-
-| What was not clear | Where | Outcome |
-| --- | --- | --- |
-| Which frame, header and size a system page takes | `architecture.md`, step 3 | Written into the step |
-| What a failed count in "Patterns" means | `_system.py` | The message names the table, the row and both numbers |
-| Which words to change in `responsive.md` | `architecture.md`, step 6 | The step names the sentence, not a number that ages |
-| The sample "Our failure" had an ordinary button, the build makes a main one | `design/kit/src/system.html` | Sample repaired |
-| The banner is half as wide with no panel beside it | `system.css` | Repaired in batch 2 |

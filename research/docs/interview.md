@@ -1,6 +1,6 @@
 # Five short interviews
 
-Prepared 2026-12-28, repaired after the sixth and the seventh audit, 2026-12-29. The owner has no way to three analysts yet, so the first test in `lean-ux-canvas.md`, block 8, waits. These five talks come before it and before stage 12.
+Prepared 2026-12-28, repaired after the sixth and the seventh audit, 2026-12-29. The owner has no way to three analysts yet, so the first test in `lean-ux-canvas.md`, block 8, waits. These five talks come before it and before the release.
 
 Status: nobody has been interviewed yet.
 
@@ -145,15 +145,15 @@ Written before the first talk, so that the result does not choose its own measur
 
 | What came out | What we do |
 | --- | --- |
-| At least 4 of 5 named all three things without help | The card goes into stage 12 as it is, unless a row below says to repair a part of it |
-| 3 or fewer named all three | The part they missed is repaired before stage 12 |
-| 2 or more thought that "Later than expected" means a wrong number or a broken page | Its words and look are repaired before stage 12 |
+| At least 4 of 5 named all three things without help | The card goes into the release as it is, unless a row below says to repair a part of it |
+| 3 or fewer named all three | The part they missed is repaired before the release |
+| 2 or more thought that "Later than expected" means a wrong number or a broken page | Its words and look are repaired before the release |
 | 2 or more did not say what had changed in the counting. "Read the heading only" is one of them | The same for the state "Definition changed" |
 | 2 or more took the orange for an error | The owner decides: a sign beside it, other words, or another look |
 | 2 or more took the drawing for something other than age | The same, counted by itself: one person with the orange and one with the drawing are not two |
-| At least 2 of 5 checked the last real number before showing it | The habit exists. Stage 12 goes on, and we look for analysts for the real test |
+| At least 2 of 5 checked the last real number before showing it | The habit exists. The work goes on, and we look for analysts for the real test |
 | 1 of 5 | No clear answer. Five more talks, or the owner decides |
-| Nobody did | A warning about the riskiest assumption. The owner decides whether stage 12 starts before the real test |
+| Nobody did | A warning about the riskiest assumption. The owner decides whether the release waits for the real test |
 | Whether the link was opened | Written down and never used as proof: people click more in an interview |
 | Whether the sentence changed after the card | Written down and never used as proof: the person has just been asked to read the card. It is material for the two-week test |
 

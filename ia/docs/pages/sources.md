@@ -77,7 +77,7 @@ The connection is the analyst's object and the card is the reader's, and **they 
 | Count line | Under the list | |
 | Button | Primary: connect a source | |
 | Empty block | Structure retained | Shared with 4.2 |
-| Confirm dialog | Destructive, only for a connection with no metrics. From node 2.8's canonical dialog. No screen yet, stage 12 | Focus trapped, Escape closes, focus returns |
+| Confirm dialog | Destructive, only for a connection with no metrics. From node 2.8's canonical dialog. | Focus trapped, Escape closes, focus returns |
 
 ## States
 
@@ -86,6 +86,7 @@ The connection is the analyst's object and the card is the reader's, and **they 
 | **3.1** | The list | Rows sorted by name. No loading state for the table: it renders from our own store |
 | **3.5** | **No sources connected** | The structure retained, one sentence naming what stopped, one route |
 | | A row is down | Nothing on this page changes shape. The state column says so, in the reader's words |
+| | A source was deleted | The list without it, and a toast: "Snowflake, ANALYTICS.PROD is deleted." |
 
 ### What the row does, and what it does not
 

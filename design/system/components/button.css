@@ -18,6 +18,9 @@
 .btn--snug{padding-inline:var(--space-8)}   /* in a dialog the column sets the width */
 .btn--row{font-size:var(--size-tight)}   /* in the row of a form, where three stand on one line */
 
+/* words: a name somebody typed may have no space in it */
+.btn--breaks{padding-block:var(--space-8);overflow-wrap:anywhere}
+
 /* states: pressed keeps the ground of hover and adds a ring inside the edge, so nothing moves */
 .btn:hover,.btn:active{background:var(--bg-hover);color:var(--text-on-hover)}
 .btn--main:hover,.btn--main:active,.btn--inverse:hover,.btn--inverse:active{background:var(--bg-action-hover);color:var(--text-on-action-hover)}
