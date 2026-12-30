@@ -121,8 +121,8 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 
 **Mechanics**
 
-- Seat-based. Analyst seats are paid, readers are free, always. Decided by the owner on 2026-12-24; at stage 01 this line still allowed a near-zero price.
-- The paywall sits on write access: defining, owning and connecting. Reading is never metered.
+- Seat-based. A seat is a person with access or an invitation, set by the owner on 2026-12-30. Seats are paid, readers are free, always. Decided by the owner on 2026-12-24; at stage 01 this line still allowed a near-zero price.
+- The paywall sits on write access: defining and connecting. Reading is never metered.
 - SSO through WorkOS or Auth0, and SOC 2 Type II as the later purchasing gate. That US B2B asks about SSO in the first call is stated in `CLAUDE.md`, which is our own brief rather than a source, so it stays `[?]` until a buyer conversation confirms it.
 
 **Hypotheses**
@@ -140,7 +140,7 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 **One metric:** share of activated workspaces that buy at least one analyst seat within 30 days of activation.
 **Target:** 20% [hypothesis]. The 30-day window is taken from the category rather than invented: PowerMetrics runs a 30-day free trial with full access (`powermetrics.app/pricing`).
 
-**One product decision for the MVP:** **no metric count limit on any plan, and no reader seat, ever.** The only billable object is an analyst seat, meaning write access to definitions and connections. This is the pricing shape stated in `CLAUDE.md` turned into a product rule that the IA must respect: there is no upgrade wall anywhere on the reading path, so no screen a reader can reach may contain one.
+**One product decision for the MVP:** **no metric count limit on any plan, and no reader seat, ever.** The only billable object is a seat: a person with access to the workspace or an invitation to it. Until 2026-12-30 this line said "write access". This is the pricing shape stated in `CLAUDE.md` turned into a product rule that the IA must respect: there is no upgrade wall anywhere on the reading path, so no screen a reader can reach may contain one.
 
 ---
 
@@ -198,7 +198,7 @@ Four do have an addressee and stand in that table: whether readers pay (question
 | Acquisition | The public page renders the real card component, not a picture of it |
 | Activation | A card is readable through its link with no account |
 | Retention | One permanent URL per metric, and it is what copy gives you |
-| Revenue | No metric limits and no reader seat; only analyst write access is billable |
+| Revenue | No metric limits and no reader seat; only a person with access or an invitation is billable, 2026-12-30 |
 | Referral | Anybody reading a card can send it on as a link in one action. The invitation bounded by email domain is withdrawn |
 
 ---

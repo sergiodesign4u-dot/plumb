@@ -61,6 +61,7 @@ Base file is the ordinary condition; every other state is its own page so the pr
 | `number-card-down-and-changed.html` | 2.4 + 2.5 | Both, source down first. From the combination rules at node 0.4 | 2.7 |
 | `number-card-empty-and-changed.html` | 2.6 + 2.5 | Both, empty first | 2.7 |
 | `number-card-overdue-and-changed.html` | 2.3 + 2.5 | Both, the lateness first | 2.7 |
+| `number-card-query-error.html` | 2.4 | The source answered and the query no longer runs. No value, the last successful run | 2.7 |
 | `number-card-untimed.html` | 2.3 | The value and "Queried at 2:25 PM", no age | 2.7 |
 | `number-card-query-changed.html`, `number-card-source-changed.html` | 2.5 | Who changed it and when, the text is the same. For a source, both by name | 2.7 |
 | `number-card-changed-twice.html` | 2.5 | A link older than the previous definition: the current one only | 2.7 |
@@ -84,7 +85,7 @@ Base file is the ordinary condition; every other state is its own page so the pr
 | Page | What it shows | Route out |
 | --- | --- | --- |
 | `send.html` | The link, visible and selected on open | Copy, or close back to the card |
-| `send-copied.html` | The success message from node 0.3. It only confirms, so it may auto-dismiss | Back to the card |
+| `send-copied.html` | The success message from node 0.3. It stays until the next page | Back to the card |
 | `send-clipboard-unavailable.html` | **No error toast.** The link stays on screen and selectable | Back to the card |
 | `send-source-down.html` | Sending a card that is in the source-down state. Allowed, and the recipient gets the same honest state | Back to the card |
 | `send-overdue.html`, `-definition-changed`, `-empty`, `-down-and-changed`, `-empty-and-changed` | The dialog over a card in that state. "Link copied" appears in place | Back to that same card |
@@ -111,9 +112,9 @@ Step 1 filled this file for the main flow only, and from here it is read as the 
 | --- | --- | --- | --- | --- | --- |
 | **Sign in through SSO** | 1.1 | Precondition of R5 and R2 | MVP | 1.2 the provider is answering, **with no cancel by decision**; 1.3 authentication failed, which names three different failures with the fix in a different place each time. Since stage 12: no workspace for this address; the provider did not answer; signed out | 6 |
 | **Sources** | 3.1 | The main job as a precondition | MVP | 3.5 no sources connected, **a recovery state and not an onboarding one**; **a source was deleted**, since stage 12 | 3 |
-| **Connect a source** | 3.2 | R5, and the precondition | MVP | 3.3 testing, naming which half is being tried; 3.4 failed, where the node found three failures where the map said two; **the test passed; a source that exists; a source that exists and is down**. Since stage 12: the other two failures of 3.4; the test was stopped; the form, the test, its good answer, its refusal and its stop for BigQuery; the form of Postgres, whose test follows Snowflake; a source that no metric reads from, and its deletion | 17 |
+| **Connect a source** | 3.2 | R5, and the precondition | MVP | 3.3 testing, naming which half is being tried; 3.4 failed, where the node found three failures where the map said two; **the test passed; a source that exists; a source that exists and is down**. Since stage 12: the other two failures of 3.4; the test was stopped; the form, the test, its good answer, its refusal and its stop for BigQuery; the form of Postgres, whose test follows Snowflake; a source that no metric reads from, and its deletion; the field for a new key after "Replace" | 18 |
 | **Metric registry** | 4.1 | R2 and R5 | MVP | 4.2 no metrics yet, which is the first screen of every workspace; 4.3 search results; the no-match case that carries the query into the primary action, a page of its own since stage 12; **a metric was just saved**. Since stage 12: the first metric was saved; a metric was deleted; every state of a row; the metrics did not load | 9 |
-| **Define a metric** | 4.4 | R5 and R3 | MVP | 4.5 running against the source; 4.6 does not run, three named failure modes of which one does not block; 4.7 editing with the previous version and the consequence banner; **the query returned a value; the delete confirmation**. Since stage 12: the query was stopped; more than one value; nothing returned; only the query changed; only the source changed; offline; the metric was not deleted | 13 |
+| **Define a metric** | 4.4 | R5 and R3 | MVP | 4.5 running against the source; 4.6 does not run, four named failure modes of which one does not block, the fourth being a source that did not answer; 4.7 editing with the previous version and the consequence banner; **the query returned a value; the delete confirmation**. Since stage 12: the query was stopped; more than one value; nothing returned; only the query changed; only the source changed; offline; the metric was not deleted | 14 |
 
 ### The public surface
 
@@ -178,3 +179,5 @@ Added 2026-12-24. **The card, its source section and its send dialog are one fil
 **Since stage 12, 2026-12-29: 21 screens, 113 pages.** One came with batch 1, "Search found nothing", twelve with batch 5, the states of connecting a source, four with batch 6, the states of the registry, five with batch 7, the states of defining a metric, eleven with batch 8, signing in, people and requests, and eleven with batch 9, the number card and two messages.
 
 **Since the eighth audit, 2026-12-30: 21 screens, 115 pages.** `connect-source-replacing-key.html`, node 3.2, the field after Replace, and `define-metric-error-source.html`, node 4.6, the source did not answer a run. The folder was opened for these two and is frozen again.
+
+**Since the ninth audit, 2026-12-30: 21 screens, 116 pages.** `number-card-query-error.html`, node 2.4, the source answered and the query no longer runs. The folder was opened for it and for three lines of this file, and is frozen again.

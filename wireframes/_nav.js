@@ -36,6 +36,7 @@ window.WF_NAV = [
   { cluster:'2. The number card', label:'The number card', node:'2.1', scope:'MVP', file:'number-card.html', spec:'number-card.html', status:'built', flow:1, states:[
     { label:'Loading: the value is queried', node:'2.2', file:'number-card-loading.html' },
     { label:'Source is down', node:'2.4', file:'number-card-source-down.html' },
+    { label:'The query no longer runs', node:'2.4', file:'number-card-query-error.html' },
     { label:'Definition changed', node:'2.5', file:'number-card-definition-changed.html' },
     { label:'Empty: nothing returned', node:'2.6', file:'number-card-empty.html' },
     { label:'Later than expected', node:'2.3', file:'number-card-overdue.html' },

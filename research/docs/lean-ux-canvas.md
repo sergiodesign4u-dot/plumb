@@ -93,7 +93,7 @@ The scope from `CLAUDE.md`, with the mechanisms the benchmark earned. This is th
 
 **In**
 
-1. One data source connection.
+1. One data source connection. Since 2026-12-30: several are allowed, one is enough to start.
 2. Metric registry: every metric has a canonical definition and a named owner.
 3. Number card with provenance: the value, its age, its source, and the definition, in the same place.
 4. Freshness and breakage as **named states**, not one alarm: "as of", "source is down", "definition changed after this was saved". Taken from GitHub Status, where five named component states and four named incident stages replace a binary up or down (`benchmark.md`, mechanism 1). The mechanism underneath is ambiguity aversion: a named trouble stays usable, an unnamed one gets discounted entirely.

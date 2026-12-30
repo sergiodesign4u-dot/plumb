@@ -597,3 +597,17 @@ The report, in Russian: `docs/audit-2026-12-30.html`, 43 findings. The owner acc
 - **An invitation is always answered,** the fifth one too, and a canceled one says so.
 - **"Where do I find this?" returns at stage 13,** after the answer is written on the documentation page.
 - **The interviews come before the release,** not before stage 12. The thresholds stay.
+
+## Ninth full audit, 2026-12-30
+
+The report, in Russian: `docs/audit-2026-12-30-second.html`, 40 findings. The owner accepted every recommendation before any repair.
+
+- **The pricing page says "You pay for each person in your workspace. Reading a number is free."** *Why:* it charged "each person who writes definitions", and a seat is a person with access or an invitation. The same unit now stands in `research/docs/aarrr.md`.
+- **An Analyst has no way into People and Plan and seats.** The menu does not name them and a direct link opens the registry. *Rejected:* a page to read without the right to change, which nobody has drawn.
+- **The privacy and trust pages name two more things we keep:** the email of people who are invited and what is sent in a form. A lawyer has not read the text.
+- **A new owner is not a changed definition.** The number is the same, so sent links are not marked and "Defined on" keeps its date. Who changed the owner and when is stored.
+- **A source that answers with an error has its own words and the look of "Source is down".** One new page, `number-card-query-error.html`. *Why:* "Source is down" would blame a source that answered. *Rejected:* a fourth state. The grey folder was opened for this page and three lines of `screens.md`, and is frozen again.
+- **The handoff covers the whole product, and its first line is the test with cards made by hand.** *Why:* the riskiest assumption is still untested.
+- **Several sources are allowed, one is enough to start.** The prototype always had two.
+- **In the prototype one place says which source a metric reads from,** `design/_metrics.js`: `now=` is the saved one, `to=` the one a form asks, `edited=` a change of today. *Why:* four scenarios broke because each script decided it for itself.
+- **A repair is tested on the paths beside it.** *Why:* most of the forty stood next to a repair of the eighth audit that worked on its own path only.

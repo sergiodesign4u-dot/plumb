@@ -65,7 +65,7 @@ Composition from `ia/docs/blocks.md`, type T1. Order reasoned from 360.
 
 ## States
 
-Five in MVP and two in ПОТІМ, and every one of them is a node in the map. The overdue row is a variant of 2.3 and not a node of its own.
+Five in MVP and two in ПОТІМ, and every one of them is a node in the map. The overdue row is a variant of 2.3, the error row a variant of 2.4, and neither is a node of its own.
 
 | Node | State | The value | What else changes | Route out |
 | --- | --- | --- | --- | --- |
@@ -73,7 +73,8 @@ Five in MVP and two in ПОТІМ, and every one of them is a node in the map. T
 | 2.3 | **As of**, the ordinary condition | Shown | The time of the data, relative age, expected cadence. If the query returned no time, only "Queried at 2:25 PM" | Stays |
 | 2.3 | **As of, later than expected** | Shown | The words "Later than expected" beside the age, and since when the data has not been updated. Variant of 2.3, added 2026-12-24, rule in node 0.4 | Stays |
 | 2.4 | **Source is down** | **None at all** | Definition, owner, contact and last successful run stay. We hold no copy, so there is no stale value to fall back on | 2.7. Stays, with somebody to ask |
-| 2.5 | **Definition changed after this link was made** | Current value shown | The change, the previous definition, who saved the change and when. That name comes from E2 and may not be the owner, owner of the product, 2026-12-29. **When a value is shown, the band adds "The number above uses the new definition."** **When another state stands on the card too, that sentence is left out**, so the owner stays on the first screen. Owner, 2026-12-30 | 2.7 |
+| 2.4 | **The source answered with an error**, a variant | **None at all** | The query that worked when the metric was saved no longer runs. "Snowflake answered with an error. The query did not run", and the last successful run. The source is not blamed. An analyst has Edit metric on the same card. Owner, 2026-12-30 | 2.7 |
+| 2.5 | **Definition changed after this link was made** | Current value shown | The change, the previous definition, who saved the change and when. That name comes from E2 and may not be the owner, owner of the product, 2026-12-29. **When a value is shown, the band adds "The number above uses the new definition."** **When another state stands on the card too, or where it names both sources, that sentence is left out**, so the owner stays on the first screen. Owner, 2026-12-30 | 2.7 |
 | 2.6 | **Empty**, the query ran and returned nothing | **Never a zero** | The time it ran, and the reason in words | 2.7 |
 | | **Offline**, a card that is already open | Stays | The number stays, because it stays true. A message over the card says "You are offline. This number was queried at 2:25 PM." It goes when the connection is back | Stays |
 | 2.9 | **Not readable without an account** | None | What is missing and why. **No login wall theatre** | 2.10, or a dead end |
@@ -87,11 +88,7 @@ Five in MVP and two in ПОТІМ, and every one of them is a node in the map. T
 
 **2.9 and 2.10 are the reader's dead end, narrowed rather than accepted.** The base layer left a red node here: a reader who lands on a card they may not see has no home, no menu and no account. **2.10 is the narrowing:** showing who owns the claim closes R1 in its reduced form and costs no screen. Whether we may show the owner to somebody with **no access** is **open research**. The contact on a readable card is not that question: it is there only when the owner chose to publish it, and the branch in flow 1 asks it rather than assuming it. dbt's soft access controls, collected at T2, are a live precedent on the yes side.
 
-**2.5 also fires when only the query changed, decided 2026-12-24.** A changed query makes a new definition version even when the text is the same (E2). The second line then reads "Dana Reyes changed the query on August 3. The text is the same." and no previous text is shown, because it would repeat the current one.
-
-**2.5 also fires when only the source changed.** The second line reads "Dana Reyes changed the source on August 3. The text is the same.", and two more lines name both sources: "Now: Snowflake, ANALYTICS.PROD" and "Before: BigQuery, finance-prod". Owner, 2026-12-29.
-
-**2.5 on a link older than the previous definition, decided 2026-12-26.** Only the previous definition is kept, so the card cannot show what this link was made with. It says "The definition changed more than once since this link was made", names who changed it last and when, and shows the current definition. It never says "The text is the same" and never shows the previous text as the one the link was made with.
+**2.5 has three variants,** only the query changed, only the source changed, and a link older than the previous definition. Their words and rules are in node 0.4.
 
 **Combination rules, from node 0.4.** Source down and definition changed: both shown, source down first. Empty and definition changed: both, empty first. Later than expected and definition changed: both, the lateness first. Source down and empty: impossible.
 
@@ -104,6 +101,8 @@ Five in MVP and two in ПОТІМ, and every one of them is a node in the map. T
 **The way back to Metrics sits above the card, outside it**, added 2026-12-24: the row opens the card, so the card needs a way back. It is navigation around the card, not content in it.
 
 **So the card, opened by a signed-in analyst, is exactly the card the reader sees plus one affordance: Edit metric, beside the definition block.** Not a different layout, not an extra panel, not a value shown with more precision. One more line since 2026-12-27: for 30 days after a change the analyst also reads "Definition changed August 3" there, as in the registry, node 0.4.
+
+**A new owner is not a changed definition.** The number is the same, so the card shows the new owner at once, "Defined on" keeps its date and cards already sent are not marked. Owner, 2026-12-30.
 
 **The reason is the product's own argument.** A separate analyst view of the same number is how two people end up with two different numbers again, which is the reconciliation this product exists to remove. The analyst checking their own metric has to see what they are about to be quoted on.
 

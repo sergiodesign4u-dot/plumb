@@ -9,6 +9,8 @@
 /* cells */
 .members__person{font-weight:600;overflow-wrap:anywhere}
 .members__person .owner-mark{margin-right:var(--space-12)}
+.members .member-row .members__person{padding-left:calc(var(--mark-small) + var(--space-12));text-indent:calc(-1*(var(--mark-small) + var(--space-12)))}   /* a second line stands under the name and not under the circle */
+.member-row--invited .members__person{word-break:break-all}   /* an address has no spaces: it starts beside the circle and breaks where the line ends */
 .members__role{width:11rem}   /* the longest role is read whole */
 
 /* the answer to a new role stands over the table */

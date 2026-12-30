@@ -85,6 +85,8 @@ Secoda's pricing page lists viewers, editors and admins, with viewers unlimited 
 
 **An Analyst manages sources too**, as nodes 3.1 and 3.2 say. The owner, 2026-12-30.
 
+**An Analyst has no way into People and Plan and seats,** decided 2026-12-30: the account menu does not name them, and a direct link opens the registry. An Admin sees both.
+
 **The owner of a metric is changed on its form**, node 4.7, by any Analyst or Admin. So a metric whose owner has left does not wait for an Admin.
 
 ### The rule taken from a craft source, and it is a rule rather than a message
@@ -113,7 +115,8 @@ Butter shows an error toast: you cannot remove the last admin. **We take the rul
 
 | State | What happens |
 | --- | --- |
-| Default | Members listed |
+| Default | Members listed, for an Admin |
+| **An Analyst on a direct link** | Goes to the registry, 4.1. The same for 5.2. No page of refusal |
 | **The last administrator** | Removal **and a change of their own role** are blocked inline, with the reason, before the action. The second half was added 2026-12-24: both end in a workspace nobody can run |
 | **Removing a person who owns metrics** | Allowed. The question says how many metrics they own. Cards keep their name until an Analyst or an Admin chooses another owner. Owner, 2026-12-30 |
 | **Removing a person** | "Remove" asks first, in the dialog of node 2.8, by name |

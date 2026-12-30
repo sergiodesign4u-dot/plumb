@@ -18,6 +18,17 @@
   });
 })();
 
+/* The first source of a workspace leads to the empty registry, any other one back to the list, node 3.2. The empty list of sources says which it is. */
+(function () {
+  var here = location.pathname.split('/').pop(), f = document.querySelector('main form[data-wf-edit-action]'), none = '';
+  try {
+    if (/^sources-empty/.test(here)) sessionStorage.setItem('plumb.nosource', '1');
+    if (/^(sources|sources-deleted|metric-registry|metric-registry-empty)\.html/.test(here)) sessionStorage.removeItem('plumb.nosource');
+    none = sessionStorage.getItem('plumb.nosource');
+  } catch (e) {}
+  if (f && !none && /^connect-source-connected/.test(here)) f.setAttribute('action', f.getAttribute('data-wf-edit-action'));
+})();
+
 /* A control that is blocked but can be reached by the keyboard, so its reason is read out: it does nothing. */
 ['click', 'mousedown', 'keydown'].forEach(function (k) {
   document.addEventListener(k, function (e) {
@@ -132,9 +143,9 @@ document.addEventListener('click', function (e) {
 /* A tried form goes stale when what was tried changes: Save waits for a new run or a new test, nodes 3.3 and 4.7.
    A saved source has nothing to save yet: there only its line goes back to dashes, because nobody tested what is typed now. */
 (function () {
-  var f = document.querySelector('main form[action]'), why = document.querySelector('.actions__why[hidden]');
+  var f = document.querySelector('main form.form'), why = document.querySelector('.actions__why[hidden]');
   var save = why && why.parentNode.querySelector('[type=submit]');
-  var line = document.querySelector('.connection[data-line=on]');
+  var line = document.querySelector('.connection:is([data-line=on],[data-line=off]):not(.connection--lost)');
   if (!f || !save && !line) return;
   var run = save && [].filter.call(why.parentNode.querySelectorAll('a.btn'), function (b) { return !b.classList.contains('btn--danger'); })[0];
   var tried = [].filter.call(f.elements, function (i) { return /^(query|source|warehouse|user|account|host|port|database|key)$/.test(i.name); });
@@ -143,9 +154,18 @@ document.addEventListener('click', function (e) {
     if (i.options) return [].every.call(i.options, function (o) { return o.selected === o.defaultSelected; }) || !i.querySelector('[selected]') && i.selectedIndex === 0;
     return i.value === i.defaultValue;
   };
+  var was = null, live = function () { return tried.every(function (i) { return f.contains(i) && same(i); }) && !f.querySelector('[name=key]'); };
+  var undo = function () {   /* everything is again as it was tried: the answer holds */
+    if (!was) return;
+    if (line) { line.setAttribute('data-line', was.line); line.className = was.look; if (was.slot !== null) line.querySelector('.connection__value').innerHTML = was.slot; }
+    if (was.save) { why.hidden = true; save.removeAttribute('aria-disabled'); save.removeAttribute('aria-describedby'); if (run) run.classList.toggle('btn--main', was.run); }
+    was.said.forEach(function (b) { b.hidden = false; }); was = null;
+  };
   var stale = function () {
+    if (!was) { var v = line && line.querySelector('.connection__value');
+      was = { line: line && line.getAttribute('data-line'), look: line && line.className, slot: v ? v.innerHTML : null, save: save && why.hidden, run: run && run.classList.contains('btn--main'), said: [].filter.call(document.querySelectorAll('main .banner[role=status]'), function (b) { return !b.hidden; }) }; }
     var at = document.activeElement, y = f.contains(at) ? at.getBoundingClientRect().top : null;
-    if (line) line.setAttribute('data-line', 'none');
+    if (line) { line.setAttribute('data-line', 'none'); line.classList.remove('connection--empty'); }   /* a dashed line: nobody asked what is chosen now */
     var slot = line && line.querySelector('.connection__value');
     if (slot) slot.innerHTML = '<span class="skeleton"></span>';
     var hold = function () { if (y !== null) window.scrollBy(0, at.getBoundingClientRect().top - y); };   /* the field stays under the hand: Safari does not hold the page by itself */
@@ -155,7 +175,8 @@ document.addEventListener('click', function (e) {
     document.querySelectorAll('main .banner[role=status]').forEach(function (b) { b.hidden = true; });   /* the answer belonged to the old query */
     hold();
   };
-  f.addEventListener('input', function (e) { if (tried.indexOf(e.target) >= 0 || e.target.name === 'key') stale(); });   /* the field of a new key arrives later */
+  f.addEventListener('input', function (e) { if (tried.indexOf(e.target) >= 0 || e.target.name === 'key') live() ? undo() : stale(); });
+  document.addEventListener('plumb:key', function () { if (live()) undo(); });   /* the field of a new key arrives later */
   window.addEventListener('pageshow', function () { if (!tried.every(same)) stale(); });   /* the browser puts the typed text back, and nobody ran it */
 })();
 
@@ -167,7 +188,7 @@ document.addEventListener('click', function (e) {
   var word = /password/i.test(name) ? 'password' : 'key';
   row.innerHTML = '<label class="label" for="key"></label><div class="secret secret--open"><input class="field" id="key" name="key" type="password" autocomplete="off" required aria-describedby="key-hint"><button class="btn btn--small" type="button">Cancel</button></div><p class="hint" id="key-hint">Nobody can read this ' + word + ' back. Plumb never shows it again.</p>';
   row.firstChild.textContent = name; row.querySelector('input').focus();
-  row.querySelector('button').addEventListener('click', function () { row.replaceChildren.apply(row, saved); b.focus(); });
+  row.querySelector('button').addEventListener('click', function () { row.replaceChildren.apply(row, saved); b.focus(); document.dispatchEvent(new Event('plumb:key')); });
 });
 
 /* On a phone the line of documents scrolls sideways: the one that is open is seen whole. */

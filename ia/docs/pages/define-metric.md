@@ -82,7 +82,7 @@ A definition in words does not compute anything. Something has to make the metri
 | **Text area** | **Large, for the definition.** This node defines it | Its size is a statement about which field matters, and stage 06 may not shrink it to match the others |
 | Code field | Monospace, for the query. Wraps, does not truncate | |
 | Select | Source connection | |
-| Inline help link | Beside labels that need it, from R8 in the bank | Content, not structure |
+| Inline help link | Beside labels that need it, from R8 in the bank | Content, not structure. Not in the product until the documentation has the answer, stage 13 |
 | Banner | **Error**, at the top of the form, and **info**, stating a consequence | Both from R8. Never a toast: node 0.3 rules that what belongs to the thing on screen stays on screen |
 | Button | Primary: save. Secondary: run. Destructive: delete, under the form, outside its sheet | |
 
@@ -130,6 +130,8 @@ A definition cannot be saved without an owner, and nothing stops an owner from l
 
 **What is decided:** the owner may be somebody other than the person writing, because the person who knows the definition and the person who is answerable for it are not always the same.
 
+**A new owner is not a changed definition,** decided 2026-12-30. The number is the same: the card shows the new owner at once, "Defined on" keeps its date, sent links are not marked, and the consequence banner does not name it. Who changed the owner and when is stored.
+
 ### Delete, and what it does to a link
 
 A deleted metric makes every link to it dead. **The reader who follows one gets node 7.1**, which names who deleted the metric and when. So the confirmation here says what the reader will get, in those words. The confirmation is the dialog of node 2.8, and it says: "Readers will see its name, its owner, your name and the date you deleted it." **A destructive action whose consequence is described in the same vocabulary the consequence uses is the cheapest kind of honesty available.**
@@ -151,7 +153,7 @@ Two mechanisms from the emotional and social table land on this node.
 
 **The risk that comes with the second one is carried here rather than rediscovered at stage 06.** The mechanism that builds an analyst's reputation is the same one that exposes it: their name sits on every number, including the ones that break. Nothing in the research says analysts want that, and **this is the field where they find out**.
 
-**Microcopy is a marker.** Stage 05 writes the words for the consequence banner, the three failure messages and the delete confirmation. What this node fixes is that the places exist and what information belongs in each.
+**Microcopy is a marker.** Stage 05 writes the words for the consequence banner, the four failure messages and the delete confirmation. What this node fixes is that the places exist and what information belongs in each.
 
 ## Responsive
 

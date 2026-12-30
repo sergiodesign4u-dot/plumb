@@ -570,9 +570,9 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Was | Became | Rule | Pages |
 | --- | --- | --- | --- |
 | Plumb pricing: analysts pay, readers never do | unchanged | SEO title, keeps the intent | `pricing` |
-| Seats for the people who write metric definitions. Reading a number with its source, its age and its owner is free, and the metric count is not capped. | unchanged | vocabulary fits, 149 chars | `pricing` |
+| Seats for the people who write metric definitions. Reading a number with its source, its age and its owner is free, and the metric count is not capped. | Seats for the people in your workspace. Reading a number with its source, its age and its owner is free, and the metric count is not capped. | vocabulary fits, 149 chars | `pricing` |
 | What Plumb costs, and what it never charges for | unchanged | SEO H1 from the node | `pricing` |
-| Seats for the people who write definitions. Everyone who reads a number is free. | You pay for each person who writes definitions. Reading a number is free. | person as the actor | `pricing` |
+| Seats for the people who write definitions. Everyone who reads a number is free. | You pay for each person in your workspace. Reading a number is free. | person as the actor. Owner, 2026-12-30 | `pricing` |
 | Plumb charges for the people who define metrics, and for nobody else. An analyst who connects a source, writes what a metric means and puts their name on it holds a seat. Everyone who opens a number card, reads its definition, checks where the figure came from and passes it on does so without an account and without a licence. | A seat is for a person who can sign in to your workspace, or who is invited to it. A name on a metric does not take a seat. Anyone with the link can open the card, read the definition, see where the number came from and send it on. They do not need an account or a license. | D2, D3, D15, D18 | `pricing` |
 | What Plumb is | unchanged | D: link says where it goes | `pricing` |
 | , if you have not seen the product yet. | unchanged | plain | `pricing` |
@@ -608,7 +608,7 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 | Open where the number came from | See where the number came from | D3 | `pricing` |
 | Put your name on a definition as its owner | Own a metric | D2 | `pricing` |
 | Send the number on as a link | Send the number to somebody as a link | D15 | `pricing` |
-| Invite another analyst into the workspace | Invite another analyst to the workspace | plain | `pricing` |
+| Invite another analyst into the workspace | Invite people to the workspace, as an Admin | only an Admin invites. Owner, 2026-12-30 | `pricing` |
 | One axis, and it is the only one that matters here: what a person can do without paying. That list is the whole free tier, and it is also the product's argument. | (removed) | the label of each pair says it already, and a phone has no columns. Owner, 2026-12-30 | `pricing` |
 | Questions about billing and about what we store | Questions about billing and what we keep | D16: keeps | `pricing` |
 | Does Plumb store my data? | Does Plumb keep my data? | D16: keeps | `pricing` |
@@ -725,7 +725,7 @@ Strings added when the owner opened the wireframes for one round after the audit
 | --- | --- | --- | --- |
 | (nothing) | Data as of 9:05 AM, 5 hours ago | the age of an overdue number | `number-card-overdue` |
 | (nothing) | Later than expected | owner's decision of 2026-12-24: about the data against its own cadence, never a verdict | `number-card-overdue`, `metric-registry`, `documentation` |
-| (nothing) | The source answered, but its data has not been updated since 9:05 AM | says what is true, and that the source is not down | `number-card-overdue`, `source-layer-overdue`, `send-overdue` |
+| (nothing) | The source answered, but its data has not been updated since 9:05 AM. | says what is true, and that the source is not down | `number-card-overdue`, `source-layer-overdue`, `send-overdue` |
 | (nothing) | The source answered, but its data is older than it should be by now. You still see the number, its age and when it was queried. | the same state, explained | `documentation` |
 | (nothing) | Questions: analytics@northwind.com | owner's decision of 2026-12-24. A route, not a promise that somebody answers. No contact, no line | `number-card`, `number-card-source-down`, `number-card-empty`, `number-card-definition-changed` |
 | (nothing) | Contact for questions | field label is a noun | `define-metric`, `define-metric-running`, `define-metric-ran`, `define-metric-error`, `define-metric-editing` |
@@ -860,6 +860,22 @@ Written at step 8 for states the IA names and stage 04 did not draw. They got th
 | The number above uses the new definition. | Left out where the card also says "Later than expected", and where it names both sources | the owner has to stand on the first screen; "Now" says the same | `number-card-overdue-and-changed`, `number-card-source-changed` |
 | Own a metric, in the list of what needs a seat | Choose who owns a metric | a name takes no seat, the choice is made by somebody who has one | `pricing` |
 | Seven day, the example of a search | last 7 days | the search finds the words as they are typed, and "seven day" is not in "7 days" | `metric-registry-search` |
+
+**Accepted by the owner, 2026-12-30, after the ninth audit.**
+
+| Was | Became | Rule | Pages |
+| --- | --- | --- | --- |
+| (nothing), the source answered and the query no longer runs, node 2.4 | Snowflake answered with an error. The query did not run. Last successful run: 2:05 PM yesterday | what happened, and the source is not blamed. No value, as when the source is down | `number-card-query-error` |
+| (nothing), the same fact in the source section and in the dialog | 2:25 PM ET, when you opened this page. The source answered with an error. The query does not run right now. | the section and the dialog say what the card says | live, from `number-card-query-error` |
+| (nothing), a definition changed today, for an analyst, node 2.1 | Definition changed August 12. Defined on August 12. | the date is that of the change | live, after a metric is saved |
+| (nothing), a card with no time of its data, among the states | Queried at. The query returned a value and no time of its data. The card says when the number was queried and not how old it is. | the state was on the card and not in the list | `documentation` |
+| A number with nothing wrong shows its age. | A number with nothing wrong shows its age, or when it was queried. | true of a card with no time of its data | `documentation` |
+| (nothing), under "Source is down" | If it answered but the query no longer runs, the card says that it answered with an error. | the variant of node 2.4 | `documentation` |
+| (nothing), among two states at once | When the data is later than expected and the definition changed, the lateness comes first. | the third pair of node 0.4 | `documentation` |
+| For people who sign in, we keep their name and work email. | For people who sign in, we keep their name and work email. For people who are invited, we keep the email address the invitation went to. If you send us a form, we keep what you wrote in it. | the full list of what we keep. A lawyer has not read it | `privacy` |
+| The name and work email of people who sign in. | The name and work email of people who sign in, the email of people who are invited, and what you send us in a form. | the same list, shorter | `privacy`, `trust-security` |
+| (nothing), names of controls that are read out and not seen, node 5.1 | Role of Dana Reyes. Remove Dana Reyes. Cancel the invitation for Dana Reyes | the verb and the person, because the button shows only the verb | `workspace` and its states |
+| An invitation holds a seat until it is accepted, a second time | (removed) | the sentence above says it | `workspace-no-seats` |
 
 **The cards of the other eleven metrics, accepted by the owner, 2026-12-29.** One page of the card takes the metric from its address. Names, owners and states are those of the registry. The numbers and the definitions are illustrative, and so are the names of the tables, added by batch 6. `design/_build.py` reads this table and writes it into `design/_metrics.js`.
 

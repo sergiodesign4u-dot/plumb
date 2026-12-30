@@ -64,7 +64,7 @@ Linear's security page leads with a claim and puts certifications underneath. Mu
 | Metric names and definitions, including the previous one, and the query behind each | **Any copy of a customer's data rows** |
 | The owner and date of each definition, who saved it, and a contact for questions if the owner gave one. For a deleted metric: its name, its owner, who deleted it and the date | Past values. There are two times per metric, the last successful run and the time of its data, both overwritten |
 | Connection settings, with secrets nobody can read back, and the times of the last successful run and of its data | Any credential in readable form, including on our own screens |
-| The name and work email of people who sign in. How often a metric is opened, the state it showed and how often its source was opened, without who opened it | **Anything that identifies who opened it.** No cookie, no device identifier, no per-reader log. **The counts name nobody and are never shown in the product** |
+| The name and work email of people who sign in, the email of people who are invited, and what you send us in a form. How often a metric is opened, the state it showed and how often its source was opened, without who opened it | **Anything that identifies who opened it.** No cookie, no device identifier, no per-reader log. **The counts name nobody and are never shown in the product** |
 
 **The last row is worth reading twice**, because it is also why node 4.7 names no number when a definition changes. The same architecture produces the compliance argument and the product limitation, and this page is where the customer meets both. **The counts exist so the product can observe its own activation, they name nobody, and they are never rendered.** There are three, node 7.4.
 
@@ -85,7 +85,8 @@ Linear's security page leads with a claim and puts certifications underneath. Mu
 
 | State | What happens |
 | --- | --- |
-| Default | The only state |
+| Default | The page as it is read |
+| The request of a document | Open, and sent |
 | A document is requested | A form, and it is the only form on the page |
 | The request is sent | An answer in the place of the form: we write to the address that was given. Owner, 2026-12-29 |
 

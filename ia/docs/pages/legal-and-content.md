@@ -63,7 +63,7 @@ The live privacy notice writes its sections as questions: "What personal data do
 
 ### 6.5, privacy policy
 
-**The one legal page that is also an argument.** Its content is the table from node 6.2: definitions, owners, connection settings, the name and work email of people who sign in, and three counts per metric that name nobody.
+**The one legal page that is also an argument.** Its content is the table from node 6.2: definitions, owners, connection settings, the name and work email of people who sign in, the email of people who are invited, what a person sends in a form, and three counts per metric that name nobody.
 
 **The row that matters is the absence.** A privacy policy that can say "we hold no copy of your data rows and nothing that identifies who read a number" is making the product's case in the document a reviewer trusts least to be making a case.
 

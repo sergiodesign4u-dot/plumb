@@ -6,24 +6,28 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 The rows of the handoff, gathered here from every audit, 2026-12-30.
 
-| What is missing | Where it shows | Who closes it |
-| --- | --- | --- |
-| One stylesheet instead of 61 requests for a page. The parts are separate on purpose while the system is built; the product joins them in its build | Every page | Stage 13, a line of the handoff |
-| A person who widens the space between letters by a browser extension loses a part of the last digit: 25px at 360, 52px at 1280. Css cannot read this setting, so the product measures the number with a script. Looked at by stage 10 | Value | Stage 13, a line of the handoff |
-| Run and Test do not carry what was typed to the next page and start with empty fields. The product has to keep the text and ask for the fields | 3.2, 4.4 | Stage 13, a line of the handoff |
-| The card under the open send dialog loses its two buttons and becomes 128px shorter. The grey page is built so | 2.8 | Stage 13, a line of the handoff |
-| A printed card has no date of printing | 2.1 | Stage 13, a line of the handoff |
-| The description of the stack in `CLAUDE.md` moves into the handoff. Owner, `docs/decisions.md` | `CLAUDE.md`, "Tech stack hypothesis" | Stage 13, a line of the handoff |
-| "Where do I find this?" First the answer on the documentation page, for each field of each source, then the link beside the field. Owner, 2026-12-30 | 3.2, 6.4 | Stage 13, a line of the handoff |
-| Titles, descriptions, canonical addresses, Open Graph and structured data. The coloured pages have none and all are noindex on purpose. The source is the SEO block of each node, `ia/docs/pages/`, and nothing tells a developer so | Every public page | Stage 13, a line of the handoff |
-| Behaviour that lives only in the scripts of the prototype: focus and scroll to an error, Save that waits again after a change, the fields that change with the source, the checks of an email address, the last admin, the rule of the search | `design/_ctx.js`, `design/_people.js`, `design/_metrics.js` | Stage 13, a line of the handoff |
-| A schema of the data and an API. What an owner is: the card says "Dana Reyes, Analytics", the form asks for a name only, and the map says name and role | E1 to E4, 2.1, 4.4 | Stage 13, a line of the handoff |
-| The scale of the tape from real times. In the css it is 70 minutes or 7 hours, and there is no rule for a source updated daily or weekly | Tape | Stage 13, a line of the handoff |
-| The link `?v=&t=`: its time names no time zone, and there is no rule for a wrong or missing value | 2.1, 2.8, `wireframes/docs/conventions.md` | Stage 13, a line of the handoff |
-| The contract of a query: types, units, a time limit, read-only access | 4.4 to 4.6 | Stage 13, a line of the handoff |
-| The time limit of a connection test, where a secret is kept, a cadence that nobody checks against the source | 3.2 to 3.4 | Stage 13, a line of the handoff |
-| When an invitation expires and how it is sent again | 5.1 | Stage 13, a line of the handoff |
-| How to serve and build the repository, and `design/kit/docs/` in the list "Where things live" | `README.md` | Stage 13, a line of the handoff |
+| What is missing | Where it shows |
+| --- | --- |
+| **The first line of the plan: the test of the riskiest assumption with cards made by hand,** before anything else is built. The handoff covers the whole product, and this comes first. Owner, 2026-12-30 | `research/docs/cjm-to-be.md`, "Build order"; `research/docs/lean-ux-canvas.md`, block 8 |
+| One stylesheet instead of 61 requests for a page. The parts are separate on purpose while the system is built; the product joins them in its build | Every page |
+| A person who widens the space between letters by a browser extension loses a part of the last digit: 25px at 360, 52px at 1280. Css cannot read this setting, so the product measures the number with a script. Looked at by stage 10 | Value |
+| Run and Test do not carry what was typed to the next page and start with empty fields. The product has to keep the text and ask for the fields | 3.2, 4.4 |
+| The card under the open send dialog loses its two buttons and becomes 128px shorter. The grey page is built so | 2.8 |
+| A printed card has no date of printing | 2.1 |
+| The description of the stack in `CLAUDE.md` moves into the handoff. Owner, `docs/decisions.md` | `CLAUDE.md`, "Tech stack hypothesis" |
+| "Where do I find this?" First the answer on the documentation page, for each field of each source, then the link beside the field. Owner, 2026-12-30 | 3.2, 6.4 |
+| Titles, descriptions, canonical addresses, Open Graph and structured data. The coloured pages have none and all are noindex on purpose. The source is the SEO block of each node, `ia/docs/pages/`, and nothing tells a developer so | Every public page |
+| Behaviour that lives only in the scripts of the prototype: focus and scroll to an error, Save that waits again after a change, the fields that change with the source, the checks of an email address, the last admin, the rule of the search | `design/_ctx.js`, `design/_people.js`, `design/_metrics.js` |
+| A schema of the data and an API. What an owner is: the card says "Dana Reyes, Analytics", the form asks for a name only, and the map says name and role. A person has a role and a status, active or invited | E1 to E5, 2.1, 4.4 |
+| The scale of the tape from real times. In the css it is 70 minutes or 7 hours, and there is no rule for a source updated daily or weekly | Tape |
+| The link `?v=&t=`: its time names no time zone, and there is no rule for a wrong or missing value | 2.1, 2.8, `wireframes/docs/conventions.md` |
+| The contract of a query: types, units, a time limit, read-only access | 4.4 to 4.6 |
+| The time limit of a connection test, where a secret is kept, a cadence that nobody checks against the source | 3.2 to 3.4 |
+| When an invitation expires and how it is sent again | 5.1 |
+| How to serve and build the repository, and `design/kit/docs/` in the list "Where things live" | `README.md` |
+| The registry shows the last outcome of every metric and when it was asked, and E1 stores two other times. Either the outcome and its time are kept, or every row is queried when the list opens | 4.1, E1 |
+| The first paint of the largest part of the product page on a real phone. In Chromium, slowed 4 times: 1372ms with the show, 176ms without. The owner keeps the show | 6.1, `ia/docs/pages/product-page.md` |
+| A lawyer reads the privacy policy: it now names people who are invited and what is sent in a form | 6.5 |
 
 **Found by the full audit of stages 01 to 09, 2026-12-26.** The report, in Russian: `docs/audit-2026-12-26-full.html`. What harmed a person was repaired the same day. The rows below were postponed by the owner.
 

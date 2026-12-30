@@ -42,7 +42,7 @@ Two behavioural groups, and the data does not give a third. Full detail with sou
 
 **The core, what we have to win on:** the number card carrying provenance; three named states ("as of", "source is down", "definition changed after this link was made"); attribution on the claim, who declared the definition and when; the card readable with no account at one permanent URL per metric.
 
-**Necessary, but not the core:** one data source connection; metric registry with definition and owner; search and jump to a metric by name. These are here because the core cannot run without them, not because we win on them. The registry in particular is the one thing the market already closes.
+**Necessary, but not the core:** data source connections, several allowed and one enough to start; metric registry with definition and owner; search and jump to a metric by name. These are here because the core cannot run without them, not because we win on them. The registry in particular is the one thing the market already closes.
 
 **Fixed at CJM**, full table in `research/docs/cjm-to-be.md`. **The definition is visible on the card, the source opens on request**. **Also in the MVP:** a definition snapshot, the version carried in a sent link, stamped when Send is pressed, without which the "definition changed" state has nothing to compare against, and sending a metric as a link in one action, without which the card never reaches anybody. **Cut:** the full lineage tree.
 

@@ -8,7 +8,7 @@ from _names import to_system
 W, D = 'wireframes', 'design'
 files = sorted(os.path.basename(f) for p in ('number-card', 'source-layer', 'send', 'product-page', 'connect-source', 'define-metric') for f in glob.glob(f'{W}/{p}*.html')) + ['metric-registry.html', 'metric-registry-empty.html', 'metric-registry-saved.html', 'metric-registry-first.html', 'metric-registry-deleted.html', 'metric-registry-states.html', 'metric-registry-unreachable.html', 'metric-registry-search.html', 'metric-registry-search-none.html', 'sources.html', 'sources-empty.html', 'sources-deleted.html', 'privacy.html', 'terms.html', 'documentation.html', 'support.html', 'support-sent.html', 'pricing.html', 'plan-and-seats.html', 'cookie-notice.html', 'trust-security.html', 'trust-security-document.html', 'maintenance.html', 'sign-in.html', 'sign-in-loading.html', 'sign-in-error.html', 'error-500.html', 'error-404.html', 'error-404-signed-in.html',
     'workspace.html', 'workspace-invitation-pending.html', 'workspace-last-admin.html', 'workspace-no-seats.html', 'sign-in-error-domain.html', 'sign-in-error-provider.html', 'sign-in-signed-out.html', 'support-workspace.html', 'support-workspace-sent.html', 'trust-security-sent.html', 'workspace-remove.html', 'workspace-remove-owner.html', 'workspace-removed.html', 'workspace-role-changed.html', 'workspace-invite-error.html']
-STATE = [('down', 'Source is down'), ('empty', 'The query ran and returned nothing'), ('loading', 'wf-skeleton'), ('overdue', '<b>Later than expected</b>'), ('untimed', '<b>Queried at 2:25 PM</b>')]
+STATE = [('down', 'Source is down'), ('down', 'answered with an error</b>'), ('empty', 'The query ran and returned nothing'), ('loading', 'wf-skeleton'), ('overdue', '<b>Later than expected</b>'), ('untimed', '<b>Queried at 2:25 PM</b>')]
 FOOT = ('<footer class="wf-footer wf-footer--minimal"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span>'
         '<span class="wf-footer__links"><a href="product-page.html">What Plumb is</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></footer>')
 FULLFOOT = '''<footer class="footer footer--full"><span>Plumb keeps no copy of the data. Every number is queried from its source when the card is opened.</span><div class="footer__columns">
@@ -118,7 +118,7 @@ NEW_ACCOUNTS = '''<tr>
                 <a href="number-card-overdue.html?ctx=analyst">New accounts</a>
                 <span class="wf-list__frag">Accounts created in the <mark>last 7 days</mark>, without test accounts.</span>
               </td>
-              <td class="wf-list__state">As of 9:05 AM, 5 hours ago. Later than expected</td>
+              <td class="wf-list__state">As of 9:05 AM, 5 hours ago. Later than expected. Queried at 2:25 PM</td>
               <td class="wf-list__owner">Dana Reyes</td>
             </tr>'''
 METRICS = {}   # the other eleven metrics, from the table in microcopy.md. Written into _metrics.js for the pages that take the metric from their address
@@ -131,6 +131,7 @@ def edits(name, t):
     def sub(a, b, n=1):
         nonlocal t
         assert t.count(a) == n, (name, a, t.count(a)); t = t.replace(a, b)
+    for a in ('Dana Reyes changed it last on August 3', 'its data has not been updated since 9:05 AM'): t = t.replace(a + '</span>', a + '.</span>')   # a whole sentence ends with a full stop, 2026-12-30
     if name.startswith('send'):
         if has('It does not show the value.'): sub('It does not show the value.', 'It does not show the value. ' + AGAIN)
         if has('changed it on August 3'): t = re.sub(r'(<p class="wf-muted">The link preview shows.*?)</p>', r'\1 The recipient will not see this change notice.</p>', t)
@@ -212,6 +213,7 @@ def edits(name, t):
             n = re.search(r'(\d of 5 seats used)</p>', t)[1]
             sub('</form>', f'</form>\n            <p class="wf-hint">An invitation holds a seat until it is accepted. <span>{n}.</span></p>')
             t = re.sub(r'\s*<p class="wf-muted">An invitation holds a seat until it is accepted.</p>', '', t)
+        else: t, k = re.subn(r'\s*<p class="wf-muted">An invitation holds a seat until it is accepted.</p>', '', t); assert k == 1   # the sentence above says it, 2026-12-30
         if name == 'workspace-invitation-pending.html': sub('      <nav class="wf-crumb"', '      <p class="wf-toast" role="status">Invitation sent to sam@northwind.com.</p>\n\n      <nav class="wf-crumb"')
     if name in ('product-page-analyst.html', 'product-page-no-workspace.html'): sub('href="product-page.html">Plumb', f'href="{name}">Plumb')   # still signed in
     if name.startswith(('connect-source', 'define-metric')) and 'id="save-note"' in t:   # the reason stands in the row of the button, rule of use 7
@@ -255,7 +257,7 @@ def edits(name, t):
         sub('The owner and date of each definition, and a contact', 'The owner and date of each definition, who saved it, and a contact')
         sub('its name, owner and the date</td>', 'its name, its owner, who deleted it and the date</td>')
         sub('and the time of the last successful run</td>', 'and the times of the last successful run and of its data</td>')
-        sub('who sign in, and how often a metric is opened, without who opened it</td>', 'who sign in. How often a metric is opened, the state it showed and how often its source was opened, without who opened it</td>')
+        sub('who sign in, and how often a metric is opened, without who opened it</td>', 'who sign in, the email of people who are invited, and what you send us in a form. How often a metric is opened, the state it showed and how often its source was opened, without who opened it</td>')
         sub('We keep only the time of the last successful run for each metric, and the next one replaces it', 'We keep only two times for each metric, the last successful run and the time of its data, and the next ones replace them')
         if 'document' in name:
             sub('action="#documents"', 'action="trust-security-sent.html#documents"')
@@ -264,6 +266,7 @@ def edits(name, t):
     if name == 'pricing.html':   # a seat is a person with access or an invitation. The owner, 2026-12-30
         sub('A seat is for somebody who connects a source, defines a metric or owns one.', SEAT.replace('A person', 'A seat is for a person', 1))
         sub('A person who connects a source, defines a metric or owns one.', SEAT); sub('Own a metric', 'Choose who owns a metric')
+        sub('You pay for each person who writes definitions.', 'You pay for each person in your workspace.'); sub('Invite another analyst to the workspace', 'Invite people to the workspace, as an Admin')
         t, k = re.subn(r'\s*<p class="[^"]*">(?:Everything in the first column is free\.|Never charged for)</p>', '', t); assert k == 2, k
     if name.startswith('plan-and-seats'):   # the sheet above says the same
         t, k = re.subn(r'\s*<section class="wf-set-block">\s*<h2 class="wf-caps">Price and invoicing</h2>.*?</section>', '', t, flags=re.S); assert k == 1
@@ -274,7 +277,11 @@ def edits(name, t):
         t = re.sub(r'\b((?:support|security)@plumb\.app)', r'<a href="mailto:\1">\1</a>', t)
         if name in ('support.html', 'support-workspace.html'): t, k = re.subn(r'(<(?:input|textarea) class="wf-field")', r'\1 required', t); assert k == 2 + ('workspace' in name)
     if name == 'maintenance.html': sub('3:00 AM UTC</h1>', '3:00&nbsp;AM&nbsp;UTC</h1>')
-    if name == 'documentation.html':   # microcopy.md, the owner, 2026-12-27
+    if name == 'documentation.html':   # microcopy.md, the owner, 2026-12-27 and 2026-12-30
+        sub('A number with nothing wrong shows its age.', 'A number with nothing wrong shows its age, or when it was queried.')
+        t, k = re.subn(r'(<div class="wf-row">\s*<dt>)Later than expected(</dt>\s*<dd>).*?(</dd>\s*</div>)', lambda x: f'{x[1]}Queried at{x[2]}The query returned a value and no time of its data. The card says when the number was queried and not how old it is.{x[3]}\n              {x[0]}', t, flags=re.S); assert k == 1
+        sub('The source could not be reached when you opened the card.', 'The source could not be reached when you opened the card. If it answered but the query no longer runs, the card says that it answered with an error.')
+        sub('When the source is down and the definition changed, the source comes first.', 'When the source is down and the definition changed, the source comes first. When the data is later than expected and the definition changed, the lateness comes first.')
         sub('When the definition changes, a link made before the change shows what the definition said before.', 'When the definition changes, the card says so to anyone with an earlier link.')
         sub('The card says how old it is and when to expect the next one: Data as of', 'The card says how old the number is when the query returns the time of its data: Data as of')
         sub('You see the current value, the current definition and the one before it.', 'You see the current value and the current definition. If your link was made with the previous definition, you see that one too.')
@@ -283,9 +290,11 @@ def edits(name, t):
         sub('<li>The owner and date of each definition, and a contact', '<li>The owner and date of each definition, who saved it, and a contact')   # the owner, 2026-12-29: the card names who changed it
         sub('its name, owner and the date</li>', 'its name, its owner, who deleted it and the date</li>')
         sub('We count how often a metric is opened, without who opened it.', 'We count how often a metric is opened, the state it showed and how often its source was opened, without who opened it.')   # the owner, 2026-12-26
+        sub('For people who sign in, we keep their name and work email.', 'For people who sign in, we keep their name and work email. For people who are invited, we keep the email address the invitation went to. If you send us a form, we keep what you wrote in it.')
         sub('and the time of the last successful run</li>', 'and the times of the last successful run and of its data</li>')
-        sub('who sign in, and how often a metric is opened, without who opened it</li>', 'who sign in. How often a metric is opened, the state it showed and how often its source was opened, without who opened it</li>')
+        sub('who sign in, and how often a metric is opened, without who opened it</li>', 'who sign in, the email of people who are invited, and what you send us in a form. How often a metric is opened, the state it showed and how often its source was opened, without who opened it</li>')
         sub('We keep only the time of the last successful run for each metric, and the next one replaces it', 'We keep only two times for each metric, the last successful run and the time of its data, and the next ones replace them')
+    if name == 'sign-in-signed-out.html': t = re.sub(r'(<input class="wf-field" id="wf-email")', r'\1 placeholder="you@company.com"', t)   # as on the first page of signing in
     return t
 
 def edit_line(t):   # the same line as on the other cards, after the definition
@@ -298,7 +307,7 @@ def sheet(m):
     return re.sub(r'(<main[^>]*>.*?<(?:div|p) class="banner)(?= |")(?! banner--sheet)', r'\1 banner--sheet', m, count=1, flags=re.S) if re.search(r'\n      <(?:div|p) class="banner', m) else m
 
 def define(name, m):   # the slot at the end of the line waits for the number the query returns; a saved metric runs nothing yet
-    look = {'define-metric': 'none', 'define-metric-running': 'try', 'define-metric-ran': 'on', 'define-metric-offline': 'on', 'define-metric-ran-empty': 'empty', 'define-metric-error': 'off', 'define-metric-error-source': 'off', 'define-metric-error-values': 'empty', 'define-metric-stopped': 'none'}.get(name[:-5])
+    look = {'define-metric': 'none', 'define-metric-running': 'try', 'define-metric-ran': 'on', 'define-metric-offline': 'on', 'define-metric-ran-empty': 'empty', 'define-metric-error': 'empty', 'define-metric-error-source': 'off', 'define-metric-error-values': 'empty', 'define-metric-stopped': 'none'}.get(name[:-5])
     if look: m = one(m, '</h1>', '</h1>' + DECOR[f'query {look}'])
     if 'Definition before August 3' in m: m = one(m, '<p>Distinct users with', '<p>Distinct <mark>users</mark> with')
     return sheet(one(m, '<main class="page">', '<main class="page page--wide page--form page--column">').replace('<label for=', '<label class="label" for='))
@@ -338,7 +347,7 @@ def pricing(m):   # few pay and any number read: the grounds and the drawing say
     return roles(m.replace('<details>', '<details class="disclosure">'))
 
 def document(m):
-    kinds = {'Later than expected': 'overdue', 'Source is down': 'down', 'Definition changed': 'changed', 'The query ran and returned nothing': 'empty', 'Data as of': 'asof'}
+    kinds = {'Queried at': 'untimed', 'Later than expected': 'overdue', 'Source is down': 'down', 'Definition changed': 'changed', 'The query ran and returned nothing': 'empty', 'Data as of': 'asof'}
     m = re.sub(r'<dt>(.*?)</dt>', lambda x: f'<dt data-kind="{kinds[x[1]]}">{x[1]}</dt>', m)   # the states of a number, each with its tape
     m = one(m, '<main class="page">', '<main class="page page--bands">').replace(' class="is-current"', '')
     m = m.replace('<label for=', '<label class="label" for=').replace('<textarea class="field"', '<textarea class="field field--text"').replace('<div class="form form--quiet">', '<div class="panel panel--large">').replace('<p class="toast">', '<p class="toast" role="status">')   # 6.7
@@ -484,7 +493,7 @@ def build(name):
 </head>
 {body}
 {m}
-{PEOPLE if name.startswith(("workspace", "sign-in")) else ''}<script src="_ctx.js"></script>{LENGTH if name.startswith(("number-card", "source-layer", "send")) or name.startswith(PRODUCT) else ''}{METRIC if name.startswith(("number-card", "source-layer", "send", "define-metric", "metric-registry")) else ''}{SHOW if name.startswith(PRODUCT) else ''}
+{PEOPLE if name.startswith(("workspace", "sign-in", "plan-and-seats")) else ''}<script src="_ctx.js"></script>{LENGTH if name.startswith(("number-card", "source-layer", "send")) or name.startswith(PRODUCT) else ''}{METRIC if name.startswith(("number-card", "source-layer", "send", "define-metric", "metric-registry")) else ''}{SHOW if name.startswith(PRODUCT) else ''}
 <script src="_nav.js"></script>
 </body>
 </html>
@@ -525,7 +534,7 @@ def shell(t):   # the header and the footer stand beside main, not in it; a page
     m = re.search(r'<main class="([^"]*)">(\s*<header class="(?:header|bar)".*?</header>)?(.*?)(<footer.*?</footer>)?\s*</main>', t, re.S)
     top = f'\n      <a class="skip" href="#main">Skip to content</a>{m[2]}' if m[2] else ''
     return t[:m.start()] + f'<div class="{m[1]}">{top}\n      <main id="main" tabindex="-1">{m[3].rstrip()}\n      </main>\n      {m[4] or ""}\n</div>' + t[m.end():]
-SAMPLE_WORDS = {'select count(distinct account_id) from fact_sessions where is_internal = false and ts > dateadd(day, -#, current_date)', 'select plan, count(distinct account_id) from fact_sessions where ts > dateadd(day, -#, current_date) group by plan', 'owner: priya raman, analytics.', 'from bigquery',
+SAMPLE_WORDS = {'select count(distinct account_id) from fact_sessions where is_internal = false and ts > dateadd(day, -#, current_date)', 'select plan, count(distinct account_id) from fact_sessions where ts > dateadd(day, -#, current_date) group by plan', 'from bigquery',
     'weekly active accounts, as it stands today: distinct accounts with at least one session in the last # days, counted on the account, not the user.'}   # what the example holds: a query, a name. The file of words has the sentence around them
 PAGES, bad, lost = {}, [], {}   # rows: the name of a list, its look is in the rows
 for f in files:   # compared with the wireframe under the old names, then written under the names of the system
@@ -552,6 +561,9 @@ KEEPS = ('If you save, cards already sent', 'read from this source')   # a banne
 for f in files:   # the rules of use that can be counted, architecture.md. Rules 6, 7 and 8 are for the eye
     t = re.search(r'<div class="page.*(?=<script src="_ctx)', open(f'{D}/{f}').read(), re.S)[0]
     has = lambda c, s=t: len(re.findall(rf'class="(?:[^"]* )?{c}(?: [^"]*)?"', s))
+    for tag in ('p', 'div'):
+        for b in whole(t, rf'<{tag} class="banner(?![^"]*banner--(?:info|blocked))[ "]', tag):
+            dark = [x for x in re.findall(r'class="(btn[^"]*)"', b) if 'btn--inverse' not in x]; assert not dark, f'{f}: a black button on a black banner, class="{dark[0]}". It wears btn--inverse, architecture.md, "A new screen in colour"'
     dialogs = whole(t, r'<section class="dialog[ "]', 'section'); rest = t
     for d in dialogs: rest = rest.replace(d, '')
     live = [x for x in re.findall(r'<(?:a|button)\b[^>]*class="[^"]*\bbtn--main(?![\w-])[^>]*>', t) if not re.search(r'\sdisabled\b|aria-disabled="true"', x)]
@@ -583,16 +595,39 @@ open(f'{D}/index.html', 'w').write('''<!doctype html>
 grey = {os.path.basename(f) for f in glob.glob(f'{W}/*.html')} - {'overview.html', 'index.html'}
 assert grey == set(files), f'{sorted(grey - set(files))}: a grey page that is not in the list "files" above'
 menu = set(re.findall(r"file:'([\w-]+\.html)'", open(f'{W}/_nav.js').read())); assert not grey - menu, f'{sorted(grey - menu)}: not in the registry, {W}/_nav.js. The panel and design/overview.html would not show it'
+assert not menu - grey, f'{sorted(menu - grey)}: on the menu of {W}/_nav.js and there is no such page'
 # the words: every sentence stands in microcopy.md, and none of them judges a number. voice.md
 plain = lambda s: re.sub(r'\d+', '#', re.sub(r'\s+', ' ', html.unescape(s))).strip().lower()
-said = plain(re.sub(r'[`*]', '', open('voice/docs/microcopy.md').read())); strange = {}
+anybody = lambda s: re.sub(r'Priya Raman|Ana Ferreira|sam@northwind\.com', 'Dana Reyes', s)   # one person of the example stands for any other
+def accepted():   # only what was accepted: the column "Was" is what a word is not any more, unless "Became" says unchanged
+    out, was, now = [], None, None
+    for l in open('voice/docs/microcopy.md').read().splitlines():
+        if not l.startswith('|'): was = None; out.append(l); continue
+        c = [x.strip() for x in l.strip().strip('|').split('|')]
+        if 'Was' in c and 'Became' in c: was, now = c.index('Was'), c.index('Became'); continue
+        if was is not None and len(c) > now and not c[now].lower().startswith(('unchanged', 'not ours')): c[was] = ''
+        out.append(' | '.join(c))
+    return plain(anybody(re.sub(r'[`*]', '', '\n'.join(out))))
+said = accepted(); strange = {}
+def read(part, f):
+    part = anybody(re.sub(r' - Plumb$', '', part))
+    for x in re.split(r'(?<=[.?!])\s+', plain(part).lstrip('› ')):
+        if re.search('[a-z]{3}', x) and x not in said: strange.setdefault(x, f)
 for f in files:
-    t = re.search(r'<main.*?</main>', open(f'{D}/{f}').read(), re.S)[0]
-    judged = re.findall(r'(?i)\b(?:un)?(?:verified|trusted|trustworthy|reliable|certified number)\b', re.sub(r'<[^>]*>', ' ', t)); assert not judged, f'{f}: {judged[0]}, a verdict on a number, voice.md'
-    for part in re.split(r'<[^>]*>', t):
-        for x in re.split(r'(?<=[.?!])\s+', plain(part).lstrip('› ')):
-            if re.search('[a-z]{3}', x) and x not in said: strange.setdefault(x, f)
+    t = open(f'{D}/{f}').read(); t = t[t.index('<title>'):]; flat = re.sub(r'<[^>]*>', ' ', t)
+    judged = re.findall(r'(?i)\b(?:un)?(?:verified|trusted|trustworthy|reliable|certified number)\b|\b(?:trust|health|quality|confidence) score\b|\d%? (?:trust|health|reliab|confiden)\w*', flat); assert not judged, f'{f}: {judged[0]}, a verdict on a number, voice.md'
+    assert 'data-theme' not in open(f'{D}/{f}').read(), f'{f}: the dark theme is not in the product, CLAUDE.md'
+    for part in re.split(r'<[^>]*>', t): read(part, f)
+    for part in re.findall(r'\b(?:placeholder|aria-label)="([^"]*)"', t): read(part, f)
+for f in ('_ctx.js', '_metrics.js', '_people.js'):   # what the scripts of the prototype put on a page
+    t = open(f'{D}/{f}').read(); t = re.sub(r'/\* metrics:start.*?metrics:end \*/', '', t, flags=re.S); t = re.sub(r'/\*.*?\*/|(?m:^\s*//.*$)', '', t, flags=re.S)
+    kept = re.findall(r'document\.cookie|localStorage|randomUUID|sendBeacon|fingerprint', t); assert not kept, f'{f}: {kept[0]}. Nothing that identifies a reader is stored, CLAUDE.md'
+    for part in re.findall(r"'((?:[^'\\\n]|\\.)*)'", t):
+        if re.match(r'[A-Z][a-z]+ ', part): read(part, f)
 assert set(strange) == SAMPLE_WORDS, f'words that microcopy.md does not have: { {k: v for k, v in strange.items() if k not in SAMPLE_WORDS} }, or an exception nobody needs: {SAMPLE_WORDS - set(strange)}'
+RINGS = {'main:focus{outline:0}', '.radio input:focus-visible{outline:0;box-shadow:none}'}   # the page itself, and a radio whose tile wears the ring
+rings = {m for f in glob.glob(f'{D}/system/**/*.css', recursive=True) for m in re.findall(r'(?m)[^{}\n]*\{[^{}]*outline(?:-style|-width)?:\s*(?:0|none)\b[^{}]*\}', re.sub(r'/\*.*?\*/', '', open(f).read(), flags=re.S))}
+assert {r.strip() for r in rings} == RINGS, f'a focus ring is taken away: { {r.strip() for r in rings} ^ RINGS }'
 print(len(files), 'copies, structural differences from the wireframes:', bad or 'none')
 print('classes without a rule in the system:', lost or 'none')
 if bad or lost: raise SystemExit(1)

@@ -66,6 +66,11 @@ window.DESIGN_NAV = [
       "done": true
      },
      {
+      "label": "The query no longer runs",
+      "file": "number-card-query-error.html",
+      "done": true
+     },
+     {
       "label": "Definition changed",
       "file": "number-card-definition-changed.html",
       "done": true
@@ -704,11 +709,12 @@ window.DESIGN_NAV = [
   function starts(to) { to = to && to.split(/[?#]/)[0].split('/').pop(); if (NEXT[to]) try { sessionStorage.setItem('plumb.started', to); } catch (e) {} }
   document.addEventListener('click', function (e) { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; var a = e.target.closest && e.target.closest('main a[href]'); if (a) starts(a.getAttribute('href')); });
   document.addEventListener('submit', function (e) { if (!e.defaultPrevented) starts(e.target.getAttribute('action')); });
+  function asks() { var q = new URLSearchParams(location.search); return q.get('to') || q.get('now') || (METRICS[q.get('metric')] || DRAWN).source; }   /* the source this run asks, _metrics.js */
   if (NEXT[here]) {
     var started = ''; try { started = sessionStorage.getItem('plumb.started'); sessionStorage.removeItem('plumb.started'); } catch (e) {}
     var on = started === here || (history.state && history.state.plumbStarted === here);
     if (on) history.replaceState({ plumbStarted: here }, '');
-    var next = here === 'connect-source-testing-bigquery.html' && /connect-source-existing-down/.test(document.referrer) ? 'connect-source-error-bigquery.html' : here === 'define-metric-running.html' && /[?&]metric=/.test(location.search) && !/changed=source/.test(location.search) && (METRICS[new URLSearchParams(location.search).get('metric')] || {}).down ? 'define-metric-error-source.html' : NEXT[here];   /* the source that is down fails its first test */
+    var next = here === 'connect-source-testing-bigquery.html' && /connect-source-existing-down/.test(document.referrer) ? 'connect-source-error-bigquery.html' : here === 'define-metric-running.html' && asks() === DOWN ? 'define-metric-error-source.html' : NEXT[here];   /* the source that is down fails its first test */
     if (on) {
       var wait = setTimeout(function () { location.replace(next + location.search); }, 2000);
       document.addEventListener('click', function (e) { if (e.target.closest('main a[href]')) clearTimeout(wait); });   /* "Stop the test" wins over the answer */

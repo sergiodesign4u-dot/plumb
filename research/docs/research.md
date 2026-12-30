@@ -88,7 +88,7 @@ Activation is necessary for the riskiest assumption and does not prove it: an op
 | Acquisition | Analyst | Qualified workspaces per week | 5 per week by month 3 | The public page renders the real card component, not a picture of it |
 | **Activation** | **Reader** | **Workspaces where a card is opened at least once outside the author's signed-in session within 7 days** | **50%** | **A card is readable through its link with no account** |
 | Retention | Reader | Metrics opened outside the author's signed-in session in week 1 that are opened again in week 4 | To be reset | One permanent URL per metric, and it is what copy gives you |
-| Revenue | Analyst | Activated workspaces buying a seat within 30 days | 20% | No metric limits and no reader seat; only analyst write access is billable |
+| Revenue | Analyst | Activated workspaces buying a seat within 30 days | 20% | No metric limits and no reader seat; only a person with access or an invitation is billable, 2026-12-30 |
 | Referral | Reader | Card opens per paid analyst seat, day 30 | To be reset | Anybody reading a card can send it on as a link in one action |
 
 **Corrected 2026-12-24.** Retention and Referral counted distinct readers, 35% returning and 8 per seat. Nothing that identifies a reader is stored, so neither could be computed. The two metrics above are what the anonymous counter of opens per metric can give. Opens are not people, and the old targets do not carry over. The referral decision, a reader inviting a reader within an email domain, is withdrawn: `ia/docs/pages/send.md` refuses invitations.

@@ -9,7 +9,16 @@
     if (/-error-domain/.test(here) && at) {
       main.querySelector('.banner b').textContent = at + ' is not set up with Plumb yet.'; form.elements.email.value = typed;
     }
-    if (form) form.addEventListener('submit', function () { form.action = /@northwind\.com$/i.test(form.elements.email.value.trim()) ? 'sign-in-loading.html' : 'sign-in-error-domain.html'; });
+    if (form && !form.elements.email.value) form.elements.email.value = (history.state && history.state.email) || '';   /* back to this page: the address is still there */
+    if (form) form.addEventListener('submit', function () { history.replaceState(Object.assign({}, history.state, { email: form.elements.email.value }), ''); form.action = /@northwind\.com$/i.test(form.elements.email.value.trim()) ? 'sign-in-loading.html' : 'sign-in-error-domain.html'; });
+    return;
+  }
+
+  /* Plan and seats counts the same people, and leads back to them */
+  if (/^plan-and-seats/.test(here)) {
+    var there = q.get('in'), n = there ? there.split(',').length : 0;
+    if (n) { main.querySelectorAll('.seats__count').forEach(function (c) { c.textContent = n + ' of 5 seats used'; });
+      main.querySelectorAll('a[href^=workspace]').forEach(function (a) { a.href = (n >= 5 ? 'workspace-no-seats.html' : 'workspace.html') + '?' + new URLSearchParams({ in: there }); }); }
     return;
   }
 
@@ -34,6 +43,7 @@
   function agree() {
     var all = rows(), admins = all.filter(function (r) { return role(r) === 'Admin' && name(r).indexOf('@') < 0; }), used = all.length + ' of ' + SEATS + ' seats used';
     main.querySelectorAll('.seats__count').forEach(function (c, i) { c.textContent = used; c.hidden = i > 0; });
+    main.querySelectorAll('a[href^=plan-and-seats]').forEach(function (a) { a.href = url('plan-and-seats.html', { in: list() }); });
     var say = main.querySelector('.form--line + .hint span'); if (say) say.textContent = used + '.';
     body.querySelectorAll('.member-row--why').forEach(function (w) { if (admins.length !== 1 || w.previousElementSibling !== admins[0]) w.remove(); });
     all.forEach(function (r) {
@@ -107,7 +117,7 @@
   });
   /* what was typed survives the question about another person */
   var hold = 'plumb.invite';
-  if (!d) window.addEventListener('pageshow', function () { try { if (!mail.value) mail.value = sessionStorage.getItem(hold) || ''; sessionStorage.removeItem(hold); } catch (e) {} });
-  body.addEventListener('click', function (e) { if (e.target.closest('.members__act a')) try { sessionStorage.setItem(hold, mail.value); } catch (x) {} });
+  if (!d) window.addEventListener('pageshow', function () { try { var h = JSON.parse(sessionStorage.getItem(hold) || 'null'); if (h && !mail.value) mail.value = h[0]; if (h) f.elements.role.value = h[1]; sessionStorage.removeItem(hold); } catch (e) {} });
+  body.addEventListener('click', function (e) { if (e.target.closest('.members__act a')) try { sessionStorage.setItem(hold, JSON.stringify([mail.value, f.elements.role.value])); } catch (x) {} });
   mail.addEventListener('input', function () { if (!msg) return; msg.remove(); msg = null; mail.classList.remove('field--error'); mail.removeAttribute('aria-invalid'); mail.removeAttribute('aria-describedby'); });
 })();

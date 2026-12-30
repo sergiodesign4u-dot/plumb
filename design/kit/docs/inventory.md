@@ -105,7 +105,7 @@ Rank is read from the markup and position. Emphasis (filled, outline, on ink) is
 
 | Control | Where | Decision |
 | --- | --- | --- |
-| "Where do I find this?" | 3.2, 4.4 | Leads nowhere. Out of the colour copies by the owner, 2026-12-24, until the documentation (6.4) exists |
+| "Where do I find this?" | 3.2, 4.4 | Leads nowhere. Out of the colour copies by the owner, 2026-12-24, until the documentation (6.4) answers it, stage 13 |
 | Account menu | analyst header | Part of the header, the only menu in the product |
 | Seats number with "Update seats" | 5.2 | One-off layout; the field itself is a variant of the one-line field |
 
