@@ -77,7 +77,7 @@ LOADS = {'_panel.js', '_nav.js', '_ctx.js'}; SHOWS = {'system/scripts/public-mot
 for f in glob.glob('design/*.html'):
     t = open(f).read(); assert not re.search(r'@keyframes|\b(?:transition|animation)(?:-\w+)*\s*:', t, re.I), f'{f}: movement in the file of a screen. It lives in the component, architecture.md'
     if f in ('design/overview.html', 'design/index.html'): continue   # the hub and its redirect
-    got = set(re.findall(r'<script[^>]*\bsrc="([^"]+)"', t)); may = LOADS | ({'system/scripts/value-length.js'} if re.match('design/(number-card|source-layer|send|product-page|cookie-notice)', f) else set()) | ({'_people.js'} if re.match('design/(workspace|sign-in|plan-and-seats)', f) else set()) | ({'_metrics.js'} if re.match('design/(number-card|source-layer|send|define-metric|metric-registry)', f) else set()) | (SHOWS if f.startswith(('design/product-page', 'design/cookie-notice')) else set()); assert got == may, f'{f}: {got ^ may}. The show belongs to the product page only, motion.md'
+    got = set(re.findall(r'<script[^>]*\bsrc="([^"]+)"', t)); may = LOADS | ({'system/scripts/value-length.js'} if re.match('design/(number-card|source-layer|send|define-metric|product-page|cookie-notice)', f) else set()) | ({'_people.js'} if re.match('design/(workspace|sign-in|plan-and-seats)', f) else set()) | ({'_metrics.js'} if re.match('design/(number-card|source-layer|send|define-metric|metric-registry)', f) else set()) | (SHOWS if f.startswith(('design/product-page', 'design/cookie-notice')) else set()); assert got == may, f'{f}: {got ^ may}. The show belongs to the product page only, motion.md'
 for f in ('design/_ctx.js', 'design/_people.js', 'design/_metrics.js'): assert not re.search(r'\bgsap\b|\.animate\(|\.style\.(?:transition|animation)|behavior:\s*.smooth', open(f).read(), re.I), f'{f}: moves something. A movement lives in the component, motion.md'
 for f, x in (('public-motion.js', "matchMedia().add('(prefers-reduced-motion: no-preference)'"), ('public-motion-first.js', "matchMedia('(prefers-reduced-motion: reduce)').matches) return")): assert x in open('design/system/scripts/' + f).read(), f'{f}: does not ask about less motion any more'
 for n in MOVES: assert any(f'var(--{n})' in t for t in CSS.values()), f'--{n}: no component reads it'
@@ -104,16 +104,28 @@ for f, t in CSS.items():
                 if len(steps(x)) == 1:
                     for c in re.findall(r'\.([a-z][\w-]*)', steps(x)[0]): OWN.setdefault(base(c), set()).add(f)
 PLACES = r'margin(?:-\w+)*|padding(?:-\w+)*|(?:max-|min-)?width|grid(?:-\w+)*|flex|align-self|justify-self|order|position|clip-path|display|--sheet'
-MAY = {('connection.css', 'animation'), ('hero.css', 'opacity')}; met = set()   # the bars stand still in a drawing that waits for nothing; the show hides what it brings in
+TAGS = {('header.css', '.header a'): 'the wordmark and the way to the search', ('header.css', '.header__nav a'): 'the two items of the menu', ('header.css', '.header__menu a'): 'the account corner',
+    ('side-list.css', '.side-list a'): 'the items of the list', ('side-list.css', '.side-list--line a'): 'the same, in a line', ('list-row.css', '.list__name a'): 'the name of a metric opens its card', ('list-row.css', '.list-row .list__name a'): 'the same, when the row is pointed at',
+    ('section.css', '.band--ink p a'): 'a link in the text on black', ('section.css', '.band__links a'): 'a row of links', ('footer.css', '.footer__columns a'): 'the links of a column', ('state.css', '.state a'): 'the step beside a state', ('breadcrumb.css', '.crumb a'): 'its ring stands over the neighbour',
+    ('link.css', 'a'): 'the file of the link itself', ('radio.css', '.radio input'): 'the circle is drawn here', ('attribution.css', '.attribution :last-child'): 'the contact, so a long address breaks', ('banner.css', '.steps []'): 'the step that runs now'}   # the living rules that dress a tag without a class: file and selector without its states, and what the tag is. None of them reaches a .btn, a .field or a .select
+def bare(x):   # the part a selector ends with has no class: does it reach a control that has a file of its own?
+    last = re.sub(r'\[[^\]]*\]', '[]', re.sub(r':(?:not|has)\((?:[^()]|\([^()]*\))*\)', '', x)); last = re.split(r'[\s>+~]+(?![^()]*\))', last.strip())[-1]
+    return not re.search(r'\.[a-z]', last) and bool(re.search(r'(?<![\w:-])(?:a|button|input|select|textarea)(?![\w-])|^(?:\*|\[|:(?!:|is\(|where\())', last))
+def plain(x): return ' '.join(re.sub(r'\[[^\]]*\]|::?[\w-]+(?:\([^()]*\))?', '', p) or p for p in re.split(r'[\s>+~]+(?![^()]*\))', re.sub(r'\[[^\]]*\]', '[]', re.sub(r':(?:not|has)\((?:[^()]|\([^()]*\))*\)', '', x)).strip()))
+MAY = {('connection.css', 'animation'), ('hero.css', 'opacity')}; met = set(); dressed = set()   # the bars stand still in a drawing that waits for nothing; the show hides what it brings in
 for f, t in CSS.items():
     if '/components/' not in f and '/patterns/' not in f: continue
     for s, d in flat(t):
+        assert ';' not in s and '&' not in s, f'{f}: a rule inside a rule, "{s[-60:]}". The checks below cannot read it: write the whole selector'
         for x in commas(s):
+            if bare(x):
+                odd = {p.split(':')[0].strip() for p in d.split(';') if p.strip() and not re.fullmatch(PLACES, p.split(':')[0].strip())}; k = (f.split('/')[-1], plain(x)); dressed |= {k} & set(TAGS) if odd else set()
+                assert not odd or k in TAGS, f'{f}: "{x}" gives a tag its look: {sorted(odd)}. The tag may be a button, a field or a link with a file of its own. A variant is a named modifier in that file, and a living exception goes into TAGS with its reason'
             if len(steps(x)) < 2 or not [c for c in re.findall(r'\.([a-z][\w-]*)', steps(x)[-1]) if f not in OWN.get(base(c), {f})]: continue
             odd = {p.split(':')[0].strip() for p in d.split(';') if p.strip() and not re.fullmatch(PLACES, p.split(':')[0].strip())}
             met |= {(f.split('/')[-1], p) for p in odd} & MAY; odd -= {p for g, p in MAY if g == f.split('/')[-1]}
             assert not odd, f'{f}: "{x}" gives another component its look: {sorted(odd)}. A variant is a named modifier in the file of that component'
-assert met == MAY, f'an exception that nothing needs any more: {MAY - met}'
+assert met == MAY and dressed == set(TAGS), f'an exception that nothing needs any more: {(MAY - met) | (set(TAGS) - dressed)}'
 # a size of text, a space, a corner: a name from tokens.css, not a number
 SIZED = r'(?:^|[;{\s])(font|font-size|(?:margin|padding)(?:-\w+)*|(?:row-|column-)?gap|border-radius):([^;}]+)'
 NUMBERS = {'attribution.css': {'-10px', '10px'}, 'breadcrumb.css': {'-.375rem', '.5rem', '.875rem'}, 'document.css': {'48px', '80px'}, 'form.css': {'2rem', '4.5rem'}, 'hero.css': {'56px', '140px'}, 'connection.css': {'-56px'}}   # optical corrections and three fluid gaps that were here before the check, 2026-12-29

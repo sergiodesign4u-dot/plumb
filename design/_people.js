@@ -72,7 +72,12 @@
     var drawn = d.querySelector('h2').textContent.slice(7, -1), n = who || drawn, go = d.querySelector('.btn--danger-main');
     var walk = document.createTreeWalker(d, NodeFilter.SHOW_TEXT), x;
     while ((x = walk.nextNode())) x.data = x.data.split(drawn).join(n).replace('own 7 metrics', 'own ' + (OWNS[n] || 7) + ' metrics');
-    go.href = n === 'Dana Reyes' ? 'sign-in-signed-out.html' : url('workspace-removed.html', { gone: n, in: list(n) });   /* a person who removes themselves is signed out */
+    if (q.get('role') === 'analyst') {   /* the person who is signed in gives up their own rights: the same question, and nothing is deleted, so nothing is red */
+      d.querySelector('h2').textContent = 'Make yourself an Analyst?';
+      d.querySelector('.dialog__text').textContent = 'You will not be able to manage people or seats. Only another admin can make you an admin again.';
+      d.querySelectorAll('.dialog__text ~ :not(.actions)').forEach(function (o) { o.remove(); });
+      go.textContent = 'Make me an Analyst'; go.className = go.className.replace('btn--danger-main', 'btn--main'); go.setAttribute('data-asks', ''); go.href = 'metric-registry.html?role=analyst';
+    } else go.href = n === 'Dana Reyes' ? 'sign-in-signed-out.html' : url('workspace-removed.html', { gone: n, in: list(n) });   /* a person who removes themselves is signed out */
   }
   var toast = main.querySelector('.toast');
   if (/-removed/.test(here) && q.get('gone')) toast.textContent = q.get('gone') + ' is removed. 1 more seat is free.';
@@ -86,10 +91,15 @@
 
   /* a role changes in its row, and the answer stands over the table */
   body.addEventListener('change', function (e) {
-    var r = e.target.closest('.member-row'), t = main.querySelector('.members').previousElementSibling, text = name(r) + ' is now an ' + role(r) + '.';
+    var r = e.target.closest('.member-row');
+    if (name(r) === 'Dana Reyes' && role(r) === 'Analyst') {   /* the way back needs another admin, so it is asked first. The role stays until the answer */
+      e.target.selectedIndex = 0; typedHere(); location.href = url('workspace-remove.html', { person: 'dana-reyes', role: 'analyst', in: list() }); return;
+    }
+    var t = main.querySelector('.members').previousElementSibling, text = name(r) + ' is now an ' + role(r) + '.';
     main.querySelectorAll('.toast').forEach(function (o) { if (o !== t) o.remove(); });   /* one message at a time, rule of use 9 */
     if (!t.classList.contains('toast')) { t = document.createElement('p'); t.className = 'toast'; t.setAttribute('role', 'status'); main.querySelector('.members').before(t); }
     var y = r.getBoundingClientRect().top; t.textContent = '\u00a0'; agree();
+    history.replaceState(history.state, '', here + '?' + new URLSearchParams({ in: list() }));   /* a reload keeps the role */
     window.scrollBy(0, r.getBoundingClientRect().top - y);   /* the row stays under the hand */
     setTimeout(function () { t.textContent = text; }, 60);   /* the live region is there before its words */
   });
@@ -118,6 +128,7 @@
   /* what was typed survives the question about another person */
   var hold = 'plumb.invite';
   if (!d) window.addEventListener('pageshow', function () { try { var h = JSON.parse(sessionStorage.getItem(hold) || 'null'); if (h && !mail.value) mail.value = h[0]; if (h) f.elements.role.value = h[1]; sessionStorage.removeItem(hold); } catch (e) {} });
-  body.addEventListener('click', function (e) { if (e.target.closest('.members__act a')) try { sessionStorage.setItem(hold, JSON.stringify([mail.value, f.elements.role.value])); } catch (x) {} });
+  function typedHere() { try { sessionStorage.setItem('plumb.invite', JSON.stringify([mail.value, f.elements.role.value])); } catch (x) {} }
+  body.addEventListener('click', function (e) { if (e.target.closest('.members__act a')) typedHere(); });
   mail.addEventListener('input', function () { if (!msg) return; msg.remove(); msg = null; mail.classList.remove('field--error'); mail.removeAttribute('aria-invalid'); mail.removeAttribute('aria-describedby'); });
 })();

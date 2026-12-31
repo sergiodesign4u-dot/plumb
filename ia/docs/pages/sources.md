@@ -86,6 +86,7 @@ The connection is the analyst's object and the card is the reader's, and **they 
 | **3.1** | The list | Rows sorted by name. No loading state for the table: it renders from our own store |
 | **3.5** | **No sources connected** | The structure retained, one sentence naming what stopped, one route |
 | | A row is down | Nothing on this page changes shape. The state column says so, in the reader's words |
+| | **A source was saved** | The list with a toast: "BigQuery, finance-prod is saved." A source that was down and passed its test is no longer "Source is down": the row says when it last ran, "Last successful run: 7:40 AM", until a metric asks it again. Its rows in the registry change when their cards are opened, because the registry asks nothing. Owner, 2026-12-31 |
 | | A source was deleted | The list without it, and a toast: "Snowflake, ANALYTICS.PROD is deleted." |
 
 ### What the row does, and what it does not

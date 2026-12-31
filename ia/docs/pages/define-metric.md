@@ -92,7 +92,7 @@ A definition in words does not compute anything. Something has to make the metri
 | --- | --- | --- |
 | **4.5** | **The definition runs against the source** | **Progress in place, naming what is being tried**, not a modal and not a progress bar over a one-step form. The form stays filled and visible behind it. **When it returns a value, the form shows the value and the time it was queried, and only then can the metric be saved**: the analyst sees the number before their name goes on it. An empty answer is the one exception, it warns and does not block Save. The value is not stored. **"Stop the query" stands where Run was**; it leads back to the form with what was typed, and an info message says that the metric, or the change, is not saved. Owner, 2026-12-29 |
 | **4.6** | **The definition does not run** | Banner at the top saying the attempt failed, **inline message on the field that caused it**, and **the form still filled in**. Both, and they are not alternatives |
-| **4.7** | **Editing, previous version retained** | The same form, plus the previous version visible, plus the consequence banner. **The banner stays through running, ran and error. When the query or the source changed, Save waits for a run.** See below |
+| **4.7** | **Editing, previous version retained** | The same form, plus the previous version visible, plus the consequence banner **from the moment the definition, the query or the source changes**, 2026-12-31. **The banner stays through running, ran and error. When the query or the source changed, Save waits for a run.** See below |
 | | Saved | Returns to node 4.1 with a toast. The analyst's toast, not the reader's |
 | | Offline | Saving needs a connection. A message says that the metric is not saved and to save it again when the connection is back. The form stays filled in. Words in `microcopy.md`, node 0.3 |
 | | A deletion failed | Back on the form, and a message says by name that the metric was not deleted, with "Try again" |
@@ -130,7 +130,11 @@ A definition cannot be saved without an owner, and nothing stops an owner from l
 
 **What is decided:** the owner may be somebody other than the person writing, because the person who knows the definition and the person who is answerable for it are not always the same.
 
-**A new owner is not a changed definition,** decided 2026-12-30. The number is the same: the card shows the new owner at once, "Defined on" keeps its date, sent links are not marked, and the consequence banner does not name it. Who changed the owner and when is stored.
+**A new owner is not a changed definition,** decided 2026-12-30. The number is the same: the card shows the new owner at once, "Defined on" keeps its date, sent links are not marked, and the consequence banner does not appear. Who changed the owner and when is stored. **A new name of the metric or a new contact marks no link either,** decided 2026-12-31.
+
+**A metric whose query does not run,** decided 2026-12-31. An analyst who comes from a card that says "Snowflake answered with an error" sees it on the form too, in a banner: "The query did not run. Snowflake answered with an error. Change the query, then run it again." The query carries the message of 4.6. Not drawn: the words go to stage 13.
+
+**Where "Table or view" on node 2.7 comes from,** decided 2026-12-31. An optional field of this form. A query may read several tables, so Plumb does not guess. Empty means that node 2.7 has no such row. Not drawn: stage 13.
 
 ### Delete, and what it does to a link
 

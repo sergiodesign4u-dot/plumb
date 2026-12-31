@@ -76,7 +76,7 @@
 
     <p><strong>In the MVP there is nobody to do this but us.</strong> Plumb creates the first workspace on request and adds its domain then, decided 2026-12-26. Self-serve sign-up stays outside the MVP.</p>
 
-    <p><strong>Seats appear on both sections, and for us that is structural rather than convenient.</strong> Our model charges for analysts and not for readers, so the seat count has to be visible <strong>at the moment somebody is added</strong>, or the price is discovered on an invoice a month later.</p>
+    <p><strong>Seats appear on both sections, and for us that is structural rather than convenient.</strong> Our model charges for people in the workspace and not for readers, so the seat count has to be visible <strong>at the moment somebody is added</strong>, or the price is discovered on an invoice a month later.</p>
 
     <div class="mocks">
       <div class="frame">
@@ -169,11 +169,13 @@
         <caption>States</caption>
         <thead><tr><th>State</th><th>What happens</th></tr></thead>
         <tbody>
-          <tr><td>Default</td><td>Members listed</td></tr>
+          <tr><td>Default</td><td>Members listed, for an Admin</td></tr>
+          <tr><td><strong>An Analyst on a direct link</strong></td><td>Goes to the registry, 4.1. The same for 5.2. No page of refusal</td></tr>
           <tr><td><strong>The last administrator</strong></td><td>Removal <strong>and a change of their own role</strong> are blocked inline, with the reason, before the action. The second half was added 2026-12-24: both end in a workspace nobody can run</td></tr>
           <tr><td><strong>Removing a person who owns metrics</strong></td><td>Allowed. The question says how many metrics they own. Cards keep their name until an Analyst or an Admin chooses another owner. Owner, 2026-12-30</td></tr>
           <tr><td><strong>Removing a person</strong></td><td>"Remove" asks first, in the dialog of node 2.8, by name</td></tr>
           <tr><td><strong>A role is changed</strong></td><td>At once, in the row. The answer stands over the table</td></tr>
+          <tr><td><strong>An admin gives up their own rights</strong></td><td>Asked first: "Make yourself an Analyst?" The way back needs another admin. Then the registry, 4.1, with "You are now an Analyst." Owner, 2026-12-31</td></tr>
           <tr><td><strong>An address that cannot be invited</strong></td><td>One line under the field: empty, not complete, already invited, or already a member</td></tr>
           <tr><td>Invitation pending</td><td>The row exists with its status, and it is not a second list. "Invitation sent to sam@northwind.com." answers every invitation, the one that takes the last seat too</td></tr>
           <tr><td><strong>An invitation is canceled</strong></td><td>The row goes, the seat is free, and the answer stands over the table: "Invitation to sam@northwind.com is canceled." Owner, 2026-12-30</td></tr>

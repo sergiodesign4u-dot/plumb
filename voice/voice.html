@@ -244,6 +244,7 @@
 <tr><td><strong>Ordinary, a number is there</strong></td><td>Its age and when to expect the next one. No praise, no badge</td><td class=pos>"Data as of 2:05 PM, 20 minutes ago. Expected hourly. Queried at 2:25 PM."</td><td class=neg>"Up to date"</td></tr>
 <tr><td><strong>A number, and no time from the query</strong></td><td>When it was queried, and nothing else. No age and no expected cadence</td><td class=pos>"Queried at 2:25 PM."</td><td class=neg>"Data as of 2:25 PM"</td></tr>
 <tr><td><strong>A number older than expected</strong></td><td>The age first, then that it is late, then since when. Never that it is wrong</td><td class=pos>"Data as of 9:05 AM, 5 hours ago. Later than expected."</td><td class=neg>"Stale", "Outdated"</td></tr>
+<tr><td><strong>The source answered with an error</strong></td><td>What happened and the last time it worked. Never "Source is down": it answered</td><td class=pos>"Snowflake answered with an error. Last successful run: 2:05 PM yesterday."</td><td class=neg>"Source is down"</td></tr>
 <tr><td><strong>Source is down</strong></td><td>What happened, the last time it worked, and what is still true</td><td class=pos>"Source is down. Last successful run: 2:05 PM yesterday."</td><td class=neg>"Unable to load data"</td></tr>
 <tr><td><strong>Definition changed</strong></td><td>That it changed, who and when, and <strong>what was different</strong></td><td class=pos>"The definition changed after this link was made. Dana Reyes changed it on August 3.", then both definitions in full</td><td class=neg>"This metric was updated"</td></tr>
 <tr><td><strong>Definition changed more than once</strong></td><td>That it changed more than once, and who changed it last and when. Then the current definition only, because we do not keep the one the link was made with</td><td class=pos>"The definition changed more than once since this link was made. Dana Reyes changed it last on August 3."</td><td class=neg>"The text is the same."</td></tr>
@@ -350,7 +351,7 @@
 </tbody></table></div>
 <p>Every page in <code>wireframes/</code> was read, so nothing is left uncovered. Global means rendered by a shared component or present on three or more different screens.</p>
 <h3>Where the screens disagree with themselves</h3>
-<p>Marked, not repaired. The canonical word for each is chosen at step 3.</p>
+<p>Marked at step 2. The word for each was chosen at step 3: <code>voice/docs/voice.md</code>, "Vocabulary".</p>
 <div class="tw" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th>Code</th><th>What it is about</th><th>How it diverges</th><th>Forms found</th><th>Strings marked</th></tr></thead><tbody>
 <tr><td>D1</td><td>The place the value comes from</td><td>"source", "warehouse", "connection" for one object</td><td>"Which warehouse"; "Sources &gt; New connection"; "Connect a source"</td><td>49</td></tr>
 <tr><td>D2</td><td>The person behind a definition</td><td>a noun and three verbs: "owner", "declared", "defined", "puts their name on"</td><td>"Owner"; "Declared by Dana Reyes, Analytics, on 3 August"; "Every number carries its source, its age and the person who defined it"</td><td>34</td></tr>
@@ -404,7 +405,7 @@
 <tr><td>Maintenance</td><td>7.3</td><td>1</td><td>step 7</td></tr>
 <tr><td>Cookie notice</td><td>7.4</td><td>1</td><td>step 7</td></tr>
 </tbody></table></div>
-<p><strong>21 screens, 53 pages.</strong> After the repair round of 2026-12-24 there are 69: one left, seventeen arrived. After stage 12 and the eighth audit there are 115. The table above is the census as it was taken.</p>
+<p><strong>21 screens, 53 pages.</strong> The table above is the census as it was taken. How many pages there are now: the end of <code>wireframes/docs/screens.md</code>.</p>
 <h3>Global</h3>
 <details class="inv"><summary>Shared by many screens<span>48</span></summary>
 <div class="tw" role="region" aria-label="Table" tabindex="0"><table class="strings"><thead><tr><th>Zone</th><th>Was</th><th>Became</th><th>Type</th><th>Lives in</th><th>Pages</th><th>Marks</th></tr></thead><tbody>
@@ -866,8 +867,8 @@
 </details>
 <details class="inv"><summary>Pricing<span>53</span></summary>
 <div class="tw" role="region" aria-label="Table" tabindex="0"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
-<tr><td class=neg>Plumb pricing: analysts pay, readers never do</td><td class=pos>unchanged</td><td>SEO title, keeps the intent</td><td><code>pricing</code></td></tr>
-<tr><td class=neg>Seats for the people who write metric definitions. Reading a number with its source, its age and its owner is free, and the metric count is not capped.</td><td class=pos>Seats for the people in your workspace. Reading a number with its source, its age and its owner is free, and the metric count is not capped.</td><td>vocabulary fits, 149 chars</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Plumb pricing: analysts pay, readers never do</td><td class=pos>unchanged, until 2026-12-31</td><td>SEO title, keeps the intent</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>Seats for the people who write metric definitions. Reading a number with its source, its age and its owner is free, and the metric count is not capped.</td><td class=pos>Seats for the people in your workspace. Reading a number with its source, its age and its owner is free, and the metric count is not capped.</td><td>vocabulary fits, 140 chars</td><td><code>pricing</code></td></tr>
 <tr><td class=neg>What Plumb costs, and what it never charges for</td><td class=pos>unchanged</td><td>SEO H1 from the node</td><td><code>pricing</code></td></tr>
 <tr><td class=neg>Seats for the people who write definitions. Everyone who reads a number is free.</td><td class=pos>You pay for each person in your workspace. Reading a number is free.</td><td>person as the actor. Owner, 2026-12-30</td><td><code>pricing</code></td></tr>
 <tr><td class=neg>Plumb charges for the people who define metrics, and for nobody else. An analyst who connects a source, writes what a metric means and puts their name on it holds a seat. Everyone who opens a number card, reads its definition, checks where the figure came from and passes it on does so without an account and without a licence.</td><td class=pos>A seat is for a person who can sign in to your workspace, or who is invited to it. A name on a metric does not take a seat. Anyone with the link can open the card, read the definition, see where the number came from and send it on. They do not need an account or a license.</td><td>D2, D3, D15, D18</td><td><code>pricing</code></td></tr>
@@ -1069,7 +1070,7 @@
 <tr><td class=neg>(nothing)</td><td class=pos>Skip to content</td><td>first stop of the keyboard on a page with a header, seen only then</td><td>every page in <code>design/</code> with a header or the public bar</td></tr>
 </tbody></table></div>
 </details>
-<details class="inv"><summary>States drawn at stage 12<span>85</span></summary>
+<details class="inv"><summary>States drawn at stage 12<span>109</span></summary>
 <p>Written at step 8 for states the IA names and stage 04 did not draw. They got their pages at stage 12, and the last column names the page. Names and addresses are examples.</p>
 <div class="tw" role="region" aria-label="Table" tabindex="0"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
 <tr><td class=neg>Toast after sign-out, node 0.3</td><td class=pos>You are signed out</td><td>success is the fact</td><td><code>sign-in-signed-out</code></td></tr>
@@ -1150,6 +1151,36 @@
 <tr><td class=neg>The name and work email of people who sign in.</td><td class=pos>The name and work email of people who sign in, the email of people who are invited, and what you send us in a form.</td><td>the same list, shorter</td><td><code>privacy</code>, <code>trust-security</code></td></tr>
 <tr><td class=neg>(nothing), names of controls that are read out and not seen, node 5.1</td><td class=pos>Role of Dana Reyes. Remove Dana Reyes. Cancel the invitation for Dana Reyes</td><td>the verb and the person, because the button shows only the verb</td><td><code>workspace</code> and its states</td></tr>
 <tr><td class=neg>An invitation holds a seat until it is accepted, a second time</td><td class=pos>(removed)</td><td>the sentence above says it</td><td><code>workspace-no-seats</code></td></tr>
+</tbody></table></div>
+<p><strong>Accepted by the owner, 2026-12-31, after the tenth audit.</strong></p>
+<div class="tw" role="region" aria-label="Table" tabindex="0"><table class="strings"><thead><tr><th>Was</th><th>Became</th><th>Rule</th><th>Pages</th></tr></thead><tbody>
+<tr><td class=neg>BigQuery refused the sign-in. Plumb reached BigQuery, so your network is not the cause. Check the service account and its key, then test the connection again.</td><td class=pos>Plumb could not reach BigQuery. Ask your network admin to allow 52.9.0.0/24, then test again.</td><td>a source that is down was not reached. A refused sign-in is an answer, node 0.4</td><td><code>connect-source-error-bigquery</code></td></tr>
+<tr><td class=neg>(nothing), a source is saved, node 3.1</td><td class=pos>BigQuery, finance-prod is saved.</td><td>the answer to Save, as for a metric</td><td>live, <code>sources</code></td></tr>
+<tr><td class=neg>(nothing), a source that was repaired and that no metric has asked yet, node 3.1</td><td class=pos>Last successful run: 7:40 AM</td><td>the test passed, so it is not down, and nothing ran on it since</td><td>live, <code>sources</code></td></tr>
+<tr><td class=neg>An account identifier, a user with read access, and a key or password.</td><td class=pos>An account identifier, a user with read access, and a key or password. In Snowflake, set a default warehouse and a default role for this user.</td><td>the form does not ask for them, so the person learns it before the test</td><td><code>connect-source</code> and its states, Snowflake</td></tr>
+<tr><td class=neg>(nothing), an admin gives up their own rights, node 5.1</td><td class=pos>Make yourself an Analyst? You will not be able to manage people or seats. Only another admin can make you an admin again. Make me an Analyst. Cancel</td><td>asked before the action, as when a person removes themselves. Nothing is deleted, so the button is not red</td><td>live, <code>workspace-remove</code></td></tr>
+<tr><td class=neg>(nothing), the answer to it, in the registry</td><td class=pos>You are now an Analyst.</td><td>what is true now</td><td>live, <code>metric-registry</code></td></tr>
+<tr><td class=neg>(nothing), the source answered with an error, a row of the registry, node 4.1</td><td class=pos>Snowflake answered with an error. Last successful run: 2:05 PM yesterday</td><td>the card says the same in full. Not "Source is down": the source answered</td><td>not drawn, stage 13</td></tr>
+<tr><td class=neg>(nothing), the form of a metric whose query does not run, node 4.7</td><td class=pos>The query did not run. Snowflake answered with an error. Change the query, then run it again.</td><td>what happened, then the step</td><td>not drawn, stage 13</td></tr>
+<tr><td class=neg>Plumb pricing: analysts pay, readers never do</td><td class=pos>Plumb pricing: pay for your workspace, readers are free</td><td>a seat is a person in the workspace, and an Admin takes one too</td><td><code>pricing</code></td></tr>
+<tr><td class=neg>The owner and date of each definition, who saved it, and a contact for questions if the owner gave one.</td><td class=pos>The owner and date of each definition, who saved it, who changed the owner and when, and a contact for questions if the owner gave one.</td><td>the full list of what we keep. A lawyer has not read it</td><td><code>privacy</code>, <code>trust-security</code></td></tr>
+<tr><td class=neg>For people who sign in, we keep their name and work email. For people who are invited, we keep the email address the invitation went to.</td><td class=pos>For people who sign in, we keep their name, work email and role. For people who are invited, we keep the email address the invitation went to and the role.</td><td>the same</td><td><code>privacy</code></td></tr>
+<tr><td class=neg>The name and work email of people who sign in, the email of people who are invited, and what you send us in a form.</td><td class=pos>The name, work email and role of people who sign in, the email and role of people who are invited, and what you send us in a form.</td><td>the same list, shorter</td><td><code>privacy</code>, <code>trust-security</code></td></tr>
+<tr><td class=neg>What does Plumb keep about the people who read a number?</td><td class=pos>What does Plumb keep about people?</td><td>the answer names four groups</td><td><code>privacy</code></td></tr>
+<tr><td class=neg>Ask for a workspace, over the answer</td><td class=pos>Request sent</td><td>the call is answered, as "Message sent"</td><td><code>support-workspace-sent</code></td></tr>
+<tr><td class=neg>Request a document under NDA, over the answer</td><td class=pos>Request sent</td><td>the same</td><td><code>trust-security-sent</code></td></tr>
+<tr><td class=neg>Your email address was not the problem.</td><td class=pos>Your email address is not the cause.</td><td>one thought, one sentence</td><td><code>sign-in-error</code></td></tr>
+<tr><td class=neg>select count(distinct account_id) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</td><td class=pos>select count(distinct account_id), max(ts) from fact_sessions where ts &gt; dateadd(day, -7, current_date)</td><td>customer content. The card says how old the number is, so the query returns the time</td><td><code>define-metric</code> and its states</td></tr>
+<tr><td class=neg>select count(distinct account_id) from fact_session where ts &gt; dateadd(day, -7, current_date)</td><td class=pos>select count(distinct account_id), max(ts) from fact_session where ts &gt; dateadd(day, -7, current_date)</td><td>the same</td><td><code>define-metric-error</code></td></tr>
+<tr><td class=neg>(nothing), the name of the menu for a screen reader</td><td class=pos>Main</td><td>it was on the pages and never in this file</td><td>every page with the header of the analyst</td></tr>
+</tbody></table></div>
+<p><strong>Age and cadence, for every place that names them.</strong> Accepted by the owner, 2026-12-31. Not drawn, stage 13.</p>
+<div class="tw" role="region" aria-label="Table" tabindex="0"><table class="strings"><thead><tr><th>Case</th><th>Words</th></tr></thead><tbody>
+<tr><td>the data is a day old or older</td><td>Data as of 2:05 PM on August 9, 3 days ago</td></tr>
+<tr><td>the cadence is every 15 minutes</td><td>Expected every 15 minutes</td></tr>
+<tr><td>the cadence is hourly</td><td>Expected hourly</td></tr>
+<tr><td>the cadence is daily</td><td>Expected daily</td></tr>
+<tr><td>the cadence is weekly</td><td>Expected weekly</td></tr>
 </tbody></table></div>
 <p><strong>The cards of the other eleven metrics, accepted by the owner, 2026-12-29.</strong> One page of the card takes the metric from its address. Names, owners and states are those of the registry. The numbers and the definitions are illustrative, and so are the names of the tables, added by batch 6. <code>design/_build.py</code> reads this table and writes it into <code>design/_metrics.js</code>.</p>
 <div class="tw" role="region" aria-label="Table" tabindex="0"><table class="strings"><thead><tr><th>Metric</th><th>Number</th><th>Definition</th><th>Owner</th><th>Source</th><th>Table or view</th></tr></thead><tbody>

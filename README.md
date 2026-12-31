@@ -30,7 +30,7 @@ This repository holds the whole design pipeline for the product, not just the re
 - `CLAUDE.md` - project rules, brief and boundary. Loaded in every session.
 - `docs/decisions.md` - decision log. What was done, why, what was rejected and on what grounds.
 - `ia/docs/pages/_template.md` - the empty form for a new node of the IA.
-- `design/_panel.js`, `design/kit/_theme.js` - run before the first paint: the panel is open or folded, the showcase is light or dark. Not a part of the product. What a product page does by itself is `design/_ctx.js`.
+- `design/_panel.js`, `design/kit/_theme.js` - run before the first paint: the panel is open or folded, the showcase is light or dark. Not a part of the product. What a product page does by itself is in `design/_ctx.js`, `design/_metrics.js`, `design/_people.js` and `design/system/scripts/`.
 - `AGENTS.md` - entry point for the external read-only auditor.
 - `_nav.js` - the single navigation registry of the project. Every page renders its sidebar from it.
 - `_nav.css` - the look of that sidebar, in one place.
@@ -56,7 +56,7 @@ The grey clickable prototype, and the last stop before the product has a visual 
 - `wireframes/<screen>.html` is the ordinary condition of a screen, `wireframes/<screen>-<state>.html` is one state. **Every state is its own page**, so the prototype navigates between them.
 - `wireframes/docs/screens.md` is the state matrix and the top line records the reference screen and the first flow. `conventions.md` is the contract, `critique.md` is the log of the critique.
 - `wireframes/_wf.css` is the single source of appearance and it stays grey. `wireframes/_nav.js` is the registry of screens and the global components.
-- **Frozen since stage 05 closed.** Voice was the last stage to edit it; the owner opened it on 2026-12-24 for the repair round after the audit and twice on 2026-12-26, for its notes and for the texts of its documents. Concept and UI colour COPIES of these screens in `design/`, and stage 12 rolled out the rest of the product from the same structure. It opened the folder for the new states, and so did the repairs after the eighth audit; it is frozen again.
+- **Frozen since stage 05 closed.** Voice was the last stage to edit it; since then only the owner opens it, and each time is written in `docs/decisions.md` and at the end of `screens.md`. Later stages colour COPIES of these screens in `design/`.
 
 ## Voice
 
@@ -85,12 +85,12 @@ How Plumb speaks. **Open [Voice](https://sergiodesign4u-dot.github.io/plumb/voic
 | Rollout | Done. All 21 screens are in colour, 113 pages with their states when the stage closed, 116 after the audits of 2026-12-30, in nine batches accepted by the owner. No state is left without a page. The third census read every control of the product; four readings of the whole and seven repairs: `design/kit/pixel-proof.html`, "Stage 12". Not tested on a real iPhone, with a screen reader or on a real reader |
 | Handoff | Not started |
 
-**Where we are, 2026-12-30.** Twelve stages of thirteen are closed, 01 to 12. All 21 screens are in colour, 116 pages with their states. **Next is stage 13, Handoff.** Its rows wait in `design/kit/docs/backlog.md`, "Stage 13".
+**Where we are, 2026-12-31.** Twelve stages of thirteen are closed, 01 to 12. All 21 screens are in colour, 116 pages with their states. **Next is stage 13, Handoff.** Its rows wait in `design/kit/docs/backlog.md`, "Stage 13".
 
 - **The interviews were not held.** The owner cannot hold them and opened stage 12 without them, 2026-12-29. So nobody outside the project has read the card, and the riskiest assumption is untested. The script and the cards stay ready in `research/interview.html`; they come before the release, and before a first talk its section "Before the first talk" applies.
 - **The log of stage 12:** batches, additions and why nobody saw them earlier are in `design/kit/docs/rollout.md`. `wireframes/` is frozen again. The accepted plan: [docs/plan-stage-12.html](docs/plan-stage-12.html), the closing check: [docs/audit-stage-12.html](docs/audit-stage-12.html), both in Russian.
 - **"ПОТІМ" in the sitemap** speaks of the release of the product and not of a stage of design, so those screens are in colour too. Confirmed by the owner, 2026-12-29.
-- **Audits, all in Russian, all repaired:** [01 to 05](docs/audit-2026-12-24.html), [01 to 07](docs/audit-2026-12-24-full.html), [first full](docs/audit-2026-12-26-full.html), [second](docs/audit-2026-12-26-second.html), [third](docs/audit-2026-12-27.html), [fourth](docs/audit-2026-12-28.html), [fifth](docs/audit-2026-12-28-second.html), which read stage 11 and the interview kit, [sixth](docs/audit-2026-12-29.html), which read the script of the interviews line by line, [seventh](docs/audit-2026-12-29-second.html), which added scripts that count the rules of use. **The eighth,** [before stage 13](docs/audit-2026-12-30.html), found 43 things. The owner accepted every recommendation, and 39 are repaired; the help link and three more wait in the backlog, "Stage 13". **The ninth,** [the same day](docs/audit-2026-12-30-second.html), read the paths beside those repairs and found 40 more. Again every recommendation was accepted; 39 are repaired and one waits for stage 13.
+- **Ten full audits, all in Russian:** `docs/audit-*.html`, one page each, with what was found and what it became. The decisions they led to are in `docs/decisions.md`. The last one is [the tenth](docs/audit-2026-12-31.html). What they left for later waits in the backlog, "Stage 13".
 - **Waiting for the owner:** the price of a seat and four choices about changing seats, laid out in [docs/analysis-update-seats.html](docs/analysis-update-seats.html), in Russian, before a first paying team; what a free reader sees when the source's own permissions restrict the number (question 7 in `research/docs/research.md`). Not urgent: every card of the MVP is readable.
 - **Open in the look:** whether readers see age in the tape and whether the orange reads as an error: nobody has been asked. Seen in Safari of the iPhone simulator, not on a real iPhone or with a screen reader. The product was tried in Firefox by a script, 2026-12-29.
 - **Open in the product:** nobody has read the words or tested the riskiest assumption (question 4); the privacy page promises no cookie for a person who opens a card and does not describe the cookies of the site.

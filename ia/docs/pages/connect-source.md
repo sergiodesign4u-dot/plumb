@@ -52,6 +52,7 @@ Snowflake, BigQuery and Postgres do not share a credential shape, so **there is 
 
 - **The order comes from the warehouse's own documentation**, not from us, because that is the order the person is copying from.
 - **The display name is last in every variant.** It is the only field on this form that is about us rather than about them. **The reader sees it too**, in the source row of node 2.7, so its hint says: "Readers see this name in the source section. Choose one your team will recognize."
+- **Snowflake: no fields for a warehouse, a role and a schema,** decided 2026-12-31. The block bank took all three from a competitor. The form asks the person to set a default warehouse and a default role for the Snowflake user, in "What you will need", and a query names its schema itself. Both are properties of a user there: `https://docs.snowflake.com/en/sql-reference/sql/create-user`, read as a search excerpt. What a session without a default warehouse answers is not checked `[?]`: check it before the build.
 - **Key and value pairs for extra options are refused in MVP.** An open-ended options grid is for a product supporting many drivers.
 
 ### Block 4, and the one field here that reaches the reader
@@ -94,7 +95,7 @@ The bank took a constraint from PowerMetrics: **first day of week and time zone 
 | | **Stopped** | "Stop the test" stands where Test was. It leads back to the form with what was typed, and an info message says that the source, or the change, is not saved. Owner, 2026-12-29 |
 | | **Replacing the key** | "Replace" opens an empty field for the new key with **Cancel** beside it. Cancel brings back "Set, not shown", and the old key stays. A new key waits for a test like any changed field. Decided 2026-12-30 |
 | **3.4** | **Failed** | Banner at the top, inline message on the field that caused it, **and the form still filled in** |
-| | Saved | **First connection in a workspace: to 4.2**, the empty registry. Returning: to 3.1 |
+| | Saved | **First connection in a workspace: to 4.2**, the empty registry. Returning: to 3.1, which answers "BigQuery, finance-prod is saved." |
 
 ### 3.4, and the map said two halves where testing finds three
 

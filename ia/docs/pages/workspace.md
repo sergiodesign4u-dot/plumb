@@ -64,7 +64,7 @@
 
 ### Block 3 of 5.1 is where the two sections are actually one
 
-Supercut shows seats beside the member list. **We take that, and for us it is structural rather than convenient:** our model charges for analysts and not for readers, so **the seat count has to be visible at the moment somebody is added**, or the price is discovered on an invoice a month later.
+Supercut shows seats beside the member list. **We take that, and for us it is structural rather than convenient:** our model charges for people in the workspace and not for readers, so **the seat count has to be visible at the moment somebody is added**, or the price is discovered on an invoice a month later.
 
 ### Roles, and the one that does not exist
 
@@ -121,6 +121,7 @@ Butter shows an error toast: you cannot remove the last admin. **We take the rul
 | **Removing a person who owns metrics** | Allowed. The question says how many metrics they own. Cards keep their name until an Analyst or an Admin chooses another owner. Owner, 2026-12-30 |
 | **Removing a person** | "Remove" asks first, in the dialog of node 2.8, by name |
 | **A role is changed** | At once, in the row. The answer stands over the table |
+| **An admin gives up their own rights** | Asked first, in the dialog of node 2.8: "Make yourself an Analyst?" The way back needs another admin. Then the registry, 4.1, with "You are now an Analyst." The button is not red, because nothing is deleted. Owner, 2026-12-31 |
 | **An address that cannot be invited** | One line under the field: empty, not complete, already invited, or already a member |
 | Invitation pending | The row exists with its status, and it is not a second list. "Invitation sent to sam@northwind.com." answers every invitation, the one that takes the last seat too |
 | **An invitation is canceled** | The row goes, the seat is free, and the answer stands over the table: "Invitation to sam@northwind.com is canceled." Owner, 2026-12-30 |

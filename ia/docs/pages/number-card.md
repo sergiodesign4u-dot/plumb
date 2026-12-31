@@ -25,7 +25,7 @@
 
 ## URL and breadcrumbs
 
-- **Permanent URL, one per metric:** `/m/<stable-id>`
+- **Permanent URL, one per metric:** `/m/<stable-id>`. The id is random and long, at least 128 bits, because the card needs no account and the address is all that protects it. The six characters on the drawn pages, `8f2c41`, are a picture and not the format. 2026-12-31
 - **No slug from the metric name.** A slug derived from a name that can change is either a broken promise of permanence or a redirect to maintain forever. The name is on the page, where it can change freely
 - **A sent link carries the moment of reading:** `/m/<stable-id>?v=<definition-version>&t=<sent-at>`. Entity E6 settled this at the base layer: the moment travels **encoded in the link**, and a reading is not a stored object, because the reader has no account and we store nothing about them
 - **Breadcrumbs:** none. A breadcrumb implies a hierarchy the reader is inside, and they are not inside anything
@@ -43,7 +43,7 @@ Composition from `ia/docs/blocks.md`, type T1. Order reasoned from 360.
 | 2 | **The value**, or the named absence of one | Main job | Design principle 1: never bare |
 | 3 | **The state line**: data as of, relative age, expected cadence, when the source was queried, or the named trouble in words | Main job | Vocabulary from node 0.4. **Directly beside the value, not in a footer and not in a tooltip** |
 | 4 | **The definition, in words** | Main job | Design principle 3: the definition is the main object. Visible, never collapsed |
-| 5 | **Attribution**: who declared this definition and when, and **a contact for questions when the owner gave one** (node 4.4) | R1, and P2's social job | Design principle 5 |
+| 5 | **Attribution**: who owns this definition and when it was defined, and **a contact for questions when the owner gave one** (node 4.4) | R1, and P2's social job | Design principle 5 |
 | 6 | **Where this number came from**: one line present, the full label and value grid opens on one action | Main job, depth | Node 2.7. Design principle 4 |
 | 7 | **Send this number** | R2 from the sender's side | Node 2.8 |
 | 8 | **Footer**, node 0.2 | Legal, identity | Minimal. This is the only footer a reader ever sees |

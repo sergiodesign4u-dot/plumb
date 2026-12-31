@@ -317,7 +317,7 @@ window.DESIGN_NAV = [
       "done": true
      },
      {
-      "label": "BigQuery: sign-in refused",
+      "label": "BigQuery: could not be reached",
       "file": "connect-source-error-bigquery.html",
       "done": true
      },
@@ -709,12 +709,14 @@ window.DESIGN_NAV = [
   function starts(to) { to = to && to.split(/[?#]/)[0].split('/').pop(); if (NEXT[to]) try { sessionStorage.setItem('plumb.started', to); } catch (e) {} }
   document.addEventListener('click', function (e) { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; var a = e.target.closest && e.target.closest('main a[href]'); if (a) starts(a.getAttribute('href')); });
   document.addEventListener('submit', function (e) { if (!e.defaultPrevented) starts(e.target.getAttribute('action')); });
+  var up = ''; try { up = sessionStorage.getItem('plumb.repaired') || ''; } catch (e) {}   /* BigQuery was tested and saved, _ctx.js */
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.dn a[href]')) try { sessionStorage.removeItem('plumb.repaired'); } catch (x) {} });   /* a page opened from the list is as it is drawn */
   function asks() { var q = new URLSearchParams(location.search); return q.get('to') || q.get('now') || (METRICS[q.get('metric')] || DRAWN).source; }   /* the source this run asks, _metrics.js */
   if (NEXT[here]) {
     var started = ''; try { started = sessionStorage.getItem('plumb.started'); sessionStorage.removeItem('plumb.started'); } catch (e) {}
     var on = started === here || (history.state && history.state.plumbStarted === here);
     if (on) history.replaceState({ plumbStarted: here }, '');
-    var next = here === 'connect-source-testing-bigquery.html' && /connect-source-existing-down/.test(document.referrer) ? 'connect-source-error-bigquery.html' : here === 'define-metric-running.html' && asks() === DOWN ? 'define-metric-error-source.html' : NEXT[here];   /* the source that is down fails its first test */
+    var next = here === 'connect-source-testing-bigquery.html' && /connect-source-existing-down/.test(document.referrer) ? 'connect-source-error-bigquery.html' : here === 'define-metric-running.html' && asks() === DOWN && !up ? 'define-metric-error-source.html' : NEXT[here];   /* the source that is down fails its first test */
     if (on) {
       var wait = setTimeout(function () { location.replace(next + location.search); }, 2000);
       document.addEventListener('click', function (e) { if (e.target.closest('main a[href]')) clearTimeout(wait); });   /* "Stop the test" wins over the answer */

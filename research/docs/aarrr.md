@@ -60,7 +60,7 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 **Mechanics**
 
 - The analyst writes a definition once, names an owner, and gets a link.
-- The link opens a card carrying the value, its age in relative time with the expected cadence, the source in one line, the definition, and who declared it and when (`lean-ux-canvas.md`, block 5).
+- The link opens a card carrying the value, its age in relative time with the expected cadence, the source in one line, the definition, and who owns it and when it was defined (`lean-ux-canvas.md`, block 5).
 - If something is wrong, the card says which kind of wrong: stale, source down, definition changed after this was saved. Three states, three treatments, never one red badge (`benchmark.md`, mechanism 1).
 
 **Hypotheses**
@@ -151,7 +151,7 @@ Written on 2026-08-11 from `CLAUDE.md`, `research/docs/competitors.md`, `researc
 **Mechanics**
 
 - Every shared card is the product demo. A reader who opens one has seen the whole argument, which is why the same component serves the marketing page (Acquisition decision above).
-- Attribution is the social object. The card names who declared the definition and when, which turns "I do not trust this number" into "I will ask this person", a far cheaper action.
+- Attribution is the social object. The card names who owns the definition and when it was defined, which turns "I do not trust this number" into "I will ask this person", a far cheaper action.
 - Reader to reader spread inside a company: a card forwarded in a thread costs us nothing and adds a reader per forward.
 
 **Hypotheses**

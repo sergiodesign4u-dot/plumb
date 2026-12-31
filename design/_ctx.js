@@ -27,6 +27,20 @@
     none = sessionStorage.getItem('plumb.nosource');
   } catch (e) {}
   if (f && !none && /^connect-source-connected/.test(here)) f.setAttribute('action', f.getAttribute('data-wf-edit-action'));
+
+  /* BigQuery is down until a person tests it and saves it, node 3.1. The list then says when it last ran, and its metrics answer when they are opened, _metrics.js. */
+  if (f && /^connect-source-connected-bigquery/.test(here)) f.addEventListener('submit', function () { if (!/^sources/.test(f.getAttribute('action'))) return; try { sessionStorage.setItem('plumb.repaired', sessionStorage.getItem('plumb.repaired') || ','); } catch (e) {} });
+  var q = new URLSearchParams(location.search), main = document.querySelector('main'), up = '', news = '';
+  try { up = sessionStorage.getItem('plumb.repaired') || ''; } catch (e) {}
+  if (here === 'sources.html' && up) main.querySelectorAll('a[href^="connect-source-existing-down"]').forEach(function (a) {
+    var c = a.closest('.list-row').querySelector('.list__state'), t = c.querySelector('.tape');
+    a.href = 'connect-source-connected-bigquery.html?ctx=edit';
+    t.setAttribute('data-state', up.length > 1 ? '' : 'late'); if (up.length > 1) t.removeAttribute('data-state');
+    c.replaceChildren('Last successful run: ' + (up.length > 1 ? '2:05 PM, 20 minutes ago' : '7:40 AM'), t);
+  });
+  if (here === 'sources.html' && q.get('name')) news = q.get('name') + ' is saved.';
+  if (here === 'metric-registry.html' && q.get('role') === 'analyst') news = 'You are now an Analyst.';   /* node 5.1: an analyst has no way into People */
+  if (news) { var p = document.createElement('p'); p.className = 'toast toast--strip'; p.setAttribute('role', 'status'); main.prepend(p); setTimeout(function () { p.textContent = news; }, 60); p.textContent = '\u00a0'; }
 })();
 
 /* A control that is blocked but can be reached by the keyboard, so its reason is read out: it does nothing. */
@@ -89,7 +103,8 @@ document.addEventListener('click', function (e) {
     if (/\/send[^/]*$/.test(from)) b = document.querySelector('.card > .actions a');
     if (/\/source-layer[^/]*$/.test(from)) b = document.querySelector('.card .source-line a');
     if (/\/(define-metric|connect-source)-delete[^/]*$/.test(from)) b = document.querySelector('.btn--danger');
-    if (/\/workspace-remove[^/]*$/.test(from)) { var gone = /person=([\w-]+)/.exec(from); b = [].filter.call(document.querySelectorAll('.members__act a'), function (a) { return gone && a.href.indexOf('person=' + gone[1] + '&') > 0; })[0]; }
+    if (/\/workspace-remove.*role=analyst/.test(from)) b = document.querySelector('.members__role select');   /* the first row is the person who is signed in */
+    else if (/\/workspace-remove[^/]*$/.test(from)) { var gone = /person=([\w-]+)/.exec(from); b = [].filter.call(document.querySelectorAll('.members__act a'), function (a) { return gone && a.href.indexOf('person=' + gone[1] + '&') > 0; })[0]; }
     if (b) { b.focus({ preventScroll: true }); setTimeout(function () { var q = b.getBoundingClientRect(); if (q.top < 8 || q.bottom > innerHeight - 8) b.scrollIntoView({ block: 'center' }); }, 60); }   /* after the browser has put the page back */
     return;
   }
@@ -105,7 +120,7 @@ document.addEventListener('click', function (e) {
   });
   document.querySelectorAll('.behind, .crumb, .skip, .header, .footer').forEach(function (e) { e.inert = true; });
   /* a deletion starts on Cancel */
-  (d.querySelector('.btn--danger-main') ? close : links[0]).focus({ preventScroll: true });
+  (d.querySelector('.btn--danger-main, [data-asks]') ? close : links[0]).focus({ preventScroll: true });
   if (!links[0].href) getSelection().selectAllChildren(links[0]);   /* the button cannot copy: the link is selected, so one key copies it */
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { close.click(); return; }

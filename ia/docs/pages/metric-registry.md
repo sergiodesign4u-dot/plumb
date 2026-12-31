@@ -79,8 +79,8 @@ The card queries the source at read time. **The registry does not, and must not.
 | Question | Answer |
 | --- | --- |
 | What does it reach | **Name and definition text.** dbt searches column names, warehouse relations and code as well, and those are not ours to search: we hold metadata only |
-| Where is it | Persistent affordance in the global bar, node 0.1, reachable by typing `/` from any analyst screen. **It is not a navigation item and has no page of its own** |
-| What does Enter do | Jumps to the card when there is exactly one match, otherwise renders 4.3 |
+| Where is it | Persistent affordance in the global bar, node 0.1. **It is not a navigation item and has no page of its own** |
+| What does Enter do | Jumps to the card when there is exactly one match, otherwise renders 4.3. **There is no key `/` for search,** decided 2026-12-31: a shortcut of one character gets in the way of people who control the computer by voice |
 | What is the pre-query state | **The list itself.** Secoda opens search on popular resources and personal recent searches; a registry small enough to read is better than a ranked selection of it, and the analyst usually knows the name they want |
 | What counts as a match | The words as typed, standing together. Capital letters do not matter, and neither do spaces at the ends or doubled spaces. Decided 2026-12-30 |
 | The metrics did not load | Search is blocked, with the reason beside it, rather than returning an empty result |

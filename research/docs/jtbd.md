@@ -168,7 +168,7 @@ Different input from the matrix, as required: the inventory is the Solutions blo
 
 | Feature in the inventory | Maps to |
 | --- | --- |
-| One data source connection | The main job, as a **precondition**: without a source there is no number with an age |
+| One data source connection, one is enough to start | The main job, as a **precondition**: without a source there is no number with an age |
 | Metric registry with definition and owner | R5, R2 |
 | Number card with provenance | Main |
 | Freshness and breakage states | Main, R3, R4 |

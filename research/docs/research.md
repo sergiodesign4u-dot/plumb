@@ -55,7 +55,7 @@ All three descriptions come from the brief in `CLAUDE.md`, not from observation.
 - Reader: when I am about to paste a number into a deck, I want to know in a few seconds whether it still holds, so I am not caught out in front of leadership.
 - Analyst: when I am asked for the third time this week why two dashboards disagree, I want to answer once and have the answer stay answered.
 
-**Business model.** Seat-based, analyst seats paid, readers free, no cap on metric count. Readers never pay: decided by the owner on 2026-12-24, where stage 01 still allowed a near-zero price. The reasoning is mechanical rather than generous: the value of Plumb grows with the number of people who see a number with its provenance, so charging per reader taxes our own growth mechanism, and charging per metric taxes filling the registry, which activation depends on.
+**Business model.** Seat-based, a seat for each person with access or an invitation, readers free, no cap on metric count. Readers never pay: decided by the owner on 2026-12-24, where stage 01 still allowed a near-zero price. The reasoning is mechanical rather than generous: the value of Plumb grows with the number of people who see a number with its provenance, so charging per reader taxes our own growth mechanism, and charging per metric taxes filling the registry, which activation depends on.
 
 **Riskiest assumption.**
 
@@ -342,7 +342,7 @@ Added 2026-12-24 at stage 05 step 2, to find where the category sounds the same.
 3. **Doubt is a grade, an incident or an alert.** Each one tells the reader how to feel about the data or gives an engineer a task. None is worded for a person about to repeat the number.
 4. **In the headlines and lead lines read here, nobody names a person or a date.**
 
-**Where we differ through voice:** we do not say "trusted". We say what was counted, when it was read and who declared it. This feeds principle 1 in `voice/docs/voice.md`.
+**Where we differ through voice:** we do not say "trusted". We say what was counted, when it was read and who owns it. This feeds principle 1 in `voice/docs/voice.md`.
 
 **Limits.** Homepages show how a product sells, not how its interface speaks, and the interfaces sit behind accounts. Only the headline, the lead line, the first section headings and the visible buttons were read. **Two routes failed:** `support.powermetrics.app` answered 403 to the browser, so its badge wording rests on the 2026-08-11 visit; `www.selectstar.com` now redirects to `snowflake.com`, which showed a bot check. Why it redirects was not verified.
 

@@ -24,7 +24,7 @@ Every page in `wireframes/` was read, so nothing is left uncovered. Global means
 
 ## Where the screens disagree with themselves
 
-Marked, not repaired. The canonical word for each is chosen at step 3.
+Marked at step 2. The word for each was chosen at step 3: `voice/docs/voice.md`, "Vocabulary".
 
 | Code | What it is about | How it diverges | Forms found | Strings marked |
 | --- | --- | --- | --- | --- |
@@ -86,7 +86,7 @@ Taken from the registry in `wireframes/_nav.js`, not from the folder, so a missi
 | Maintenance | 7.3 | 1 | step 7 |
 | Cookie notice | 7.4 | 1 | step 7 |
 
-**21 screens, 53 pages.** After the repair round of 2026-12-24 there are 69: one left, seventeen arrived. After stage 12 and the eighth audit there are 115. The table above is the census as it was taken.
+**21 screens, 53 pages.** The table above is the census as it was taken. How many pages there are now: the end of `wireframes/docs/screens.md`.
 
 ## Global
 
@@ -569,8 +569,8 @@ Every string that lives on one or two screens, as it was and as it is now. `unch
 
 | Was | Became | Rule | Pages |
 | --- | --- | --- | --- |
-| Plumb pricing: analysts pay, readers never do | unchanged | SEO title, keeps the intent | `pricing` |
-| Seats for the people who write metric definitions. Reading a number with its source, its age and its owner is free, and the metric count is not capped. | Seats for the people in your workspace. Reading a number with its source, its age and its owner is free, and the metric count is not capped. | vocabulary fits, 149 chars | `pricing` |
+| Plumb pricing: analysts pay, readers never do | unchanged, until 2026-12-31 | SEO title, keeps the intent | `pricing` |
+| Seats for the people who write metric definitions. Reading a number with its source, its age and its owner is free, and the metric count is not capped. | Seats for the people in your workspace. Reading a number with its source, its age and its owner is free, and the metric count is not capped. | vocabulary fits, 140 chars | `pricing` |
 | What Plumb costs, and what it never charges for | unchanged | SEO H1 from the node | `pricing` |
 | Seats for the people who write definitions. Everyone who reads a number is free. | You pay for each person in your workspace. Reading a number is free. | person as the actor. Owner, 2026-12-30 | `pricing` |
 | Plumb charges for the people who define metrics, and for nobody else. An analyst who connects a source, writes what a metric means and puts their name on it holds a seat. Everyone who opens a number card, reads its definition, checks where the figure came from and passes it on does so without an account and without a licence. | A seat is for a person who can sign in to your workspace, or who is invited to it. A name on a metric does not take a seat. Anyone with the link can open the card, read the definition, see where the number came from and send it on. They do not need an account or a license. | D2, D3, D15, D18 | `pricing` |
@@ -876,6 +876,40 @@ Written at step 8 for states the IA names and stage 04 did not draw. They got th
 | The name and work email of people who sign in. | The name and work email of people who sign in, the email of people who are invited, and what you send us in a form. | the same list, shorter | `privacy`, `trust-security` |
 | (nothing), names of controls that are read out and not seen, node 5.1 | Role of Dana Reyes. Remove Dana Reyes. Cancel the invitation for Dana Reyes | the verb and the person, because the button shows only the verb | `workspace` and its states |
 | An invitation holds a seat until it is accepted, a second time | (removed) | the sentence above says it | `workspace-no-seats` |
+
+**Accepted by the owner, 2026-12-31, after the tenth audit.**
+
+| Was | Became | Rule | Pages |
+| --- | --- | --- | --- |
+| BigQuery refused the sign-in. Plumb reached BigQuery, so your network is not the cause. Check the service account and its key, then test the connection again. | Plumb could not reach BigQuery. Ask your network admin to allow 52.9.0.0/24, then test again. | a source that is down was not reached. A refused sign-in is an answer, node 0.4 | `connect-source-error-bigquery` |
+| (nothing), a source is saved, node 3.1 | BigQuery, finance-prod is saved. | the answer to Save, as for a metric | live, `sources` |
+| (nothing), a source that was repaired and that no metric has asked yet, node 3.1 | Last successful run: 7:40 AM | the test passed, so it is not down, and nothing ran on it since | live, `sources` |
+| An account identifier, a user with read access, and a key or password. | An account identifier, a user with read access, and a key or password. In Snowflake, set a default warehouse and a default role for this user. | the form does not ask for them, so the person learns it before the test | `connect-source` and its states, Snowflake |
+| (nothing), an admin gives up their own rights, node 5.1 | Make yourself an Analyst? You will not be able to manage people or seats. Only another admin can make you an admin again. Make me an Analyst. Cancel | asked before the action, as when a person removes themselves. Nothing is deleted, so the button is not red | live, `workspace-remove` |
+| (nothing), the answer to it, in the registry | You are now an Analyst. | what is true now | live, `metric-registry` |
+| (nothing), the source answered with an error, a row of the registry, node 4.1 | Snowflake answered with an error. Last successful run: 2:05 PM yesterday | the card says the same in full. Not "Source is down": the source answered | not drawn, stage 13 |
+| (nothing), the form of a metric whose query does not run, node 4.7 | The query did not run. Snowflake answered with an error. Change the query, then run it again. | what happened, then the step | not drawn, stage 13 |
+| Plumb pricing: analysts pay, readers never do | Plumb pricing: pay for your workspace, readers are free | a seat is a person in the workspace, and an Admin takes one too | `pricing` |
+| The owner and date of each definition, who saved it, and a contact for questions if the owner gave one. | The owner and date of each definition, who saved it, who changed the owner and when, and a contact for questions if the owner gave one. | the full list of what we keep. A lawyer has not read it | `privacy`, `trust-security` |
+| For people who sign in, we keep their name and work email. For people who are invited, we keep the email address the invitation went to. | For people who sign in, we keep their name, work email and role. For people who are invited, we keep the email address the invitation went to and the role. | the same | `privacy` |
+| The name and work email of people who sign in, the email of people who are invited, and what you send us in a form. | The name, work email and role of people who sign in, the email and role of people who are invited, and what you send us in a form. | the same list, shorter | `privacy`, `trust-security` |
+| What does Plumb keep about the people who read a number? | What does Plumb keep about people? | the answer names four groups | `privacy` |
+| Ask for a workspace, over the answer | Request sent | the call is answered, as "Message sent" | `support-workspace-sent` |
+| Request a document under NDA, over the answer | Request sent | the same | `trust-security-sent` |
+| Your email address was not the problem. | Your email address is not the cause. | one thought, one sentence | `sign-in-error` |
+| select count(distinct account_id) from fact_sessions where ts > dateadd(day, -7, current_date) | select count(distinct account_id), max(ts) from fact_sessions where ts > dateadd(day, -7, current_date) | customer content. The card says how old the number is, so the query returns the time | `define-metric` and its states |
+| select count(distinct account_id) from fact_session where ts > dateadd(day, -7, current_date) | select count(distinct account_id), max(ts) from fact_session where ts > dateadd(day, -7, current_date) | the same | `define-metric-error` |
+| (nothing), the name of the menu for a screen reader | Main | it was on the pages and never in this file | every page with the header of the analyst |
+
+**Age and cadence, for every place that names them.** Accepted by the owner, 2026-12-31. Not drawn, stage 13.
+
+| Case | Words |
+| --- | --- |
+| the data is a day old or older | Data as of 2:05 PM on August 9, 3 days ago |
+| the cadence is every 15 minutes | Expected every 15 minutes |
+| the cadence is hourly | Expected hourly |
+| the cadence is daily | Expected daily |
+| the cadence is weekly | Expected weekly |
 
 **The cards of the other eleven metrics, accepted by the owner, 2026-12-29.** One page of the card takes the metric from its address. Names, owners and states are those of the registry. The numbers and the definitions are illustrative, and so are the names of the tables, added by batch 6. `design/_build.py` reads this table and writes it into `design/_metrics.js`.
 

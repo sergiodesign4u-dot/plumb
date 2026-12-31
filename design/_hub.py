@@ -4,11 +4,12 @@ import glob, html, json, os, re, subprocess
 wf = json.loads(subprocess.run(['node', '-e', 'global.window={};const s=require("fs").readFileSync("wireframes/_nav.js","utf8");eval(s.slice(0,s.indexOf("window.WF_GLOBALS")));console.log(JSON.stringify(window.WF_NAV))'], capture_output=True, text=True, check=True).stdout)
 SAMPLE = {'3.2', '4.4', '6.1', '6.5', '7.1'}   # approved by the owner 2026-12-24, with the empty registry
 done = lambda f: bool(f) and os.path.exists('design/' + f)
+NAMES = {'connect-source-error-bigquery.html': 'BigQuery: could not be reached'}   # said in other words since the grey folder froze. The owner, 2026-12-31
 groups = {}
 for s in wf:
     if s.get('kind') == 'component': continue
     groups.setdefault(s['cluster'].split('. ')[1], []).append(dict(label=s['label'], node=s['node'], file=s['file'], done=done(s['file']), later=s['scope'] != 'MVP',
-        states=[dict(label=x['label'], file=x['file'], done=done(x['file'])) for x in s['states'] if x['file']]))
+        states=[dict(label=NAMES.get(x['file'], x['label']), file=x['file'], done=done(x['file'])) for x in s['states'] if x['file']]))
 reg = [dict(group=g, screens=v) for g, v in groups.items()]
 p = 'design/_nav.js'; js = open(p).read()
 a, b = js.index('/* registry:start */'), js.index('/* registry:end */')
@@ -85,7 +86,7 @@ page = f'''<!doctype html>
   <main class="main">
   <header class="masthead"><p class="kicker">Plumb &middot; Stage 07 &middot; UI + Visual</p><h1>All screens</h1>
   <p class="standfirst lede">A yellow card is ready and opens the product in colour, with the list of screens beside it. Since stage 12 there are no grey ones left.</p>
-  <div class="dateline"><span>{len(col)} of {len(every)} screens ready</span><span>{pages} pages with their states</span><span>Stage closed December 24, 2026</span></div></header>
+  <div class="dateline"><span>{len(col)} of {len(every)} screens ready</span><span>{pages} pages with their states</span><span>All in colour since December 29, 2026</span></div></header>
 {chr(10).join(map(group, reg))}
 {rollout()}
 <section id="kit"><div class="sec-head"><h2>Kit and tokens</h2></div><ul class="o-cards"><li class="o-card is-colour"><p class="o-top"><span>System</span><span>Ready</span></p><h3><a href="kit/overview.html">Tokens and components</a></h3><p class="o-meta">{len(glob.glob("design/system/components/*.css"))} components with their states, colours, sizes and spaces, in one system</p></li></ul></section>

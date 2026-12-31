@@ -40,7 +40,7 @@ Two behavioural groups, and the data does not give a third. Full detail with sou
 
 ## MVP scope
 
-**The core, what we have to win on:** the number card carrying provenance; three named states ("as of", "source is down", "definition changed after this link was made"); attribution on the claim, who declared the definition and when; the card readable with no account at one permanent URL per metric.
+**The core, what we have to win on:** the number card carrying provenance; three named states ("as of", "source is down", "definition changed after this link was made"); attribution on the claim, who owns the definition and when it was defined; the card readable with no account at one permanent URL per metric.
 
 **Necessary, but not the core:** data source connections, several allowed and one enough to start; metric registry with definition and owner; search and jump to a metric by name. These are here because the core cannot run without them, not because we win on them. The registry in particular is the one thing the market already closes.
 
@@ -54,11 +54,11 @@ Two behavioural groups, and the data does not give a third. Full detail with sou
 
 ## Business model hypothesis
 
-Seat-based, paid analysts, no cap on metric count. **Readers never pay**, and the pricing and plan pages say so. *Forbids:* a reader fee, a view limit or a reader seat at any later stage.
+Seat-based, no cap on metric count. A seat is a person with access to the workspace or an invitation. **Readers never pay**, and the pricing and plan pages say so. *Forbids:* a reader fee, a view limit or a reader seat at any later stage.
 
 Reason: the value of Plumb grows the more people see a number with its provenance. Charging per reader kills the product's own growth mechanism, and charging per connected metric penalises filling the registry, which activation depends on.
 
-What analysts pay is a hypothesis, open until question 9 in `research/docs/research.md` is answered. The market has no reader-pricing norm to inherit.
+What a seat costs is a hypothesis, open until question 9 in `research/docs/research.md` is answered. The market has no reader-pricing norm to inherit.
 
 ## Geo and compliance
 
@@ -76,7 +76,7 @@ A principle is useful only when it forbids something. Each of these carries what
 2. **Doubt is a state, not an error, and not an incident.** "Source is down", "definition changed" and the overdue "Later than expected" get full informational treatment with their own look. Ours is an annotation on a number: no assignee, no severity, nothing to close. *Forbids:* hiding a broken number, replacing it with a dash and no explanation, one red style for every kind of doubt, an incident workflow around a number, any aggregate trust score or health percentage.
 3. **The definition outweighs the visualisation.** The definition text is the main object on the screen, the chart illustrates it. *Forbids:* a screen that opens on a chart with the definition collapsed, any drift towards being another dashboard.
 4. **Explanation in place, depth on request.** One line of provenance is visible immediately, the source of the number opens on action, one hop and no further. *Forbids:* a dependency tree as the opening state, a modal as the only route to the source.
-5. **Every claim carries a name and a time.** Who declared the definition and when it last changed is always visible. *Forbids:* anonymous changes, "updated recently" instead of a date.
+5. **Every claim carries a name and a time.** Who owns the definition and when it last changed is always visible. *Forbids:* anonymous changes, "updated recently" instead of a date.
 
 Principles 1 and 4 work as a pair and are what makes mobile-first survivable: the first demands the state be shown, the fourth stops it eating the screen.
 
@@ -127,7 +127,7 @@ Rules from stage 03a, not a retelling of the map. The map itself is `ia/docs/sit
 
 ## Wireframes
 
-**`wireframes/` is grey and frozen since stage 05 closed; opening it is the owner's decision only.** It opened at stage 12 for new pages of the undrawn states and is frozen again. A new state gets a grey page first, with that decision. Later stages work on copies in `design/` and take the words from `microcopy.md`. *Forbids:* painting a wireframe, and editing a screen's structure in a colour copy instead of at its source.
+**`wireframes/` is grey and frozen since stage 05 closed; opening it is the owner's decision only.** A new state gets a grey page first, with that decision. Later stages work on copies in `design/` and take the words from `microcopy.md`. *Forbids:* painting a wireframe, and editing a screen's structure in a colour copy instead of at its source.
 
 **The reference screen, the contrast screen and the first flow are recorded at the top of `wireframes/docs/screens.md`**, and that path is what later stages read. *Forbids:* a second edition of any of the names anywhere else, including here.
 

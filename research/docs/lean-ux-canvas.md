@@ -30,7 +30,7 @@ What has to become true for this to be a business, and how we would know. No bas
 | 2 | Readers actually arrive | Card opens per paid analyst seat, day 30, the author's own signed-in opens left out | To be reset [hypothesis] | Baseline `[?]`. Replaced 2026-12-24, see below |
 | 3 | Reading becomes a habit, not a rescue | Share of metrics opened outside the author's signed-in session in week 1 that are opened again in week 4 | To be reset [hypothesis] | Baseline `[?]`, instrument owned by `aarrr.md`. Replaced 2026-12-24, see below |
 | 4 | The reconciliation tax drops | Self-reported "why is this number different" interruptions per analyst per week, asked before and after | Halved [hypothesis] | Baseline `[?]`, and self-report is a weak instrument, named as such |
-| 5 | It monetises the way the model says | Paying teams, seats billed to analysts only, readers free | First 10 paying teams [hypothesis] | Readers free is decided, by the owner on 2026-12-24. What analysts pay stays open |
+| 5 | It monetises the way the model says | Paying teams, seats billed for people in the workspace, readers free | First 10 paying teams [hypothesis] | Readers free is decided, by the owner on 2026-12-24. What a seat costs stays open |
 | 6 | The purchasing gate stays reachable | SOC 2 Type II named as a later goal with a trust surface present in the IA from the start (`CLAUDE.md`) | Not MVP, not forgotten | Deliberate |
 
 Outcome 2 is the one that carries the model. Seats are charged to analysts and readers never pay (owner decision of 2026-12-24; at stage 01 a near-zero price was still allowed), which means every unpaid reader is the growth mechanism rather than a cost. It also means outcome 2 failing does not just slow us down, it removes the reason the pricing is shaped that way.
@@ -99,7 +99,7 @@ The scope from `CLAUDE.md`, with the mechanisms the benchmark earned. This is th
 4. Freshness and breakage as **named states**, not one alarm: "as of", "source is down", "definition changed after this was saved". Taken from GitHub Status, where five named component states and four named incident stages replace a binary up or down (`benchmark.md`, mechanism 1). The mechanism underneath is ambiguity aversion: a named trouble stays usable, an unnamed one gets discounted entirely.
 5. Provenance in one action, on the claim itself. Taken from Wikipedia, where a superscript marker opens the source without moving you off the page (`benchmark.md`, mechanism 2). Applied as a marker on the number and on the definition, opening the source inline rather than routing to a lineage screen. This is also where design principle 4 does its work: one line visible, depth on request.
 6. Freshness as relative age with the expectation next to it: "as of 14:05, 20 minutes ago, expected hourly". Taken from FlightAware, which prints scheduled against actual rather than reconciling them for you (`benchmark.md`, mechanism 3).
-7. Attribution on the claim: who declared this definition and when it last changed, always visible. This is the one nobody in the benchmark scores above 3 on (`benchmark.md`, "the pattern across all five"), and the one PowerMetrics only does as an exception case, showing who removed a certification (`support.powermetrics.app`).
+7. Attribution on the claim: who owns this definition and when it last changed, always visible. This is the one nobody in the benchmark scores above 3 on (`benchmark.md`, "the pattern across all five"), and the one PowerMetrics only does as an exception case, showing who removed a certification (`support.powermetrics.app`).
 8. Search and jump to a metric by name.
 
 **Out**
@@ -128,7 +128,7 @@ Format: we believe [business outcome] will be achieved if [user] attains [benefi
 
 **H5.** We believe **trust transferring to the product itself** will be achieved if **both sides** attain **a name and a date on every definition, always visible** with **attribution rendered on the claim rather than in a history tab**. Evidence: not one of the five best-in-class products scores above 3 on attribution, while several score 5 on freshness (`benchmark.md`).
 
-**H6.** We believe **the monetisation shape (outcome 5)** will be achieved if the **analyst** attains **no penalty for filling the registry** with **seats billed to analysts and readers free**. Evidence that there is no norm to inherit, only a choice: Secoda gives unlimited viewers on all three tiers, Cube charges $20 per viewer per month, Looker makes Viewer a separate license type, PowerMetrics caps metrics at 50 and 200 (`competitors.md`, difference 1 and 3). This hypothesis is entangled with open question 2 in `competitors.md` and cannot be closed by design work alone. Question 1, whether readers pay, was closed by the owner on 2026-12-24: never.
+**H6.** We believe **the monetisation shape (outcome 5)** will be achieved if the **analyst** attains **no penalty for filling the registry** with **seats billed for people in the workspace and readers free**. Evidence that there is no norm to inherit, only a choice: Secoda gives unlimited viewers on all three tiers, Cube charges $20 per viewer per month, Looker makes Viewer a separate license type, PowerMetrics caps metrics at 50 and 200 (`competitors.md`, difference 1 and 3). This hypothesis is entangled with open question 2 in `competitors.md` and cannot be closed by design work alone. Question 1, whether readers pay, was closed by the owner on 2026-12-24: never.
 
 ---
 
@@ -161,7 +161,7 @@ Take three target companies. In each, one analyst picks the five metrics they ge
 **Two arms, corrected 2026-12-24.** The test had only the first arm, which reaches people who have already doubted and asked, while H1 is about people who have not.
 
 - **Arm 1, for people who already doubt.** For two weeks, the analyst answers every "why is this number different" with that link and nothing else, no explanation in the thread. That single constraint is what makes this arm a test.
-- **Arm 2, for people who do not doubt yet.** In the same two weeks, the card goes out together with the number, before anybody asks, in the deck or the message that carries the number. In an interview after the meeting we record whether the card was opened before the number was used.
+- **Arm 2, for people who do not doubt yet.** In the same two weeks, the card goes out together with the number, before anybody asks, in the deck or the message that carries the number. After the meeting **the analyst of that company** asks each reader one question, in writing: "Did you open the card before you used the number, or after, or not at all?" and sends us the answers without names. Decided by the owner, 2026-12-31: the owner cannot hold interviews, and the analyst is already in the room.
 
 **What is counted.**
 
@@ -169,11 +169,11 @@ Take three target companies. In each, one analyst picks the five metrics they ge
 2. Does the same reader return to that URL in a week without being sent it. In the first arm this is the real signal, because it is the only one there that measures reading rather than obedience.
 3. Do follow-up questions in the thread drop after the link is opened.
 4. At least one instance of a reader **not** using a number, or changing what they were about to send, because the card told them not to.
-5. In the second arm: was the card opened before the number was used. It comes from the interview after the meeting, so it is self-report, and it is the only signal that separates before from after.
+5. In the second arm: was the card opened before the number was used. It comes from the one question the analyst asks after the meeting, so it is self-report, and it is the only signal that separates before from after.
 
 **Kill condition, written before the test rather than after.** H1 is not confirmed if, in two weeks across three companies, nobody in the second arm opened the card before using the number (signal 5), or signal 4 never occurs in that arm. This holds whatever the open rate says and whatever the first arm shows. A card that gets looked at and changes nothing is a documentation page, and we would rather learn that for the price of two weeks of manual work than after building a registry.
 
-**Cost and blocker.** Cost is analyst time, manual page updates and the interviews after the meetings. The blocker is access: we do not currently have three analysts at target companies, and open question 2 in `competitors.md` cannot be answered until we do. Question 1 was closed by the owner on 2026-12-24. Recruiting is therefore the first task, not the test.
+**Cost and blocker.** Cost is analyst time, manual page updates and one question after each meeting. The blocker is access: we do not currently have three analysts at target companies, and open question 2 in `competitors.md` cannot be answered until we do. Question 1 was closed by the owner on 2026-12-24. Finding three companies is therefore the first task, not the test. **The cards carry real numbers of customers, so they never stand in this repository, which is public.** Where they stand is chosen before the first company agrees.
 
 **One thing this test cannot answer.** Whether the mobile reading path works, which is the platform bet in `CLAUDE.md` and one of the two gaps nobody in the category positions itself on. Static pages will be opened on whatever device the reader happens to hold, and that is a sample, not an instrument. The measured 360 px method from `benchmark.md` stays the instrument for the layout question, and it belongs to the wireframe and UI stages, not to this test.
 

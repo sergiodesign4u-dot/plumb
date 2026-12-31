@@ -102,7 +102,7 @@
           <div class="crumb">Sources &gt; Connect a source</div>
           <div class="ttl">Connect a source</div>
           <div class="pick"><span class="on">Snowflake</span><span>BigQuery</span><span>Postgres</span></div>
-          <div class="panel"><b>What you will need</b>An account identifier, a user with read access, and a key or password. Your network may need to allow <code>52.9.0.0/24</code> before this can connect.</div>
+          <div class="panel"><b>What you will need</b>An account identifier, a user with read access, and a key or password. In Snowflake, set a default warehouse and a default role for this user. Your network may need to allow <code>52.9.0.0/24</code> before this can connect.</div>
           <div class="fld"><label><b>User name</b></label><div class="inp">plumb_reader</div></div>
           <div class="fld"><label><b>Private key</b></label><div class="inp set"><span>Set, not shown</span><span>Replace</span></div></div>
           <div class="fld"><label><b>Account identifier</b></label><div class="inp">xy12345.us-east-1</div><div class="hint">Where do I find this? <em>Returns at stage 13, after the documentation has the answer</em></div></div>
@@ -153,6 +153,7 @@
   <section id="failure">
     <div class="sec-head"><span class="sec-num">03</span><h2>The map said two halves, and testing finds three</h2></div>
 
+    <p><strong>Snowflake: no fields for a warehouse, a role and a schema,</strong> decided 2026-12-31. The person sets a default warehouse and a default role for the Snowflake user, and a query names its schema itself. What a session without a default warehouse answers is not checked.</p>
     <p>The node map describes 3.4 as "which half failed, credentials or reachability". <strong>Testing a warehouse produces three distinct failures, and they matter because the fix is in a different place each time.</strong></p>
 
     <div class="tw">
@@ -218,7 +219,7 @@
           <tr><td></td><td>Stopped</td><td>"Stop the test" stands where Test was. It leads back to the form with what was typed, and an info message says that the source, or the change, is not saved. Owner, 2026-12-29</td></tr>
           <tr><td></td><td>Replacing the key</td><td>"Replace" opens an empty field for the new key with <strong>Cancel</strong> beside it. Cancel brings back "Set, not shown", and the old key stays. A new key waits for a test like any changed field. Decided 2026-12-30</td></tr>
           <tr><td><strong>3.4</strong></td><td>Failed</td><td>Banner at the top, inline message on the field that caused it, and the form still filled in</td></tr>
-          <tr><td></td><td>Saved</td><td><strong>The first connection in a workspace goes to 4.2</strong>, the empty registry. A returning one goes to 3.1</td></tr>
+          <tr><td></td><td>Saved</td><td><strong>The first connection in a workspace goes to 4.2</strong>, the empty registry. A returning one goes to 3.1, which answers "BigQuery, finance-prod is saved."</td></tr>
         </tbody>
       </table>
     </div>

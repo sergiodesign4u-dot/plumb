@@ -611,3 +611,21 @@ The report, in Russian: `docs/audit-2026-12-30-second.html`, 40 findings. The ow
 - **Several sources are allowed, one is enough to start.** The prototype always had two.
 - **In the prototype one place says which source a metric reads from,** `design/_metrics.js`: `now=` is the saved one, `to=` the one a form asks, `edited=` a change of today. *Why:* four scenarios broke because each script decided it for itself.
 - **A repair is tested on the paths beside it.** *Why:* most of the forty stood next to a repair of the eighth audit that worked on its own path only.
+
+## Tenth full audit, 2026-12-31
+
+The report, in Russian: `docs/audit-2026-12-31.html`, 33 findings. The owner accepted every recommendation before any repair.
+
+- **The analyst of the company asks the question that decides the first test,** one sentence after the meeting. *Why:* the answer came from an interview, and the owner cannot hold one. *Price:* the reader answers a colleague, not us. Finding three companies is the first task.
+- **The cards made by hand never stand in this repository.** *Why:* it is public and they carry numbers of customers.
+- **A refused sign-in is "answered with an error", never "Source is down".** *Why:* the source answered. BigQuery, the source that is down in the example, now fails its test because it could not be reached.
+- **A source that is repaired and saved stops being down.** The list answers, and the row says when it last ran. *Rejected:* "just now", because no metric has asked it yet.
+- **The consequence banner appears when the definition, the query or the source changes.** A new owner, name or contact marks no sent link. *Why:* it promised a mark that never came.
+- **An admin who gives up their own rights is asked first,** then goes to the registry. The button is not red: nothing is deleted.
+- **Enter opens the card when one metric matches. The key `/` is dropped.** *Why:* a shortcut of one character gets in the way of control by voice.
+- **The privacy and trust pages also name who changed an owner and when, and the role of a person.** A lawyer has not read the text.
+- **"Owner" and "defined" replace "declared" in the rules,** as D2 of `voice.md` has said since stage 05. The metric holds its owner of now, a version holds the owner of its day.
+- **Snowflake gets no fields for a warehouse, a role and a schema.** The user there has defaults, and the form says so. *Rejected:* nine fields.
+- **"Table or view" is an optional field.** *Rejected:* reading it out of the query, which may name several.
+- **The first release adds a second person by hand, after an email.** *Why:* People is not in the MVP.
+- **The grey folder stayed frozen.** One name in the panel is changed in `design/_hub.py` instead.

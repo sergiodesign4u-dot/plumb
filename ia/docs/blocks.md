@@ -112,7 +112,7 @@ Order reasoned from 360, top to bottom.
 2. **The value**, or the named absence of one
 3. **The state line**: as of, relative age, expected cadence, or the named trouble in words (vocabulary from node 0.4)
 4. **The definition in words**, visible, never collapsed
-5. **Attribution**: who declared this definition and when
+5. **Attribution**: who owns this definition and when it was defined
 6. **Where this number came from**: one line present, the label and value grid opens on one action (node 2.7)
 7. **Send this number** (node 2.8)
 8. **Footer** (node 0.2)
@@ -157,7 +157,7 @@ Order reasoned from 360, top to bottom.
 | D4 | **Sort by relevance, popularity, last modified, date created** | TAKE one, refuse two | R2 | MVP for name, ПОТІМ for freshness | Sort by name is the default because the analyst is looking for a specific metric. Sort by freshness is a real second case and waits. Popularity and personal-usage relevance are refused for the reason above |
 | D4 | **Ask AI inside the search panel** | DO NOT TAKE | Would trace to the main job, and was already rejected | Out | "Conversational answer" is one of the four patterns rejected with grounds in `ux-patterns.md` at stage 01. Recorded here because a competitor has since put it in the search box, which is where this decision will be questioned again |
 | D4 | **Saved views of common searches** | DO NOT TAKE | Nothing | ПОТІМ | No job underneath it at this size of registry |
-| D4 | **Search reachable by typing `/` from any screen** | TAKE | R2 | MVP | The base layer already made search a persistent affordance rather than a navigation item. This is the cheapest way to honour that |
+| D4 | **Search reachable by typing `/` from any screen** | TAKEN, THEN DROPPED 2026-12-31: a shortcut of one character gets in the way of control by voice | R2 | MVP | The base layer already made search a persistent affordance rather than a navigation item. This is the cheapest way to honour that |
 | R4 | **Page title plus a one-line subtitle** | TAKE the title, the subtitle ПОТІМ | R5 | MVP | A registry needs to say what it is. A subtitle with a documentation link is for a product that already has documentation |
 | R4 | **Search field whose placeholder names what is searched** ("Search for a document ID") | TAKE | R2 | MVP | Phase D (S8). A placeholder that names the field removes the guess about whether searching the definition text works at all |
 | R4 | **Three filter dropdowns: status, payment profile, time frame** | DO NOT TAKE in MVP | Nothing yet | ПОТІМ | Facets by source, owner and freshness are already recorded as a ПОТІМ candidate. Adding them now would be inventing filters for a registry whose size we do not know |
@@ -545,7 +545,7 @@ The T6 sources above were opened for the landing. **6.2 and 6.3 are the same typ
 | --- | --- | --- | --- | --- | --- |
 | R23, R24, R25 | **Settings sidebar plus a main panel** | **TAKE as one shell for both nodes** | Tenancy | ПОТІМ | This is the reuse decision for cluster 5: one private multi-section shell, two sections, not two pages built twice |
 | R24, R25 | **Members table: person, role, status** | TAKE | Tenancy | ПОТІМ | Barrier rather than comparison: we cannot see a competitor's version without an account |
-| R25 | **Seats shown beside members** | **TAKE, and it is the join to 5.2** | The business hypothesis | ПОТІМ | Our model charges for analysts and not for readers, so **the seat count has to be visible where people are added**, or the price is discovered at the invoice |
+| R25 | **Seats shown beside members** | **TAKE, and it is the join to 5.2** | The business hypothesis | ПОТІМ | Our model charges for people in the workspace and not for readers, so **the seat count has to be visible where people are added**, or the price is discovered at the invoice |
 | R26, R24 | **Invite by email with a role chosen in the same row** | TAKE | Tenancy | ПОТІМ | Two fields, one action |
 | R26 | **Advanced per-permission options inside the invite dialog** | DO NOT TAKE | Nothing | Out | Row level permissions are out of scope by the brief, and a permission matrix here would promise them |
 | R23 | **The error "you cannot remove the last admin"** | **TAKE, as a rule rather than a toast** | Tenancy | ПОТІМ | A workspace with no administrator is unrecoverable. Node 0.3 already rules that what belongs to the thing on screen stays on screen, so this is inline and blocking, not a toast |

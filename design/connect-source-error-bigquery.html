@@ -18,8 +18,8 @@
       <p class="crumb crumb--flush" data-wf-when="edit" hidden><a href="sources.html">Sources</a> › BigQuery, finance-prod</p>
       <h1><span data-wf-when="new">Connect a source</span><span data-wf-when="edit" hidden>Edit source</span></h1></header><div class="connection connection--band" data-line="off" aria-hidden="true"><b>BigQuery</b><i></i><b>Plumb</b></div>
       <div class="banner banner--sheet" role="alert">
-        <b>BigQuery refused the sign-in.</b>
-        <p>Plumb reached BigQuery, so your network is not the cause. Check the service account and its key, then test the connection again.</p>
+        <b>Plumb could not reach BigQuery.</b>
+        <p>Ask your network admin to allow 52.9.0.0/24, then test again.</p>
       </div>
 
       <p class="banner banner--sheet banner--info" data-wf-when="edit" hidden>
@@ -52,11 +52,10 @@
 
           <div class="field-row">
             <span class="label">Service account key</span>
-            <div class="secret secret--error">
+            <div class="secret">
               <span>Set, not shown</span>
-              <button class="btn btn--small" type="button" aria-describedby="key-msg">Replace</button>
+              <button class="btn btn--small" type="button">Replace</button>
             </div>
-            <p class="hint hint--error" id="key-msg">BigQuery refused the sign-in. Check this first. Plumb never shows a saved key, so select Replace to enter it again.</p>
           </div>
 
           <div class="field-row">

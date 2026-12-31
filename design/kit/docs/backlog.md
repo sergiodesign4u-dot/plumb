@@ -4,20 +4,29 @@ What the reconciliation of step 6 decided not to add, with the reason and the st
 
 ## Stage 13
 
-The rows of the handoff, gathered here from every audit, 2026-12-30.
+The rows of the handoff, gathered here from every audit, 2026-12-31. The tables after the first one are not a part of it: each row there names who closes it.
 
 | What is missing | Where it shows |
 | --- | --- |
 | **The first line of the plan: the test of the riskiest assumption with cards made by hand,** before anything else is built. The handoff covers the whole product, and this comes first. Owner, 2026-12-30 | `research/docs/cjm-to-be.md`, "Build order"; `research/docs/lean-ux-canvas.md`, block 8 |
+| **The list of what this stage gives,** each with the condition that makes it done. The stage starts with it. Owner, 2026-12-31 | `README.md`, "Status" |
+| Where the cards made by hand stand: they carry real numbers of customers, so not in this public repository | `research/docs/lean-ux-canvas.md`, block 8 |
+| A random address of a card, at least 128 bits. The six characters on the pages are a picture | 2.1, 2.8 |
+| An optional field "Table or view". Empty: no row in the source section | 4.4, 2.7 |
+| The form of a metric whose query does not run: the banner and the error under the query, words in `microcopy.md` | 4.7 |
+| The row of the registry for a source that answered with an error, words in `microcopy.md` | 4.1, 4.3 |
+| Age in days and four cadences, words in `microcopy.md`, "Age and cadence" | 2.1, 2.7, 4.1 |
+| A second person in the first release: People is not in the MVP, so we add them ourselves after an email. Owner, 2026-12-31 | 5.1 |
+| What Snowflake answers when its user has no default warehouse, and the words for it | 3.4 |
 | One stylesheet instead of 61 requests for a page. The parts are separate on purpose while the system is built; the product joins them in its build | Every page |
 | A person who widens the space between letters by a browser extension loses a part of the last digit: 25px at 360, 52px at 1280. Css cannot read this setting, so the product measures the number with a script. Looked at by stage 10 | Value |
-| Run and Test do not carry what was typed to the next page and start with empty fields. The product has to keep the text and ask for the fields | 3.2, 4.4 |
+| Run and Test do not carry what was typed to the next page: it shows the drawn example. The product has to keep the text and ask for the fields | 3.2, 4.4 |
 | The card under the open send dialog loses its two buttons and becomes 128px shorter. The grey page is built so | 2.8 |
 | A printed card has no date of printing | 2.1 |
 | The description of the stack in `CLAUDE.md` moves into the handoff. Owner, `docs/decisions.md` | `CLAUDE.md`, "Tech stack hypothesis" |
 | "Where do I find this?" First the answer on the documentation page, for each field of each source, then the link beside the field. Owner, 2026-12-30 | 3.2, 6.4 |
-| Titles, descriptions, canonical addresses, Open Graph and structured data. The coloured pages have none and all are noindex on purpose. The source is the SEO block of each node, `ia/docs/pages/`, and nothing tells a developer so | Every public page |
-| Behaviour that lives only in the scripts of the prototype: focus and scroll to an error, Save that waits again after a change, the fields that change with the source, the checks of an email address, the last admin, the rule of the search | `design/_ctx.js`, `design/_people.js`, `design/_metrics.js` |
+| Descriptions, canonical addresses, Open Graph and structured data. The coloured pages have only a title, and all are noindex on purpose. The source is the SEO block of each node, `ia/docs/pages/`, and nothing tells a developer so | Every public page |
+| Behaviour that lives only in the scripts of the prototype: focus and scroll to an error, Save that waits again after a change, the fields that change with the source, the checks of an email address, the last admin, the rule of the search | `design/_ctx.js`, `design/_people.js`, `design/_metrics.js`, the end of `design/_nav.js` for what answers a run or a test, `design/system/scripts/value-length.js` for the size of a number |
 | A schema of the data and an API. What an owner is: the card says "Dana Reyes, Analytics", the form asks for a name only, and the map says name and role. A person has a role and a status, active or invited | E1 to E5, 2.1, 4.4 |
 | The scale of the tape from real times. In the css it is 70 minutes or 7 hours, and there is no rule for a source updated daily or weekly | Tape |
 | The link `?v=&t=`: its time names no time zone, and there is no rule for a wrong or missing value | 2.1, 2.8, `wireframes/docs/conventions.md` |

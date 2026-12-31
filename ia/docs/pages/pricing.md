@@ -92,7 +92,7 @@ None.
 
 ### A. Meta tags, with finished copy
 
-- **title** (45): `Plumb pricing: analysts pay, readers never do`
+- **title** (56): `Plumb pricing: pay for your workspace, readers are free`
 - **description** (140): `Seats for the people in your workspace. Reading a number with its source, its age and its owner is free, and the metric count is not capped.`
 - **canonical:** absolute form of `/pricing` on the production domain
 - **hreflang:** none, deliberately. One language, English

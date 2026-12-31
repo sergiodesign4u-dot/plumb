@@ -115,7 +115,7 @@ var METRICS = {
  }
 };
 /* metrics:end */
-var FULL = { Snowflake: 'Snowflake, ANALYTICS.PROD', BigQuery: 'BigQuery, finance-prod' }, DOWN = 'BigQuery';   /* the two sources of the workspace. BigQuery is down on every page */
+var FULL = { Snowflake: 'Snowflake, ANALYTICS.PROD', BigQuery: 'BigQuery, finance-prod' }, DOWN = 'BigQuery';   /* the two sources of the workspace. BigQuery is down until it is tested and saved, _ctx.js */
 var DRAWN = { name: 'Weekly active accounts', number: '18,432', definition: 'Distinct accounts with at least one session in the last 7 days, counted on the account, not the user.', owner: 'Dana Reyes', source: 'Snowflake', table: 'FACT_SESSIONS', link: '8f2c41' };
 (function () {
   var q = new URLSearchParams(location.search), here = location.pathname.split('/').pop(), main = document.querySelector('main');
@@ -130,6 +130,22 @@ var DRAWN = { name: 'Weekly active accounts', number: '18,432', definition: 'Dis
   var tail = (named ? '&metric=' + id : '') + (moved ? '&now=' + moved : '') + (edited ? '&edited=1' : '');
   var add = function (h) { return tail ? h.replace(/(#.*)?$/, (h.indexOf('?') < 0 ? '?' : '&') + tail.slice(1) + '$1') : h; };
   var keep = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch (e) {} };
+
+  /* BigQuery was repaired: its metrics answer when they are opened. The registry asks nothing, so a row says so only after its card was open, node 4.1 */
+  var up = keep('plumb.repaired') || '';
+  if (up && m && m.source === DOWN && /^number-card(-analyst|-analyst-down|-source-down)?\.html$/.test(here)) {
+    if (named && up.indexOf(',' + id + ',') < 0) keep('plumb.repaired', up + id + ',');
+    if (/-down/.test(here)) { location.replace((/analyst/.test(location.href) ? 'number-card-analyst.html' : 'number-card.html') + location.search); return; }
+  }
+  function woken(rows) {
+    rows.forEach(function (r) {
+      var a = r.querySelector('.list__name a'), k = a && new URL(a.getAttribute('href'), location.href).searchParams.get('metric');
+      if (!k || up.indexOf(',' + k + ',') < 0 || !/-(analyst|source)-down/.test(a.getAttribute('href'))) return;
+      var c = r.querySelector('.list__state'), t = c.querySelector('.tape'); t.removeAttribute('data-state');
+      c.replaceChildren('As of 2:05 PM, 20 minutes ago', t); a.setAttribute('href', a.getAttribute('href').replace(/number-card-(analyst|source)-down/, 'number-card-analyst'));
+    });
+  }
+  if (up && /^metric-registry/.test(here)) woken([].slice.call(main.querySelectorAll('.list-row')));
 
   /* the words of the drawn metric, changed for those of this one */
   function become(root) {
@@ -150,7 +166,12 @@ var DRAWN = { name: 'Weekly active accounts', number: '18,432', definition: 'Dis
     document.title = document.title.split('Weekly active accounts').join(m.name);
     var old = main.querySelector('.versions .definition--before'), sql = main.querySelector('#f-query');
     if (old && named) old.remove();   /* the previous definition is that of the drawn metric */
-    if (sql && named) sql.textContent = 'select value, data_time from ' + m.table.toLowerCase() + '_' + id.replace(/-/g, '_');
+    if (sql && named) sql.textContent = (/untimed/.test(keep('plumb.card') || '') ? 'select value from ' : 'select value, data_time from ') + m.table.toLowerCase() + '_' + id.replace(/-/g, '_');
+  }
+  var before = edited && !named && main.querySelector('.versions .definition--before');   /* changed today already: the definition before that is the one that stood until today */
+  if (before) {
+    var w = document.createTreeWalker(before, NodeFilter.SHOW_TEXT), s; while ((s = w.nextNode())) s.data = s.data.replace('August 3', 'August 12');
+    var said = before.querySelector('.definition__text') || before.lastElementChild; said.textContent = DRAWN.definition;
   }
   /* The choice of a source is the browser's to forget, and Safari puts it back before this script. The options keep their words, and the choice of a person waits in the entry of the page. */
   var pick = main.querySelector('#f-source'), at = function (x) { return [].findIndex.call(pick.options, function (o) { return o.text === FULL[x]; }); };
@@ -254,6 +275,8 @@ var DRAWN = { name: 'Weekly active accounts', number: '18,432', definition: 'Dis
       }
       return at >= 0 || a.textContent.toLowerCase().indexOf(low) >= 0;
     });
+    if (!deleted && up) woken(rows);
+    if (!deleted && rows.length === 1) { location.replace(rows[0].querySelector('.list__name a').getAttribute('href')); return; }   /* one match opens its card, node 4.1 */
     if (!rows.length) { location.replace('metric-registry-search-none.html?q=' + encodeURIComponent(asked)); return; }
     body.replaceChildren.apply(body, rows.map(function (r) { return document.importNode(r, true); }));
     if (!deleted) { main.querySelector('[type=search]').value = asked; main.querySelector('.list-count').textContent = rows.length + ' of ' + all.length; }
@@ -291,6 +314,9 @@ var DRAWN = { name: 'Weekly active accounts', number: '18,432', definition: 'Dis
     });
     if (sent) { sent.value = k.join(); sent.disabled = !k.length; }
     if (!edit || !say) return;
+    var box = say.closest('.banner'), at = document.activeElement, y = f.contains(at) ? at.getBoundingClientRect().top : null;
+    box.hidden = !k.length;   /* a new owner, name or contact marks no link, node 4.7 */
+    if (y !== null) window.scrollBy(0, at.getBoundingClientRect().top - y);   /* the field stays under the hand */
     var text = 'If you save, cards already sent will show that ' + (one ? 'the ' + one : 'this definition') + ' changed.';
     if (say.textContent !== text) say.textContent = text;
   };
